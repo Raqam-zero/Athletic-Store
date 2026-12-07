@@ -293,21 +293,16 @@ export interface TextRevealOptions {
 
 function animateImageReveal(img: HTMLImageElement, delayMs = 0) {
   if (!img.isConnected) return;
-  const clipAnim = img.animate(
-    [
-      { clipPath: "inset(100% 0% 0% 0%)", transform: "scale(1.08)" },
-      { clipPath: "inset(0% 0% 0% 0%)", transform: "scale(1)" },
-    ],
-    {
-      duration: 680,
-      delay: delayMs,
-      easing: EASE_OUT_EXPO,
-      fill: "both",
-    }
-  );
-  clipAnim.onfinish = () => {
+  img.classList.remove("orra-scroll-pending");
+  const fadeAnim = img.animate([{ opacity: 0 }, { opacity: 1 }], {
+    duration: 520,
+    delay: delayMs,
+    easing: EASE_OUT_EXPO,
+    fill: "both",
+  });
+  fadeAnim.onfinish = () => {
     try {
-      clipAnim.cancel();
+      fadeAnim.cancel();
     } catch {
       // ignore
     }
@@ -348,7 +343,7 @@ export function setupOrraTextReveal(
     animateElementWords(el, direction, Math.min(idx * 45, 220));
   });
 
-  // Orra-Street HaiderMotions solid-grey-to-photo bottom-to-top clip-path card reveal
+  // Subtle fade-only reveal for card images (no bottom-to-top wipe or zoom)
   const cardImages = Array.from(
     root.querySelectorAll<HTMLImageElement>(
       ".rounded-card img, .rounded-panel img"
@@ -376,7 +371,7 @@ export function setupOrraTextReveal(
   }
 
   immediateImages.forEach((img, idx) => {
-    animateImageReveal(img, Math.min(idx * 70, 280));
+    animateImageReveal(img, Math.min(idx * 60, 220));
   });
 
   // Prepare below-the-fold targets for crisp scroll-triggered reveals
@@ -389,10 +384,9 @@ export function setupOrraTextReveal(
         const target = ioEntry.target as HTMLElement;
         observer.unobserve(target);
         if (target.tagName === "IMG") {
-          target.style.clipPath = "";
           animateImageReveal(
             target as HTMLImageElement,
-            Math.min(imgBatch * 75, 240)
+            Math.min(imgBatch * 65, 220)
           );
           imgBatch += 1;
         } else {
@@ -419,7 +413,7 @@ export function setupOrraTextReveal(
     const card = img.closest(".rounded-card, .rounded-panel");
     const hasWhiteOverlayText = Boolean(card?.querySelector(".text-white"));
     if (!hasWhiteOverlayText) {
-      img.style.clipPath = "inset(100% 0% 0% 0%)";
+      img.classList.add("orra-scroll-pending");
     }
     observer.observe(img);
   }
@@ -430,7 +424,7 @@ export function setupOrraTextReveal(
       el.classList.remove("orra-scroll-pending");
     }
     for (const img of scrollImages) {
-      img.style.clipPath = "";
+      img.classList.remove("orra-scroll-pending");
     }
     restoreAllTextAnimations();
   };
