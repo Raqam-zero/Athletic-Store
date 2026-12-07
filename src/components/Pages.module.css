@@ -52,7 +52,8 @@
   border-color: var(--color-ink);
 }
 
-.catPillActive {
+.catPillActive,
+.catPillActive:hover {
   background-color: var(--color-btn-dark-bg);
   border-color: var(--color-btn-dark-bg);
   color: var(--color-btn-dark-ink);
@@ -180,7 +181,8 @@
   color: var(--color-ink);
 }
 
-.subChipActive {
+.subChipActive,
+.subChipActive:hover {
   background-color: var(--color-btn-dark-bg);
   border-color: var(--color-btn-dark-bg);
   color: var(--color-btn-dark-ink);
@@ -209,50 +211,53 @@
 }
 
 .sortSelect {
-  height: 36px;
-  min-width: 158px;
-  padding: 0 34px 0 13px;
-  border-radius: 10px;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface-pill);
+  height: 34px;
+  min-width: auto;
+  padding: 0 22px 0 4px;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1;
   color: var(--color-ink);
   cursor: pointer;
+  outline: none;
+  box-shadow: none;
   display: inline-flex;
   align-items: center;
-  transition: background-color 0.2s ease, border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
 .sortSelect:hover {
-  background-color: var(--color-surface-hover);
-  border-color: var(--color-border-strong);
+  background-color: transparent;
+  border: none;
+  opacity: 0.72;
 }
 
+.sortSelect:focus,
 .sortSelect:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-color: var(--color-ink);
+  outline: none;
+  border: none;
+  box-shadow: none;
 }
 
 .sortSelectIcon {
   position: absolute;
-  right: 11px;
+  right: 2px;
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-ink-secondary);
-  transition: transform 0.25s var(--ease-expo), color 0.2s ease;
+  color: var(--color-ink);
+  transition: transform 0.25s var(--ease-expo), opacity 0.2s ease;
 }
 
 .sortSelectWrap:hover .sortSelectIcon {
-  color: var(--color-ink);
+  opacity: 0.72;
 }
 
 @supports (appearance: base-select) {
@@ -260,15 +265,20 @@
     display: none;
   }
 
+  .sortSelect::picker(select) {
+    min-width: 192px;
+  }
+
   .sortSelect:open {
-    background-color: var(--color-surface-elevated);
-    border-color: var(--color-ink);
-    box-shadow: 0 4px 14px var(--color-shadow-sm);
+    background-color: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
   }
 
   .sortSelectWrap:has(.sortSelect:open) .sortSelectIcon {
     transform: translateY(-50%) rotate(180deg);
-    color: var(--color-ink);
+    opacity: 1;
   }
 }
 
