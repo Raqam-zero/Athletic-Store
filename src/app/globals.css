@@ -1297,6 +1297,11 @@ html.chalk-intro-active [data-header-logo] {
   transition: none !important;
 }
 
+html.chalk-intro-handoff [data-header-logo] {
+  opacity: 1 !important;
+  transition: none !important;
+}
+
 .chalk-intro-char {
   animation: chalk-intro-char-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--char-index, 0) * 42ms);

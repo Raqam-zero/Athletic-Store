@@ -3,12 +3,13 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePageTransition } from "./PageTransitionProvider";
 
-type IntroStage = "reveal" | "fly" | "done";
+type IntroStage = "reveal" | "fly" | "handoff" | "done";
 
 const LETTERS = ["c", "h", "a", "l", "k", "."] as const;
 
 const REVEAL_HOLD_MS = 680;
 const FLY_DURATION_MS = 820;
+const HANDOFF_FADE_MS = 160;
 const INITIAL_LOAD_SAFETY_MS = 10000;
 
 interface FlyTargetStyle {
@@ -19,13 +20,13 @@ interface FlyTargetStyle {
 interface BrandIntroSessionProps {
   isLocaleSwitch: boolean;
   isLocaleDataPending: boolean;
-  onComplete: (wasLocaleSwitch: boolean) => void;
+  onFlyStart: (wasLocaleSwitch: boolean) => void;
 }
 
 function BrandIntroSession({
   isLocaleSwitch,
   isLocaleDataPending,
-  onComplete,
+  onFlyStart,
 }: BrandIntroSessionProps) {
   const [stage, setStage] = useState<IntroStage>("reveal");
   const [minRevealDone, setMinRevealDone] = useState(false);
@@ -35,28 +36,36 @@ function BrandIntroSession({
   const logoRef = useRef<HTMLDivElement | null>(null);
   const hasStartedFlyRef = useRef(false);
 
-  // Keep real header logo hidden until the flying logo lands in its exact slot
+  const isDone = stage === "done";
+
+  // Keep real header logo hidden while the centered logo reveals & glides to its slot
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.remove("chalk-intro-active");
+      document.documentElement.classList.remove(
+        "chalk-intro-active",
+        "chalk-intro-handoff"
+      );
       return;
     }
 
     document.documentElement.classList.add("chalk-intro-active");
     return () => {
-      document.documentElement.classList.remove("chalk-intro-active");
+      document.documentElement.classList.remove(
+        "chalk-intro-active",
+        "chalk-intro-handoff"
+      );
     };
   }, []);
 
-  // Lock body scroll while preloader covers the viewport
+  // Keep body overflow stable until intro finishes so the 10px scrollbar never shifts viewport width mid-flight
   useEffect(() => {
-    if (stage !== "reveal") return;
+    if (isDone) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prevOverflow;
     };
-  }, [stage]);
+  }, [isDone]);
 
   // Gate 1: Minimum letter-by-letter reveal time (or immediate skip on reduced motion)
   useEffect(() => {
@@ -64,7 +73,7 @@ function BrandIntroSession({
       const immediate = window.setTimeout(() => {
         document.documentElement.classList.remove("chalk-intro-active");
         setStage("done");
-        onComplete(isLocaleSwitch);
+        onFlyStart(isLocaleSwitch);
       }, 0);
       return () => window.clearTimeout(immediate);
     }
@@ -74,7 +83,7 @@ function BrandIntroSession({
     }, REVEAL_HOLD_MS);
 
     return () => window.clearTimeout(timer);
-  }, [isLocaleSwitch, onComplete]);
+  }, [isLocaleSwitch, onFlyStart]);
 
   // Gate 2 (initial load / full refresh): Wait until page/DB data & fonts are loaded
   useEffect(() => {
@@ -96,7 +105,6 @@ function BrandIntroSession({
 
       void fontsPromise.then(() => {
         if (cancelled) return;
-        // Wait for header target + main content to be mounted
         const waitForDom = () => {
           if (cancelled) return;
           const mainHasContent =
@@ -129,10 +137,7 @@ function BrandIntroSession({
     };
   }, [isLocaleSwitch]);
 
-  // Ready to fly ONLY when:
-  // - Minimum reveal finished, AND
-  // - On initial load: document + DB-rendered content + fonts are loaded, AND
-  // - On language change: new locale DB data has loaded and committed to the DOM.
+  // Ready to fly ONLY when minimum reveal finished AND all DB/page data has committed
   const canFly =
     stage === "reveal" &&
     minRevealDone &&
@@ -146,7 +151,7 @@ function BrandIntroSession({
     let raf1 = 0;
     let raf2 = 0;
 
-    // Wait 2 animation frames after DB/locale commit so target header logo has its final LTR/RTL rect
+    // Wait 2 frames after DB/locale commit so target header logo has its final LTR/RTL rect
     raf1 = window.requestAnimationFrame(() => {
       raf2 = window.requestAnimationFrame(() => {
         const flyingEl = logoRef.current;
@@ -158,17 +163,7 @@ function BrandIntroSession({
           const toRect = targetEl.getBoundingClientRect();
 
           if (fromRect.width > 0 && toRect.width > 0) {
-            const fromFontSize = parseFloat(
-              window.getComputedStyle(flyingEl).fontSize || "96"
-            );
-            const toFontSize = parseFloat(
-              window.getComputedStyle(targetEl).fontSize || "28"
-            );
-            const scale =
-              fromFontSize > 0
-                ? toFontSize / fromFontSize
-                : toRect.width / fromRect.width;
-
+            const scale = toRect.width / fromRect.width;
             const dx =
               toRect.left +
               toRect.width / 2 -
@@ -186,6 +181,8 @@ function BrandIntroSession({
           }
         }
 
+        // Trigger locale text reveals now while backdrop begins dissolving (never after landing!)
+        onFlyStart(isLocaleSwitch);
         setStage("fly");
       });
     });
@@ -194,26 +191,47 @@ function BrandIntroSession({
       window.cancelAnimationFrame(raf1);
       window.cancelAnimationFrame(raf2);
     };
-  }, [canFly]);
+  }, [canFly, isLocaleSwitch, onFlyStart]);
 
-  // Stage 2 -> Stage 3: hand off seamlessly to real header logo once flight finishes
+  // Stage 2 -> Stage 3: snap real header logo to opacity 1 instantly underneath, then dissolve flying copy
   useEffect(() => {
     if (stage !== "fly") return;
 
-    const doneTimer = window.setTimeout(() => {
+    let handoffTimer: number | null = null;
+    let rafId = 0;
+
+    handoffTimer = window.setTimeout(() => {
+      document.documentElement.classList.add("chalk-intro-handoff");
       document.documentElement.classList.remove("chalk-intro-active");
+      rafId = window.requestAnimationFrame(() => {
+        setStage("handoff");
+      });
+    }, FLY_DURATION_MS);
+
+    return () => {
+      if (handoffTimer) window.clearTimeout(handoffTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [stage]);
+
+  // Stage 3 -> Stage 4: remove overlay & handoff class cleanly after flying copy dissolves out
+  useEffect(() => {
+    if (stage !== "handoff") return;
+
+    const doneTimer = window.setTimeout(() => {
+      document.documentElement.classList.remove("chalk-intro-handoff");
       setStage("done");
-      onComplete(isLocaleSwitch);
-    }, FLY_DURATION_MS + 25);
+    }, HANDOFF_FADE_MS + 20);
 
     return () => {
       window.clearTimeout(doneTimer);
     };
-  }, [stage, isLocaleSwitch, onComplete]);
+  }, [stage]);
 
   if (stage === "done") return null;
 
-  const isFlying = stage === "fly";
+  const isFlyingOrHandoff = stage === "fly" || stage === "handoff";
+  const isHandoff = stage === "handoff";
   const isWaitingForData =
     stage === "reveal" &&
     minRevealDone &&
@@ -225,13 +243,13 @@ function BrandIntroSession({
       data-intro-stage={stage}
       data-intro-waiting={isWaitingForData ? "true" : "false"}
       className={`chalk-intro-overlay fixed inset-0 z-[200] flex items-center justify-center ${
-        isFlying ? "pointer-events-none" : "pointer-events-auto"
+        isFlyingOrHandoff ? "pointer-events-none" : "pointer-events-auto"
       }`}
     >
-      {/* Solid canvas backdrop that dissolves gradually once DB data is ready and logo flies home */}
+      {/* Solid canvas backdrop that dissolves gradually as the logo flies home */}
       <div
-        className={`chalk-intro-backdrop absolute inset-0 bg-canvas transition-opacity duration-[720ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isFlying ? "opacity-0 delay-[60ms]" : "opacity-100"
+        className={`chalk-intro-backdrop absolute inset-0 bg-canvas transition-opacity duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isFlyingOrHandoff ? "opacity-0 delay-[50ms]" : "opacity-100"
         }`}
       />
 
@@ -241,16 +259,20 @@ function BrandIntroSession({
         dir="ltr"
         className="chalk-intro-logo relative z-[2] inline-flex items-baseline text-[clamp(56px,8.5vw,108px)] font-bold leading-none text-fg select-none will-change-transform origin-center"
         style={
-          isFlying && flyStyle
+          isFlyingOrHandoff && flyStyle
             ? {
                 transform: flyStyle.transform,
                 color: flyStyle.color,
-                transition: `transform ${FLY_DURATION_MS}ms cubic-bezier(0.76, 0, 0.24, 1), color ${Math.round(
-                  FLY_DURATION_MS * 0.72
-                )}ms ease`,
+                opacity: isHandoff ? 0 : 1,
+                transition: isHandoff
+                  ? `opacity ${HANDOFF_FADE_MS}ms ease-out`
+                  : `transform ${FLY_DURATION_MS}ms cubic-bezier(0.76, 0, 0.24, 1), color ${Math.round(
+                      FLY_DURATION_MS * 0.72
+                    )}ms ease`,
               }
             : {
                 transform: "translate3d(0, 0, 0) scale(1)",
+                opacity: 1,
               }
         }
       >
@@ -259,7 +281,7 @@ function BrandIntroSession({
           return (
             <span
               key={`${char}-${idx}`}
-              className={`inline-block overflow-hidden align-top pb-[0.12em] -mb-[0.12em] pt-[0.04em] -mt-[0.04em] ${
+              className={`inline-block overflow-hidden align-baseline ${
                 idx < LETTERS.length - 1 ? "mr-[-0.06em]" : ""
               }`}
             >
@@ -286,10 +308,10 @@ function BrandIntroSession({
 /**
  * Shows on initial page load / full refresh AND whenever the user switches language,
  * staying smoothly on screen until the DB data finishes loading before flying `chalk.`
- * directly into its exact header slot.
+ * directly into its exact header slot with a zero-flicker crossfade handoff.
  */
 export function BrandIntroPreloader() {
-  const { introRunId, isLocaleDataPending, notifyIntroComplete } =
+  const { introRunId, isLocaleDataPending, notifyIntroFlyStart } =
     usePageTransition();
 
   return (
@@ -297,7 +319,7 @@ export function BrandIntroPreloader() {
       key={introRunId}
       isLocaleSwitch={introRunId > 0}
       isLocaleDataPending={isLocaleDataPending}
-      onComplete={notifyIntroComplete}
+      onFlyStart={notifyIntroFlyStart}
     />
   );
 }

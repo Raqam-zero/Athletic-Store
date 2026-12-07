@@ -30,7 +30,7 @@ interface PageTransitionContextValue {
     nextLocale: Locale,
     commitLocale: () => Promise<boolean>
   ) => void;
-  notifyIntroComplete: (wasLocaleSwitch: boolean) => void;
+  notifyIntroFlyStart: (wasLocaleSwitch: boolean) => void;
 }
 
 const PageTransitionContext = createContext<PageTransitionContextValue>({
@@ -41,7 +41,7 @@ const PageTransitionContext = createContext<PageTransitionContextValue>({
   isLocaleDataPending: false,
   navigateWithTransition: () => {},
   switchLocaleWithTransition: () => {},
-  notifyIntroComplete: () => {},
+  notifyIntroFlyStart: () => {},
 });
 
 interface ViewTransitionHandle {
@@ -228,7 +228,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     [locale, releasePendingViewTransition, clearLocaleSafetyTimer]
   );
 
-  const notifyIntroComplete = useCallback((wasLocaleSwitch: boolean) => {
+  const notifyIntroFlyStart = useCallback((wasLocaleSwitch: boolean) => {
     if (wasLocaleSwitch) {
       setReplayKey((k) => k + 1);
     }
@@ -343,7 +343,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       isLocaleDataPending,
       navigateWithTransition,
       switchLocaleWithTransition,
-      notifyIntroComplete,
+      notifyIntroFlyStart,
     }),
     [
       phase,
@@ -353,7 +353,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       isLocaleDataPending,
       navigateWithTransition,
       switchLocaleWithTransition,
-      notifyIntroComplete,
+      notifyIntroFlyStart,
     ]
   );
 
