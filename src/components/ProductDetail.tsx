@@ -530,6 +530,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
         {lightboxIdx !== null && (
           <motion.div
             className={styles.lightboxOverlay}
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

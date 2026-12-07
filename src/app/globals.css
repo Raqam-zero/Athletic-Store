@@ -71,6 +71,10 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+html.lenis {
+  scroll-behavior: auto;
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--color-ink);

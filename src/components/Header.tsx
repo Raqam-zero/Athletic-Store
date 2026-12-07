@@ -202,6 +202,7 @@ export function Header() {
           >
             <motion.div
               className={styles.mobileDrawer}
+              data-lenis-prevent
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
