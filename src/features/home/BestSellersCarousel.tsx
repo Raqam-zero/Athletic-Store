@@ -25,7 +25,9 @@ export function BestSellersCarousel({
     const el = trackRef.current;
     if (!el) return;
     const distance = Math.max(320, el.clientWidth * 0.65);
-    el.scrollBy({ left: direction * distance, behavior: "smooth" });
+    const isRtl = getComputedStyle(el).direction === "rtl";
+    const delta = isRtl ? -direction * distance : direction * distance;
+    el.scrollBy({ left: delta, behavior: "smooth" });
   };
 
   return (
@@ -43,7 +45,7 @@ export function BestSellersCarousel({
               type="button"
               className={ARROW_BTN_CLASS}
               onClick={() => scrollByCard(-1)}
-              aria-label="Scroll best sellers left"
+              aria-label="Previous best sellers"
             >
               <ArrowLeft />
             </button>
@@ -51,7 +53,7 @@ export function BestSellersCarousel({
               type="button"
               className={ARROW_BTN_CLASS}
               onClick={() => scrollByCard(1)}
-              aria-label="Scroll best sellers right"
+              aria-label="Next best sellers"
             >
               <ArrowRight />
             </button>

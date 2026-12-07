@@ -207,11 +207,14 @@ export function ProductLightbox({
     document.body.style.overflow = "hidden";
 
     const onKey = (e: KeyboardEvent) => {
+      const isRtl = document.documentElement.dir === "rtl";
       if (e.key === "Escape") handleClose();
       else if (e.key === "ArrowRight" && images.length > 1) {
-        goNext();
+        if (isRtl) goPrev();
+        else goNext();
       } else if (e.key === "ArrowLeft" && images.length > 1) {
-        goPrev();
+        if (isRtl) goNext();
+        else goPrev();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -243,7 +246,7 @@ export function ProductLightbox({
             aria-hidden="true"
           />
 
-          <div className="fixed top-0 right-0 z-[106] flex items-center">
+          <div className="fixed top-0 end-0 z-[106] flex items-center">
             <button
               type="button"
               className="w-11 h-11 p-2.5 border-0 rounded-none bg-[rgba(30,30,30,0.6)] text-[rgb(204,204,204)] inline-flex items-center justify-center cursor-pointer transition-colors duration-200 hover:text-white hover:bg-[rgba(30,30,30,0.8)]"
@@ -267,7 +270,7 @@ export function ProductLightbox({
             <>
               <button
                 type="button"
-                className={`group fixed top-1/2 -translate-y-1/2 left-0 z-[105] w-[70px] h-[100px] border-0 rounded-none bg-transparent p-0 pl-1.5 flex items-center justify-start cursor-pointer transition-[opacity,visibility] duration-250 ${
+                className={`group fixed top-1/2 -translate-y-1/2 start-0 z-[105] w-[70px] h-[100px] border-0 rounded-none bg-transparent p-0 ps-1.5 flex items-center justify-start cursor-pointer transition-[opacity,visibility] duration-250 ${
                   zoomed ? "opacity-0 invisible pointer-events-none" : ""
                 }`}
                 onClick={goPrev}
@@ -279,7 +282,7 @@ export function ProductLightbox({
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    className="w-6 h-6 block"
+                    className="w-6 h-6 block rtl:-scale-x-100"
                     aria-hidden="true"
                   >
                     <path d="M11.28 15.7l-1.34 1.37L5 12l4.94-5.07 1.34 1.38-2.68 2.72H19v1.94H8.6z" />
@@ -288,7 +291,7 @@ export function ProductLightbox({
               </button>
               <button
                 type="button"
-                className={`group fixed top-1/2 -translate-y-1/2 right-0 z-[105] w-[70px] h-[100px] border-0 rounded-none bg-transparent p-0 pr-1.5 flex items-center justify-end cursor-pointer transition-[opacity,visibility] duration-250 ${
+                className={`group fixed top-1/2 -translate-y-1/2 end-0 z-[105] w-[70px] h-[100px] border-0 rounded-none bg-transparent p-0 pe-1.5 flex items-center justify-end cursor-pointer transition-[opacity,visibility] duration-250 ${
                   zoomed ? "opacity-0 invisible pointer-events-none" : ""
                 }`}
                 onClick={goNext}
@@ -300,7 +303,7 @@ export function ProductLightbox({
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    className="w-6 h-6 block"
+                    className="w-6 h-6 block rtl:-scale-x-100"
                     aria-hidden="true"
                   >
                     <path d="M15.4 12.97l-2.68 2.72 1.34 1.38L19 12l-4.94-5.07-1.34 1.38 2.68 2.72H5v1.94z" />

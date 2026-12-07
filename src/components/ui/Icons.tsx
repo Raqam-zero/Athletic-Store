@@ -7,6 +7,7 @@ export function ReturnArrow({ size = 14 }: { size?: number }) {
       height={size}
       viewBox="0 0 16 16"
       fill="none"
+      className="rtl:-scale-x-100"
       aria-hidden="true"
     >
       <path
@@ -120,7 +121,14 @@ export function UserIcon({ size = 24 }: { size?: number }) {
 
 export function ArrowLeft({ size = 15 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      className="rtl:-scale-x-100"
+      aria-hidden="true"
+    >
       <path
         d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12"
         stroke="currentColor"
@@ -134,7 +142,14 @@ export function ArrowLeft({ size = 15 }: { size?: number }) {
 
 export function ArrowRight({ size = 15 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      className="rtl:-scale-x-100"
+      aria-hidden="true"
+    >
       <path
         d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
         stroke="currentColor"
