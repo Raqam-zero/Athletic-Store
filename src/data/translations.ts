@@ -1,0 +1,1942 @@
+import type { LocalizedMap } from "@/i18n/localized";
+
+export interface ProductTranslationFields {
+  name: string;
+  subtitle: string;
+  category_label: string;
+  subcategory: string;
+  description: string;
+  highlights: [string, string, string];
+}
+
+export interface HeroSlideTranslationFields {
+  headline: string;
+  subtitle: string;
+  cta_label: string;
+  secondary_cta_label: string;
+}
+
+export interface CategoryCardTranslationFields {
+  title: string;
+  description: string;
+}
+
+export interface StandardCardTranslationFields {
+  caption: string;
+  open_title: string;
+  open_description: string;
+  open_tag: string;
+}
+
+export interface PhotoBlockTranslationFields {
+  headline: string;
+  cta_label: string;
+}
+
+export interface ReviewTranslationFields {
+  role: string;
+  quote: string;
+  product_name: string;
+}
+
+export interface JournalTranslationFields {
+  title: string;
+  category: string;
+  read_time: string;
+  excerpt: string;
+  pull_quote: string;
+  short_version: string;
+}
+
+export interface FaqTranslationFields {
+  question: string;
+  answer: string;
+}
+
+export const HERO_SLIDE_TRANSLATIONS: Record<
+  string,
+  LocalizedMap<HeroSlideTranslationFields>
+> = {
+  "slide-1": {
+    en: {
+      headline: "Built for the whole session",
+      subtitle:
+        "Protein, training apparel and cast iron with plain labels and tested batches — everyday gear for people who train.",
+      cta_label: "Shop all",
+      secondary_cta_label: "Shop new arrivals",
+    },
+    ar: {
+      headline: "مصمّم لجلسة التدريب الكاملة",
+      subtitle:
+        "بروتين، ملابس تدريب وأوزان حديد بملصقات واضحة ودفعات مفحوصة — معدات يومية لكل من يتدرّب.",
+      cta_label: "تسوق الكل",
+      secondary_cta_label: "وصل حديثاً",
+    },
+    fr: {
+      headline: "Conçu pour toute la séance",
+      subtitle:
+        "Protéines, vêtements d'entraînement et fonte aux étiquettes claires et lots testés — l'essentiel au quotidien.",
+      cta_label: "Tout voir",
+      secondary_cta_label: "Nouveautés",
+    },
+    de: {
+      headline: "Für die gesamte Einheit gebaut",
+      subtitle:
+        "Protein, Trainingsbekleidung und Gusseisen mit klaren Etiketten und geprüften Chargen — Alltagsequipment für Sportler.",
+      cta_label: "Alles shoppen",
+      secondary_cta_label: "Neuheiten",
+    },
+  },
+  "slide-2": {
+    en: {
+      headline: "The training drop",
+      subtitle:
+        "Heavyweight cotton hoodies, breathable tees and movement-ready shorts built to hold up through every session.",
+      cta_label: "Shop apparel",
+      secondary_cta_label: "Shop best sellers",
+    },
+    ar: {
+      headline: "إصدار ملابس التدريب",
+      subtitle:
+        "هوديز قطنية ثقيلة، تيشيرتات مسامية وشورتات مرنة مصممة لتتحمّل كل جلسة تدريب.",
+      cta_label: "تسوق الملابس",
+      secondary_cta_label: "الأكثر مبيعاً",
+    },
+    fr: {
+      headline: "Le drop entraînement",
+      subtitle:
+        "Sweats en coton épais, t-shirts respirants et shorts taillés pour le mouvement, faits pour durer.",
+      cta_label: "Voir les vêtements",
+      secondary_cta_label: "Meilleures ventes",
+    },
+    de: {
+      headline: "Der Training-Drop",
+      subtitle:
+        "Schwere Baumwoll-Hoodies, atmungsaktive Shirts und bewegliche Shorts — gemacht für jede Einheit.",
+      cta_label: "Bekleidung shoppen",
+      secondary_cta_label: "Bestseller",
+    },
+  },
+  "slide-3": {
+    en: {
+      headline: "Clean fuel, plain labels",
+      subtitle:
+        "Grass-fed whey isolate, zero-sugar electrolytes and ready-to-drink shakes with every batch tested.",
+      cta_label: "Shop fuel",
+      secondary_cta_label: "Shop all",
+    },
+    ar: {
+      headline: "تغذية نظيفة بملصقات صريحة",
+      subtitle:
+        "واي أيزوليت نقي، إلكترولايت بدون سكر ومشروبات بروتين جاهزة، كل دفعة مفحوصة مخبرياً.",
+      cta_label: "تسوق المكملات",
+      secondary_cta_label: "تسوق الكل",
+    },
+    fr: {
+      headline: "Nutrition pure, étiquettes simples",
+      subtitle:
+        "Isolat de whey nourri à l'herbe, électrolytes sans sucre et shakes prêts à boire, chaque lot testé.",
+      cta_label: "Voir la nutrition",
+      secondary_cta_label: "Tout voir",
+    },
+    de: {
+      headline: "Klare Energie, klare Etiketten",
+      subtitle:
+        "Weide-Whey-Isolat, zuckerfreie Elektrolyte und fertige Shakes — jede Charge unabhängig getestet.",
+      cta_label: "Fuel shoppen",
+      secondary_cta_label: "Alles shoppen",
+    },
+  },
+  "slide-4": {
+    en: {
+      headline: "Home-gym iron that lasts",
+      subtitle:
+        "Single-piece cast kettlebells, knurled hex dumbbells and everyday recovery gear engineered for years of work.",
+      cta_label: "Shop lift",
+      secondary_cta_label: "Shop new arrivals",
+    },
+    ar: {
+      headline: "أوزان جيم منزلي تدوم لسنوات",
+      subtitle:
+        "كيتل بيل مصبوب قطعة واحدة، دمبلز سداسية بمقبض ثابت وأدوات استشفاء مصممة لسنوات من العمل.",
+      cta_label: "تسوق الأوزان",
+      secondary_cta_label: "وصل حديثاً",
+    },
+    fr: {
+      headline: "De la fonte faite pour durer",
+      subtitle:
+        "Kettlebells coulés d'une pièce, haltères hexagonaux moletés et accessoires de récupération conçus pour des années.",
+      cta_label: "Voir l'équipement",
+      secondary_cta_label: "Nouveautés",
+    },
+    de: {
+      headline: "Home-Gym-Eisen fürs Leben",
+      subtitle:
+        "Einteilige Gusseisen-Kettlebells, gerändelte Hex-Hanteln und Recovery-Tools für jahrelanges Training.",
+      cta_label: "Lift shoppen",
+      secondary_cta_label: "Neuheiten",
+    },
+  },
+};
+
+export const CATEGORY_CARD_TRANSLATIONS: Record<
+  string,
+  LocalizedMap<CategoryCardTranslationFields>
+> = {
+  fuel: {
+    en: {
+      title: "FUEL",
+      description: "Protein, hydration and energy with labels you can read.",
+    },
+    ar: {
+      title: "المكملات",
+      description: "بروتين وترطيب وطاقة بملصقات واضحة يمكنك قراءتها.",
+    },
+    fr: {
+      title: "NUTRITION",
+      description: "Protéines, hydratation et énergie aux étiquettes lisibles.",
+    },
+    de: {
+      title: "FUEL",
+      description: "Protein, Hydration und Energie mit lesbaren Etiketten.",
+    },
+  },
+  train: {
+    en: {
+      title: "TRAIN",
+      description: "Tees, shorts, shakers and bags for daily sessions.",
+    },
+    ar: {
+      title: "الملابس",
+      description: "تيشيرتات وشورتات وزجاجات وحقائب لجلسات التدريب اليومية.",
+    },
+    fr: {
+      title: "ENTRAÎNEMENT",
+      description: "T-shirts, shorts, gourdes et sacs pour chaque séance.",
+    },
+    de: {
+      title: "TRAIN",
+      description: "Shirts, Shorts, Flaschen und Taschen für tägliche Einheiten.",
+    },
+  },
+  lift: {
+    en: {
+      title: "LIFT",
+      description: "Iron, mats and recovery tools for the home gym.",
+    },
+    ar: {
+      title: "الأوزان",
+      description: "أوزان حديد وحبال مقاومة وأدوات استشفاء للجيم المنزلي.",
+    },
+    fr: {
+      title: "FORCE",
+      description: "Fonte, tapis et outils de récupération pour la maison.",
+    },
+    de: {
+      title: "LIFT",
+      description: "Eisen, Matten und Recovery-Tools fürs Home-Gym.",
+    },
+  },
+};
+
+export const STANDARD_CARD_TRANSLATIONS: Record<
+  string,
+  LocalizedMap<StandardCardTranslationFields>
+> = {
+  "01": {
+    en: {
+      caption: "days of training before anything launches",
+      open_title: "90-day wear test",
+      open_description:
+        "Nothing launches until our own team has put it through ninety days of real sessions.",
+      open_tag: "Athlete feedback",
+    },
+    ar: {
+      caption: "يوماً من التدريب الفعلي قبل إطلاق أي منتج",
+      open_title: "اختبار أداء 90 يوماً",
+      open_description:
+        "لا نطلق أي منتج إلا بعد أن يخضعه فريقنا لتسعين يوماً من جلسات التدريب الحقيقية.",
+      open_tag: "تجربة الرياضيين",
+    },
+    fr: {
+      caption: "jours d'entraînement avant chaque lancement",
+      open_title: "Test d'usure 90 jours",
+      open_description:
+        "Rien ne sort avant que notre équipe ne l'ait mis à l'épreuve pendant quatre-vingt-dix jours.",
+      open_tag: "Retours athlètes",
+    },
+    de: {
+      caption: "Tage Training vor jedem Produktstart",
+      open_title: "90-Tage-Praxistest",
+      open_description:
+        "Nichts geht in den Verkauf, bevor unser Team es neunzig Tage im echten Training getestet hat.",
+      open_tag: "Athleten-Feedback",
+    },
+  },
+  "02": {
+    en: {
+      caption: "independent labs test every batch of fuel",
+      open_title: "Full labels",
+      open_description:
+        "Every ingredient and every gram is on the label. Lab results for each batch are online.",
+      open_tag: "Lab results online",
+    },
+    ar: {
+      caption: "مختبرات مستقلة تفحص كل دفعة من المكملات",
+      open_title: "ملصقات كاملة وشفافة",
+      open_description:
+        "كل مكوّن وكل جرام مكتوب بوضوح على العبوة، ونتائج الفحص المخبري متاحة لكل دفعة.",
+      open_tag: "نتائج المختبر متاحة",
+    },
+    fr: {
+      caption: "laboratoires indépendants testent chaque lot",
+      open_title: "Étiquettes complètes",
+      open_description:
+        "Chaque ingrédient et chaque gramme figure sur l'étiquette. Les analyses sont publiées en ligne.",
+      open_tag: "Analyses en ligne",
+    },
+    de: {
+      caption: "unabhängige Labore prüfen jede Charge",
+      open_title: "Volle Transparenz",
+      open_description:
+        "Jede Zutat und jedes Gramm steht auf dem Etikett. Laborberichte sind pro Charge online abrufbar.",
+      open_tag: "Laborberichte online",
+    },
+  },
+  "03": {
+    en: {
+      caption: "gsm cotton in every tee and hoodie",
+      open_title: "280 gsm cotton",
+      open_description:
+        "Heavyweight cotton and four-way stretch, double-stitched where kit usually gives up.",
+      open_tag: "Double-stitched",
+    },
+    ar: {
+      caption: "جرام/م² قطن ثقيل في كل تيشيرت وهودي",
+      open_title: "قطن 280 جرام",
+      open_description:
+        "قطن ثقيل ومرونة رباعية الاتجاهات مع خياطة مزدوجة في نقاط الضغط.",
+      open_tag: "خياطة مزدوجة",
+    },
+    fr: {
+      caption: "g/m² de coton sur chaque t-shirt et sweat",
+      open_title: "Coton 280 g/m²",
+      open_description:
+        "Coton épais et stretch quadri-directionnel, double couture aux zones d'usure.",
+      open_tag: "Double couture",
+    },
+    de: {
+      caption: "g/m² Baumwolle in jedem Shirt und Hoodie",
+      open_title: "280 g/m² Baumwolle",
+      open_description:
+        "Schwere Baumwolle mit 4-Wege-Stretch, doppelt vernäht an allen Belastungspunkten.",
+      open_tag: "Doppelt vernäht",
+    },
+  },
+  "04": {
+    en: {
+      caption: "year warranty on every piece of iron",
+      open_title: "Single-cast iron",
+      open_description:
+        "Single-cast iron with a powder coat that takes chalk, sweat and drops for years.",
+      open_tag: "10-year warranty",
+    },
+    ar: {
+      caption: "سنوات ضمان على كل قطعة حديد",
+      open_title: "حديد مصبوب قطعة واحدة",
+      open_description:
+        "حديد مصبوب قطعة واحدة بطلاء مقاوم يتحمّل الطباشير والعرق والسقوط لسنوات.",
+      open_tag: "ضمان 10 سنوات",
+    },
+    fr: {
+      caption: "ans de garantie sur toute notre fonte",
+      open_title: "Fonte monobloc",
+      open_description:
+        "Fonte coulée d'un seul bloc avec revêtement poudre conçu pour encaisser magnésie et chocs.",
+      open_tag: "Garantie 10 ans",
+    },
+    de: {
+      caption: "Jahre Garantie auf jedes Eisenteil",
+      open_title: "Einteiliges Gusseisen",
+      open_description:
+        "Aus einem Stück gegossen mit Pulverbeschichtung für jahrelange Nutzung mit Kreide und Schweiß.",
+      open_tag: "10 Jahre Garantie",
+    },
+  },
+};
+
+export const PHOTO_BLOCK_TRANSLATIONS: Record<
+  string,
+  LocalizedMap<PhotoBlockTranslationFields>
+> = {
+  "frame-1": {
+    en: { headline: "MADE FOR THE WORK", cta_label: "SHOP ALL" },
+    ar: { headline: "صُمّم للعمل الجاد", cta_label: "تسوق الكل" },
+    fr: { headline: "FAIT POUR L'EFFORT", cta_label: "TOUT VOIR" },
+    de: { headline: "GEMACHT FÜR DIE ARBEIT", cta_label: "ALLES SHOPPEN" },
+  },
+  "frame-2": {
+    en: { headline: "MADE FOR THE WORK", cta_label: "SHOP ALL" },
+    ar: { headline: "صُمّم للعمل الجاد", cta_label: "تسوق الكل" },
+    fr: { headline: "FAIT POUR L'EFFORT", cta_label: "TOUT VOIR" },
+    de: { headline: "GEMACHT FÜR DIE ARBEIT", cta_label: "ALLES SHOPPEN" },
+  },
+  "frame-3": {
+    en: { headline: "MADE FOR THE WORK", cta_label: "SHOP ALL" },
+    ar: { headline: "صُمّم للعمل الجاد", cta_label: "تسوق الكل" },
+    fr: { headline: "FAIT POUR L'EFFORT", cta_label: "TOUT VOIR" },
+    de: { headline: "GEMACHT FÜR DIE ARBEIT", cta_label: "ALLES SHOPPEN" },
+  },
+};
+
+export const PRODUCT_TRANSLATIONS: Record<
+  string,
+  LocalizedMap<ProductTranslationFields>
+> = {
+  "whey-isolate": {
+    en: {
+      name: "Whey Isolate",
+      subtitle: "25 g protein a scoop",
+      category_label: "Fuel",
+      subcategory: "Protein",
+      description:
+        "Cold-filtered grass-fed whey protein isolate delivering 25 g of complete protein per scoop with zero gums, artificial dyes or filler blends.",
+      highlights: [
+        "25 g grass-fed whey isolate",
+        "1 g sugar, 110 kcal per scoop",
+        "Third-party tested every batch",
+      ],
+    },
+    ar: {
+      name: "واي أيزوليت",
+      subtitle: "25 جم بروتين لكل سكوب",
+      category_label: "المكملات",
+      subcategory: "بروتين",
+      description:
+        "بروتين واي أيزوليت نقي مُرشّح على البارد يمنحك 25 جرام بروتين كامل لكل سكوب بدون أصماغ أو ألوان صناعية أو حشوات.",
+      highlights: [
+        "25 جم واي أيزوليت نقي",
+        "1 جم سكر و110 سعرة لكل سكوب",
+        "مفحوص مخبرياً لكل دفعة",
+      ],
+    },
+    fr: {
+      name: "Isolat de Whey",
+      subtitle: "25 g de protéines par dose",
+      category_label: "Nutrition",
+      subcategory: "Protéines",
+      description:
+        "Isolat de whey filtré à froid issu de lait de pâturage : 25 g de protéines complètes par dose, sans gommes ni colorants.",
+      highlights: [
+        "25 g d'isolat de whey",
+        "1 g de sucre, 110 kcal par dose",
+        "Chaque lot testé en laboratoire",
+      ],
+    },
+    de: {
+      name: "Whey Isolat",
+      subtitle: "25 g Protein pro Portion",
+      category_label: "Fuel",
+      subcategory: "Protein",
+      description:
+        "Kaltfiltriertes Weide-Whey-Isolat mit 25 g vollwertigem Protein pro Portion — ohne Verdickungsmittel, Farbstoffe oder Füllstoffe.",
+      highlights: [
+        "25 g Weide-Whey-Isolat",
+        "1 g Zucker, 110 kcal pro Portion",
+        "Jede Charge unabhängig geprüft",
+      ],
+    },
+  },
+  "electrolyte-mix": {
+    en: {
+      name: "Electrolyte Mix",
+      subtitle: "Zero sugar, 30 servings",
+      category_label: "Fuel",
+      subcategory: "Hydration",
+      description:
+        "Daily hydration formulated for heavy sweat sessions: balanced sodium, potassium and magnesium with crisp real-fruit citrus flavor and zero sugar.",
+      highlights: [
+        "1,000 mg sodium · 200 mg potassium",
+        "Zero sugar, zero artificial sweeteners",
+        "30 single-serve sachets",
+      ],
+    },
+    ar: {
+      name: "مزيج الإلكترولايت",
+      subtitle: "بدون سكر، 30 حصة",
+      category_label: "المكملات",
+      subcategory: "ترطيب",
+      description:
+        "ترطيب يومي مصمم لجلسات التعرق الشديد: توازن دقيق للصوديوم والبوتاسيوم والمغنيسيوم بنكهة حمضيات طبيعية وبدون سكر.",
+      highlights: [
+        "1000 ملجم صوديوم · 200 ملجم بوتاسيوم",
+        "بدون سكر أو محليات صناعية",
+        "30 كيساً فردياً جاهزاً",
+      ],
+    },
+    fr: {
+      name: "Mix Électrolytes",
+      subtitle: "Zéro sucre, 30 doses",
+      category_label: "Nutrition",
+      subcategory: "Hydratation",
+      description:
+        "Hydratation quotidienne conçue pour l'effort : sodium, potassium et magnésium équilibrés aux arômes naturels d'agrumes, sans sucre.",
+      highlights: [
+        "1 000 mg sodium · 200 mg potassium",
+        "Zéro sucre, sans édulcorants artificiels",
+        "30 sachets individuels",
+      ],
+    },
+    de: {
+      name: "Elektrolyt-Mix",
+      subtitle: "Ohne Zucker, 30 Portionen",
+      category_label: "Fuel",
+      subcategory: "Hydration",
+      description:
+        "Tägliche Hydration für schweißtreibende Einheiten: ausgewogenes Natrium, Kalium und Magnesium mit frischem Zitrusgeschmack, komplett zuckerfrei.",
+      highlights: [
+        "1.000 mg Natrium · 200 mg Kalium",
+        "Ohne Zucker und künstliche Süßstoffe",
+        "30 praktische Einzelsticks",
+      ],
+    },
+  },
+  "protein-bar-box": {
+    en: {
+      name: "Protein Bar Box",
+      subtitle: "20 g protein, 12 bars",
+      category_label: "Fuel",
+      subcategory: "Snacks",
+      description:
+        "Soft-baked whole-food protein bars made with whey isolate, roasted nuts and dark cocoa — 20 g protein without the chalky wax coating.",
+      highlights: [
+        "20 g complete protein per bar",
+        "12 bars per box",
+        "No palm oil or sugar alcohols",
+      ],
+    },
+    ar: {
+      name: "صندوق ألواح البروتين",
+      subtitle: "20 جم بروتين، 12 لوحاً",
+      category_label: "المكملات",
+      subcategory: "وجبات خفيفة",
+      description:
+        "ألواح بروتين مخبوزة طرية من واي أيزوليت والمكسرات المحمصة والكاكاو الداكن — 20 جم بروتين بطعم طبيعي غني.",
+      highlights: [
+        "20 جم بروتين كامل في كل لوح",
+        "12 لوحاً في الصندوق",
+        "بدون زيت نخيل أو كحوليات سكرية",
+      ],
+    },
+    fr: {
+      name: "Boîte Barres Protéinées",
+      subtitle: "20 g de protéines, 12 barres",
+      category_label: "Nutrition",
+      subcategory: "Snacks",
+      description:
+        "Barres protéinées moelleuses à l'isolat de whey, noix grillées et cacao noir — 20 g de protéines sans goût pâteux.",
+      highlights: [
+        "20 g de protéines par barre",
+        "12 barres par boîte",
+        "Sans huile de palme ni polyols",
+      ],
+    },
+    de: {
+      name: "Protein-Riegel-Box",
+      subtitle: "20 g Protein, 12 Riegel",
+      category_label: "Fuel",
+      subcategory: "Snacks",
+      description:
+        "Weich gebackene Proteinriegel aus Whey-Isolat, gerösteten Nüssen und dunklem Kakao — 20 g Protein ohne wachsige Glasur.",
+      highlights: [
+        "20 g Protein pro Riegel",
+        "12 Riegel pro Box",
+        "Ohne Palmöl oder Zuckeralkohole",
+      ],
+    },
+  },
+  "energy-drink-12-pack": {
+    en: {
+      name: "Energy Drink 12-pack",
+      subtitle: "2 flavors",
+      category_label: "Fuel",
+      subcategory: "Energy",
+      description:
+        "Crisp sparkling pre-session drink powered by 150 mg natural green-tea caffeine, L-theanine and B-vitamins for steady focus with zero crash.",
+      highlights: [
+        "150 mg natural caffeine + L-theanine",
+        "Zero sugar, 5 kcal per can",
+        "12 × 330 ml cans",
+      ],
+    },
+    ar: {
+      name: "عبوة مشروب الطاقة (12 علبة)",
+      subtitle: "نكهتان",
+      category_label: "المكملات",
+      subcategory: "طاقة",
+      description:
+        "مشروب فوار منعش قبل التمرين بـ 150 ملجم كافيين طبيعي من الشاي الأخضر مع L-theanine لتركيز ثابت بدون هبوط.",
+      highlights: [
+        "150 ملجم كافيين طبيعي + L-theanine",
+        "بدون سكر، 5 سعرات فقط للعلبة",
+        "12 علبة × 330 مل",
+      ],
+    },
+    fr: {
+      name: "Boisson Énergisante (12)",
+      subtitle: "2 saveurs",
+      category_label: "Nutrition",
+      subcategory: "Énergie",
+      description:
+        "Boisson pétillante pré-séance à base de 150 mg de caféine naturelle de thé vert et L-théanine pour une concentration stable.",
+      highlights: [
+        "150 mg caféine naturelle + L-théanine",
+        "Zéro sucre, 5 kcal par canette",
+        "12 canettes de 330 ml",
+      ],
+    },
+    de: {
+      name: "Energy Drink 12er-Pack",
+      subtitle: "2 Sorten",
+      category_label: "Fuel",
+      subcategory: "Energie",
+      description:
+        "Spritziger Pre-Session-Drink mit 150 mg natürlichem Grüntee-Koffein und L-Theanin für ruhigen Fokus ohne Crash.",
+      highlights: [
+        "150 mg natürliches Koffein + L-Theanin",
+        "Ohne Zucker, 5 kcal pro Dose",
+        "12 × 330 ml Dosen",
+      ],
+    },
+  },
+  "protein-shake-12-pack": {
+    en: {
+      name: "Protein Shake 12-pack",
+      subtitle: "3 flavors",
+      category_label: "Fuel",
+      subcategory: "Protein",
+      description:
+        "Ready-to-drink cold-filtered milk protein shakes with 26 g protein and 160 kcal — grab from the fridge straight after your session.",
+      highlights: [
+        "26 g protein per bottle",
+        "Shelf-stable, best served chilled",
+        "12 × 330 ml bottles",
+      ],
+    },
+    ar: {
+      name: "عبوة شيك البروتين (12 زجاجة)",
+      subtitle: "3 نكهات",
+      category_label: "المكملات",
+      subcategory: "بروتين",
+      description:
+        "مشروب بروتين جاهز للشرب بـ 26 جم بروتين و160 سعرة حرارية — مثالي مباشرة بعد نهاية التمرين.",
+      highlights: [
+        "26 جم بروتين لكل زجاجة",
+        "جاهز للشرب ويُفضّل بارداً",
+        "12 زجاجة × 330 مل",
+      ],
+    },
+    fr: {
+      name: "Shake Protéiné (12)",
+      subtitle: "3 saveurs",
+      category_label: "Nutrition",
+      subcategory: "Protéines",
+      description:
+        "Shakes protéinés prêts à boire avec 26 g de protéines et 160 kcal — prêts dès la sortie de la séance.",
+      highlights: [
+        "26 g de protéines par bouteille",
+        "Conservation ambiante, délicieux frais",
+        "12 bouteilles de 330 ml",
+      ],
+    },
+    de: {
+      name: "Protein-Shake 12er-Pack",
+      subtitle: "3 Sorten",
+      category_label: "Fuel",
+      subcategory: "Protein",
+      description:
+        "Trinkfertige Protein-Shakes mit 26 g Protein und 160 kcal — direkt gekühlt nach dem Training griffbereit.",
+      highlights: [
+        "26 g Protein pro Flasche",
+        "Ungekühlt haltbar, gekühlt am besten",
+        "12 × 330 ml Flaschen",
+      ],
+    },
+  },
+  "training-tee": {
+    en: {
+      name: "Training Tee",
+      subtitle: "4 colors",
+      category_label: "Train",
+      subcategory: "Apparel",
+      description:
+        "240 gsm combed cotton-stretch athletic tee with gusseted underarms and double-stitched seams built to keep its structure wash after wash.",
+      highlights: [
+        "240 gsm combed cotton blend",
+        "Athletic cut, true to size",
+        "Pre-shrunk & double-stitched",
+      ],
+    },
+    ar: {
+      name: "تيشيرت التدريب",
+      subtitle: "4 ألوان",
+      category_label: "الملابس",
+      subcategory: "ملابس",
+      description:
+        "تيشيرت رياضي من قطن ممشط 240 جرام مع مرونة عالية وخياطة مزدوجة تحافظ على شكله بعد عشرات الغسلات.",
+      highlights: [
+        "قطن ممشط 240 جرام/م²",
+        "قصة رياضية بمقاس مضبوط",
+        "مقاوم للانكماش وخياطة مزدوجة",
+      ],
+    },
+    fr: {
+      name: "T-shirt d'Entraînement",
+      subtitle: "4 coloris",
+      category_label: "Entraînement",
+      subcategory: "Vêtements",
+      description:
+        "T-shirt athlétique en coton peigné stretch 240 g/m² à coutures doublées, conçu pour garder sa tenue lavage après lavage.",
+      highlights: [
+        "Coton peigné 240 g/m²",
+        "Coupe athlétique, taille normale",
+        "Prérétréci et double couture",
+      ],
+    },
+    de: {
+      name: "Training-Shirt",
+      subtitle: "4 Farben",
+      category_label: "Train",
+      subcategory: "Bekleidung",
+      description:
+        "240 g/m² gekämmter Baumwoll-Stretch mit doppelt vernähten Nähten — behält Schnitt und Form nach jeder Wäsche.",
+      highlights: [
+        "240 g/m² gekämmte Baumwolle",
+        "Athletischer Schnitt, fällt normal aus",
+        "Vorgeschrumpft & doppelt vernäht",
+      ],
+    },
+  },
+  "heavyweight-hoodie": {
+    en: {
+      name: "Heavyweight Hoodie",
+      subtitle: "2 colors",
+      category_label: "Train",
+      subcategory: "Apparel",
+      description:
+        "450 gsm brushed loopback fleece hoodie with a clean double-layer hood, dropped shoulders and dense ribbed cuffs for cold warmups and rest days.",
+      highlights: [
+        "450 gsm heavyweight cotton fleece",
+        "Structured boxy drape",
+        "Double-layer hood, zero drawstrings",
+      ],
+    },
+    ar: {
+      name: "هودي قطن ثقيل",
+      subtitle: "لونان",
+      category_label: "الملابس",
+      subcategory: "ملابس",
+      description:
+        "هودي من صوف القطن الثقيل 450 جرام بقبعة مزدوجة الطبقات وأساور متينة للإحماء في الأيام الباردة وبعد التمرين.",
+      highlights: [
+        "قطن ثقيل 450 جرام/م²",
+        "قصة مريحة ومتماسكة",
+        "قبعة مزدوجة بدون أربطة زائدة",
+      ],
+    },
+    fr: {
+      name: "Sweat à Capuche Épais",
+      subtitle: "2 coloris",
+      category_label: "Entraînement",
+      subcategory: "Vêtements",
+      description:
+        "Molleton épais 450 g/m² à capuche doublée, épaules tombantes et poignets côtelés pour l'échauffement et la récupération.",
+      highlights: [
+        "Molleton de coton 450 g/m²",
+        "Coupe boxy structurée",
+        "Capuche doublée sans cordon",
+      ],
+    },
+    de: {
+      name: "Heavyweight Hoodie",
+      subtitle: "2 Farben",
+      category_label: "Train",
+      subcategory: "Bekleidung",
+      description:
+        "450 g/m² schwerer Baumwoll-Fleece mit doppellagiger Kapuze und festen Bündchen für kühle Warm-ups und Ruhetage.",
+      highlights: [
+        "450 g/m² schwerer Baumwoll-Fleece",
+        "Strukturierter Boxy-Schnitt",
+        "Doppellagige Kapuze ohne Kordel",
+      ],
+    },
+  },
+  "training-shorts": {
+    en: {
+      name: "Training Shorts",
+      subtitle: "3 colors",
+      category_label: "Train",
+      subcategory: "Apparel",
+      description:
+        "7-inch four-way stretch woven shorts with a lie-flat waistband, laser-perforated side vents and a secure zip pocket for keys and phone.",
+      highlights: [
+        "7-inch unlined athletic cut",
+        "Four-way stretch quick-dry weave",
+        "Hidden zip side pocket",
+      ],
+    },
+    ar: {
+      name: "شورت التدريب",
+      subtitle: "3 ألوان",
+      category_label: "الملابس",
+      subcategory: "ملابس",
+      description:
+        "شورت تدريب مرن في أربعة اتجاهات بطول 7 إنش مع خصر مريح وتهوية جانبية وجيب بسحاب آمن للمفاتيح والهاتف.",
+      highlights: [
+        "طول 7 إنش بقصة رياضية",
+        "قماش سريع الجفاف ومرن رباعياً",
+        "جيب جانبي مخفي بسحاب",
+      ],
+    },
+    fr: {
+      name: "Short d'Entraînement",
+      subtitle: "3 coloris",
+      category_label: "Entraînement",
+      subcategory: "Vêtements",
+      description:
+        "Short tissé stretch 4 directions (18 cm) avec taille plate, aérations latérales et poche zippée sécurisée.",
+      highlights: [
+        "Coupe athlétique 18 cm",
+        "Tissu stretch séchage rapide",
+        "Poche latérale zippée discrète",
+      ],
+    },
+    de: {
+      name: "Training-Shorts",
+      subtitle: "3 Farben",
+      category_label: "Train",
+      subcategory: "Bekleidung",
+      description:
+        "7-Zoll 4-Wege-Stretch-Shorts mit flachem Bund, seitlicher Belüftung und versteckter Reißverschlusstasche.",
+      highlights: [
+        "7-Zoll athletischer Schnitt",
+        "Schnelltrocknender 4-Wege-Stretch",
+        "Versteckte Reißverschlusstasche",
+      ],
+    },
+  },
+  "sleeveless-tee": {
+    en: {
+      name: "Sleeveless Tee",
+      subtitle: "2 colors",
+      category_label: "Train",
+      subcategory: "Apparel",
+      description:
+        "Structured sleeveless training top cut from the same 240 gsm cotton-stretch jersey for unrestricted overhead pressing and warm-weather runs.",
+      highlights: [
+        "240 gsm breathable cotton jersey",
+        "Clean-bound armholes",
+        "Zero-twist side seams",
+      ],
+    },
+    ar: {
+      name: "تيشيرت بدون أكمام",
+      subtitle: "لونان",
+      category_label: "الملابس",
+      subcategory: "ملابس",
+      description:
+        "تيشيرت تدريب بدون أكمام من نفس قطن 240 جرام المرن لحرية حركة كاملة في تمارين الضغط والطقس الحار.",
+      highlights: [
+        "قطن مسامي 240 جرام/م²",
+        "فتحات أكتاف متقنة الحياكة",
+        "درزات جانبية ثابتة لا تلتف",
+      ],
+    },
+    fr: {
+      name: "T-shirt Sans Manches",
+      subtitle: "2 coloris",
+      category_label: "Entraînement",
+      subcategory: "Vêtements",
+      description:
+        "Haut sans manches structuré en jersey coton stretch 240 g/m² pour une liberté totale sur les mouvements au-dessus de la tête.",
+      highlights: [
+        "Jersey coton respirant 240 g/m²",
+        "Emmanchures nettes et renforcées",
+        "Coutures latérales anti-torsion",
+      ],
+    },
+    de: {
+      name: "Ärmelloses Shirt",
+      subtitle: "2 Farben",
+      category_label: "Train",
+      subcategory: "Bekleidung",
+      description:
+        "Strukturiertes ärmelloses Trainingstop aus 240 g/m² Baumwoll-Stretch für volle Bewegungsfreiheit über Kopf.",
+      highlights: [
+        "240 g/m² atmungsaktiver Jersey",
+        "Sauber eingefasste Armausschnitte",
+        "Verdrehungsfreie Seitennähte",
+      ],
+    },
+  },
+  "training-cap": {
+    en: {
+      name: "Training Cap",
+      subtitle: "3 colors",
+      category_label: "Train",
+      subcategory: "Gear",
+      description:
+        "Six-panel unstructured performance cap in lightweight water-repellent ripstop with a moisture-wicking sweatband and matte metal clasp.",
+      highlights: [
+        "Featherweight ripstop nylon",
+        "Quick-dry inner sweatband",
+        "Adjustable low-profile strap",
+      ],
+    },
+    ar: {
+      name: "كاب التدريب",
+      subtitle: "3 ألوان",
+      category_label: "الملابس",
+      subcategory: "معدات",
+      description:
+        "كاب رياضي خفيف الوزن من نسيج ريبستوب مقاوم للرطوبة مع شريط داخلي ماص للعرق ومشبك معدني مطفي.",
+      highlights: [
+        "نايلون ريبستوب فائق الخفة",
+        "شريط داخلي سريع الجفاف للعرق",
+        "حزام قابل للتعديل بانسيابية",
+      ],
+    },
+    fr: {
+      name: "Casquette d'Entraînement",
+      subtitle: "3 coloris",
+      category_label: "Entraînement",
+      subcategory: "Équipement",
+      description:
+        "Casquette technique légère en ripstop déperlant avec bandeau anti-transpiration et boucle métal mate.",
+      highlights: [
+        "Nylon ripstop ultra-léger",
+        "Bandeau intérieur séchage rapide",
+        "Sangle réglable profil bas",
+      ],
+    },
+    de: {
+      name: "Training-Cap",
+      subtitle: "3 Farben",
+      category_label: "Train",
+      subcategory: "Zubehör",
+      description:
+        "Leichte Performance-Cap aus wasserabweisendem Ripstop mit feuchtigkeitsableitendem Schweißband und matter Metallschließe.",
+      highlights: [
+        "Federleichtes Ripstop-Nylon",
+        "Schnelltrocknendes Schweißband",
+        "Verstellbarer flacher Riemen",
+      ],
+    },
+  },
+  "insulated-bottle": {
+    en: {
+      name: "Insulated Bottle",
+      subtitle: "Gear",
+      category_label: "Train",
+      subcategory: "Gear",
+      description:
+        "750 ml double-wall vacuum-insulated 18/8 stainless steel bottle with a leak-proof chug cap and grippy matte powder coat.",
+      highlights: [
+        "24 h cold · 12 h hot insulation",
+        "750 ml 18/8 stainless steel",
+        "Dishwasher safe & leak-proof",
+      ],
+    },
+    ar: {
+      name: "زجاجة حرارية معزولة",
+      subtitle: "معدات",
+      category_label: "الملابس",
+      subcategory: "معدات",
+      description:
+        "زجاجة ستانلس ستيل 18/8 سعة 750 مل معزولة بجدار مزدوج تحفظ البرودة 24 ساعة مع غطاء محكم ضد التسرب.",
+      highlights: [
+        "بارد 24 ساعة · ساخن 12 ساعة",
+        "ستانلس ستيل 18/8 سعة 750 مل",
+        "مانعة للتسرب وآمنة لغسالة الصحون",
+      ],
+    },
+    fr: {
+      name: "Gourde Isotherme",
+      subtitle: "Équipement",
+      category_label: "Entraînement",
+      subcategory: "Équipement",
+      description:
+        "Gourde 750 ml en acier inoxydable 18/8 à double paroi sous vide, bouchon étanche et finition poudre antidérapante.",
+      highlights: [
+        "24 h froid · 12 h chaud",
+        "Acier inoxydable 18/8 – 750 ml",
+        "Étanche et passe au lave-vaisselle",
+      ],
+    },
+    de: {
+      name: "Isolierflasche",
+      subtitle: "Zubehör",
+      category_label: "Train",
+      subcategory: "Zubehör",
+      description:
+        "750 ml doppelwandige Vakuumflasche aus 18/8 Edelstahl mit auslaufsicherem Deckel und griffiger Pulverbeschichtung.",
+      highlights: [
+        "24 Std. kalt · 12 Std. heiß",
+        "750 ml 18/8 Edelstahl",
+        "Auslaufsicher & spülmaschinenfest",
+      ],
+    },
+  },
+  "cast-kettlebell": {
+    en: {
+      name: "Cast Kettlebell",
+      subtitle: "3 weights",
+      category_label: "Lift",
+      subcategory: "Equipment",
+      description:
+        "Single-piece gravity-cast iron kettlebell with a machined flat base and matte powder coat textured to hold chalk cleanly without tearing palms.",
+      highlights: [
+        "Single-piece cast iron (zero welds)",
+        "Matte chalk-friendly powder coat",
+        "10-year structural warranty",
+      ],
+    },
+    ar: {
+      name: "كيتل بيل حديد مصبوب",
+      subtitle: "3 أوزان",
+      category_label: "الأوزان",
+      subcategory: "معدات",
+      description:
+        "كيتل بيل من الحديد المصبوب قطعة واحدة بقاعدة مسطحة متزنة وطلاء مطفي يتماسك مع الطباشير دون إيذاء اليدين.",
+      highlights: [
+        "حديد مصبوب قطعة واحدة بدون لحام",
+        "طلاء مطفي مناسب للطباشير",
+        "ضمان هيكلي لمدة 10 سنوات",
+      ],
+    },
+    fr: {
+      name: "Kettlebell en Fonte",
+      subtitle: "3 poids",
+      category_label: "Force",
+      subcategory: "Équipement",
+      description:
+        "Kettlebell en fonte coulée d'un seul bloc, base usinée plate et revêtement poudre mat qui accroche la magnésie.",
+      highlights: [
+        "Fonte monobloc sans soudure",
+        "Revêtement mat compatible magnésie",
+        "Garantie structurelle 10 ans",
+      ],
+    },
+    de: {
+      name: "Gusseisen-Kettlebell",
+      subtitle: "3 Gewichte",
+      category_label: "Lift",
+      subcategory: "Equipment",
+      description:
+        "Aus einem Stück gegossene Eisen-Kettlebell mit planem Boden und matter Pulverbeschichtung für perfekten Griff mit Kreide.",
+      highlights: [
+        "Einteiliges Gusseisen (ohne Schweißnaht)",
+        "Matte kreidefreundliche Beschichtung",
+        "10 Jahre Strukturgarantie",
+      ],
+    },
+  },
+  "hex-dumbbell-pair": {
+    en: {
+      name: "Hex Dumbbell Pair",
+      subtitle: "3 weights",
+      category_label: "Lift",
+      subcategory: "Equipment",
+      description:
+        "Matched pair of anti-roll hex dumbbells wrapped in low-odor virgin rubber with medium-knurled chrome steel handles.",
+      highlights: [
+        "Sold as a matched pair",
+        "Floor-safe virgin rubber heads",
+        "Medium-knurled ergonomic steel grip",
+      ],
+    },
+    ar: {
+      name: "زوج دمبلز سداسي",
+      subtitle: "3 أوزان",
+      category_label: "الأوزان",
+      subcategory: "معدات",
+      description:
+        "زوج دمبلز سداسي مانع للتدحرج مغلف بمطاط نقي آمن على الأرضيات مع مقبض فولاذي محبّب لثبات مثالي.",
+      highlights: [
+        "يُباع كزوج متطابق",
+        "رؤوس مطاطية آمنة على الأرضيات",
+        "مقبض فولاذي مريح مانع للانزلاق",
+      ],
+    },
+    fr: {
+      name: "Paire d'Haltères Hexagonaux",
+      subtitle: "3 poids",
+      category_label: "Force",
+      subcategory: "Équipement",
+      description:
+        "Paire d'haltères hexagonaux anti-roulement en caoutchouc vierge sans odeur et poignées en acier chromé moleté.",
+      highlights: [
+        "Vendus par paire assortie",
+        "Caoutchouc vierge protecteur de sol",
+        "Poignée acier moletée ergonomique",
+      ],
+    },
+    de: {
+      name: "Hex-Hantel-Paar",
+      subtitle: "3 Gewichte",
+      category_label: "Lift",
+      subcategory: "Equipment",
+      description:
+        "Abgestimmtes Paar rollfester Hex-Kurzhanteln mit geruchsarmem Vollgummi und ergonomisch gerändeltem Stahlgriff.",
+      highlights: [
+        "Als abgestimmtes Paar geliefert",
+        "Bodenschonende Gummiummantelung",
+        "Mittelstark gerändelter Stahlgriff",
+      ],
+    },
+  },
+  "foam-roller": {
+    en: {
+      name: "Foam Roller",
+      subtitle: "Firm density",
+      category_label: "Lift",
+      subcategory: "Recovery",
+      description:
+        "High-density molded EPP foam roller engineered to stay firm after hundreds of post-session mobility routines without flattening.",
+      highlights: [
+        "Firm high-density EPP core",
+        "45 cm full-back length",
+        "Wipe-clean matte finish",
+      ],
+    },
+    ar: {
+      name: "أسطوانة الاستشفاء (فوم رولر)",
+      subtitle: "كثافة ثابتة",
+      category_label: "الأوزان",
+      subcategory: "استشفاء",
+      description:
+        "أسطوانة فوم عالية الكثافة مصممة للحفاظ على صلابتها بعد مئات جلسات الإطالة وفك الشد العضلي.",
+      highlights: [
+        "قلب EPP عالي الكثافة والثبات",
+        "طول 45 سم لتغطية الظهر بالكامل",
+        "سطح مطفي سهل التنظيف",
+      ],
+    },
+    fr: {
+      name: "Rouleau de Massage",
+      subtitle: "Densité ferme",
+      category_label: "Force",
+      subcategory: "Récupération",
+      description:
+        "Rouleau en mousse EPP haute densité conçu pour rester ferme après des centaines de séances de mobilité.",
+      highlights: [
+        "Noyau EPP ferme haute densité",
+        "Longueur 45 cm pour tout le dos",
+        "Surface mate facile à nettoyer",
+      ],
+    },
+    de: {
+      name: "Faszienrolle",
+      subtitle: "Hohe Dichte",
+      category_label: "Lift",
+      subcategory: "Recovery",
+      description:
+        "Hochdichte EPP-Faszienrolle, die auch nach hunderten Mobility-Einheiten formstabil und fest bleibt.",
+      highlights: [
+        "Fester hochdichter EPP-Kern",
+        "45 cm Länge für den gesamten Rücken",
+        "Abwischbare matte Oberfläche",
+      ],
+    },
+  },
+  "resistance-bands": {
+    en: {
+      name: "Resistance Bands",
+      subtitle: "4 options",
+      category_label: "Lift",
+      subcategory: "Equipment",
+      description:
+        "Layered natural-latex loop bands for pull-up assistance, banded squats and shoulder warmups without snapping or rolling.",
+      highlights: [
+        "Continuous-layer natural latex",
+        "Color-coded resistance levels",
+        "Includes cotton carry pouch",
+      ],
+    },
+    ar: {
+      name: "أحزمة المقاومة",
+      subtitle: "4 خيارات",
+      category_label: "الأوزان",
+      subcategory: "معدات",
+      description:
+        "أحزمة مقاومة متعددة الطبقات من اللاتكس الطبيعي لتمارين العقلة والسكوات وإحماء الأكتاف بدون انقطاع أو التفاف.",
+      highlights: [
+        "لاتكس طبيعي متعدد الطبقات",
+        "مستويات مقاومة واضحة",
+        "تشمل حقيبة حمل قطنية",
+      ],
+    },
+    fr: {
+      name: "Bandes de Résistance",
+      subtitle: "4 niveaux",
+      category_label: "Force",
+      subcategory: "Équipement",
+      description:
+        "Élastiques en latex naturel multicouche pour tractions assistées, squats et échauffement des épaules.",
+      highlights: [
+        "Latex naturel multicouche durable",
+        "Niveaux de résistance calibrés",
+        "Pochette de transport en coton incluse",
+      ],
+    },
+    de: {
+      name: "Widerstandsbänder",
+      subtitle: "4 Stärken",
+      category_label: "Lift",
+      subcategory: "Equipment",
+      description:
+        "Mehrschichtige Naturlatex-Bänder für Klimmzug-Hilfe, Kniebeugen und Schulter-Warm-ups ohne Einrollen.",
+      highlights: [
+        "Mehrschichtiger Naturlatex",
+        "Klare Widerstandsstufen",
+        "Inklusive Baumwoll-Beutel",
+      ],
+    },
+  },
+  "training-gloves": {
+    en: {
+      name: "Training Gloves",
+      subtitle: "3 colors",
+      category_label: "Lift",
+      subcategory: "Equipment",
+      description:
+        "Minimalist fingerless lifting gloves with perforated suede palms and a breathable mesh back that protects calluses without losing bar feel.",
+      highlights: [
+        "Perforated suede palm grip",
+        "Quick-pull removal tabs",
+        "Breathable stretch mesh back",
+      ],
+    },
+    ar: {
+      name: "قفازات التدريب",
+      subtitle: "3 ألوان",
+      category_label: "الأوزان",
+      subcategory: "معدات",
+      description:
+        "قفازات رفع أوزان بسيطة براحة يد من الشامواه المثقّب وظهر شبكي مسامي لحماية اليدين مع إحساس كامل بالبار.",
+      highlights: [
+        "راحة يد شامواه مثقّب للثبات",
+        "ألسنة سحب سريعة للخلع",
+        "ظهر شبكي مرن ومسامي",
+      ],
+    },
+    fr: {
+      name: "Gants d'Entraînement",
+      subtitle: "3 coloris",
+      category_label: "Force",
+      subcategory: "Équipement",
+      description:
+        "Gants de musculation minimalistes à paume en daim perforé et dos mesh respirant pour protéger les mains sans perdre le contact.",
+      highlights: [
+        "Paume en daim perforé antidérapant",
+        "Languettes de retrait rapide",
+        "Dos en mesh stretch respirant",
+      ],
+    },
+    de: {
+      name: "Trainingshandschuhe",
+      subtitle: "3 Farben",
+      category_label: "Lift",
+      subcategory: "Equipment",
+      description:
+        "Minimalistische Trainingshandschuhe mit perforierter Wildleder-Innenhand und atmungsaktivem Mesh für direktes Hantelgefühl.",
+      highlights: [
+        "Perforierte Wildleder-Innenhand",
+        "Ausziehhilfen an den Fingern",
+        "Atmungsaktiver Stretch-Mesh-Rücken",
+      ],
+    },
+  },
+};
+
+export const REVIEW_TRANSLATIONS: Record<
+  string,
+  LocalizedMap<ReviewTranslationFields>
+> = {
+  "review-1": {
+    en: {
+      role: "Verified buyer",
+      quote:
+        "“The vanilla whey tastes like actual vanilla. No chalky aftertaste, it mixes in a few shakes, and the label is short enough to read in the queue.”",
+      product_name: "Whey Isolate",
+    },
+    ar: {
+      role: "مشتري موثّق",
+      quote:
+        "«واي الفانيليا طعمه فانيليا حقيقية فعلاً. بدون طعم طباشيري، يذوب في ثوانٍ والملصق واضح ومختصر.»",
+      product_name: "واي أيزوليت",
+    },
+    fr: {
+      role: "Acheteur vérifié",
+      quote:
+        "« La whey vanille a vraiment le goût de vanille. Aucun arrière-goût crayeux, elle se mélange en quelques secondes. »",
+      product_name: "Isolat de Whey",
+    },
+    de: {
+      role: "Verifizierter Käufer",
+      quote:
+        "„Das Vanille-Whey schmeckt nach echter Vanille. Kein mehliger Nachgeschmack, löst sich sofort auf und das Etikett ist glasklar.“",
+      product_name: "Whey Isolat",
+    },
+  },
+  "review-2": {
+    en: {
+      role: "Verified buyer",
+      quote:
+        "“The tee survived a hundred washes. It still holds its shape and the color hasn't faded. It's the one I pack for every session.”",
+      product_name: "Training Tee",
+    },
+    ar: {
+      role: "مشتري موثّق",
+      quote:
+        "«التيشيرت تحمّل مئة غسلة وما زال محتفظاً بشكله ولونه لم يبهت. القطعة التي آخذها في كل تمرين.»",
+      product_name: "تيشيرت التدريب",
+    },
+    fr: {
+      role: "Acheteur vérifié",
+      quote:
+        "« Le t-shirt a survécu à cent lavages. Il garde sa coupe et sa couleur n'a pas bougé. Je le prends à chaque séance. »",
+      product_name: "T-shirt d'Entraînement",
+    },
+    de: {
+      role: "Verifizierter Käufer",
+      quote:
+        "„Das Shirt hat hundert Wäschen überstanden. Es behält seine Form und die Farbe verblasst nicht.“",
+      product_name: "Training-Shirt",
+    },
+  },
+  "review-3": {
+    en: {
+      role: "Verified buyer",
+      quote:
+        "“Electrolytes without the sugar crash. One scoop on a long ride and I finish stronger than I start. Lemon is my favorite.”",
+      product_name: "Electrolyte Mix",
+    },
+    ar: {
+      role: "مشتري موثّق",
+      quote:
+        "«إلكترولايت بدون هبوط السكر. كيس واحد في التمرين الطويل وأنهي الجلسة أقوى مما بدأت. الليمون هو المفضل لدي.»",
+      product_name: "مزيج الإلكترولايت",
+    },
+    fr: {
+      role: "Acheteur vérifié",
+      quote:
+        "« Des électrolytes sans coup de fatigue dû au sucre. Une dose sur une sortie longue et je finis plus fort. »",
+      product_name: "Mix Électrolytes",
+    },
+    de: {
+      role: "Verifizierter Käufer",
+      quote:
+        "„Elektrolyte ohne Zucker-Crash. Eine Portion bei einer langen Ausfahrt und ich beende sie stärker als ich starte.“",
+      product_name: "Elektrolyt-Mix",
+    },
+  },
+  "review-4": {
+    en: {
+      role: "Verified buyer",
+      quote:
+        "“The hoodie I live in after training. Heavy, soft inside, and the ice blue goes with everything. I've worn it to every early session since it arrived.”",
+      product_name: "Heavyweight Hoodie",
+    },
+    ar: {
+      role: "مشتري موثّق",
+      quote:
+        "«الهودي الذي أرتديه دائماً بعد التمرين. ثقيل وناعم من الداخل، واللون الأزرق الثلجي يناسب كل شيء.»",
+      product_name: "هودي قطن ثقيل",
+    },
+    fr: {
+      role: "Acheteur vérifié",
+      quote:
+        "« Le sweat dans lequel je vis après l'entraînement. Épais, doux dedans, et le bleu glacier va avec tout. »",
+      product_name: "Sweat à Capuche Épais",
+    },
+    de: {
+      role: "Verifizierter Käufer",
+      quote:
+        "„Der Hoodie, in dem ich nach dem Training lebe. Schwer, innen weich und das Eisblau passt zu allem.“",
+      product_name: "Heavyweight Hoodie",
+    },
+  },
+  "review-5": {
+    en: {
+      role: "Verified buyer",
+      quote:
+        "“My home gym starts here. The rubber hex doesn't roll and the grip doesn't slip, even with sweaty hands. Ten kilos was the right first pair.”",
+      product_name: "Hex Dumbbell Pair",
+    },
+    ar: {
+      role: "مشتري موثّق",
+      quote:
+        "«جيمي المنزلي بدأ من هنا. التصميم السداسي لا يتدحرج والمقبض لا ينزلق حتى مع تعرق اليدين.»",
+      product_name: "زوج دمبلز سداسي",
+    },
+    fr: {
+      role: "Acheteur vérifié",
+      quote:
+        "« Ma salle à la maison commence ici. Les haltères hexagonaux ne roulent pas et le grip ne glisse jamais. »",
+      product_name: "Paire d'Haltères Hexagonaux",
+    },
+    de: {
+      role: "Verifizierter Käufer",
+      quote:
+        "„Mein Home-Gym beginnt hier. Die Hex-Hanteln rollen nicht weg und der Griff rutscht selbst bei nassen Händen nicht.“",
+      product_name: "Hex-Hantel-Paar",
+    },
+  },
+};
+
+export const JOURNAL_TRANSLATIONS: Record<
+  string,
+  LocalizedMap<JournalTranslationFields>
+> = {
+  "how-much-protein-do-you-really-need": {
+    en: {
+      title: "HOW MUCH PROTEIN DO YOU REALLY NEED?",
+      category: "FUEL",
+      read_time: "4 min read",
+      excerpt:
+        "Most advice either sells you four scoops a day or quotes a sedentary minimum from 1980. Here is what the actual numbers say.",
+      pull_quote:
+        "Hit 1.6 to 2.2 grams per kilogram of bodyweight across the day, and the timing details fade into the background.",
+      short_version:
+        "Aim for 1.6–2.2 g of protein per kg of bodyweight per day, spread over 3–4 meals of 25–40 g each.",
+    },
+    ar: {
+      title: "كم جراماً من البروتين تحتاجه فعلاً؟",
+      category: "المكملات",
+      read_time: "4 دقائق قراءة",
+      excerpt:
+        "معظم النصائح إما تدفعك لأربع حصص يومياً أو تقتبس حداً أدنى قديماً. إليك ما تقوله الأرقام العلمية الفعلية.",
+      pull_quote:
+        "استهدف من 1.6 إلى 2.2 جرام بروتين لكل كجم من وزن جسمك يومياً، وستصبح تفاصيل التوقيت ثانوية.",
+      short_version:
+        "استهدف 1.6–2.2 جم بروتين لكل كجم من وزن الجسم يومياً، موزعة على 3–4 وجبات.",
+    },
+    fr: {
+      title: "COMBIEN DE PROTÉINES VOUS FAUT-IL VRAIMENT ?",
+      category: "NUTRITION",
+      read_time: "4 min de lecture",
+      excerpt:
+        "Entre quatre doses par jour et les minimums sédentaires dépassés, voici ce que disent vraiment les chiffres.",
+      pull_quote:
+        "Visez 1,6 à 2,2 grammes par kilo de poids de corps sur la journée : le reste compte beaucoup moins.",
+      short_version:
+        "Visez 1,6 à 2,2 g de protéines par kg par jour, répartis sur 3 à 4 repas de 25 à 40 g.",
+    },
+    de: {
+      title: "WIE VIEL PROTEIN BRAUCHST DU WIRKLICH?",
+      category: "FUEL",
+      read_time: "4 Min. Lesezeit",
+      excerpt:
+        "Zwischen vier Shakes täglich und veralteten Mindestwerten: Das zeigen die aktuellen Zahlen wirklich.",
+      pull_quote:
+        "Triff 1,6 bis 2,2 Gramm pro Kilogramm Körpergewicht am Tag — der Rest tritt in den Hintergrund.",
+      short_version:
+        "Peile täglich 1,6–2,2 g Protein pro kg Körpergewicht an, verteilt auf 3–4 Mahlzeiten.",
+    },
+  },
+  "three-sessions-a-week-is-enough": {
+    en: {
+      title: "THREE SESSIONS A WEEK IS ENOUGH",
+      category: "TRAIN",
+      read_time: "5 min read",
+      excerpt:
+        "You do not need a six-day split to get stronger. Three focused full-body sessions a week beat an ambitious plan you quit in February.",
+      pull_quote:
+        "Consistency over twelve months beats intensity for three weeks every single time.",
+      short_version:
+        "Three 45-minute full-body sessions per week deliver 85% of your long-term strength and conditioning results.",
+    },
+    ar: {
+      title: "ثلاث جلسات أسبوعياً تكفي تماماً",
+      category: "التدريب",
+      read_time: "5 دقائق قراءة",
+      excerpt:
+        "لست بحاجة لستة أيام تمرين لتصبح أقوى. ثلاث جلسات مركّزة للجسم كامل تتفوق على جدول مزدحم تتوقف عنه بعد شهر.",
+      pull_quote:
+        "الاستمرارية لمدة اثني عشر شهراً تتفوق دائماً على الحماس المفرط لثلاثة أسابيع.",
+      short_version:
+        "ثلاث جلسات شاملة مدة كل منها 45 دقيقة أسبوعياً تمنحك أغلب نتائج القوة واللياقة طويلة المدى.",
+    },
+    fr: {
+      title: "TROIS SÉANCES PAR SEMAINE SUFFISENT",
+      category: "ENTRAÎNEMENT",
+      read_time: "5 min de lecture",
+      excerpt:
+        "Pas besoin de six jours par semaine pour progresser. Trois séances complètes valent mieux qu'un programme abandonné.",
+      pull_quote:
+        "La régularité sur douze mois bat l'intensité de trois semaines à chaque fois.",
+      short_version:
+        "Trois séances full-body de 45 minutes par semaine apportent l'essentiel des résultats durables.",
+    },
+    de: {
+      title: "DREI EINHEITEN PRO WOCHE REICHEN",
+      category: "TRAIN",
+      read_time: "5 Min. Lesezeit",
+      excerpt:
+        "Du brauchst keinen 6er-Split, um stärker zu werden. Drei fokussierte Ganzkörper-Einheiten schlagen jeden Plan, den man abbricht.",
+      pull_quote:
+        "Konstanz über zwölf Monate schlägt drei Wochen Höchstintensität jedes Mal.",
+      short_version:
+        "Drei 45-minütige Ganzkörper-Einheiten pro Woche bringen rund 85 % der langfristigen Fortschritte.",
+    },
+  },
+  "a-home-gym-for-under-300": {
+    en: {
+      title: "A HOME GYM FOR UNDER $300",
+      category: "LIFT",
+      read_time: "4 min read",
+      excerpt:
+        "Skip the wall-sized rack. One cast kettlebell, a pair of hex dumbbells and resistance bands cover every movement pattern in a square meter.",
+      pull_quote:
+        "The best home gym is the one you can pull out in ten seconds and put away in ten seconds.",
+      short_version:
+        "Start with one 12–16 kg kettlebell, one pair of hex dumbbells, resistance bands and a firm foam roller.",
+    },
+    ar: {
+      title: "جيم منزلي متكامل بأقل من 300 دولار",
+      category: "الأوزان",
+      read_time: "4 دقائق قراءة",
+      excerpt:
+        "تجاوز الأجهزة الضخمة. كيتل بيل واحد، زوج دمبلز سداسي وأحزمة مقاومة تغطي كل أنماط الحركة في متر مربع واحد.",
+      pull_quote:
+        "أفضل جيم منزلي هو الذي تجهّزه في عشر ثوانٍ وتعيد ترتيبه في عشر ثوانٍ.",
+      short_version:
+        "ابدأ بكيتل بيل 12–16 كجم، زوج دمبلز سداسي، أحزمة مقاومة وأسطوانة فوم رولر.",
+    },
+    fr: {
+      title: "UNE SALLE À LA MAISON POUR MOINS DE 300 $",
+      category: "FORCE",
+      read_time: "4 min de lecture",
+      excerpt:
+        "Un kettlebell en fonte, une paire d'haltères hexagonaux et des bandes suffisent pour tout travailler dans un mètre carré.",
+      pull_quote:
+        "La meilleure salle maison est celle que vous installez et rangez en dix secondes.",
+      short_version:
+        "Commencez par un kettlebell de 12–16 kg, une paire d'haltères, des bandes de résistance et un rouleau.",
+    },
+    de: {
+      title: "EIN HOME-GYM FÜR UNTER 300 $",
+      category: "LIFT",
+      read_time: "4 Min. Lesezeit",
+      excerpt:
+        "Eine Gusseisen-Kettlebell, ein Paar Hex-Hanteln und Widerstandsbänder decken auf einem Quadratmeter alle Grundübungen ab.",
+      pull_quote:
+        "Das beste Home-Gym steht in zehn Sekunden bereit und ist in zehn Sekunden wieder verstaut.",
+      short_version:
+        "Starte mit einer 12–16 kg Kettlebell, einem Paar Hex-Hanteln, Widerstandsbändern und einer Faszienrolle.",
+    },
+  },
+};
+
+export const FAQ_TRANSLATIONS: Record<
+  string,
+  LocalizedMap<FaqTranslationFields>
+> = {
+  "Whey Isolate or Plant Protein?": {
+    en: {
+      question: "Whey Isolate or Plant Protein?",
+      answer:
+        "Whey Isolate gives you 25 g of fast-digesting grass-fed dairy protein with minimal lactose and a light, clean texture. If you avoid dairy entirely, pair our ready-to-drink options or plant-based meals to hit 1.6–2.2 g/kg daily.",
+    },
+    ar: {
+      question: "واي أيزوليت أم بروتين نباتي؟",
+      answer:
+        "يمنحك واي أيزوليت 25 جم بروتين سريع الامتصاص مع أقل نسبة لاكتوز وقوام خفيف. وإذا كنت تتجنب الألبان تماماً يمكنك الوصول لاحتياجك اليومي عبر الوجبات النباتية.",
+    },
+    fr: {
+      question: "Isolat de whey ou protéine végétale ?",
+      answer:
+        "L'isolat de whey apporte 25 g de protéines rapides avec très peu de lactose et une texture légère.",
+    },
+    de: {
+      question: "Whey Isolat oder pflanzliches Protein?",
+      answer:
+        "Whey Isolat liefert 25 g schnell verdauliches Protein mit minimaler Laktose und leichter Textur.",
+    },
+  },
+  "Can I take electrolytes every day?": {
+    en: {
+      question: "Can I take electrolytes every day?",
+      answer:
+        "Yes. Our Electrolyte Mix has zero sugar and is balanced for active people who sweat regularly. Take one sachet in 500–750 ml of water around training or on hot days.",
+    },
+    ar: {
+      question: "هل يمكنني تناول الإلكترولايت يومياً؟",
+      answer:
+        "نعم. مزيج الإلكترولايت لدينا خالٍ من السكر ومتوازن لمن يتدرّب ويتعرق بانتظام. امزج كيساً واحداً مع 500–750 مل ماء.",
+    },
+    fr: {
+      question: "Puis-je prendre des électrolytes tous les jours ?",
+      answer:
+        "Oui. Notre mix est sans sucre et équilibré pour les personnes actives : un sachet dans 500–750 ml d'eau.",
+    },
+    de: {
+      question: "Kann ich Elektrolyte jeden Tag nehmen?",
+      answer:
+        "Ja. Unser Elektrolyt-Mix ist zuckerfrei und für aktive Menschen abgestimmt — ein Stick in 500–750 ml Wasser.",
+    },
+  },
+  "Is CHALK third-party tested?": {
+    en: {
+      question: "Is CHALK third-party tested?",
+      answer:
+        "Every single batch of CHALK Fuel is sent to three independent laboratories to verify protein content, heavy-metal safety and purity before it leaves our warehouse.",
+    },
+    ar: {
+      question: "هل منتجات CHALK مفحوصة من جهات مستقلة؟",
+      answer:
+        "تُرسل كل دفعة من مكملات CHALK إلى ثلاثة مختبرات مستقلة للتحقق من نسبة البروتين والنقاء وسلامة المعادن الثقيلة قبل الشحن.",
+    },
+    fr: {
+      question: "Les produits CHALK sont-ils testés par des laboratoires tiers ?",
+      answer:
+        "Chaque lot est analysé par trois laboratoires indépendants pour vérifier pureté et teneur en protéines.",
+    },
+    de: {
+      question: "Wird CHALK von unabhängigen Laboren getestet?",
+      answer:
+        "Jede einzelne Charge wird von drei unabhängigen Laboren auf Proteingehalt, Reinheit und Sicherheit geprüft.",
+    },
+  },
+  "Can I return an opened tub?": {
+    en: {
+      question: "Can I return an opened tub?",
+      answer:
+        "Yes—all Fuel products are backed by our 30-day taste guarantee. If you don't enjoy the flavor or mixability, write to support@chalk.co within 30 days for a refund or flavor swap.",
+    },
+    ar: {
+      question: "هل يمكنني إرجاع عبوة مفتوحة؟",
+      answer:
+        "نعم، جميع المكملات مشمولة بضمان المذاق لمدة 30 يوماً. إذا لم تعجبك النكهة تواصل معنا خلال 30 يوماً لاسترداد المبلغ أو تبديل النكهة.",
+    },
+    fr: {
+      question: "Puis-je retourner un pot ouvert ?",
+      answer:
+        "Oui — tous nos produits Nutrition bénéficient d'une garantie goût de 30 jours.",
+    },
+    de: {
+      question: "Kann ich eine geöffnete Dose zurückgeben?",
+      answer:
+        "Ja — alle Fuel-Produkte haben eine 30-Tage-Geschmacksgarantie für Rückerstattung oder Sortentausch.",
+    },
+  },
+  "How should I store fuel products?": {
+    en: {
+      question: "How should I store fuel products?",
+      answer:
+        "Keep tubs tightly sealed in a cool, dry cupboard away from direct sunlight and steam. Ready-to-drink shakes are shelf-stable until opened and taste best chilled.",
+    },
+    ar: {
+      question: "كيف أحفظ منتجات المكملات؟",
+      answer:
+        "احفظ العبوات محكمة الإغلاق في مكان بارد وجاف بعيداً عن الشمس المباشرة. المشروبات الجاهزة تُحفظ بحرارة الغرفة وتُقدّم باردة.",
+    },
+    fr: {
+      question: "Comment conserver les produits Nutrition ?",
+      answer:
+        "Gardez les pots bien fermés au frais et au sec, à l'abri du soleil. Les shakes prêts à boire sont meilleurs frais.",
+    },
+    de: {
+      question: "Wie lagere ich Fuel-Produkte?",
+      answer:
+        "Dosen fest verschlossen kühl und trocken lagern. Trinkfertige Shakes schmecken gekühlt am besten.",
+    },
+  },
+  "Which size should I take?": {
+    en: {
+      question: "Which size should I take?",
+      answer:
+        "Training Tees and Shorts fit true to size with an athletic cut. The Heavyweight Hoodie has an intentional boxy fit—take your usual size for a relaxed drape or size down for a closer fit.",
+    },
+    ar: {
+      question: "ما المقاس المناسب لي؟",
+      answer:
+        "تيشيرتات وشورتات التدريب تأتي بمقاس مضبوط رياضي. أما الهودي الثقيل فمصمم بقصة واسعة مريحة — اختر مقاسك المعتاد أو مقاساً أصغر لقصة أقرب.",
+    },
+    fr: {
+      question: "Quelle taille choisir ?",
+      answer:
+        "Les t-shirts et shorts taillent normalement. Le sweat épais a une coupe boxy : prenez votre taille habituelle pour un tombé ample.",
+    },
+    de: {
+      question: "Welche Größe soll ich wählen?",
+      answer:
+        "Training-Shirts und Shorts fallen normal aus. Der Heavyweight Hoodie ist bewusst boxy geschnitten.",
+    },
+  },
+  "How do I wash the tees and hoodies?": {
+    en: {
+      question: "How do I wash the tees and hoodies?",
+      answer:
+        "Machine wash cold (30°C) inside out with similar colors and skip fabric softener. Hang dry tees and dry hoodies flat to keep the 240–450 gsm cotton structure crisp.",
+    },
+    ar: {
+      question: "كيف أغسل التيشيرتات والهوديز؟",
+      answer:
+        "اغسلها بماء بارد (30 درجة) مقلوبة مع ألوان مشابهة وتجنب منعم الأقمشة، وجففها بالهواء للحفاظ على متانة القطن.",
+    },
+    fr: {
+      question: "Comment laver les t-shirts et sweats ?",
+      answer:
+        "Lavage à froid (30 °C) sur l'envers sans adoucissant, puis séchage à l'air libre.",
+    },
+    de: {
+      question: "Wie wasche ich Shirts und Hoodies?",
+      answer:
+        "Kalt bei 30 °C auf links ohne Weichspüler waschen und an der Luft trocknen.",
+    },
+  },
+  "Does the Insulated Bottle keep ice overnight?": {
+    en: {
+      question: "Does the Insulated Bottle keep ice overnight?",
+      answer:
+        "Yes. Double-wall vacuum-insulated 18/8 steel keeps water cold for up to 24 hours without sweating inside your gym bag.",
+    },
+    ar: {
+      question: "هل تحفظ الزجاجة المعزولة الثلج طوال الليل؟",
+      answer:
+        "نعم. العزل الفراغي مزدوج الجدار من الفولاذ 18/8 يحفظ الماء بارداً حتى 24 ساعة دون تكثف داخل الحقيبة.",
+    },
+    fr: {
+      question: "La gourde garde-t-elle la glace toute la nuit ?",
+      answer:
+        "Oui, sa double paroi en acier 18/8 garde l'eau froide jusqu'à 24 heures sans condensation.",
+    },
+    de: {
+      question: "Hält die Isolierflasche Eis über Nacht?",
+      answer:
+        "Ja, die doppelwandige 18/8-Edelstahlisolierung hält Wasser bis zu 24 Stunden kalt.",
+    },
+  },
+  "Which kettlebell weight should I start with?": {
+    en: {
+      question: "Which kettlebell weight should I start with?",
+      answer:
+        "Most beginners start with 8 kg for strict overhead pressing and 12 kg for two-hand swings and goblet squats. Experienced lifters usually start with 16 kg.",
+    },
+    ar: {
+      question: "بأي وزن كيتل بيل أبدأ؟",
+      answer:
+        "يبدأ أغلب المبتدئين بـ 8 كجم لتمارين الضغط و12 كجم للتأرجح والسكوات، بينما يبدأ المتقدمون غالباً بـ 16 كجم.",
+    },
+    fr: {
+      question: "Quel poids de kettlebell pour débuter ?",
+      answer:
+        "La plupart des débutants démarrent avec 8 kg pour les développés et 12 kg pour les swings ; les habitués avec 16 kg.",
+    },
+    de: {
+      question: "Mit welchem Kettlebell-Gewicht sollte ich starten?",
+      answer:
+        "Anfänger starten meist mit 8 kg fürs Drücken und 12 kg für Swings; Erfahrene meist mit 16 kg.",
+    },
+  },
+  "What does the 10-year warranty cover?": {
+    en: {
+      question: "What does the 10-year warranty cover?",
+      answer:
+        "Every Cast Kettlebell and Hex Dumbbell Pair is covered for 10 years against structural cracking, handle loosening or manufacturing defects under normal home-gym use.",
+    },
+    ar: {
+      question: "ماذا يشمل ضمان الـ 10 سنوات؟",
+      answer:
+        "يشمل كل كيتل بيل وزوج دمبلز سداسي ضد الشروخ الهيكلية أو ارتخاء المقبض أو عيوب الصناعة في الاستخدام المنزلي الطبيعي.",
+    },
+    fr: {
+      question: "Que couvre la garantie de 10 ans ?",
+      answer:
+        "Chaque kettlebell et paire d'haltères est garantie 10 ans contre les fissures structurelles et défauts de fabrication.",
+    },
+    de: {
+      question: "Was deckt die 10-Jahres-Garantie ab?",
+      answer:
+        "Jede Kettlebell und jedes Hex-Hantel-Paar ist 10 Jahre gegen Risse, lockere Griffe und Materialfehler abgesichert.",
+    },
+  },
+  "Will the dumbbells mark my floor?": {
+    en: {
+      question: "Will the dumbbells mark my floor?",
+      answer:
+        "No. Our Hex Dumbbell Pair uses virgin low-odor rubber coating designed to cushion drops and avoid black scuff marks on wood, tile or rubber mats.",
+    },
+    ar: {
+      question: "هل تترك الدمبلز علامات على الأرضية؟",
+      answer:
+        "لا. نستخدم طبقة مطاط نقي قليل الرائحة لامتصاص الصدمات ومنع العلامات السوداء على الخشب أو البلاط.",
+    },
+    fr: {
+      question: "Les haltères marquent-ils le sol ?",
+      answer:
+        "Non, leur caoutchouc vierge amortit les chocs sans laisser de traces noires sur le bois ou le carrelage.",
+    },
+    de: {
+      question: "Hinterlassen die Hanteln Spuren auf dem Boden?",
+      answer:
+        "Nein. Die geruchsarme Vollgummi-Ummantelung schont Holz-, Fliesen- und Gummiböden ohne Abrieb.",
+    },
+  },
+  "When will my order arrive?": {
+    en: {
+      question: "When will my order arrive?",
+      answer:
+        "Orders placed on business days dispatch within 24 hours. US delivery takes 2 to 5 business days and is free on orders over $60.",
+    },
+    ar: {
+      question: "متى يصل طلبي؟",
+      answer:
+        "تُشحن الطلبات خلال 24 ساعة في أيام العمل، ويستغرق التوصيل من 2 إلى 5 أيام عمل مع شحن مجاني فوق 60 دولاراً.",
+    },
+    fr: {
+      question: "Quand vais-je recevoir ma commande ?",
+      answer:
+        "Expédition sous 24 h ouvrées, livraison en 2 à 5 jours ouvrés (gratuite dès 60 $).",
+    },
+    de: {
+      question: "Wann kommt meine Bestellung an?",
+      answer:
+        "Bestellungen werden werktags innerhalb von 24 Stunden versendet; Lieferung in 2–5 Werktagen (kostenlos ab 60 $).",
+    },
+  },
+  "Do you ship outside the US?": {
+    en: {
+      question: "Do you ship outside the US?",
+      answer:
+        "Yes, we ship internationally in 5 to 10 business days. Duties and local taxes are calculated transparently at checkout.",
+    },
+    ar: {
+      question: "هل تشحنون دولياً؟",
+      answer:
+        "نعم، نشحن دولياً خلال 5 إلى 10 أيام عمل مع احتساب الرسوم والضرائب بوضوح عند الدفع.",
+    },
+    fr: {
+      question: "Livrez-vous à l'international ?",
+      answer:
+        "Oui, sous 5 à 10 jours ouvrés avec droits et taxes calculés clairement au paiement.",
+    },
+    de: {
+      question: "Versendet ihr international?",
+      answer:
+        "Ja, international in 5–10 Werktagen. Zölle und Steuern werden transparent im Checkout berechnet.",
+    },
+  },
+  "How do I track my order?": {
+    en: {
+      question: "How do I track my order?",
+      answer:
+        "As soon as your parcel leaves the warehouse, we email you a live carrier tracking link.",
+    },
+    ar: {
+      question: "كيف أتتبع طلبي؟",
+      answer:
+        "بمجرد خروج الشحنة من المستودع نرسل لك رابط تتبع مباشر عبر البريد الإلكتروني.",
+    },
+    fr: {
+      question: "Comment suivre ma commande ?",
+      answer:
+        "Dès l'expédition, vous recevez un lien de suivi en direct par e-mail.",
+    },
+    de: {
+      question: "Wie verfolge ich meine Bestellung?",
+      answer:
+        "Sobald dein Paket unser Lager verlässt, senden wir dir einen Live-Tracking-Link per E-Mail.",
+    },
+  },
+  "Can I change or cancel my order?": {
+    en: {
+      question: "Can I change or cancel my order?",
+      answer:
+        "Email support@chalk.co within two hours of placing your order and we'll update or cancel it before dispatch.",
+    },
+    ar: {
+      question: "هل يمكنني تعديل طلبي أو إلغاؤه؟",
+      answer:
+        "راسلنا على support@chalk.co خلال ساعتين من إتمام الطلب وسنقوم بتعديله أو إلغائه قبل الشحن.",
+    },
+    fr: {
+      question: "Puis-je modifier ou annuler ma commande ?",
+      answer:
+        "Écrivez à support@chalk.co dans les deux heures suivant la commande avant son expédition.",
+    },
+    de: {
+      question: "Kann ich meine Bestellung ändern oder stornieren?",
+      answer:
+        "Schreibe innerhalb von zwei Stunden an support@chalk.co, damit wir vor dem Versand anpassen können.",
+    },
+  },
+  "Can I send something back?": {
+    en: {
+      question: "Can I send something back?",
+      answer:
+        "Unworn apparel and unused equipment can be returned within 30 days in original condition. Fuel products are covered by our 30-day taste guarantee.",
+    },
+    ar: {
+      question: "هل يمكنني إرجاع منتج؟",
+      answer:
+        "يمكن إرجاع الملابس غير المستعملة والمعدات خلال 30 يوماً بحالتها الأصلية، والمكملات مشمولة بضمان المذاق لـ 30 يوماً.",
+    },
+    fr: {
+      question: "Puis-je retourner un article ?",
+      answer:
+        "Les vêtements non portés et équipements neufs sont retournables sous 30 jours.",
+    },
+    de: {
+      question: "Kann ich Artikel zurücksenden?",
+      answer:
+        "Ungetragene Kleidung und unbenutztes Equipment können innerhalb von 30 Tagen zurückgegeben werden.",
+    },
+  },
+  "Which payment methods do you accept?": {
+    en: {
+      question: "Which payment methods do you accept?",
+      answer:
+        "We accept Visa, Mastercard, American Express, PayPal, Shop Pay, Apple Pay and Google Pay.",
+    },
+    ar: {
+      question: "ما وسائل الدفع المقبولة؟",
+      answer:
+        "نقبل Visa وMastercard وAmerican Express وPayPal وShop Pay وApple Pay وGoogle Pay.",
+    },
+    fr: {
+      question: "Quels moyens de paiement acceptez-vous ?",
+      answer:
+        "Nous acceptons Visa, Mastercard, American Express, PayPal, Shop Pay, Apple Pay et Google Pay.",
+    },
+    de: {
+      question: "Welche Zahlungsmethoden akzeptiert ihr?",
+      answer:
+        "Wir akzeptieren Visa, Mastercard, American Express, PayPal, Shop Pay, Apple Pay und Google Pay.",
+    },
+  },
+  "How do I use a discount code?": {
+    en: {
+      question: "How do I use a discount code?",
+      answer:
+        "Enter your welcome or promo code in the discount field at checkout—for example, subscribe to our newsletter for 15% off your first order.",
+    },
+    ar: {
+      question: "كيف أستخدم كود الخصم؟",
+      answer:
+        "أدخل كود الخصم في خانة الكوبون داخل السلة — مثل CHALK15 للحصول على خصم 15% على طلبك الأول.",
+    },
+    fr: {
+      question: "Comment utiliser un code promo ?",
+      answer:
+        "Saisissez votre code dans le champ dédié au panier — par exemple CHALK15 pour -15 % sur votre première commande.",
+    },
+    de: {
+      question: "Wie löse ich einen Rabattcode ein?",
+      answer:
+        "Gib deinen Code einfach im Rabattfeld im Warenkorb ein — z. B. CHALK15 für 15 % auf deine erste Bestellung.",
+    },
+  },
+};

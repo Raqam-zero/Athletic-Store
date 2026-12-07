@@ -6,13 +6,62 @@ import {
   type ProductImage,
   type ProductOptionGroup,
 } from "@/data/products";
+import {
+  PRODUCT_TRANSLATIONS,
+  type ProductTranslationFields,
+} from "@/data/translations";
+import type { Locale } from "@/i18n/config";
+import { pickLocalized, type LocalizedMap } from "@/i18n/localized";
+import { getServerLocale } from "@/i18n/server";
 import type { Database } from "../database.types";
 import { createSupabasePublicClient } from "../server";
 
 type ProductRow = Database["public"]["Tables"]["products"]["Row"];
 
-function mapProductRow(row: ProductRow): Product {
+function localizeProduct(
+  product: Product,
+  translations: LocalizedMap<ProductTranslationFields> | null | undefined,
+  locale: Locale
+): Product {
+  const highlights = pickLocalized(
+    translations,
+    locale,
+    "highlights",
+    product.highlights
+  );
+
   return {
+    ...product,
+    name: pickLocalized(translations, locale, "name", product.name),
+    subtitle: pickLocalized(translations, locale, "subtitle", product.subtitle),
+    categoryLabel: pickLocalized(
+      translations,
+      locale,
+      "category_label",
+      product.categoryLabel
+    ),
+    subcategory: pickLocalized(
+      translations,
+      locale,
+      "subcategory",
+      product.subcategory
+    ),
+    description: pickLocalized(
+      translations,
+      locale,
+      "description",
+      product.description
+    ),
+    highlights: [
+      highlights?.[0] ?? product.highlights[0] ?? "",
+      highlights?.[1] ?? product.highlights[1] ?? "",
+      highlights?.[2] ?? product.highlights[2] ?? "",
+    ],
+  };
+}
+
+function mapProductRow(row: ProductRow, locale: Locale): Product {
+  const base: Product = {
     slug: row.slug,
     name: row.name,
     subtitle: row.subtitle,
@@ -35,11 +84,21 @@ function mapProductRow(row: ProductRow): Product {
     options: (row.options ?? []) as ProductOptionGroup[],
     accordions: (row.accordions ?? []) as ProductAccordion[],
   };
+
+  return localizeProduct(
+    base,
+    row.translations ?? PRODUCT_TRANSLATIONS[row.slug],
+    locale
+  );
 }
 
-export const getProducts = cache(async (): Promise<Product[]> => {
+const getProductsByLocale = cache(async (locale: Locale): Promise<Product[]> => {
   const supabase = createSupabasePublicClient();
-  if (!supabase) return PRODUCTS;
+  if (!supabase) {
+    return PRODUCTS.map((p) =>
+      localizeProduct(p, PRODUCT_TRANSLATIONS[p.slug], locale)
+    );
+  }
 
   const { data, error } = await supabase
     .from("products")
@@ -47,17 +106,27 @@ export const getProducts = cache(async (): Promise<Product[]> => {
     .order("sort_order", { ascending: true });
 
   if (error || !data || data.length === 0) {
-    return PRODUCTS;
+    return PRODUCTS.map((p) =>
+      localizeProduct(p, PRODUCT_TRANSLATIONS[p.slug], locale)
+    );
   }
 
-  return data.map(mapProductRow);
+  return data.map((row) => mapProductRow(row, locale));
 });
 
-export const getProductBySlug = cache(
-  async (slug: string): Promise<Product | undefined> => {
+export async function getProducts(locale?: Locale): Promise<Product[]> {
+  const resolvedLocale = locale ?? (await getServerLocale());
+  return getProductsByLocale(resolvedLocale);
+}
+
+const getProductBySlugAndLocale = cache(
+  async (slug: string, locale: Locale): Promise<Product | undefined> => {
     const supabase = createSupabasePublicClient();
     if (!supabase) {
-      return PRODUCTS.find((p) => p.slug === slug);
+      const local = PRODUCTS.find((p) => p.slug === slug);
+      return local
+        ? localizeProduct(local, PRODUCT_TRANSLATIONS[local.slug], locale)
+        : undefined;
     }
 
     const { data, error } = await supabase
@@ -67,25 +136,40 @@ export const getProductBySlug = cache(
       .maybeSingle();
 
     if (error || !data) {
-      return PRODUCTS.find((p) => p.slug === slug);
+      const local = PRODUCTS.find((p) => p.slug === slug);
+      return local
+        ? localizeProduct(local, PRODUCT_TRANSLATIONS[local.slug], locale)
+        : undefined;
     }
 
-    return mapProductRow(data);
+    return mapProductRow(data, locale);
   }
 );
 
-export const getProductsByCategory = cache(
-  async (category: string): Promise<Product[]> => {
-    const all = await getProducts();
-    if (category === "all") return all;
-    if (category === "best-sellers") return all.filter((p) => p.isBestSeller);
-    if (category === "new-arrivals") return all.filter((p) => p.isNewArrival);
-    return all.filter((p) => p.category === category);
-  }
-);
+export async function getProductBySlug(
+  slug: string,
+  locale?: Locale
+): Promise<Product | undefined> {
+  const resolvedLocale = locale ?? (await getServerLocale());
+  return getProductBySlugAndLocale(slug, resolvedLocale);
+}
 
-export async function getProductsBySlugs(slugs: string[]): Promise<Product[]> {
-  const all = await getProducts();
+export async function getProductsByCategory(
+  category: string,
+  locale?: Locale
+): Promise<Product[]> {
+  const all = await getProducts(locale);
+  if (category === "all") return all;
+  if (category === "best-sellers") return all.filter((p) => p.isBestSeller);
+  if (category === "new-arrivals") return all.filter((p) => p.isNewArrival);
+  return all.filter((p) => p.category === category);
+}
+
+export async function getProductsBySlugs(
+  slugs: string[],
+  locale?: Locale
+): Promise<Product[]> {
+  const all = await getProducts(locale);
   const bySlug = new Map(all.map((p) => [p.slug, p]));
   return slugs
     .map((slug) => bySlug.get(slug))

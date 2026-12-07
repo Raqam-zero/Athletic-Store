@@ -4,6 +4,17 @@ import type {
   ProductImage,
   ProductOptionGroup,
 } from "@/data/products";
+import type {
+  CategoryCardTranslationFields,
+  FaqTranslationFields,
+  HeroSlideTranslationFields,
+  JournalTranslationFields,
+  PhotoBlockTranslationFields,
+  ProductTranslationFields,
+  ReviewTranslationFields,
+  StandardCardTranslationFields,
+} from "@/data/translations";
+import type { LocalizedMap } from "@/i18n/localized";
 
 export type Json =
   | string
@@ -18,6 +29,8 @@ export interface JournalSectionJson {
   paragraphs: string[];
   bullets?: string[];
 }
+
+export type SiteNamespaceTranslations = LocalizedMap<Record<string, string>>;
 
 export interface Database {
   public: {
@@ -42,6 +55,7 @@ export interface Database {
           images: ProductImage[];
           options: ProductOptionGroup[];
           accordions: ProductAccordion[];
+          translations: LocalizedMap<ProductTranslationFields>;
           sort_order: number;
           created_at: string;
           updated_at: string;
@@ -65,6 +79,7 @@ export interface Database {
           images?: ProductImage[];
           options?: ProductOptionGroup[];
           accordions?: ProductAccordion[];
+          translations?: LocalizedMap<ProductTranslationFields>;
           sort_order?: number;
           created_at?: string;
           updated_at?: string;
@@ -86,13 +101,15 @@ export interface Database {
           product_name: string;
           product_price: string;
           product_image: string;
+          translations: LocalizedMap<ReviewTranslationFields>;
           sort_order: number;
           created_at: string;
         };
         Insert: Omit<
           Database["public"]["Tables"]["reviews"]["Row"],
-          "created_at" | "sort_order"
+          "created_at" | "sort_order" | "translations"
         > & {
+          translations?: LocalizedMap<ReviewTranslationFields>;
           sort_order?: number;
           created_at?: string;
         };
@@ -132,14 +149,16 @@ export interface Database {
           pull_quote: string;
           short_version: string;
           sources: string[];
+          translations: LocalizedMap<JournalTranslationFields>;
           sort_order: number;
           created_at: string;
           updated_at: string;
         };
         Insert: Omit<
           Database["public"]["Tables"]["journal_articles"]["Row"],
-          "created_at" | "updated_at" | "sort_order"
+          "created_at" | "updated_at" | "sort_order" | "translations"
         > & {
+          translations?: LocalizedMap<JournalTranslationFields>;
           sort_order?: number;
           created_at?: string;
           updated_at?: string;
@@ -155,6 +174,7 @@ export interface Database {
           category: "fuel" | "train" | "lift" | "orders";
           question: string;
           answer: string;
+          translations: LocalizedMap<FaqTranslationFields>;
           sort_order: number;
           created_at: string;
         };
@@ -163,6 +183,7 @@ export interface Database {
           category: "fuel" | "train" | "lift" | "orders";
           question: string;
           answer: string;
+          translations?: LocalizedMap<FaqTranslationFields>;
           sort_order?: number;
           created_at?: string;
         };
@@ -183,11 +204,17 @@ export interface Database {
           alt: string;
           width: number;
           height: number;
+          translations: LocalizedMap<HeroSlideTranslationFields>;
           sort_order: number;
         };
-        Insert: Database["public"]["Tables"]["home_hero_slides"]["Row"];
+        Insert: Omit<
+          Database["public"]["Tables"]["home_hero_slides"]["Row"],
+          "translations"
+        > & {
+          translations?: LocalizedMap<HeroSlideTranslationFields>;
+        };
         Update: Partial<
-          Database["public"]["Tables"]["home_hero_slides"]["Row"]
+          Database["public"]["Tables"]["home_hero_slides"]["Insert"]
         >;
         Relationships: [];
       };
@@ -202,11 +229,17 @@ export interface Database {
           alt: string;
           width: number;
           height: number;
+          translations: LocalizedMap<CategoryCardTranslationFields>;
           sort_order: number;
         };
-        Insert: Database["public"]["Tables"]["home_category_cards"]["Row"];
+        Insert: Omit<
+          Database["public"]["Tables"]["home_category_cards"]["Row"],
+          "translations"
+        > & {
+          translations?: LocalizedMap<CategoryCardTranslationFields>;
+        };
         Update: Partial<
-          Database["public"]["Tables"]["home_category_cards"]["Row"]
+          Database["public"]["Tables"]["home_category_cards"]["Insert"]
         >;
         Relationships: [];
       };
@@ -222,11 +255,17 @@ export interface Database {
           open_title: string;
           open_description: string;
           open_tag: string;
+          translations: LocalizedMap<StandardCardTranslationFields>;
           sort_order: number;
         };
-        Insert: Database["public"]["Tables"]["home_standard_cards"]["Row"];
+        Insert: Omit<
+          Database["public"]["Tables"]["home_standard_cards"]["Row"],
+          "translations"
+        > & {
+          translations?: LocalizedMap<StandardCardTranslationFields>;
+        };
         Update: Partial<
-          Database["public"]["Tables"]["home_standard_cards"]["Row"]
+          Database["public"]["Tables"]["home_standard_cards"]["Insert"]
         >;
         Relationships: [];
       };
@@ -241,11 +280,33 @@ export interface Database {
           width: number;
           height: number;
           counter: string;
+          translations: LocalizedMap<PhotoBlockTranslationFields>;
           sort_order: number;
         };
-        Insert: Database["public"]["Tables"]["home_photo_blocks"]["Row"];
+        Insert: Omit<
+          Database["public"]["Tables"]["home_photo_blocks"]["Row"],
+          "translations"
+        > & {
+          translations?: LocalizedMap<PhotoBlockTranslationFields>;
+        };
         Update: Partial<
-          Database["public"]["Tables"]["home_photo_blocks"]["Row"]
+          Database["public"]["Tables"]["home_photo_blocks"]["Insert"]
+        >;
+        Relationships: [];
+      };
+      site_translations: {
+        Row: {
+          namespace: string;
+          translations: SiteNamespaceTranslations;
+          updated_at: string;
+        };
+        Insert: {
+          namespace: string;
+          translations: SiteNamespaceTranslations;
+          updated_at?: string;
+        };
+        Update: Partial<
+          Database["public"]["Tables"]["site_translations"]["Insert"]
         >;
         Relationships: [];
       };
@@ -358,7 +419,17 @@ export interface Database {
       };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      get_localized_text: {
+        Args: {
+          p_translations: Json;
+          p_locale: string;
+          p_field: string;
+          p_fallback?: string;
+        };
+        Returns: string;
+      };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };
