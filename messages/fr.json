@@ -49,7 +49,8 @@
     "privacyPolicy": "Politique de confidentialité",
     "newsletterPrivacySuffix": ". Désinscription à tout moment.",
     "productsCount": "{count} PRODUITS",
-    "weekNewBadge": "SEM. 46 · 6 NOUVEAUTÉS"
+    "weekNewBadge": "SEM. 46 · 6 NOUVEAUTÉS",
+    "newsletterError": "Impossible de s'inscrire pour le moment. Veuillez réessayer."
   },
   "Shop": {
     "all": "TOUT",
@@ -112,7 +113,15 @@
     "shopAll": "[ TOUT VOIR ]",
     "allFaqs": "[ TOUTES LES FAQ ]",
     "clearSearch": "Effacer la recherche",
-    "noProducts": "Aucun produit ne correspond à « {query} »."
+    "noProducts": "Aucun produit ne correspond à « {query} ».",
+    "suggest1": "whey isolate",
+    "suggest2": "électrolytes",
+    "suggest3": "sweat",
+    "suggest4": "kettlebell",
+    "suggest5": "barre protéinée",
+    "suggest6": "haltères",
+    "suggest7": "t-shirt",
+    "suggest8": "livraison"
   },
   "Cart": {
     "yourCartCount": "Votre panier ({count})",
@@ -132,7 +141,10 @@
     "discountPlaceholder": "Code promo (ex. CHALK15)",
     "apply": "Appliquer",
     "expressCheckout": "PAIEMENT EXPRESS",
-    "pairsWellWith": "S’ASSOCIE BIEN AVEC"
+    "pairsWellWith": "S’ASSOCIE BIEN AVEC",
+    "promoHint": "Essayez le code CHALK15 pour -15 % sur votre première commande.",
+    "promoApplied": "CHALK15 appliqué (−{discount} $)",
+    "orderPlaced": "Commande {orderNumber} confirmée ! Merci de vous entraîner avec CHALK."
   },
   "Login": {
     "backToStore": "Retour à la boutique",
@@ -176,7 +188,10 @@
     "signedUpSuccess": "Compte créé. Vérifiez votre boîte mail pour confirmer.",
     "magicLinkSent": "Lien de connexion envoyé à {email}.",
     "resetSent": "Lien de réinitialisation envoyé à {email}.",
-    "oauthNotice": "La connexion {provider} s’active dès qu’OAuth est configuré dans Supabase."
+    "oauthNotice": "La connexion {provider} s’active dès qu’OAuth est configuré dans Supabase.",
+    "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
+    "linkError": "Impossible d'envoyer le lien de connexion.",
+    "resetError": "Impossible d'envoyer l'e-mail de réinitialisation."
   },
   "Footer": {
     "brandTitle": "FUEL. TRAIN. LIFT.",

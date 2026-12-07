@@ -206,8 +206,7 @@ export function CartDrawerPanel() {
               <div className="pt-[18px] px-6 pb-6 border-t border-line flex flex-col gap-3">
                 {orderNumber && (
                   <div className="py-3 px-3.5 rounded-[10px] bg-panel-pill text-[13px] text-fg">
-                    Order <strong>{orderNumber}</strong> placed! Thank you for
-                    training with CHALK.
+                    {t("orderPlaced", { orderNumber })}
                   </div>
                 )}
                 <div className="flex items-baseline justify-between">

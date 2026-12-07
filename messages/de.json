@@ -49,7 +49,8 @@
     "privacyPolicy": "Datenschutzerklärung",
     "newsletterPrivacySuffix": ". Jederzeit abmeldbar.",
     "productsCount": "{count} PRODUKTE",
-    "weekNewBadge": "KW 46 · 6 NEU"
+    "weekNewBadge": "KW 46 · 6 NEU",
+    "newsletterError": "Anmeldung derzeit nicht möglich. Bitte versuche es erneut."
   },
   "Shop": {
     "all": "ALLE",
@@ -112,7 +113,15 @@
     "shopAll": "[ ALLE ANSEHEN ]",
     "allFaqs": "[ ALLE FAQ ]",
     "clearSearch": "Suche löschen",
-    "noProducts": "Keine Produkte für „{query}“ gefunden."
+    "noProducts": "Keine Produkte für „{query}“ gefunden.",
+    "suggest1": "Whey Isolat",
+    "suggest2": "Elektrolyte",
+    "suggest3": "Hoodie",
+    "suggest4": "Kettlebell",
+    "suggest5": "Proteinriegel",
+    "suggest6": "Kurzhanteln",
+    "suggest7": "Trainingsshirt",
+    "suggest8": "Versand"
   },
   "Cart": {
     "yourCartCount": "Warenkorb ({count})",
@@ -132,7 +141,10 @@
     "discountPlaceholder": "Rabattcode (z. B. CHALK15)",
     "apply": "Anwenden",
     "expressCheckout": "EXPRESS-CHECKOUT",
-    "pairsWellWith": "PASST GUT DAZU"
+    "pairsWellWith": "PASST GUT DAZU",
+    "promoHint": "Nutze den Code CHALK15 für 15 % Rabatt auf deine erste Bestellung.",
+    "promoApplied": "CHALK15 angewendet (−{discount} $)",
+    "orderPlaced": "Bestellung {orderNumber} aufgegeben! Danke, dass du mit CHALK trainierst."
   },
   "Login": {
     "backToStore": "Zurück zum Store",
@@ -176,7 +188,10 @@
     "signedUpSuccess": "Konto erstellt. Bitte bestätige deine E-Mail-Adresse.",
     "magicLinkSent": "Login-Link an {email} gesendet.",
     "resetSent": "Reset-Link an {email} gesendet.",
-    "oauthNotice": "{provider}-Anmeldung wird aktiv, sobald OAuth in Supabase eingerichtet ist."
+    "oauthNotice": "{provider}-Anmeldung wird aktiv, sobald OAuth in Supabase eingerichtet ist.",
+    "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "linkError": "Anmeldelink konnte nicht gesendet werden.",
+    "resetError": "E-Mail zum Zurücksetzen konnte nicht gesendet werden."
   },
   "Footer": {
     "brandTitle": "FUEL. TRAIN. LIFT.",

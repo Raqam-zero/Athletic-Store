@@ -111,7 +111,7 @@ export function LoginView() {
     e.preventDefault();
     clearFeedback();
     if (!email.trim() || !email.includes("@")) {
-      setErrorMsg("Please enter a valid email address.");
+      setErrorMsg(t("invalidEmail"));
       return;
     }
     setStep("credentials");
@@ -124,7 +124,7 @@ export function LoginView() {
     startTransition(async () => {
       const res = await continueWithEmailPassword({ email, password });
       if (!res.ok) {
-        setErrorMsg(res.error ?? "Unable to continue.");
+        setErrorMsg(res.error ?? t("invalidEmail"));
         return;
       }
       setStatusMsg(
@@ -139,7 +139,7 @@ export function LoginView() {
     startTransition(async () => {
       const res = await sendMagicLink(email);
       if (!res.ok) {
-        setErrorMsg(res.error ?? "Could not send link.");
+        setErrorMsg(res.error ?? t("linkError"));
         return;
       }
       setStatusMsg(t("magicLinkSent", { email: email.trim() }));
@@ -152,7 +152,7 @@ export function LoginView() {
     startTransition(async () => {
       const res = await requestPasswordReset(email);
       if (!res.ok) {
-        setErrorMsg(res.error ?? "Could not send reset email.");
+        setErrorMsg(res.error ?? t("resetError"));
         return;
       }
       setStatusMsg(t("resetSent", { email: email.trim() }));

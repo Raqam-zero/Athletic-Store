@@ -4,6 +4,7 @@ import {
   JOURNAL_TRANSLATIONS,
   type JournalTranslationFields,
 } from "@/data/translations";
+import { JOURNAL_BODY_TRANSLATIONS } from "@/data/translations-details";
 import type { Locale } from "@/i18n/config";
 import { pickLocalized, type LocalizedMap } from "@/i18n/localized";
 import { getServerLocale } from "@/i18n/server";
@@ -17,6 +18,7 @@ function localizeArticle(
   translations: LocalizedMap<JournalTranslationFields> | null | undefined,
   locale: Locale
 ): JournalArticle {
+  const bodyFallback = JOURNAL_BODY_TRANSLATIONS[article.slug]?.[locale];
   return {
     ...article,
     title: pickLocalized(translations, locale, "title", article.title),
@@ -27,7 +29,37 @@ function localizeArticle(
       "read_time",
       article.readTime
     ),
+    date: pickLocalized(
+      translations,
+      locale,
+      "date",
+      bodyFallback?.date ?? article.date
+    ),
+    inlineCaption: pickLocalized(
+      translations,
+      locale,
+      "inline_caption",
+      bodyFallback?.inline_caption ?? article.inlineCaption
+    ),
     excerpt: pickLocalized(translations, locale, "excerpt", article.excerpt),
+    inShort: pickLocalized(
+      translations,
+      locale,
+      "in_short",
+      bodyFallback?.in_short ?? article.inShort
+    ),
+    intro: pickLocalized(
+      translations,
+      locale,
+      "intro",
+      bodyFallback?.intro ?? article.intro
+    ),
+    sections: pickLocalized(
+      translations,
+      locale,
+      "sections",
+      bodyFallback?.sections ?? article.sections
+    ),
     pullQuote: pickLocalized(
       translations,
       locale,

@@ -1,4 +1,6 @@
 import type { LocalizedMap } from "@/i18n/localized";
+import type { ProductAccordion, ProductOptionGroup } from "./products";
+import type { JournalArticle } from "./journal";
 
 export interface ProductTranslationFields {
   name: string;
@@ -7,6 +9,8 @@ export interface ProductTranslationFields {
   subcategory: string;
   description: string;
   highlights: [string, string, string];
+  options?: ProductOptionGroup[];
+  accordions?: ProductAccordion[];
 }
 
 export interface HeroSlideTranslationFields {
@@ -14,11 +18,13 @@ export interface HeroSlideTranslationFields {
   subtitle: string;
   cta_label: string;
   secondary_cta_label: string;
+  alt?: string;
 }
 
 export interface CategoryCardTranslationFields {
   title: string;
   description: string;
+  alt?: string;
 }
 
 export interface StandardCardTranslationFields {
@@ -26,17 +32,20 @@ export interface StandardCardTranslationFields {
   open_title: string;
   open_description: string;
   open_tag: string;
+  alt?: string;
 }
 
 export interface PhotoBlockTranslationFields {
   headline: string;
   cta_label: string;
+  alt?: string;
 }
 
 export interface ReviewTranslationFields {
   role: string;
   quote: string;
   product_name: string;
+  portrait_alt?: string;
 }
 
 export interface JournalTranslationFields {
@@ -46,6 +55,11 @@ export interface JournalTranslationFields {
   excerpt: string;
   pull_quote: string;
   short_version: string;
+  date?: string;
+  inline_caption?: string;
+  in_short?: string[];
+  intro?: string;
+  sections?: JournalArticle["sections"];
 }
 
 export interface FaqTranslationFields {

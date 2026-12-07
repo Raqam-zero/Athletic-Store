@@ -19,11 +19,11 @@ export function pickLocalized<T, K extends keyof T>(
   translations: LocalizedMap<T> | null | undefined,
   locale: Locale,
   field: K,
-  fallback: T[K]
-): T[K] {
+  fallback: NonNullable<T[K]>
+): NonNullable<T[K]> {
   const fromLocale = translations?.[locale]?.[field];
   if (fromLocale !== undefined && fromLocale !== null && fromLocale !== "") {
-    return fromLocale as T[K];
+    return fromLocale as NonNullable<T[K]>;
   }
 
   const fromDefault = translations?.[DEFAULT_LOCALE]?.[field];
@@ -32,7 +32,7 @@ export function pickLocalized<T, K extends keyof T>(
     fromDefault !== null &&
     fromDefault !== ""
   ) {
-    return fromDefault as T[K];
+    return fromDefault as NonNullable<T[K]>;
   }
 
   return fallback;

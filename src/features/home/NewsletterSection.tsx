@@ -24,7 +24,7 @@ export function NewsletterSection() {
     startTransition(async () => {
       const res = await subscribeNewsletter(email);
       if (!res.ok) {
-        setErrorMsg(res.error ?? "Could not subscribe right now.");
+        setErrorMsg(res.error ?? t("newsletterError"));
         return;
       }
       setPromoCode(res.promoCode);

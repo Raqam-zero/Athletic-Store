@@ -66,7 +66,7 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
       setPromoError("");
     } else if (code.length > 0) {
       setPromoApplied(false);
-      setPromoError("Try code CHALK15 for 15% off your first order.");
+      setPromoError(t("promoHint"));
     }
   };
 
@@ -119,7 +119,7 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
           </p>
           {promoApplied && discount > 0 && (
             <p className="text-[12px] font-semibold text-brand mb-2.5">
-              CHALK15 applied (−${discount})
+              {t("promoApplied", { discount })}
             </p>
           )}
 
@@ -277,8 +277,7 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
               className="py-3 px-3.5 rounded-[10px] bg-panel-pill text-[13px] text-fg"
               role="status"
             >
-              Order <strong>{orderNumber}</strong> placed! Thank you for
-              training with CHALK.
+              {t("orderPlaced", { orderNumber })}
             </div>
           )}
 

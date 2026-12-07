@@ -9,15 +9,15 @@ import { PRODUCTS, type Product } from "@/data/products";
 import { FAQ_ITEMS, type FaqItem } from "@/data/faq";
 import { CloseIcon, ReturnArrow, SearchIcon } from "@/components/ui/Icons";
 
-const SUGGESTED_SEARCHES = [
-  "whey isolate",
-  "electrolytes",
-  "hoodie",
-  "kettlebell",
-  "protein bar",
-  "dumbbells",
-  "training tee",
-  "shipping",
+const SUGGESTED_SEARCH_KEYS = [
+  "suggest1",
+  "suggest2",
+  "suggest3",
+  "suggest4",
+  "suggest5",
+  "suggest6",
+  "suggest7",
+  "suggest8",
 ] as const;
 
 interface SearchDrawerProps {
@@ -34,6 +34,7 @@ export function SearchDrawer({
   faqs = FAQ_ITEMS,
 }: SearchDrawerProps) {
   const t = useTranslations("Search");
+  const suggestedSearches = SUGGESTED_SEARCH_KEYS.map((key) => t(key));
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -169,7 +170,7 @@ export function SearchDrawer({
                   {t("suggestedSearches")}
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {SUGGESTED_SEARCHES.map((term) => {
+                  {suggestedSearches.map((term) => {
                     const isActive = trimmed === term.toLowerCase();
                     return (
                       <button

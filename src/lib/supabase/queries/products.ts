@@ -10,6 +10,10 @@ import {
   PRODUCT_TRANSLATIONS,
   type ProductTranslationFields,
 } from "@/data/translations";
+import {
+  localizeProductAccordions,
+  localizeProductOptions,
+} from "@/data/translations-details";
 import type { Locale } from "@/i18n/config";
 import { pickLocalized, type LocalizedMap } from "@/i18n/localized";
 import { getServerLocale } from "@/i18n/server";
@@ -28,6 +32,18 @@ function localizeProduct(
     locale,
     "highlights",
     product.highlights
+  );
+  const localizedOptions = pickLocalized(
+    translations,
+    locale,
+    "options",
+    localizeProductOptions(product.options, locale)
+  );
+  const localizedAccordions = pickLocalized(
+    translations,
+    locale,
+    "accordions",
+    localizeProductAccordions(product.slug, product.accordions, locale)
   );
 
   return {
@@ -57,6 +73,8 @@ function localizeProduct(
       highlights?.[1] ?? product.highlights[1] ?? "",
       highlights?.[2] ?? product.highlights[2] ?? "",
     ],
+    options: localizedOptions,
+    accordions: localizedAccordions,
   };
 }
 

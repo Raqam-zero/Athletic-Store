@@ -49,7 +49,8 @@
     "privacyPolicy": "سياسة الخصوصية",
     "newsletterPrivacySuffix": ". يمكنك إلغاء الاشتراك في أي وقت.",
     "productsCount": "{count} منتجات",
-    "weekNewBadge": "الأسبوع 46 · 6 جديد"
+    "weekNewBadge": "الأسبوع 46 · 6 جديد",
+    "newsletterError": "تعذّر الاشتراك حالياً. يرجى المحاولة مرة أخرى."
   },
   "Shop": {
     "all": "الكل",
@@ -112,7 +113,15 @@
     "shopAll": "[ تسوّق الكل ]",
     "allFaqs": "[ كل الأسئلة ]",
     "clearSearch": "مسح البحث",
-    "noProducts": "لا توجد منتجات مطابقة لـ \"{query}\"."
+    "noProducts": "لا توجد منتجات مطابقة لـ \"{query}\".",
+    "suggest1": "واي أيزوليت",
+    "suggest2": "إلكترولايت",
+    "suggest3": "هودي",
+    "suggest4": "كيتل بيل",
+    "suggest5": "بار بروتين",
+    "suggest6": "دمبل",
+    "suggest7": "تيشيرت تدريب",
+    "suggest8": "الشحن"
   },
   "Cart": {
     "yourCartCount": "سلة التسوق ({count})",
@@ -132,7 +141,10 @@
     "discountPlaceholder": "كود الخصم (مثال: CHALK15)",
     "apply": "تطبيق",
     "expressCheckout": "دفع سريع",
-    "pairsWellWith": "يناسب طلبك أيضاً"
+    "pairsWellWith": "يناسب طلبك أيضاً",
+    "promoHint": "جرّب الكود CHALK15 للحصول على خصم 15% على طلبك الأول.",
+    "promoApplied": "تم تطبيق CHALK15 (−${discount})",
+    "orderPlaced": "تم تأكيد الطلب {orderNumber}! شكراً لتدريبك مع CHALK."
   },
   "Login": {
     "backToStore": "العودة للمتجر",
@@ -176,7 +188,10 @@
     "signedUpSuccess": "تم إنشاء الحساب. تفقد بريدك الإلكتروني لتأكيد الحساب.",
     "magicLinkSent": "تم إرسال رابط الدخول إلى {email}. تفقد بريدك.",
     "resetSent": "تم إرسال رابط إعادة التعيين إلى {email}.",
-    "oauthNotice": "تسجيل الدخول عبر {provider} يتفعّل فور إعداد OAuth في مشروع Supabase الخاص بك."
+    "oauthNotice": "تسجيل الدخول عبر {provider} يتفعّل فور إعداد OAuth في مشروع Supabase الخاص بك.",
+    "invalidEmail": "يرجى إدخال بريد إلكتروني صحيح.",
+    "linkError": "تعذّر إرسال رابط الدخول.",
+    "resetError": "تعذّر إرسال بريد إعادة التعيين."
   },
   "Footer": {
     "brandTitle": "FUEL. TRAIN. LIFT.",

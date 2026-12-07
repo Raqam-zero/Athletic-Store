@@ -19,6 +19,7 @@ import {
   type PhotoBlockTranslationFields,
   type StandardCardTranslationFields,
 } from "@/data/translations";
+import { HOME_ALT_TRANSLATIONS } from "@/data/translations-details";
 import type { Locale } from "@/i18n/config";
 import { pickLocalized, type LocalizedMap } from "@/i18n/localized";
 import { getServerLocale } from "@/i18n/server";
@@ -40,6 +41,12 @@ function localizeHeroSlide(
       "secondary_cta_label",
       slide.secondaryCtaLabel
     ),
+    alt: pickLocalized(
+      translations,
+      locale,
+      "alt",
+      HOME_ALT_TRANSLATIONS[slide.id]?.[locale] ?? slide.alt
+    ),
   };
 }
 
@@ -56,6 +63,12 @@ function localizeCategoryCard(
       locale,
       "description",
       card.description
+    ),
+    alt: pickLocalized(
+      translations,
+      locale,
+      "alt",
+      HOME_ALT_TRANSLATIONS[`cat-${card.slug}`]?.[locale] ?? card.alt
     ),
   };
 }
@@ -81,6 +94,12 @@ function localizeStandardCard(
       card.openDescription
     ),
     openTag: pickLocalized(translations, locale, "open_tag", card.openTag),
+    alt: pickLocalized(
+      translations,
+      locale,
+      "alt",
+      HOME_ALT_TRANSLATIONS[`std-${card.index}`]?.[locale] ?? card.alt
+    ),
   };
 }
 
@@ -93,6 +112,12 @@ function localizePhotoBlock(
     ...frame,
     headline: pickLocalized(translations, locale, "headline", frame.headline),
     ctaLabel: pickLocalized(translations, locale, "cta_label", frame.ctaLabel),
+    alt: pickLocalized(
+      translations,
+      locale,
+      "alt",
+      HOME_ALT_TRANSLATIONS[frame.id]?.[locale] ?? frame.alt
+    ),
   };
 }
 

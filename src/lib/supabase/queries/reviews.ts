@@ -4,6 +4,7 @@ import {
   REVIEW_TRANSLATIONS,
   type ReviewTranslationFields,
 } from "@/data/translations";
+import { HOME_ALT_TRANSLATIONS } from "@/data/translations-details";
 import type { Locale } from "@/i18n/config";
 import { pickLocalized, type LocalizedMap } from "@/i18n/localized";
 import { getServerLocale } from "@/i18n/server";
@@ -26,6 +27,12 @@ function localizeReview(
       locale,
       "product_name",
       review.productName
+    ),
+    portraitAlt: pickLocalized(
+      translations,
+      locale,
+      "portrait_alt",
+      HOME_ALT_TRANSLATIONS[review.id]?.[locale] ?? review.portraitAlt
     ),
   };
 }

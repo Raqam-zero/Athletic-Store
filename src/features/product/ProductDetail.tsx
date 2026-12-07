@@ -29,10 +29,8 @@ export function ProductDetail({
   const tNav = useTranslations("Nav");
   const addItem = useCartStore((s) => s.addItem);
 
-  const [selectedOptions, setSelectedOptions] = useState<
-    Record<string, string>
-  >(() =>
-    Object.fromEntries(product.options.map((opt) => [opt.label, opt.values[0]]))
+  const [selectedIndices, setSelectedIndices] = useState<number[]>(() =>
+    product.options.map(() => 0)
   );
   const [quantity, setQuantity] = useState(1);
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
@@ -40,7 +38,10 @@ export function ProductDetail({
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const variantLabel = product.options
-    .map((opt) => `${opt.label}: ${selectedOptions[opt.label]}`)
+    .map((opt, idx) => {
+      const valueIdx = selectedIndices[idx] ?? 0;
+      return `${opt.label}: ${opt.values[valueIdx] ?? opt.values[0]}`;
+    })
     .join(" / ");
 
   const matchedReview =
@@ -138,23 +139,24 @@ export function ProductDetail({
             ))}
           </div>
 
-          {product.options.map((group) => (
-            <div key={group.label} className="flex flex-col gap-2.5">
+          {product.options.map((group, groupIdx) => (
+            <div key={groupIdx} className="flex flex-col gap-2.5">
               <span className="text-[13px] font-semibold text-fg">
                 {group.label}
               </span>
               <div className="flex flex-wrap gap-2">
-                {group.values.map((val) => {
-                  const selected = selectedOptions[group.label] === val;
+                {group.values.map((val, valIdx) => {
+                  const selected = (selectedIndices[groupIdx] ?? 0) === valIdx;
                   return (
                     <button
-                      key={val}
+                      key={`${groupIdx}-${valIdx}`}
                       type="button"
                       onClick={() =>
-                        setSelectedOptions((prev) => ({
-                          ...prev,
-                          [group.label]: val,
-                        }))
+                        setSelectedIndices((prev) => {
+                          const next = [...prev];
+                          next[groupIdx] = valIdx;
+                          return next;
+                        })
                       }
                       aria-pressed={selected}
                       className={`py-2.5 px-3.5 rounded-[9px] border bg-panel text-[12px] font-semibold uppercase tracking-[0.02em] text-fg transition-all duration-180 hover:border-fg ${

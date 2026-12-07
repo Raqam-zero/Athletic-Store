@@ -49,7 +49,8 @@
     "privacyPolicy": "Privacy Policy",
     "newsletterPrivacySuffix": ". Unsubscribe anytime.",
     "productsCount": "{count} PRODUCTS",
-    "weekNewBadge": "WEEK 46, 6 NEW"
+    "weekNewBadge": "WEEK 46, 6 NEW",
+    "newsletterError": "Could not subscribe right now. Please try again."
   },
   "Shop": {
     "all": "ALL",
@@ -112,7 +113,15 @@
     "shopAll": "[ SHOP ALL ]",
     "allFaqs": "[ ALL FAQS ]",
     "clearSearch": "Clear search",
-    "noProducts": "No products matched \"{query}\"."
+    "noProducts": "No products matched \"{query}\".",
+    "suggest1": "whey isolate",
+    "suggest2": "electrolytes",
+    "suggest3": "hoodie",
+    "suggest4": "kettlebell",
+    "suggest5": "protein bar",
+    "suggest6": "dumbbells",
+    "suggest7": "training tee",
+    "suggest8": "shipping"
   },
   "Cart": {
     "yourCartCount": "Your Cart ({count})",
@@ -132,7 +141,10 @@
     "discountPlaceholder": "Discount code (e.g. CHALK15)",
     "apply": "Apply",
     "expressCheckout": "EXPRESS CHECKOUT",
-    "pairsWellWith": "PAIRS WELL WITH"
+    "pairsWellWith": "PAIRS WELL WITH",
+    "promoHint": "Try code CHALK15 for 15% off your first order.",
+    "promoApplied": "CHALK15 applied (−${discount})",
+    "orderPlaced": "Order {orderNumber} placed! Thank you for training with CHALK."
   },
   "Login": {
     "backToStore": "Back to store",
@@ -176,7 +188,10 @@
     "signedUpSuccess": "Account created. Check your inbox to confirm your email.",
     "magicLinkSent": "Sign-in link sent to {email}. Check your inbox.",
     "resetSent": "Password reset link sent to {email}.",
-    "oauthNotice": "{provider} sign-in activates once OAuth is configured in your Supabase project."
+    "oauthNotice": "{provider} sign-in activates once OAuth is configured in your Supabase project.",
+    "invalidEmail": "Please enter a valid email address.",
+    "linkError": "Could not send sign-in link.",
+    "resetError": "Could not send reset email."
   },
   "Footer": {
     "brandTitle": "FUEL. TRAIN. LIFT.",
