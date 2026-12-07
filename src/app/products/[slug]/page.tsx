@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PRODUCTS, getProductBySlug } from "@/data/products";
-import { ProductDetail } from "@/components/ProductDetail";
+import { ProductDetail } from "@/features/product/ProductDetail";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));

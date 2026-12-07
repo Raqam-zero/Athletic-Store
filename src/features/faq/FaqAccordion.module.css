@@ -1,0 +1,130 @@
+.faqHeadingMuted {
+  color: var(--color-ink-muted);
+}
+
+.faqLead {
+  font-size: 16px;
+  color: var(--color-ink-secondary);
+  margin: 14px 0 0;
+}
+
+/* ---------- FAQ PAGE ---------- */
+.faqTabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 12px;
+  background-color: var(--color-surface-pill);
+  margin: 24px 0 48px;
+}
+
+.faqTab {
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink);
+  transition: all 0.2s ease;
+}
+
+.faqTab:hover {
+  background-color: var(--color-surface-subtle-hover);
+}
+
+.faqTabActive,
+.faqTabActive:hover {
+  background-color: var(--color-btn-dark-bg);
+  color: var(--color-btn-dark-ink);
+}
+
+.faqLayout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.faqGroupsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.faqSection {
+  scroll-margin-top: 108px;
+}
+
+.faqGroupLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 12px;
+}
+
+.faqQuestion {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  padding-right: 16px;
+}
+
+.faqStickySidebar {
+  position: sticky;
+  top: 96px;
+}
+
+.faqSidebarGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.faqStillStuckBanner {
+  margin-top: 64px;
+  padding: 36px 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-pill);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.faqStillStuckCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.faqStillStuckText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink-secondary);
+}
+
+@media (max-width: 1023px) {
+  .faqLayout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .faqStickySidebar {
+    position: static;
+  }
+
+  .faqStillStuckBanner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 809px) {
+  .faqQuestion {
+    font-size: 17px;
+  }
+}

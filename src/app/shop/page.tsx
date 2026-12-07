@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ShopCatalog } from "@/components/ShopCatalog";
+import { ShopCatalog } from "@/features/shop/ShopCatalog";
 
 export const metadata: Metadata = {
   title: "Shop all",

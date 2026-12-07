@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ShopCatalog } from "@/components/ShopCatalog";
+import { ShopCatalog } from "@/features/shop/ShopCatalog";
 
 const VALID_CATEGORIES = [
   "fuel",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import styles from "@/components/Pages.module.css";
+import styles from "@/features/legal/Legal.module.css";
 
 export const metadata: Metadata = {
   title: "Legal",

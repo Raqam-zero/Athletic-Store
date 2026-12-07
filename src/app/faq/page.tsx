@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FaqAccordion } from "@/components/FaqAccordion";
+import { FaqAccordion } from "@/features/faq/FaqAccordion";
 
 export const metadata: Metadata = {
   title: "FAQ",

@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "project-folder-structure": {
+      "commit": "d874b911275afb990df997c87d9ebd1f3a337468",
+      "computedHash": "bdd895bef1cadf046a52447302b039635e2ba31aa7c7057f555d371e87b316ac",
+      "skillPath": "skills/engineering/project-folder-structure/SKILL.md",
+      "source": "Gil-1/skills",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

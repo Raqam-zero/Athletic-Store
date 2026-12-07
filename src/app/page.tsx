@@ -1,15 +1,15 @@
 import React from "react";
-import { HeroSlider } from "@/components/home/HeroSlider";
-import { ManifestoSection } from "@/components/home/ManifestoSection";
-import { CategoryGrid } from "@/components/home/CategoryGrid";
-import { BestSellersCarousel } from "@/components/home/BestSellersCarousel";
-import { TrainingDropSection } from "@/components/home/TrainingDropSection";
-import { StandardSection } from "@/components/home/StandardSection";
-import { JustLandedSection } from "@/components/home/JustLandedSection";
-import { PhotoBlockSection } from "@/components/home/PhotoBlockSection";
-import { ReviewsCarousel } from "@/components/home/ReviewsCarousel";
-import { JournalPreviewSection } from "@/components/home/JournalPreviewSection";
-import { NewsletterSection } from "@/components/home/NewsletterSection";
+import { HeroSlider } from "@/features/home/HeroSlider";
+import { ManifestoSection } from "@/features/home/ManifestoSection";
+import { CategoryGrid } from "@/features/home/CategoryGrid";
+import { BestSellersCarousel } from "@/features/home/BestSellersCarousel";
+import { TrainingDropSection } from "@/features/home/TrainingDropSection";
+import { StandardSection } from "@/features/home/StandardSection";
+import { JustLandedSection } from "@/features/home/JustLandedSection";
+import { PhotoBlockSection } from "@/features/home/PhotoBlockSection";
+import { ReviewsCarousel } from "@/features/home/ReviewsCarousel";
+import { JournalPreviewSection } from "@/features/home/JournalPreviewSection";
+import { NewsletterSection } from "@/features/home/NewsletterSection";
 
 export default function HomePage() {
   return (

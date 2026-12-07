@@ -1,0 +1,197 @@
+/* ---------- ABOUT PAGE ---------- */
+.aboutStickyLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.aboutStickyPhotoCol {
+  position: sticky;
+  top: 92px;
+}
+
+.aboutStickyPhotoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.04;
+  max-height: calc(100vh - 120px);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-surface-card);
+}
+
+.aboutPhotoLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.aboutImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aboutMobilePhoto {
+  display: none;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-surface-card);
+  margin-bottom: 24px;
+}
+
+.aboutChaptersCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.aboutStoryBlock {
+  min-height: 620px;
+  padding-block: 72px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.aboutStoryBlock:first-child {
+  padding-top: 96px;
+}
+
+.aboutStoryBlock:last-child {
+  border-bottom: none;
+  padding-bottom: 48px;
+}
+
+.aboutEyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 16px;
+}
+
+.aboutHeading {
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.aboutHeadingMuted {
+  color: var(--color-ink-muted);
+}
+
+.aboutBody {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-ink-secondary);
+  margin-bottom: 14px;
+  max-width: 500px;
+}
+
+.aboutFounder {
+  margin-top: 14px;
+}
+
+.aboutFounderName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.aboutFounderRole {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.aboutNumbersGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 28px;
+  margin-top: 20px;
+}
+
+.aboutNumberItem {
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.aboutNumberVal {
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.aboutNumberLabel {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.aboutPillars {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  margin-bottom: 32px;
+}
+
+.aboutPillarRow {
+  display: grid;
+  grid-template-columns: 156px 1fr;
+  gap: 20px;
+  padding-block: 18px;
+  border-top: 1px solid var(--color-border);
+  align-items: start;
+}
+
+.aboutPillarTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.aboutPillarDesc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink-secondary);
+}
+
+@media (max-width: 1023px) {
+  .aboutStickyLayout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .aboutStickyPhotoCol {
+    display: none;
+  }
+
+  .aboutMobilePhoto {
+    display: block;
+    width: 100%;
+  }
+
+  .aboutStoryBlock,
+  .aboutStoryBlock:first-child {
+    min-height: auto;
+    padding-block: 36px;
+  }
+
+  .aboutHeading {
+    font-size: 36px;
+  }
+
+  .aboutPillarRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
