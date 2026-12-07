@@ -78,19 +78,97 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 10px;
+}
+
+.filterToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  padding: 6px 10px 6px 0;
+  transition: opacity 0.2s ease;
+}
+
+.filterToggleBtn:hover {
+  opacity: 0.7;
+}
+
+.filterBadge {
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.filterToggleIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s var(--ease-expo);
+}
+
+.clearFiltersBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: var(--color-surface-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+}
+
+.clearFiltersBtn:hover {
+  color: var(--color-ink);
+}
+
+.filterDrawerPanel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filterGroupTitle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.filterChipsWrap {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
-.filterLabel {
-  font-size: 13px;
-  font-weight: 600;
-  margin-right: 4px;
-}
-
 .subChip {
-  padding: 6px 12px;
-  border-radius: 7px;
-  background-color: var(--color-surface-pill);
+  padding: 7px 12px;
+  border-radius: 8px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
   font-size: 12px;
   font-weight: 500;
   color: var(--color-ink-secondary);
@@ -98,11 +176,13 @@
 }
 
 .subChip:hover {
+  border-color: var(--color-ink);
   color: var(--color-ink);
 }
 
 .subChipActive {
   background-color: var(--color-ink);
+  border-color: var(--color-ink);
   color: var(--color-white);
 }
 
@@ -115,7 +195,22 @@
   white-space: nowrap;
 }
 
+.sortLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.sortSelectWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-ink);
+}
+
 .sortSelect {
+  appearance: none;
+  -webkit-appearance: none;
   border: none;
   background: transparent;
   font-size: 13px;
@@ -123,12 +218,52 @@
   color: var(--color-ink);
   cursor: pointer;
   outline: none;
+  padding-right: 4px;
+}
+
+.emptyShopState {
+  padding: 64px 24px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
 }
 
 .productGrid4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 28px var(--grid-gap);
+}
+
+.shopAboutBlock {
+  margin-top: 96px;
+  padding-top: 48px;
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.shopAboutEyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  padding-top: 8px;
+}
+
+.shopAboutStatement {
+  max-width: 780px;
+  color: var(--color-ink);
+}
+
+.shopAboutMuted {
+  color: var(--color-ink-muted);
 }
 
 @media (max-width: 1023px) {
@@ -141,15 +276,26 @@
     text-align: left;
   }
 
+  .filterDrawerPanel {
+    grid-template-columns: 1fr;
+  }
+
   .productGrid4 {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .shopAboutBlock {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 64px;
   }
 }
 
 @media (max-width: 809px) {
   .shopToolbar {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
   }
 }
 
