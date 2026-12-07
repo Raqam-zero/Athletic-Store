@@ -5,8 +5,11 @@ export interface HeroSlide {
   width: number;
   height: number;
   headline: string;
+  subtitle: string;
   ctaLabel: string;
   ctaHref: string;
+  secondaryCtaLabel: string;
+  secondaryCtaHref: string;
 }
 
 export interface CategoryCardData {
@@ -104,9 +107,13 @@ export const HERO_SLIDES: HeroSlide[] = [
     alt: "Athlete lacing his running shoes on a red track",
     width: 1816,
     height: 866,
-    headline: "EVERYDAY ESSENTIALS FOR PEOPLE WHO TRAIN",
-    ctaLabel: "SHOP ALL",
+    headline: "Built for the whole session",
+    subtitle:
+      "Protein, training apparel and cast iron with plain labels and tested batches — everyday gear for people who train.",
+    ctaLabel: "Shop all",
     ctaHref: "/shop",
+    secondaryCtaLabel: "Shop new arrivals",
+    secondaryCtaHref: "/shop/new-arrivals",
   },
   {
     id: "slide-2",
@@ -114,9 +121,13 @@ export const HERO_SLIDES: HeroSlide[] = [
     alt: "Athlete in a CHALK hoodie doing a lunge in the gym",
     width: 1810,
     height: 869,
-    headline: "EVERYDAY ESSENTIALS FOR PEOPLE WHO TRAIN",
-    ctaLabel: "SHOP ALL",
-    ctaHref: "/shop",
+    headline: "The training drop",
+    subtitle:
+      "Heavyweight cotton hoodies, breathable tees and movement-ready shorts built to hold up through every session.",
+    ctaLabel: "Shop apparel",
+    ctaHref: "/shop/train",
+    secondaryCtaLabel: "Shop best sellers",
+    secondaryCtaHref: "/shop/best-sellers",
   },
   {
     id: "slide-3",
@@ -124,9 +135,13 @@ export const HERO_SLIDES: HeroSlide[] = [
     alt: "Athlete standing on a stadium running track",
     width: 2880,
     height: 1386,
-    headline: "EVERYDAY ESSENTIALS FOR PEOPLE WHO TRAIN",
-    ctaLabel: "SHOP ALL",
-    ctaHref: "/shop",
+    headline: "Clean fuel, plain labels",
+    subtitle:
+      "Grass-fed whey isolate, zero-sugar electrolytes and ready-to-drink shakes with every batch tested.",
+    ctaLabel: "Shop fuel",
+    ctaHref: "/shop/fuel",
+    secondaryCtaLabel: "Shop all",
+    secondaryCtaHref: "/shop",
   },
   {
     id: "slide-4",
@@ -134,9 +149,13 @@ export const HERO_SLIDES: HeroSlide[] = [
     alt: "Athlete with a shaker resting on stadium steps",
     width: 2880,
     height: 1386,
-    headline: "EVERYDAY ESSENTIALS FOR PEOPLE WHO TRAIN",
-    ctaLabel: "SHOP ALL",
-    ctaHref: "/shop",
+    headline: "Home-gym iron that lasts",
+    subtitle:
+      "Single-piece cast kettlebells, knurled hex dumbbells and everyday recovery gear engineered for years of work.",
+    ctaLabel: "Shop lift",
+    ctaHref: "/shop/lift",
+    secondaryCtaLabel: "Shop new arrivals",
+    secondaryCtaHref: "/shop/new-arrivals",
   },
 ];
 

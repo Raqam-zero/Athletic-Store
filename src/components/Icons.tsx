@@ -46,11 +46,70 @@ export function CloseIcon({ size = 16 }: { size?: number }) {
   );
 }
 
-export function MenuIcon({ size = 18 }: { size?: number }) {
+export function MenuIcon({ size = 20 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
       <path
-        d="M3 6.5H15M3 11.5H15"
+        d="M3 6.5H17M3 13.5H17"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function SearchIcon({ size = 20 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <circle
+        cx="9.8"
+        cy="9.8"
+        r="6.2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M14.5 14.5L18.8 18.8"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function BagIcon({ size = 20 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <path
+        d="M4.5 7.5H17.5L16.5 18.2C16.44 18.8 15.94 19.25 15.34 19.25H6.66C6.06 19.25 5.56 18.8 5.5 18.2L4.5 7.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8 7.5V5.75C8 4.1 9.34 2.75 11 2.75C12.66 2.75 14 4.1 14 5.75V7.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function UserIcon({ size = 20 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <circle
+        cx="11"
+        cy="7.25"
+        r="3.4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M4.25 18.5C4.85 15.3 7.6 13.4 11 13.4C14.4 13.4 17.15 15.3 17.75 18.5"
         stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"

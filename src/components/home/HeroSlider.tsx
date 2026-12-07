@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { HERO_SLIDES } from "@/data/site";
-import { ReturnArrow } from "@/components/Icons";
 import styles from "./HomeSections.module.css";
 
 const SLIDE_DURATION_MS = 5500;
@@ -47,7 +46,7 @@ export function HeroSlider() {
                 height={item.height}
                 priority={idx === 0}
                 loading="eager"
-                sizes="(max-width: 809px) 96vw, 1392px"
+                sizes="100vw"
                 className={styles.heroImg}
               />
             </motion.div>
@@ -58,22 +57,45 @@ export function HeroSlider() {
 
         <div className={styles.heroContent}>
           <motion.h1
-            className={`type-hero ${styles.heroHeadline}`}
-            initial={{ opacity: 0, y: 20 }}
+            key={`headline-${slide.id}`}
+            className={styles.heroHeadline}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           >
             {slide.headline}
           </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
+          <motion.p
+            key={`sub-${slide.id}`}
+            className={styles.heroSubtitle}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{
+              delay: 0.08,
+              duration: 0.65,
+              ease: [0.16, 1, 0.3, 1],
+            }}
           >
-            <Link href={slide.ctaHref} className="btn-pill-light">
-              <span>{slide.ctaLabel}</span>
-              <ReturnArrow />
+            {slide.subtitle}
+          </motion.p>
+
+          <motion.div
+            key={`ctas-${slide.id}`}
+            className={styles.heroActions}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              delay: 0.16,
+              duration: 0.65,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+          >
+            <Link href={slide.ctaHref} className={styles.heroPillBtn}>
+              {slide.ctaLabel}
+            </Link>
+            <Link href={slide.secondaryCtaHref} className={styles.heroPillBtn}>
+              {slide.secondaryCtaLabel}
             </Link>
           </motion.div>
         </div>
