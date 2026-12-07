@@ -51,7 +51,7 @@ export function ReviewsCarousel({
           </AnimatePresence>
         </div>
 
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-8" data-no-text-anim>
           <AnimatePresence mode="wait">
             <motion.div
               key={review.id}

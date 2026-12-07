@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { setLocale } from "@/actions/locale";
 import { getLocaleDir, LOCALE_OPTIONS, type Locale } from "@/i18n/config";
 import { ChevronDown } from "@/components/ui/Icons";
+import { usePageTransition } from "@/components/motion/PageTransitionProvider";
 
 /**
  * Crisp inline SVG country flags so flags render reliably on every OS & browser
@@ -107,6 +108,7 @@ export function LanguageSelect() {
   const locale = useLocale() as Locale;
   const t = useTranslations("Footer");
   const router = useRouter();
+  const { switchLocaleWithTransition } = usePageTransition();
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -135,12 +137,14 @@ export function LanguageSelect() {
   const handleSelect = (nextLocale: Locale) => {
     setOpen(false);
     if (nextLocale === locale) return;
-    startTransition(async () => {
+    switchLocaleWithTransition(nextLocale, async () => {
       const res = await setLocale(nextLocale);
       if (res.ok && res.locale) {
         document.documentElement.lang = res.locale;
         document.documentElement.dir = getLocaleDir(res.locale);
-        router.refresh();
+        startTransition(() => {
+          router.refresh();
+        });
       }
     });
   };

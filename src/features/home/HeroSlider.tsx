@@ -3,7 +3,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useLocale } from "next-intl";
 import { HERO_SLIDES, type HeroSlide } from "@/data/home";
+import { MaskedText } from "@/components/motion/MaskedText";
+import { usePageTransition } from "@/components/motion/PageTransitionProvider";
 
 const SLIDE_DURATION_MS = 5500;
 
@@ -15,6 +18,8 @@ interface HeroSliderProps {
 }
 
 export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
+  const locale = useLocale();
+  const { replayKey } = usePageTransition();
   const [active, setActive] = useState(0);
   const [hydrated, setHydrated] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -36,6 +41,7 @@ export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
   }, [active, slides.length]);
 
   const slide = slides[active] ?? slides[0];
+  const textReplayKey = `${slide.id}-${locale}-${replayKey}`;
 
   return (
     <section className="w-full m-0 p-0" aria-label="Featured collections">
@@ -72,13 +78,27 @@ export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
 
         <div className="chalk-hero-scrim absolute inset-0 z-[2]" />
 
-        <div className="relative z-[4] h-full pt-28 px-12 pb-14 flex flex-col justify-end items-start gap-4 max-w-[720px] max-[1023px]:pt-24 max-[1023px]:px-6 max-[1023px]:pb-16 max-[809px]:pt-[88px] max-[809px]:px-[18px] max-[809px]:pb-16 max-[809px]:gap-3.5">
+        <div
+          data-no-text-anim
+          className="relative z-[4] h-full pt-28 px-12 pb-14 flex flex-col justify-end items-start gap-4 max-w-[720px] max-[1023px]:pt-24 max-[1023px]:px-6 max-[1023px]:pb-16 max-[809px]:pt-[88px] max-[809px]:px-[18px] max-[809px]:pb-16 max-[809px]:gap-3.5"
+        >
           <h1 className="text-white text-[clamp(38px,4.3vw,60px)] font-semibold leading-[1.04] tracking-[-0.03em]">
-            {slide.headline}
+            <MaskedText
+              text={slide.headline}
+              direction="down"
+              replayKey={textReplayKey}
+              skipInitial={replayKey === 0}
+            />
           </h1>
 
           <p className="text-white/[0.92] text-[clamp(16px,1.55vw,22px)] font-normal leading-[1.38] tracking-[-0.015em] max-w-[560px]">
-            {slide.subtitle}
+            <MaskedText
+              text={slide.subtitle}
+              direction="up"
+              replayKey={textReplayKey}
+              skipInitial={replayKey === 0}
+              delayMs={90}
+            />
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mt-2.5">

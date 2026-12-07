@@ -1201,8 +1201,129 @@ html[lang="ar"] p {
   line-height: 1.75;
 }
 
+/* ==========================================================================
+   Orra-Street Page, Language & Text Reveal Transitions
+   ========================================================================== */
+.orra-page-stage {
+  transition:
+    opacity 220ms cubic-bezier(0.76, 0, 0.24, 1),
+    transform 220ms cubic-bezier(0.76, 0, 0.24, 1),
+    filter 220ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.orra-page-stage[data-transition-phase="exiting"] {
+  opacity: 0;
+  transform: translateY(-10px);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.orra-page-stage[data-transition-phase="entering"] {
+  animation: orra-stage-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orra-page-stage[data-transition-phase="idle"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.orra-locale-shell {
+  transition:
+    opacity 220ms cubic-bezier(0.76, 0, 0.24, 1),
+    filter 220ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.orra-locale-shell[data-transition-phase="exiting"] {
+  opacity: 0;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.orra-locale-shell[data-transition-phase="entering"] {
+  animation: orra-locale-enter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orra-locale-shell[data-transition-phase="idle"] {
+  opacity: 1;
+  filter: none;
+}
+
+@keyframes orra-stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes orra-locale-enter {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.orra-scroll-pending {
+  opacity: 0;
+}
+
+.orra-progress-bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 120;
+  pointer-events: none;
+  background: var(--color-ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+[dir="rtl"] .orra-progress-bar {
+  transform-origin: right center;
+}
+
+.orra-progress-bar.orra-progress-exiting {
+  opacity: 0.7;
+  transform: scaleX(0.68);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 120ms ease;
+}
+
+.orra-progress-bar.orra-progress-entering {
+  opacity: 0;
+  transform: scaleX(1);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms ease 140ms;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .orra-scroll-pending {
+    opacity: 1 !important;
+  }
+
+  .orra-page-stage,
+  .orra-locale-shell {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
   *,
   *::before,
   *::after {
