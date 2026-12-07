@@ -171,7 +171,7 @@ export function Header() {
               aria-label="Search products"
               aria-expanded={searchOpen}
             >
-              <SearchIcon size={20} />
+              <SearchIcon size={24} />
             </button>
 
             <button
@@ -180,7 +180,7 @@ export function Header() {
               onClick={openDrawer}
               aria-label={`Open cart, ${totalItems} items`}
             >
-              <BagIcon size={20} />
+              <BagIcon size={24} />
               {totalItems > 0 && (
                 <span className={styles.bagBadge}>{totalItems}</span>
               )}
@@ -193,7 +193,7 @@ export function Header() {
               className={styles.iconBtn}
               aria-label="Contact and support"
             >
-              <UserIcon size={20} />
+              <UserIcon size={24} />
             </Link>
 
             <button
@@ -202,7 +202,7 @@ export function Header() {
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
             >
-              <MenuIcon size={20} />
+              <MenuIcon size={24} />
             </button>
           </div>
         </div>

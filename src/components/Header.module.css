@@ -118,7 +118,7 @@
   display: flex;
   align-items: center;
   justify-self: end;
-  gap: 22px;
+  gap: 26px;
 }
 
 /* Borderless, clean icons — zero box, zero border, zero outline */
@@ -139,7 +139,7 @@
 }
 
 .themeToggleBtn {
-  font-size: 20px;
+  font-size: 24px;
   line-height: 1;
 }
 

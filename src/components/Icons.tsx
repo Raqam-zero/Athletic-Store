@@ -46,72 +46,72 @@ export function CloseIcon({ size = 16 }: { size?: number }) {
   );
 }
 
-export function MenuIcon({ size = 20 }: { size?: number }) {
+export function MenuIcon({ size = 24 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        d="M3 6.5H17M3 13.5H17"
+        d="M3.5 8H20.5M3.5 16H20.5"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.95"
         strokeLinecap="round"
       />
     </svg>
   );
 }
 
-export function SearchIcon({ size = 20 }: { size?: number }) {
+export function SearchIcon({ size = 24 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle
-        cx="9.8"
-        cy="9.8"
-        r="6.2"
+        cx="10.8"
+        cy="10.8"
+        r="6.6"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.95"
       />
       <path
-        d="M14.5 14.5L18.8 18.8"
+        d="M15.8 15.8L20.4 20.4"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.95"
         strokeLinecap="round"
       />
     </svg>
   );
 }
 
-export function BagIcon({ size = 20 }: { size?: number }) {
+export function BagIcon({ size = 24 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        d="M4.5 7.5H17.5L16.5 18.2C16.44 18.8 15.94 19.25 15.34 19.25H6.66C6.06 19.25 5.56 18.8 5.5 18.2L4.5 7.5Z"
+        d="M5 8.2H19L17.9 19.6C17.83 20.28 17.26 20.8 16.58 20.8H7.42C6.74 20.8 6.17 20.28 6.1 19.6L5 8.2Z"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.95"
         strokeLinejoin="round"
       />
       <path
-        d="M8 7.5V5.75C8 4.1 9.34 2.75 11 2.75C12.66 2.75 14 4.1 14 5.75V7.5"
+        d="M8.6 8.2V6.4C8.6 4.52 10.12 3 12 3C13.88 3 15.4 4.52 15.4 6.4V8.2"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.95"
         strokeLinecap="round"
       />
     </svg>
   );
 }
 
-export function UserIcon({ size = 20 }: { size?: number }) {
+export function UserIcon({ size = 24 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle
-        cx="11"
-        cy="7.25"
-        r="3.4"
+        cx="12"
+        cy="7.8"
+        r="3.7"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.95"
       />
       <path
-        d="M4.25 18.5C4.85 15.3 7.6 13.4 11 13.4C14.4 13.4 17.15 15.3 17.75 18.5"
+        d="M4.6 20.2C5.25 16.6 8.2 14.5 12 14.5C15.8 14.5 18.75 16.6 19.4 20.2"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.95"
         strokeLinecap="round"
       />
     </svg>
