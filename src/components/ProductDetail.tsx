@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { PRODUCTS, type Product } from "@/data/products";
 import { REVIEWS } from "@/data/site";
-import { useCart } from "@/context/CartContext";
+import { useCartStore } from "@/store/useCartStore";
 import { ProductCard } from "./ProductCard";
 import {
   PlusIcon,
@@ -25,7 +25,7 @@ const LIGHTBOX_ZOOM_SCALE = 2;
 
 export function ProductDetail({ product }: ProductDetailProps) {
   const router = useRouter();
-  const { addItem } = useCart();
+  const addItem = useCartStore((s) => s.addItem);
 
   const [selectedOptions, setSelectedOptions] = useState<
     Record<string, string>

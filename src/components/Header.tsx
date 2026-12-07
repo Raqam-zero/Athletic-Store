@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { useCart } from "@/context/CartContext";
+import { selectCartTotalItems, useCartStore } from "@/store/useCartStore";
 import { getProductBySlug } from "@/data/products";
 import { MEGA_MENU_COLUMNS } from "@/data/site";
 import { ProductCard } from "./ProductCard";
@@ -32,7 +32,8 @@ const NAV_LINKS = [
 export function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const { totalItems, openDrawer } = useCart();
+  const totalItems = useCartStore(selectCartTotalItems);
+  const openDrawer = useCartStore((s) => s.openDrawer);
 
   const [megaOpenPath, setMegaOpenPath] = useState<string | null>(null);
   const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);

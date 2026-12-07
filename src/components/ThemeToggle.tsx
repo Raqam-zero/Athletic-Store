@@ -4,7 +4,7 @@ import React, { useCallback, useRef } from "react";
 import { flushSync } from "react-dom";
 import { Classic } from "@theme-toggles/react";
 import "@theme-toggles/react/styles/classic.css";
-import { useTheme } from "@/context/ThemeContext";
+import { useThemeStore } from "@/store/useThemeStore";
 
 interface ThemeToggleProps {
   className?: string;
@@ -18,7 +18,8 @@ type DocumentWithViewTransition = Document & {
 };
 
 export function ThemeToggle({ className, duration = 450 }: ThemeToggleProps) {
-  const { theme, setTheme } = useTheme();
+  const theme = useThemeStore((s) => s.theme);
+  const setTheme = useThemeStore((s) => s.setTheme);
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const isDark = theme === "dark";
 

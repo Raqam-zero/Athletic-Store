@@ -4,7 +4,11 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { useCart } from "@/context/CartContext";
+import {
+  selectCartSubtotal,
+  selectRemainingForFreeShipping,
+  useCartStore,
+} from "@/store/useCartStore";
 import { getProductBySlug } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 import { ReturnArrow } from "@/components/Icons";
@@ -19,17 +23,15 @@ const PAIRS_SLUGS = [
 ];
 
 export function CartView() {
-  const {
-    items,
-    subtotal,
-    freeShippingThreshold,
-    remainingForFreeShipping,
-    orderNote,
-    setOrderNote,
-    updateQuantity,
-    removeItem,
-    clearCart,
-  } = useCart();
+  const items = useCartStore((s) => s.items);
+  const subtotal = useCartStore(selectCartSubtotal);
+  const freeShippingThreshold = useCartStore((s) => s.freeShippingThreshold);
+  const remainingForFreeShipping = useCartStore(selectRemainingForFreeShipping);
+  const orderNote = useCartStore((s) => s.orderNote);
+  const setOrderNote = useCartStore((s) => s.setOrderNote);
+  const updateQuantity = useCartStore((s) => s.updateQuantity);
+  const removeItem = useCartStore((s) => s.removeItem);
+  const clearCart = useCartStore((s) => s.clearCart);
 
   const [promoInput, setPromoInput] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);

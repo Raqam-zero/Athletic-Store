@@ -4,23 +4,26 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { useCart } from "@/context/CartContext";
+import {
+  selectCartSubtotal,
+  selectCartTotalItems,
+  selectRemainingForFreeShipping,
+  useCartStore,
+} from "@/store/useCartStore";
 import { CloseIcon, ReturnArrow } from "./Icons";
 import styles from "./CartDrawer.module.css";
 
 export function CartDrawer() {
-  const {
-    items,
-    totalItems,
-    subtotal,
-    freeShippingThreshold,
-    remainingForFreeShipping,
-    isDrawerOpen,
-    closeDrawer,
-    updateQuantity,
-    removeItem,
-    clearCart,
-  } = useCart();
+  const items = useCartStore((s) => s.items);
+  const totalItems = useCartStore(selectCartTotalItems);
+  const subtotal = useCartStore(selectCartSubtotal);
+  const freeShippingThreshold = useCartStore((s) => s.freeShippingThreshold);
+  const remainingForFreeShipping = useCartStore(selectRemainingForFreeShipping);
+  const isDrawerOpen = useCartStore((s) => s.isDrawerOpen);
+  const closeDrawer = useCartStore((s) => s.closeDrawer);
+  const updateQuantity = useCartStore((s) => s.updateQuantity);
+  const removeItem = useCartStore((s) => s.removeItem);
+  const clearCart = useCartStore((s) => s.clearCart);
   const [checkedOut, setCheckedOut] = useState(false);
 
   const progress = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));

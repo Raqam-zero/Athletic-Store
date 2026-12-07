@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { ThemeProvider } from "@/context/ThemeContext";
-import { CartProvider } from "@/context/CartContext";
+import { StoreHydration } from "@/components/StoreHydration";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Header } from "@/components/Header";
 import { CartDrawer } from "@/components/CartDrawer";
@@ -44,16 +43,13 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
-        <ThemeProvider>
-          <CartProvider>
-            <SmoothScroll />
-            <AnnouncementBar />
-            <Header />
-            <CartDrawer />
-            <main>{children}</main>
-            <Footer />
-          </CartProvider>
-        </ThemeProvider>
+        <StoreHydration />
+        <SmoothScroll />
+        <AnnouncementBar />
+        <Header />
+        <CartDrawer />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );
