@@ -987,12 +987,12 @@
 .contactCard {
   position: relative;
   width: 100%;
-  min-height: 680px;
+  min-height: 752px;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: #141414;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 540px 1fr;
   align-items: center;
 }
 
@@ -1002,7 +1002,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: center;
 }
 
 .contactScrim {
@@ -1010,9 +1010,9 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(14, 14, 14, 0.92) 0%,
-    rgba(14, 14, 14, 0.72) 48%,
-    rgba(14, 14, 14, 0.15) 100%
+    rgba(14, 14, 14, 0.42) 0%,
+    rgba(14, 14, 14, 0.14) 40%,
+    rgba(14, 14, 14, 0) 64%
   );
   z-index: 1;
 }
@@ -1043,7 +1043,7 @@
 .contactForm {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
   margin-top: 8px;
 }
 
@@ -1092,13 +1092,54 @@
   color: rgba(255, 255, 255, 0.45);
 }
 
+.contactSelectWrap {
+  position: relative;
+  width: 100%;
+}
+
+.contactSelect {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+.contactSelectArrow {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-white-80);
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+}
+
 .contactSelect option {
   background-color: #141414;
   color: #ffffff;
 }
 
+.contactSubmitBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.contactSuccess {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  color: var(--color-white);
+}
+
 .contactOrEmail {
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-white-80);
@@ -1112,11 +1153,12 @@
 
 @media (max-width: 1023px) {
   .contactCard {
+    min-height: 620px;
     grid-template-columns: 1fr;
   }
 
   .contactScrim {
-    background: rgba(14, 14, 14, 0.78);
+    background: rgba(14, 14, 14, 0.72);
   }
 
   .contactFormCol {
