@@ -36,12 +36,14 @@ interface JustLandedDesktopStageProps {
   newArrivals: NonNullable<ReturnType<typeof getProductBySlug>>[];
   eyebrow: string;
   title: string;
+  weekBadge: string;
 }
 
 function JustLandedDesktopStage({
   newArrivals,
   eyebrow,
   title,
+  weekBadge,
 }: JustLandedDesktopStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -82,8 +84,8 @@ function JustLandedDesktopStage({
             className="absolute inset-0 w-full h-full object-cover object-top"
           />
           <div className="chalk-just-landed-scrim absolute inset-0 z-[1]" />
-          <div className="absolute top-[18px] right-[18px] z-[3]">
-            <span className="badge-white">WEEK 46, 6 NEW</span>
+          <div className="absolute top-[18px] end-[18px] z-[3]">
+            <span className="badge-white">{weekBadge}</span>
           </div>
           <div className="absolute left-7 right-7 bottom-6 z-[3] text-white flex flex-col gap-2">
             <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-white/80">
@@ -149,6 +151,7 @@ export function JustLandedSection({ products }: JustLandedSectionProps) {
           newArrivals={newArrivals}
           eyebrow={t("justLandedEyebrow")}
           title={t("justLandedTitle")}
+          weekBadge={t("weekNewBadge")}
         />
       ) : (
         <div className="flex flex-col gap-5">
@@ -163,8 +166,8 @@ export function JustLandedSection({ products }: JustLandedSectionProps) {
               className="absolute inset-0 w-full h-full object-cover object-top"
             />
             <div className="chalk-just-landed-scrim absolute inset-0 z-[1]" />
-            <div className="absolute top-[18px] right-[18px] z-[3]">
-              <span className="badge-white">WEEK 46, 6 NEW</span>
+            <div className="absolute top-[18px] end-[18px] z-[3]">
+              <span className="badge-white">{t("weekNewBadge")}</span>
             </div>
             <div className="absolute left-7 right-7 bottom-6 z-[3] text-white flex flex-col gap-2">
               <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-white/80">

@@ -2,9 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Product } from "@/data/products";
-import { MEGA_MENU_COLUMNS } from "@/data/navigation";
 import { ProductCard } from "@/components/ui/ProductCard";
 
 interface MegaMenuProps {
@@ -14,12 +14,47 @@ interface MegaMenuProps {
   onMouseLeave: () => void;
 }
 
+const COLUMNS = [
+  {
+    titleKey: "fuelTitle",
+    href: "/shop/fuel",
+    links: [
+      { key: "protein", href: "/shop/fuel" },
+      { key: "hydration", href: "/shop/fuel" },
+      { key: "energy", href: "/shop/fuel" },
+      { key: "snacks", href: "/shop/fuel" },
+    ],
+  },
+  {
+    titleKey: "trainTitle",
+    href: "/shop/train",
+    links: [
+      { key: "apparel", href: "/shop/train" },
+      { key: "hoodiesTees", href: "/shop/train" },
+      { key: "shortsCaps", href: "/shop/train" },
+      { key: "bottlesGear", href: "/shop/train" },
+    ],
+  },
+  {
+    titleKey: "liftTitle",
+    href: "/shop/lift",
+    links: [
+      { key: "equipment", href: "/shop/lift" },
+      { key: "recovery", href: "/shop/lift" },
+      { key: "bestSellers", href: "/shop/best-sellers" },
+      { key: "newArrivals", href: "/shop/new-arrivals" },
+    ],
+  },
+] as const;
+
 export function MegaMenu({
   isOpen,
   featuredProducts,
   onMouseEnter,
   onMouseLeave,
 }: MegaMenuProps) {
+  const t = useTranslations("MegaMenu");
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -34,22 +69,22 @@ export function MegaMenu({
         >
           <div className="max-w-[var(--page-max-width)] mx-auto pt-7 px-[var(--page-gutter)] pb-8 grid grid-cols-[1fr_1.6fr] gap-10 items-start">
             <div className="grid grid-cols-3 gap-6">
-              {MEGA_MENU_COLUMNS.map((col) => (
-                <div key={col.title}>
+              {COLUMNS.map((col) => (
+                <div key={col.titleKey}>
                   <Link
                     href={col.href}
                     className="inline-block text-[12px] font-semibold tracking-[0.04em] uppercase text-fg-muted mb-3.5 transition-colors duration-200 hover:text-fg"
                   >
-                    {col.title}
+                    {t(col.titleKey)}
                   </Link>
                   <ul className="list-none flex flex-col gap-2.5">
                     {col.links.map((link) => (
-                      <li key={link.label}>
+                      <li key={link.key}>
                         <Link
                           href={link.href}
                           className="text-[15px] font-medium text-fg transition-opacity duration-200 hover:opacity-55"
                         >
-                          {link.label}
+                          {t(link.key)}
                         </Link>
                       </li>
                     ))}

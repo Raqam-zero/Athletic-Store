@@ -1,6 +1,9 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import type { Product } from "@/data/products";
 
 interface ProductCardMediaProps {
@@ -20,8 +23,16 @@ function ProductCardMedia({
   priority = false,
   eager = false,
 }: ProductCardMediaProps) {
+  const t = useTranslations("Product");
   const primary = product.images[0];
   const secondary = product.images[1] ?? product.images[0];
+
+  const localizedBadge =
+    badgeText === "BEST SELLER"
+      ? t("badgeBestSeller")
+      : badgeText === "NEW"
+        ? t("badgeNew")
+        : badgeText;
 
   return (
     <div
@@ -29,9 +40,9 @@ function ProductCardMedia({
         mediaClassName ? ` ${mediaClassName}` : ""
       }`}
     >
-      {badgeText && (
-        <div className="absolute top-3 left-3 z-[3]">
-          <span className="badge-accent">{badgeText}</span>
+      {localizedBadge && (
+        <div className="absolute top-3 start-3 z-[3]">
+          <span className="badge-accent">{localizedBadge}</span>
         </div>
       )}
       <Image
@@ -117,6 +128,8 @@ export function ProductCarouselCard({
   priority = false,
   eager = false,
 }: ProductCarouselCardProps) {
+  const t = useTranslations("Product");
+
   return (
     <Link
       href={`/products/${product.slug}`}
@@ -141,7 +154,7 @@ export function ProductCarouselCard({
           </span>
         </div>
         <span className="text-[12px] font-semibold tracking-[0.02em] text-fg whitespace-nowrap transition-opacity duration-200 group-hover:opacity-60">
-          [ VIEW ]
+          {t("viewBracket")}
         </span>
       </div>
     </Link>

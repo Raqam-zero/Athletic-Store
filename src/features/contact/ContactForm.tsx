@@ -2,25 +2,29 @@
 
 import React, { useState, useTransition } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { submitContactMessage } from "@/actions/contact";
 import { ChevronDown, ReturnArrow } from "@/components/ui/Icons";
 
-const TOPICS = [
-  "Order and delivery",
-  "Returns",
-  "Product question",
-  "Wholesale",
-  "Something else",
+const TOPIC_KEYS = [
+  "topicOrder",
+  "topicReturns",
+  "topicProduct",
+  "topicWholesale",
+  "topicOther",
 ] as const;
 
 const FIELD_INPUT_CLASS =
   "w-full bg-transparent border-0 border-b border-white/[0.28] py-2.5 text-white text-[14px] outline-none transition-colors duration-200 focus:border-b-white placeholder:text-white/45";
 
 export function ContactForm() {
+  const t = useTranslations("Contact");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [topic, setTopic] = useState<string>(TOPICS[0]);
+  const [topicKey, setTopicKey] = useState<(typeof TOPIC_KEYS)[number]>(
+    TOPIC_KEYS[0]
+  );
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -32,15 +36,20 @@ export function ContactForm() {
     setErrorMsg(null);
 
     startTransition(async () => {
-      const res = await submitContactMessage({ name, email, topic, message });
+      const res = await submitContactMessage({
+        name,
+        email,
+        topic: t(topicKey),
+        message,
+      });
       if (!res.ok) {
-        setErrorMsg(res.error ?? "Could not send your message.");
+        setErrorMsg(res.error ?? t("errorNotice"));
         return;
       }
       setSent(true);
       setName("");
       setEmail("");
-      setTopic(TOPICS[0]);
+      setTopicKey(TOPIC_KEYS[0]);
       setMessage("");
     });
   };
@@ -70,18 +79,16 @@ export function ContactForm() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           <span className="text-[12px] font-semibold tracking-[0.05em] uppercase text-white/80">
-            CONTACT
+            {t("eyebrow")}
           </span>
           <h1 id="contact-heading" className="type-hero">
-            GOT A
+            {t("titleLine1")}
             <br />
-            QUESTION?
+            {t("titleLine2")}
             <br />
-            WE ANSWER
+            {t("titleLine3")}
           </h1>
-          <p className="text-[14px] text-white/80">
-            Fill in the form and we reply within one business day.
-          </p>
+          <p className="text-[14px] text-white/80">{t("subtitle")}</p>
 
           <form
             className="flex flex-col gap-[22px] mt-2"
@@ -90,7 +97,7 @@ export function ContactForm() {
             <div className="grid grid-cols-2 gap-5 max-[1023px]:grid-cols-1">
               <label className="flex flex-col gap-2">
                 <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-white/80">
-                  NAME
+                  {t("nameLabel")}
                 </span>
                 <input
                   type="text"
@@ -100,14 +107,14 @@ export function ContactForm() {
                     setName(e.target.value);
                     if (sent) setSent(false);
                   }}
-                  placeholder="Your name"
+                  placeholder={t("namePlaceholder")}
                   className={FIELD_INPUT_CLASS}
                 />
               </label>
 
               <label className="flex flex-col gap-2">
                 <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-white/80">
-                  EMAIL
+                  {t("emailLabel")}
                 </span>
                 <input
                   type="email"
@@ -117,7 +124,7 @@ export function ContactForm() {
                     setEmail(e.target.value);
                     if (sent) setSent(false);
                   }}
-                  placeholder="you@email.com"
+                  placeholder={t("emailPlaceholder")}
                   className={FIELD_INPUT_CLASS}
                 />
               </label>
@@ -125,22 +132,24 @@ export function ContactForm() {
 
             <label className="flex flex-col gap-2">
               <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-white/80">
-                TOPIC
+                {t("topicLabel")}
               </span>
               <div className="chalk-contact-select-wrap relative w-full">
                 <select
-                  value={topic}
-                  onChange={(e) => setTopic(e.target.value)}
+                  value={topicKey}
+                  onChange={(e) =>
+                    setTopicKey(e.target.value as (typeof TOPIC_KEYS)[number])
+                  }
                   className="chalk-contact-select"
                 >
-                  {TOPICS.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
+                  {TOPIC_KEYS.map((key) => (
+                    <option key={key} value={key}>
+                      {t(key)}
                     </option>
                   ))}
                 </select>
                 <span
-                  className="chalk-contact-select-arrow absolute right-0 top-1/2 -translate-y-1/2 text-white/80 pointer-events-none inline-flex items-center transition-[transform,color] duration-250 ease-[var(--ease-expo)]"
+                  className="chalk-contact-select-arrow absolute right-0 rtl:right-auto rtl:left-0 top-1/2 -translate-y-1/2 text-white/80 pointer-events-none inline-flex items-center transition-[transform,color] duration-250 ease-[var(--ease-expo)]"
                   aria-hidden="true"
                 >
                   <ChevronDown size={15} />
@@ -150,7 +159,7 @@ export function ContactForm() {
 
             <label className="flex flex-col gap-2">
               <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-white/80">
-                MESSAGE
+                {t("messageLabel")}
               </span>
               <textarea
                 rows={3}
@@ -160,7 +169,7 @@ export function ContactForm() {
                   setMessage(e.target.value);
                   if (sent) setSent(false);
                 }}
-                placeholder="How can we help?"
+                placeholder={t("messagePlaceholder")}
                 className={FIELD_INPUT_CLASS}
               />
             </label>
@@ -171,7 +180,7 @@ export function ContactForm() {
                 className="btn-pill-light disabled:opacity-65"
                 disabled={isPending}
               >
-                <span>{isPending ? "SENDING..." : "SEND MESSAGE"}</span>
+                <span>{isPending ? t("sending") : t("send")}</span>
                 <ReturnArrow />
               </button>
 
@@ -189,15 +198,15 @@ export function ContactForm() {
                   role="status"
                   className="py-2.5 px-3.5 rounded-[8px] bg-white/[0.14] backdrop-blur-[8px] text-[13px] text-white"
                 >
-                  Message received — our team will reply within one business
-                  day.
+                  {t("sentNotice")}
                 </p>
               )}
 
               <p className="text-[11px] font-semibold tracking-[0.04em] uppercase text-white/80">
-                OR EMAIL{" "}
+                {t("orEmail")}{" "}
                 <a
                   href="mailto:support@chalk.co"
+                  dir="ltr"
                   className="underline underline-offset-4 text-white"
                 >
                   SUPPORT@CHALK.CO

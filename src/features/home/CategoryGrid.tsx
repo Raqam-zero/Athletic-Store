@@ -56,7 +56,9 @@ export function CategoryGrid({
             >
               <div className="relative w-full aspect-[1161/1354] rounded-card overflow-hidden bg-panel-pill">
                 <div className="absolute top-3.5 left-3.5 right-3.5 z-[4] flex items-center justify-between">
-                  <span className="badge-white">{cat.count} PRODUCTS</span>
+                  <span className="badge-white">
+                    {t("productsCount", { count: cat.count })}
+                  </span>
                   <span
                     className="w-7 h-7 rounded-[6px] bg-btn-light text-btn-light-fg inline-flex items-center justify-center transition-transform duration-300 ease-[var(--ease-expo)] group-hover:rotate-90"
                     aria-hidden="true"

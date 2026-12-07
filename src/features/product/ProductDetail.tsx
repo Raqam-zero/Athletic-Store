@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { PRODUCTS, type Product } from "@/data/products";
 import { REVIEWS, type ReviewItem } from "@/data/reviews";
 import { useCartStore } from "@/store/useCartStore";
@@ -24,6 +25,8 @@ export function ProductDetail({
   matchedReview: initialReview,
 }: ProductDetailProps) {
   const router = useRouter();
+  const t = useTranslations("Product");
+  const tNav = useTranslations("Nav");
   const addItem = useCartStore((s) => s.addItem);
 
   const [selectedOptions, setSelectedOptions] = useState<
@@ -71,9 +74,9 @@ export function ProductDetail({
   return (
     <div className="page-wrap">
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+        <Link href="/">{tNav("home")}</Link>
         <span>/</span>
-        <Link href="/shop">Shop</Link>
+        <Link href="/shop">{tNav("shop")}</Link>
         <span>/</span>
         <span className="breadcrumb-current">{product.name}</span>
       </nav>
@@ -117,8 +120,9 @@ export function ProductDetail({
             onClick={toggleReviewsAccordion}
             className="self-start text-[13px] text-fg-muted underline underline-offset-4"
           >
-            {product.rating.toFixed(1)} ({product.reviewCount.toLocaleString()}{" "}
-            reviews)
+            {product.rating.toFixed(1)} (
+            {t("reviewsCount", { count: product.reviewCount.toLocaleString() })}
+            )
           </button>
           <p className="text-[28px] font-semibold tracking-[-0.03em]">
             ${product.price}
@@ -191,7 +195,7 @@ export function ProductDetail({
               className="h-[50px] w-full rounded-[10px] bg-btn-dark text-btn-dark-fg text-[14px] font-semibold transition-colors duration-200 hover:bg-btn-dark-hover"
               onClick={handleAddToCart}
             >
-              {addedFeedback ? "Added to cart" : "Add to cart"}
+              {addedFeedback ? t("addedToCart") : t("addToCart")}
             </button>
           </div>
 
@@ -200,28 +204,28 @@ export function ProductDetail({
             className="h-[50px] w-full rounded-[10px] bg-brand text-brand-fg text-[14px] font-semibold transition-colors duration-200 hover:bg-brand-hover"
             onClick={handleBuyNow}
           >
-            Buy it now
+            {t("buyItNow")}
           </button>
 
           <Link
             href="/cart"
             className="text-center text-[12px] text-fg-muted underline underline-offset-4"
           >
-            More payment options
+            {t("morePaymentOptions")}
           </Link>
 
           <div className="flex flex-col gap-2.5 pt-2">
             <div className="flex items-center gap-2.5 text-[13px] text-fg-secondary">
               <TruckIcon />
-              <span>Free shipping over $60, 2 to 5 days</span>
+              <span>{t("freeShipping")}</span>
             </div>
             <div className="flex items-center gap-2.5 text-[13px] text-fg-secondary">
               <RefreshIcon />
-              <span>30-day returns, taste guarantee on fuel</span>
+              <span>{t("returnsGuarantee")}</span>
             </div>
             <div className="flex items-center gap-2.5 text-[13px] text-fg-secondary">
               <ShieldIcon />
-              <span>Secure checkout: Shop Pay, Apple Pay, cards</span>
+              <span>{t("secureCheckout")}</span>
             </div>
           </div>
 
@@ -242,7 +246,9 @@ export function ProductDetail({
 
             {matchedReview && (
               <AccordionItem
-                title={`Reviews (${product.reviewCount.toLocaleString()})`}
+                title={t("reviewsHeading", {
+                  count: product.reviewCount.toLocaleString(),
+                })}
                 isOpen={openAccordion === "Reviews"}
                 onToggle={toggleReviewsAccordion}
               >
@@ -260,10 +266,10 @@ export function ProductDetail({
       <section className="related-section" aria-labelledby="related-heading">
         <div className="section-header">
           <h2 id="related-heading" className="type-section-h2">
-            YOU MAY ALSO LIKE
+            {t("youMayAlsoLike")}
           </h2>
           <Link href="/shop" className="section-header-action">
-            <span>[ SHOP ALL ]</span>
+            <span>{t("shopAllBracket")}</span>
           </Link>
         </div>
 

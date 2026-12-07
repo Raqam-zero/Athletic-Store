@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { PRODUCTS } from "@/data/products";
 import { ReturnArrow } from "@/components/ui/Icons";
@@ -70,6 +71,8 @@ interface AboutStoryProps {
 export function AboutStory({
   productCount = PRODUCTS.length,
 }: AboutStoryProps) {
+  const t = useTranslations("About");
+  const tNav = useTranslations("Nav");
   const [activeIndex, setActiveIndex] = useState(0);
   const chapterRefs = useRef<(HTMLElement | null)[]>([]);
   const isCompact = useSyncExternalStore(
@@ -106,9 +109,9 @@ export function AboutStory({
   return (
     <div className="page-wrap">
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+        <Link href="/">{tNav("home")}</Link>
         <span>/</span>
-        <span className="breadcrumb-current">About</span>
+        <span className="breadcrumb-current">{t("breadcrumb")}</span>
       </nav>
 
       <div className="grid grid-cols-2 gap-16 items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-0">
@@ -172,16 +175,13 @@ export function AboutStory({
               </div>
             )}
 
-            <p className={EYEBROW_CLASS}>01 / WHY</p>
+            <p className={EYEBROW_CLASS}>{t("ch1Eyebrow")}</p>
             <h1 className={HEADING_CLASS}>
-              BUILT FOR THOSE
+              {t("ch1Title1")}
               <br />
-              <span className="text-fg-muted">WHO SHOW UP.</span>
+              <span className="text-fg-muted">{t("ch1Title2")}</span>
             </h1>
-            <p className={BODY_CLASS}>
-              CHALK makes what a training session needs and nothing else: what
-              you drink, what you wear and what you lift.
-            </p>
+            <p className={BODY_CLASS}>{t("ch1Body")}</p>
           </section>
 
           {/* 02 / Who */}
@@ -206,24 +206,19 @@ export function AboutStory({
               </div>
             )}
 
-            <p className={EYEBROW_CLASS}>02 / WHO</p>
+            <p className={EYEBROW_CLASS}>{t("ch2Eyebrow")}</p>
             <h2 className={HEADING_CLASS}>
-              STARTED IN A
+              {t("ch2Title1")}
               <br />
-              <span className="text-fg-muted">GARAGE GYM.</span>
+              <span className="text-fg-muted">{t("ch2Title2")}</span>
             </h2>
-            <p className={BODY_CLASS}>
-              I started CHALK in 2021 with one tub of protein and a shaker that
-              didn’t leak. I was tired of neon labels I couldn’t read and kit
-              that lasted one season.
-            </p>
-            <p className={BODY_CLASS}>
-              Today it’s {productCount} products and still one rule: if it
-              doesn’t help the session, we don’t make it.
-            </p>
+            <p className={BODY_CLASS}>{t("ch2Body1")}</p>
+            <p className={BODY_CLASS}>{t("ch2Body2", { count: productCount })}</p>
             <div className="mt-3.5">
-              <p className="text-[15px] font-semibold text-fg">Sam Carter</p>
-              <p className="text-[13px] text-fg-muted">Founder</p>
+              <p className="text-[15px] font-semibold text-fg">
+                {t("founderName")}
+              </p>
+              <p className="text-[13px] text-fg-muted">{t("founderRole")}</p>
             </div>
           </section>
 
@@ -249,44 +244,36 @@ export function AboutStory({
               </div>
             )}
 
-            <p className={EYEBROW_CLASS}>03 / NUMBERS</p>
+            <p className={EYEBROW_CLASS}>{t("ch3Eyebrow")}</p>
             <h2 className={HEADING_CLASS}>
-              THE SHOP
+              {t("ch3Title1")}
               <br />
-              <span className="text-fg-muted">IN FOUR NUMBERS.</span>
+              <span className="text-fg-muted">{t("ch3Title2")}</span>
             </h2>
             <div className="w-full grid grid-cols-2 gap-x-7 gap-y-8 mt-5">
               <div className="pt-[18px] border-t border-line">
                 <p className="text-[46px] font-semibold tracking-[-0.045em] leading-none mb-2">
                   {productCount}
                 </p>
-                <p className="text-[13px] text-fg-muted">
-                  products across three lines
-                </p>
+                <p className="text-[13px] text-fg-muted">{t("stat1Label")}</p>
               </div>
               <div className="pt-[18px] border-t border-line">
                 <p className="text-[46px] font-semibold tracking-[-0.045em] leading-none mb-2">
                   100%
                 </p>
-                <p className="text-[13px] text-fg-muted">
-                  batches third-party tested
-                </p>
+                <p className="text-[13px] text-fg-muted">{t("stat2Label")}</p>
               </div>
               <div className="pt-[18px] border-t border-line">
                 <p className="text-[46px] font-semibold tracking-[-0.045em] leading-none mb-2">
-                  30 days
+                  {t("stat3Value")}
                 </p>
-                <p className="text-[13px] text-fg-muted">
-                  taste guarantee on fuel
-                </p>
+                <p className="text-[13px] text-fg-muted">{t("stat3Label")}</p>
               </div>
               <div className="pt-[18px] border-t border-line">
                 <p className="text-[46px] font-semibold tracking-[-0.045em] leading-none mb-2">
-                  24 h
+                  {t("stat4Value")}
                 </p>
-                <p className="text-[13px] text-fg-muted">
-                  from order to dispatch
-                </p>
+                <p className="text-[13px] text-fg-muted">{t("stat4Label")}</p>
               </div>
             </div>
           </section>
@@ -313,44 +300,42 @@ export function AboutStory({
               </div>
             )}
 
-            <p className={EYEBROW_CLASS}>04 / HOW</p>
+            <p className={EYEBROW_CLASS}>{t("ch4Eyebrow")}</p>
             <h2 className={HEADING_CLASS}>
-              FEWER THINGS.
+              {t("ch4Title1")}
               <br />
-              <span className="text-fg-muted">DONE PROPERLY.</span>
+              <span className="text-fg-muted">{t("ch4Title2")}</span>
             </h2>
 
             <div className="w-full flex flex-col mt-5 mb-8">
               <div className="grid grid-cols-[156px_1fr] gap-5 py-[18px] border-t border-line items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-1.5">
                 <p className="text-[14px] font-semibold text-fg">
-                  Short labels
+                  {t("p1Title")}
                 </p>
                 <p className="text-[14px] leading-[1.5] text-fg-secondary">
-                  If an ingredient doesn’t help the session, it isn’t in the
-                  tub.
+                  {t("p1Desc")}
                 </p>
               </div>
               <div className="grid grid-cols-[156px_1fr] gap-5 py-[18px] border-t border-line items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-1.5">
                 <p className="text-[14px] font-semibold text-fg">
-                  Tested batches
+                  {t("p2Title")}
                 </p>
                 <p className="text-[14px] leading-[1.5] text-fg-secondary">
-                  Every batch goes to an independent lab before it ships.
+                  {t("p2Desc")}
                 </p>
               </div>
               <div className="grid grid-cols-[156px_1fr] gap-5 py-[18px] border-t border-line items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-1.5">
                 <p className="text-[14px] font-semibold text-fg">
-                  Built to last
+                  {t("p3Title")}
                 </p>
                 <p className="text-[14px] leading-[1.5] text-fg-secondary">
-                  Seams, zips and coatings are chosen for years of training, not
-                  one season.
+                  {t("p3Desc")}
                 </p>
               </div>
             </div>
 
             <Link href="/shop" className="btn-pill-dark">
-              <span>SHOP ALL</span>
+              <span>{t("shopAll")}</span>
               <ReturnArrow />
             </Link>
           </section>

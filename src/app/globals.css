@@ -3,7 +3,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-latin), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Semantic Theme Palette (backed by :root / [data-theme="dark"] CSS variables) */
   --color-canvas: var(--color-bg);
@@ -107,8 +107,8 @@
   --scrollbar-thumb-hover: rgba(14, 14, 14, 0.48);
   --scrollbar-thumb-active: #0e0e0e;
 
-  /* Typography */
-  --font-sans: var(--font-geist-sans), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Typography — Plus Jakarta Sans for Latin (en/fr/de), Alexandria for Arabic (ar) */
+  --font-sans: var(--font-latin), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Spacing & Layout */
   --page-gutter: 24px;
@@ -882,6 +882,15 @@ html::-webkit-scrollbar-track {
     );
   }
 
+  [dir="rtl"] .chalk-contact-scrim {
+    background: linear-gradient(
+      270deg,
+      rgba(14, 14, 14, 0.76) 0%,
+      rgba(14, 14, 14, 0.5) 44%,
+      rgba(14, 14, 14, 0.06) 72%
+    );
+  }
+
   @media (max-width: 1023px) {
     .chalk-contact-scrim {
       background: rgba(14, 14, 14, 0.72);
@@ -1103,6 +1112,40 @@ html::-webkit-scrollbar-track {
     will-change: transform;
     transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
+}
+
+/* Arabic Typography (Alexandria — crisp geometric variable sans for Arabic UI & display) */
+html[lang="ar"] {
+  --font-sans: var(--font-arabic), "Alexandria", var(--font-latin), sans-serif;
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic), "Alexandria", var(--font-latin), sans-serif;
+}
+
+html[lang="ar"] .type-hero,
+html[lang="ar"] .type-display-xl,
+html[lang="ar"] .type-section-h2,
+html[lang="ar"] .type-statement,
+html[lang="ar"] .type-h4,
+html[lang="ar"] .type-card-h3,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .type-hero,
+html[lang="ar"] .type-display-xl {
+  line-height: 1.15;
+}
+
+html[lang="ar"] .type-section-h2 {
+  line-height: 1.2;
+}
+
+html[lang="ar"] .type-statement {
+  line-height: 1.42;
 }
 
 /* Reduced motion */

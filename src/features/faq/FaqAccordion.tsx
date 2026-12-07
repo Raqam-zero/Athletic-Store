@@ -2,17 +2,21 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { FAQ_ITEMS, type FaqItem } from "@/data/faq";
 import { getProductBySlug, type Product } from "@/data/products";
 import { AccordionItem, AccordionList } from "@/components/ui/Accordion";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
 
-const GROUPS: { id: "fuel" | "train" | "lift" | "orders"; label: string }[] = [
-  { id: "fuel", label: "Fuel" },
-  { id: "train", label: "Train" },
-  { id: "lift", label: "Lift" },
-  { id: "orders", label: "Orders" },
+const GROUPS: {
+  id: "fuel" | "train" | "lift" | "orders";
+  labelKey: "tabFuel" | "tabTrain" | "tabLift" | "tabOrders";
+}[] = [
+  { id: "fuel", labelKey: "tabFuel" },
+  { id: "train", labelKey: "tabTrain" },
+  { id: "lift", labelKey: "tabLift" },
+  { id: "orders", labelKey: "tabOrders" },
 ];
 
 interface FaqAccordionProps {
@@ -24,6 +28,8 @@ export function FaqAccordion({
   faqs = FAQ_ITEMS,
   askedProducts: initialAskedProducts,
 }: FaqAccordionProps) {
+  const t = useTranslations("Faq");
+  const tNav = useTranslations("Nav");
   const [activeGroup, setActiveGroup] = useState<
     "fuel" | "train" | "lift" | "orders"
   >("fuel");
@@ -82,19 +88,17 @@ export function FaqAccordion({
   return (
     <div className="page-wrap">
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+        <Link href="/">{tNav("home")}</Link>
         <span>/</span>
-        <span className="breadcrumb-current">FAQ</span>
+        <span className="breadcrumb-current">{t("breadcrumb")}</span>
       </nav>
 
       <h1 className="type-hero">
-        QUESTIONS,
+        {t("titleLine1")}
         <br />
-        <span className="text-fg-muted">ANSWERED.</span>
+        <span className="text-fg-muted">{t("titleLine2")}</span>
       </h1>
-      <p className="text-[16px] text-fg-secondary mt-3.5">
-        Pick what it is about: Fuel, Train, Lift or your order.
-      </p>
+      <p className="text-[16px] text-fg-secondary mt-3.5">{t("subtitle")}</p>
 
       <div
         className="inline-flex flex-wrap gap-1 p-[5px] rounded-card bg-panel-pill mt-6 mb-12"
@@ -114,7 +118,7 @@ export function FaqAccordion({
                 : "text-fg hover:bg-panel-subtle-hover"
             }`}
           >
-            {group.label}
+            {t(group.labelKey)}
           </button>
         ))}
       </div>
@@ -138,7 +142,7 @@ export function FaqAccordion({
                   id={`faq-heading-${group.id}`}
                   className="text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted mb-3"
                 >
-                  {group.label.toUpperCase()}
+                  {t(group.labelKey)}
                 </h2>
 
                 <AccordionList>
@@ -146,7 +150,7 @@ export function FaqAccordion({
                     <AccordionItem
                       key={item.question}
                       title={item.question}
-                      titleClassName="text-[20px] font-medium tracking-[-0.02em] pr-4 max-[809px]:text-[17px]"
+                      titleClassName="text-[20px] font-medium tracking-[-0.02em] pe-4 max-[809px]:text-[17px]"
                       isOpen={Boolean(openQuestions[item.question])}
                       onToggle={() => toggleQuestion(item.question)}
                     >
@@ -161,7 +165,7 @@ export function FaqAccordion({
 
         <aside className="sticky top-24 max-[1023px]:static">
           <p className="text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted mb-3">
-            ASKED ABOUT
+            {t("askedAbout")}
           </p>
           <div className="grid grid-cols-2 gap-3.5">
             {askedProducts.map((p) => (
@@ -174,17 +178,16 @@ export function FaqAccordion({
       {/* Full-width Still Stuck? banner matching reference /faq */}
       <section
         className="mt-16 py-9 px-10 rounded-card bg-panel-pill flex items-center justify-between gap-6 max-[1023px]:flex-col max-[1023px]:items-start max-[1023px]:py-7 max-[1023px]:px-6"
-        aria-label="Need more help"
+        aria-label={t("stillStuck")}
       >
         <div className="flex flex-col gap-2 max-w-[520px]">
-          <h2 className="type-card-h3">STILL STUCK?</h2>
+          <h2 className="type-card-h3">{t("stillStuck")}</h2>
           <p className="text-[14px] leading-[1.5] text-fg-secondary">
-            Write to us and a real person answers within one business day.
-            Usually much sooner.
+            {t("stillStuckDesc")}
           </p>
         </div>
         <Link href="/contact" className="btn-pill-dark">
-          <span>CONTACT US</span>
+          <span>{t("contactUs")}</span>
           <ReturnArrow />
         </Link>
       </section>

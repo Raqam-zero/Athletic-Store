@@ -23,39 +23,45 @@ interface ShopCatalogProps {
   counts?: ReturnType<typeof getCategoryCounts>;
 }
 
-const HEADINGS: Record<
+const HEADING_KEYS: Record<
   string,
-  { title: string; subtitle: string; crumb: string }
+  {
+    title:
+      | "allTitle"
+      | "fuelTitle"
+      | "trainTitle"
+      | "liftTitle"
+      | "bestSellersTitle"
+      | "newArrivalsTitle";
+    subtitle:
+      | "allSubtitle"
+      | "fuelSubtitle"
+      | "trainSubtitle"
+      | "liftSubtitle"
+      | "bestSellersSubtitle"
+      | "newArrivalsSubtitle";
+    crumb:
+      | "allCrumb"
+      | "fuelCrumb"
+      | "trainCrumb"
+      | "liftCrumb"
+      | "bestSellersCrumb"
+      | "newArrivalsCrumb";
+  }
 > = {
-  all: {
-    title: "SHOP ALL",
-    subtitle: "Sixteen products to fuel, train and lift.",
-    crumb: "Shop all",
-  },
-  fuel: {
-    title: "FUEL",
-    subtitle: "Protein, hydration and energy with labels you can read.",
-    crumb: "Fuel",
-  },
-  train: {
-    title: "TRAIN",
-    subtitle: "Tees, shorts, hoodies and bottles for daily sessions.",
-    crumb: "Train",
-  },
-  lift: {
-    title: "LIFT",
-    subtitle: "Iron, bands and recovery tools for the home gym.",
-    crumb: "Lift",
-  },
+  all: { title: "allTitle", subtitle: "allSubtitle", crumb: "allCrumb" },
+  fuel: { title: "fuelTitle", subtitle: "fuelSubtitle", crumb: "fuelCrumb" },
+  train: { title: "trainTitle", subtitle: "trainSubtitle", crumb: "trainCrumb" },
+  lift: { title: "liftTitle", subtitle: "liftSubtitle", crumb: "liftCrumb" },
   "best-sellers": {
-    title: "BEST SELLERS",
-    subtitle: "The pieces people reorder most.",
-    crumb: "Best sellers",
+    title: "bestSellersTitle",
+    subtitle: "bestSellersSubtitle",
+    crumb: "bestSellersCrumb",
   },
   "new-arrivals": {
-    title: "NEW ARRIVALS",
-    subtitle: "New pieces this month, tested for ninety days first.",
-    crumb: "New arrivals",
+    title: "newArrivalsTitle",
+    subtitle: "newArrivalsSubtitle",
+    crumb: "newArrivalsCrumb",
   },
 };
 
@@ -80,7 +86,12 @@ export function ShopCatalog({
   const [sortBy, setSortBy] = useState<string>("best-selling");
 
   const counts = initialCounts ?? getCategoryCounts();
-  const meta = HEADINGS[initialCategory] ?? HEADINGS.all;
+  const keys = HEADING_KEYS[initialCategory] ?? HEADING_KEYS.all;
+  const meta = {
+    title: t(keys.title),
+    subtitle: t(keys.subtitle),
+    crumb: t(keys.crumb),
+  };
 
   const baseProducts = useMemo<Product[]>(() => {
     if (initialCategory === "best-sellers") {
@@ -292,8 +303,7 @@ export function ShopCatalog({
         <div className="py-16 px-6 rounded-card bg-panel-card flex flex-col items-center text-center gap-3.5">
           <p className="type-h4">{t("noMatchTitle")}</p>
           <p className="text-fg-secondary text-[14px]">
-            Try clearing a filter to see the full {meta.crumb.toLowerCase()}{" "}
-            range.
+            {t("noMatchHint", { range: meta.crumb.toLowerCase() })}
           </p>
           <button
             type="button"
@@ -331,11 +341,11 @@ export function ShopCatalog({
           {t("aboutChalk")}
         </p>
         <p className="type-statement max-w-[780px] text-fg">
-          Everything you need for the session,{" "}
-          <span className="text-fg-muted">in one place.</span> Clean fuel,
-          training gear that lasts{" "}
-          <span className="text-fg-muted">and equipment that</span> earns its
-          space at home.
+          {t("closingPart1")}
+          <span className="text-fg-muted">{t("closingMuted1")}</span>
+          {t("closingPart2")}
+          <span className="text-fg-muted">{t("closingMuted2")}</span>
+          {t("closingPart3")}
         </p>
       </section>
     </div>

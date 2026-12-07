@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 import type { JournalArticle } from "@/data/journal";
 import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
 
@@ -10,11 +11,13 @@ interface JournalArticleViewProps {
   nextArticle: JournalArticle | null;
 }
 
-export function JournalArticleView({
+export async function JournalArticleView({
   article,
   prevArticle,
   nextArticle,
 }: JournalArticleViewProps) {
+  const t = await getTranslations("Journal");
+
   return (
     <article className="page-wrap !pt-1.5">
       {/* Full-width editorial hero banner */}
@@ -38,7 +41,7 @@ export function JournalArticleView({
           <div className="flex flex-wrap gap-[18px] text-[13px] text-white/80 mt-1">
             <span>{article.author}</span>
             <span>{article.date}</span>
-            <span>{article.readTime.toLowerCase()} read</span>
+            <span>{article.readTime}</span>
           </div>
         </div>
       </header>
@@ -51,9 +54,9 @@ export function JournalArticleView({
 
         <div className="pt-6 pb-7 mb-8 border-t border-b border-line">
           <p className="text-[11px] font-semibold tracking-[0.06em] uppercase text-fg-muted mb-3.5">
-            IN SHORT
+            {t("inShort")}
           </p>
-          <ul className="list-disc pl-[18px] flex flex-col gap-2 text-[15px] leading-[1.5] text-fg">
+          <ul className="list-disc ps-[18px] flex flex-col gap-2 text-[15px] leading-[1.5] text-fg">
             {article.inShort.map((point) => (
               <li key={point}>{point}</li>
             ))}
@@ -75,7 +78,7 @@ export function JournalArticleView({
               </p>
             ))}
             {sec.bullets && (
-              <ul className="list-disc pl-5 flex flex-col gap-2 text-[15px] leading-[1.55] text-fg mt-3 mb-5">
+              <ul className="list-disc ps-5 flex flex-col gap-2 text-[15px] leading-[1.55] text-fg mt-3 mb-5">
                 {sec.bullets.map((b) => (
                   <li key={b}>{b}</li>
                 ))}
@@ -102,7 +105,7 @@ export function JournalArticleView({
             )}
 
             {i === 2 && (
-              <blockquote className="my-8 pl-[18px] border-l-2 border-fg text-[17px] font-medium leading-[1.45] text-fg">
+              <blockquote className="my-8 ps-[18px] border-s-2 border-fg text-[17px] font-medium leading-[1.45] text-fg">
                 {article.pullQuote}
               </blockquote>
             )}
@@ -111,7 +114,7 @@ export function JournalArticleView({
 
         <section className="mt-10">
           <h2 className="text-[24px] font-semibold tracking-[-0.03em] text-fg mb-3.5">
-            The short version
+            {t("shortVersion")}
           </h2>
           <p className="text-[16px] leading-[1.65] text-fg mb-4">
             {article.shortVersion}
@@ -120,9 +123,9 @@ export function JournalArticleView({
 
         <div className="mt-12 pt-7 border-t border-line">
           <p className="text-[11px] font-semibold tracking-[0.06em] uppercase text-fg-muted mb-3.5">
-            SOURCES
+            {t("sources")}
           </p>
-          <ol className="list-decimal pl-5 flex flex-col gap-2 text-[14px] leading-[1.5] text-fg">
+          <ol className="list-decimal ps-5 flex flex-col gap-2 text-[14px] leading-[1.5] text-fg">
             {article.sources.map((src) => (
               <li key={src}>{src}</li>
             ))}
@@ -146,7 +149,7 @@ export function JournalArticleView({
           >
             <div className="flex items-center justify-between text-white/80">
               <span className="text-[11px] font-semibold tracking-[0.05em] uppercase">
-                PREVIOUS ARTICLE
+                {t("prevArticle")}
               </span>
               <ArrowLeft size={16} />
             </div>
@@ -166,7 +169,7 @@ export function JournalArticleView({
           >
             <div className="flex items-center justify-between text-white/80">
               <span className="text-[11px] font-semibold tracking-[0.05em] uppercase">
-                NEXT ARTICLE
+                {t("nextArticle")}
               </span>
               <ArrowRight size={16} />
             </div>

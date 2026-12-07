@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Alexandria, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { getLocaleDir } from "@/i18n/config";
@@ -14,10 +14,17 @@ import { getFaqItems } from "@/lib/supabase/queries/faq";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-latin",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const alexandria = Alexandria({
+  variable: "--font-arabic",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -48,7 +55,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={getLocaleDir(locale)}
-      className={geistSans.variable}
+      className={`${plusJakartaSans.variable} ${alexandria.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
