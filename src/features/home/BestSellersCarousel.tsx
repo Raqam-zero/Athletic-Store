@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { getProductsByCategory, type Product } from "@/data/products";
 import { ProductCarouselCard } from "@/components/ui/ProductCard";
 import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
+import { useHorizontalDragScroll } from "@/hooks/useCarouselDrag";
 
 const ARROW_BTN_CLASS =
   "w-[34px] h-[34px] rounded-[8px] border border-line bg-panel text-fg inline-flex items-center justify-center transition-colors duration-200 hover:bg-panel-pill hover:border-line-strong";
@@ -19,6 +20,7 @@ export function BestSellersCarousel({
 }: BestSellersCarouselProps) {
   const t = useTranslations("Home");
   const trackRef = useRef<HTMLDivElement>(null);
+  const { isDragging, dragHandlers } = useHorizontalDragScroll(trackRef);
   const bestSellers = products ?? getProductsByCategory("best-sellers");
 
   const scrollByCard = (direction: -1 | 1) => {
@@ -63,7 +65,12 @@ export function BestSellersCarousel({
 
       <div
         ref={trackRef}
-        className="chalk-carousel-track flex gap-[var(--grid-gap)] overflow-x-auto snap-x snap-mandatory pb-1"
+        {...dragHandlers}
+        className={`chalk-carousel-track flex gap-[var(--grid-gap)] overflow-x-auto pb-1 ${
+          isDragging
+            ? "snap-none cursor-grabbing select-none"
+            : "snap-x snap-mandatory cursor-grab"
+        }`}
       >
         {bestSellers.map((product) => (
           <div

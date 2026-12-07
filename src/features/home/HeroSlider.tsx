@@ -7,6 +7,7 @@ import { useLocale } from "next-intl";
 import { HERO_SLIDES, type HeroSlide } from "@/data/home";
 import { MaskedText } from "@/components/motion/MaskedText";
 import { usePageTransition } from "@/components/motion/PageTransitionProvider";
+import { useHorizontalSwipe } from "@/hooks/useCarouselDrag";
 
 const SLIDE_DURATION_MS = 5500;
 
@@ -23,6 +24,11 @@ export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
   const [active, setActive] = useState(0);
   const [hydrated, setHydrated] = useState(false);
   const timerRef = useRef<number | null>(null);
+
+  const { isDragging, swipeHandlers } = useHorizontalSwipe({
+    onPrev: () => setActive((prev) => (prev - 1 + slides.length) % slides.length),
+    onNext: () => setActive((prev) => (prev + 1) % slides.length),
+  });
 
   useEffect(() => {
     const startTimer = window.setTimeout(() => {
@@ -45,7 +51,12 @@ export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
 
   return (
     <section className="w-full m-0 p-0" aria-label="Featured collections">
-      <div className="relative w-full h-[clamp(640px,calc(100svh-36px),900px)] max-[1023px]:h-[clamp(580px,calc(100svh-36px),780px)] max-[809px]:h-[clamp(540px,calc(100svh-36px),720px)] rounded-none overflow-hidden bg-[#161616]">
+      <div
+        {...swipeHandlers}
+        className={`relative w-full h-[clamp(640px,calc(100svh-36px),900px)] max-[1023px]:h-[clamp(580px,calc(100svh-36px),780px)] max-[809px]:h-[clamp(540px,calc(100svh-36px),720px)] rounded-none overflow-hidden bg-[#161616] ${
+          isDragging ? "cursor-grabbing select-none" : "cursor-grab"
+        }`}
+      >
         {slides.map((item, idx) => {
           const isCurrent = idx === active;
           // Render slide 0 immediately for instant LCP; mount secondary slides after hydration
