@@ -31,7 +31,7 @@ export async function JournalArticleView({
           fetchPriority="high"
           loading="eager"
           sizes="(max-width: 809px) 96vw, 1392px"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover chalk-rtl-flip"
         />
         <div className="chalk-article-scrim absolute inset-0 z-[1]" />
         <div className="relative z-[2] py-12 px-[52px] max-w-[920px] flex flex-col gap-3.5 text-white max-[1023px]:py-8 max-[1023px]:px-6">

@@ -30,7 +30,7 @@ export function JournalCard({
         priority={priority}
         fetchPriority={priority ? "high" : undefined}
         sizes="(max-width: 809px) 94vw, 32vw"
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-800 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
+        className="absolute inset-0 w-full h-full object-cover chalk-rtl-flip transition-transform duration-800 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
       />
       <div className="chalk-journal-scrim absolute inset-0 z-[1]" />
       <div className="relative z-[2] flex items-center justify-between">

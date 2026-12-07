@@ -57,7 +57,7 @@ export function PhotoBlockSection({
                 height={item.height}
                 loading="lazy"
                 sizes="(max-width: 809px) 96vw, 1392px"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-center chalk-rtl-flip"
               />
             </motion.div>
           );
@@ -65,7 +65,7 @@ export function PhotoBlockSection({
 
         <div className="chalk-photo-scrim absolute inset-0 z-[2]" />
 
-        <div className="absolute left-[52px] bottom-12 z-[4] flex flex-col items-start gap-6 max-w-[500px] max-[1023px]:left-7 max-[1023px]:bottom-8 max-[809px]:left-5 max-[809px]:bottom-6 max-[809px]:gap-4">
+        <div className="absolute start-[52px] bottom-12 z-[4] flex flex-col items-start gap-6 max-w-[500px] max-[1023px]:start-7 max-[1023px]:bottom-8 max-[809px]:start-5 max-[809px]:bottom-6 max-[809px]:gap-4">
           <h2 className="type-hero text-white">{frame.headline}</h2>
           <Link href={frame.ctaHref} className="btn-pill-light">
             <span>{frame.ctaLabel}</span>
@@ -75,7 +75,7 @@ export function PhotoBlockSection({
 
         <button
           type="button"
-          className="absolute right-7 bottom-7 z-[5] py-2 px-3 rounded-[6px] bg-btn-light text-btn-light-fg text-[12px] font-semibold tabular-nums transition-transform duration-200 ease-[var(--ease-expo)] hover:scale-[1.04] max-[809px]:right-5 max-[809px]:bottom-6"
+          className="absolute end-7 bottom-7 z-[5] py-2 px-3 rounded-[6px] bg-btn-light text-btn-light-fg text-[12px] font-semibold tabular-nums transition-transform duration-200 ease-[var(--ease-expo)] hover:scale-[1.04] max-[809px]:end-5 max-[809px]:bottom-6"
           onClick={handleNext}
           aria-label={`${frame.counter} — Next editorial frame`}
         >

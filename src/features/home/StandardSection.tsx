@@ -43,7 +43,7 @@ export function StandardSection({
             <motion.button
               key={card.index}
               type="button"
-              className="group relative w-full aspect-[332/600] max-[1023px]:aspect-[4/5] rounded-card overflow-hidden bg-[#151515] text-left pt-[18px] px-5 pb-6 flex flex-col justify-between cursor-pointer"
+              className="group relative w-full aspect-[332/600] max-[1023px]:aspect-[4/5] rounded-card overflow-hidden bg-[#151515] text-start pt-[18px] px-5 pb-6 flex flex-col justify-between cursor-pointer"
               onClick={() => toggle(card.index)}
               aria-expanded={isOpen}
               initial={{ opacity: 0, y: 28 }}
@@ -61,7 +61,7 @@ export function StandardSection({
                 width={card.width}
                 height={card.height}
                 sizes="(max-width: 809px) 94vw, (max-width: 1023px) 47vw, 24vw"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-800 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
+                className="absolute inset-0 w-full h-full object-cover chalk-rtl-flip transition-transform duration-800 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
               />
               <div className="chalk-standard-scrim absolute inset-0 z-[1]" />
 

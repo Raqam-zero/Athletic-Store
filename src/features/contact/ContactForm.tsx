@@ -69,7 +69,7 @@ export function ContactForm() {
           fetchPriority="high"
           loading="eager"
           sizes="(max-width: 809px) 96vw, 1392px"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center chalk-rtl-flip"
         />
         <div className="chalk-contact-scrim absolute inset-0 z-[1]" />
 
@@ -150,7 +150,7 @@ export function ContactForm() {
                   ))}
                 </select>
                 <span
-                  className="chalk-contact-select-arrow absolute right-0 rtl:right-auto rtl:left-0 top-1/2 -translate-y-1/2 text-white/80 pointer-events-none inline-flex items-center transition-[transform,color] duration-250 ease-[var(--ease-expo)]"
+                  className="chalk-contact-select-arrow absolute end-0 top-1/2 -translate-y-1/2 text-white/80 pointer-events-none inline-flex items-center transition-[transform,color] duration-250 ease-[var(--ease-expo)]"
                   aria-hidden="true"
                 >
                   <ChevronDown size={15} />

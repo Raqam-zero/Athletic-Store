@@ -81,7 +81,7 @@ function JustLandedDesktopStage({
             height={1125}
             loading="lazy"
             sizes="1392px"
-            className="absolute inset-0 w-full h-full object-cover object-top"
+            className="absolute inset-0 w-full h-full object-cover object-top chalk-rtl-flip"
           />
           <div className="chalk-just-landed-scrim absolute inset-0 z-[1]" />
           <div className="absolute top-[18px] end-[18px] z-[3]">
@@ -92,10 +92,9 @@ function JustLandedDesktopStage({
               {eyebrow}
             </span>
             <motion.h2
-              className="text-[clamp(44px,6.2vw,96px)] font-semibold leading-[0.9] tracking-[-0.045em] uppercase whitespace-nowrap"
+              className="text-[clamp(44px,6.2vw,96px)] font-semibold leading-[0.9] tracking-[-0.045em] uppercase whitespace-nowrap origin-bottom-left rtl:origin-bottom-right"
               style={{
                 scale: headlineScale,
-                transformOrigin: "left bottom",
               }}
             >
               {title}
@@ -162,7 +161,7 @@ export function JustLandedSection({ products }: JustLandedSectionProps) {
               height={1125}
               loading="lazy"
               sizes="94vw"
-              className="absolute inset-0 w-full h-full object-cover object-top"
+              className="absolute inset-0 w-full h-full object-cover object-top chalk-rtl-flip"
             />
             <div className="chalk-just-landed-scrim absolute inset-0 z-[1]" />
             <div className="absolute top-[18px] end-[18px] z-[3]">

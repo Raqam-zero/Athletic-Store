@@ -280,7 +280,7 @@ export function ShopCatalog({
               <option value="price-desc">{t("priceDesc")}</option>
             </select>
             <span
-              className="chalk-sort-select-icon absolute right-0.5 rtl:right-auto rtl:left-0.5 top-1/2 -translate-y-1/2 pointer-events-none inline-flex items-center justify-center text-fg transition-[transform,opacity] duration-250 ease-[var(--ease-expo)]"
+              className="chalk-sort-select-icon absolute end-0.5 top-1/2 -translate-y-1/2 pointer-events-none inline-flex items-center justify-center text-fg transition-[transform,opacity] duration-250 ease-[var(--ease-expo)]"
               aria-hidden="true"
             >
               <ChevronDown size={13} />

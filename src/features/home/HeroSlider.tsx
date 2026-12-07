@@ -64,7 +64,7 @@ export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
                 fetchPriority={idx === 0 ? "high" : "low"}
                 loading={idx === 0 ? "eager" : "lazy"}
                 sizes="100vw"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-center chalk-rtl-flip"
               />
             </div>
           );
@@ -92,7 +92,7 @@ export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
         </div>
 
         <div
-          className="absolute right-12 bottom-8 z-[5] flex items-center gap-2 max-[1023px]:right-6 max-[1023px]:bottom-6 max-[809px]:left-[18px] max-[809px]:right-[18px] max-[809px]:bottom-5"
+          className="absolute end-12 bottom-8 z-[5] flex items-center gap-2 max-[1023px]:end-6 max-[1023px]:bottom-6 max-[809px]:inset-x-[18px] max-[809px]:bottom-5"
           role="tablist"
           aria-label="Hero slides"
         >
@@ -108,7 +108,7 @@ export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
             >
               <span className="w-full h-[2px] rounded-[2px] bg-white/35 overflow-hidden">
                 <span
-                  className="block h-full bg-white origin-left transition-[transform,opacity] duration-500 ease-out"
+                  className="block h-full bg-white origin-left rtl:origin-right transition-[transform,opacity] duration-500 ease-out"
                   style={{
                     transform: index <= active ? "scaleX(1)" : "scaleX(0)",
                     opacity: index === active ? 1 : index < active ? 0.65 : 0,

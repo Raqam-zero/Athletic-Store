@@ -44,7 +44,7 @@ export function TrainingDropSection({ products }: TrainingDropSectionProps) {
             width={1122}
             height={1402}
             sizes="(max-width: 1023px) 94vw, 48vw"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-800 ease-[var(--ease-expo)] group-hover:scale-[1.03]"
+            className="absolute inset-0 w-full h-full object-cover chalk-rtl-flip transition-transform duration-800 ease-[var(--ease-expo)] group-hover:scale-[1.03]"
           />
           <div className="chalk-drop-scrim absolute inset-0 z-[1]" />
 

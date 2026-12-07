@@ -175,7 +175,7 @@ export function LanguageSelect() {
         <ul
           role="listbox"
           aria-label={t("languageLabel")}
-          className="absolute bottom-full end-0 mb-2 z-[70] min-w-[168px] p-1.5 rounded-[12px] border border-line bg-panel-elevated shadow-[0_14px_36px_var(--color-shadow-md)] flex flex-col gap-0.5 list-none"
+          className="absolute bottom-full end-0 max-[809px]:end-auto max-[809px]:start-0 mb-2 z-[70] min-w-[168px] p-1.5 rounded-[12px] border border-line bg-panel-elevated shadow-[0_14px_36px_var(--color-shadow-md)] flex flex-col gap-0.5 list-none"
         >
           {LOCALE_OPTIONS.map((opt) => {
             const isSelected = opt.code === locale;
@@ -186,7 +186,7 @@ export function LanguageSelect() {
                   role="option"
                   aria-selected={isSelected}
                   onClick={() => handleSelect(opt.code)}
-                  className={`w-full flex items-center justify-between gap-2.5 py-2 px-2.5 rounded-[8px] text-[13px] transition-colors duration-150 cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-2.5 py-2 px-2.5 rounded-[8px] text-[13px] text-start transition-colors duration-150 cursor-pointer ${
                     isSelected
                       ? "bg-panel-pill text-fg font-semibold"
                       : "text-fg font-medium hover:bg-panel-subtle-hover"
