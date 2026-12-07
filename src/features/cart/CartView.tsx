@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
@@ -9,7 +9,8 @@ import {
   selectRemainingForFreeShipping,
   useCartStore,
 } from "@/store/useCartStore";
-import { getProductBySlug } from "@/data/products";
+import { getProductBySlug, type Product } from "@/data/products";
+import { createOrder } from "@/actions/orders";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
 
@@ -20,7 +21,11 @@ const PAIRS_SLUGS = [
   "electrolyte-mix",
 ];
 
-export function CartView() {
+interface CartViewProps {
+  pairsProducts?: Product[];
+}
+
+export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
   const items = useCartStore((s) => s.items);
   const subtotal = useCartStore(selectCartSubtotal);
   const freeShippingThreshold = useCartStore((s) => s.freeShippingThreshold);
@@ -34,11 +39,14 @@ export function CartView() {
   const [promoInput, setPromoInput] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);
   const [promoError, setPromoError] = useState("");
-  const [checkedOut, setCheckedOut] = useState(false);
+  const [orderNumber, setOrderNumber] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
 
-  const pairsProducts = PAIRS_SLUGS.map((s) => getProductBySlug(s)).filter(
-    (p): p is NonNullable<typeof p> => Boolean(p)
-  );
+  const pairsProducts =
+    initialPairs ??
+    PAIRS_SLUGS.map((s) => getProductBySlug(s)).filter(
+      (p): p is NonNullable<typeof p> => Boolean(p)
+    );
 
   const discount = promoApplied ? Math.round(subtotal * 0.15) : 0;
   const finalTotal = Math.max(0, subtotal - discount);
@@ -59,15 +67,32 @@ export function CartView() {
     }
   };
 
-  const handleCheckout = () => {
+  const handleCheckout = (
+    paymentMethod: "standard" | "shop_pay" | "apple_pay" | "google_pay" = "standard"
+  ) => {
     if (items.length === 0) return;
-    setCheckedOut(true);
-    window.setTimeout(() => {
-      clearCart();
-      setPromoApplied(false);
-      setPromoInput("");
-      setCheckedOut(false);
-    }, 2400);
+    startTransition(async () => {
+      const res = await createOrder({
+        items: items.map((item) => ({
+          slug: item.slug,
+          name: item.name,
+          variantLabel: item.variantLabel,
+          price: item.price,
+          quantity: item.quantity,
+        })),
+        promoCode: promoApplied ? "CHALK15" : null,
+        orderNote,
+        paymentMethod,
+      });
+      if (!res.ok) return;
+      setOrderNumber(res.orderNumber ?? "CONFIRMED");
+      window.setTimeout(() => {
+        clearCart();
+        setPromoApplied(false);
+        setPromoInput("");
+        setOrderNumber(null);
+      }, 2400);
+    });
   };
 
   return (
@@ -238,18 +263,19 @@ export function CartView() {
           <button
             type="button"
             className="btn-pill-dark w-full h-[50px] disabled:opacity-92"
-            onClick={handleCheckout}
-            disabled={items.length === 0}
+            onClick={() => handleCheckout("standard")}
+            disabled={items.length === 0 || isPending}
           >
-            CHECKOUT
+            {isPending ? "PROCESSING..." : "CHECKOUT"}
           </button>
 
-          {checkedOut && (
+          {orderNumber && (
             <div
               className="py-3 px-3.5 rounded-[10px] bg-panel-pill text-[13px] text-fg"
               role="status"
             >
-              Order placed! Thank you for training with CHALK.
+              Order <strong>{orderNumber}</strong> placed! Thank you for
+              training with CHALK.
             </div>
           )}
 
@@ -260,22 +286,25 @@ export function CartView() {
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
-              className="h-11 rounded-[8px] text-[13px] font-semibold bg-shop-pay text-white transition-opacity duration-200 hover:opacity-85"
-              onClick={handleCheckout}
+              className="h-11 rounded-[8px] text-[13px] font-semibold bg-shop-pay text-white transition-opacity duration-200 hover:opacity-85 disabled:opacity-60"
+              disabled={items.length === 0 || isPending}
+              onClick={() => handleCheckout("shop_pay")}
             >
               Shop Pay
             </button>
             <button
               type="button"
-              className="h-11 rounded-[8px] text-[13px] font-semibold text-btn-dark-fg bg-btn-dark transition-opacity duration-200 hover:opacity-85"
-              onClick={handleCheckout}
+              className="h-11 rounded-[8px] text-[13px] font-semibold text-btn-dark-fg bg-btn-dark transition-opacity duration-200 hover:opacity-85 disabled:opacity-60"
+              disabled={items.length === 0 || isPending}
+              onClick={() => handleCheckout("apple_pay")}
             >
               Apple Pay
             </button>
             <button
               type="button"
-              className="h-11 rounded-[8px] text-[13px] font-semibold text-btn-dark-fg bg-btn-dark transition-opacity duration-200 hover:opacity-85"
-              onClick={handleCheckout}
+              className="h-11 rounded-[8px] text-[13px] font-semibold text-btn-dark-fg bg-btn-dark transition-opacity duration-200 hover:opacity-85 disabled:opacity-60"
+              disabled={items.length === 0 || isPending}
+              onClick={() => handleCheckout("google_pay")}
             >
               G Pay
             </button>

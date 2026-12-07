@@ -3,10 +3,16 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { STANDARD_CARDS } from "@/data/home";
+import { STANDARD_CARDS, type StandardCardData } from "@/data/home";
 import { PlusIcon } from "@/components/ui/Icons";
 
-export function StandardSection() {
+interface StandardSectionProps {
+  cards?: StandardCardData[];
+}
+
+export function StandardSection({
+  cards = STANDARD_CARDS,
+}: StandardSectionProps) {
   const [openIndex, setOpenIndex] = useState<string | null>(null);
 
   const toggle = (idx: string) => {
@@ -29,7 +35,7 @@ export function StandardSection() {
       </motion.h2>
 
       <div className="grid grid-cols-4 gap-[var(--grid-gap)] max-[1023px]:grid-cols-2 max-[809px]:grid-cols-1">
-        {STANDARD_CARDS.map((card, i) => {
+        {cards.map((card, i) => {
           const isOpen = openIndex === card.index;
           return (
             <motion.button

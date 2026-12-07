@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
@@ -10,6 +10,7 @@ import {
   selectRemainingForFreeShipping,
   useCartStore,
 } from "@/store/useCartStore";
+import { createOrder } from "@/actions/orders";
 import { CloseIcon, ReturnArrow } from "@/components/ui/Icons";
 
 export function CartDrawer() {
@@ -18,12 +19,14 @@ export function CartDrawer() {
   const subtotal = useCartStore(selectCartSubtotal);
   const freeShippingThreshold = useCartStore((s) => s.freeShippingThreshold);
   const remainingForFreeShipping = useCartStore(selectRemainingForFreeShipping);
+  const orderNote = useCartStore((s) => s.orderNote);
   const isDrawerOpen = useCartStore((s) => s.isDrawerOpen);
   const closeDrawer = useCartStore((s) => s.closeDrawer);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
   const clearCart = useCartStore((s) => s.clearCart);
-  const [checkedOut, setCheckedOut] = useState(false);
+  const [orderNumber, setOrderNumber] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
 
   const progress = Math.min(
     100,
@@ -31,11 +34,26 @@ export function CartDrawer() {
   );
 
   const handleCheckout = () => {
-    setCheckedOut(true);
-    window.setTimeout(() => {
-      clearCart();
-      setCheckedOut(false);
-    }, 2200);
+    if (items.length === 0) return;
+    startTransition(async () => {
+      const res = await createOrder({
+        items: items.map((item) => ({
+          slug: item.slug,
+          name: item.name,
+          variantLabel: item.variantLabel,
+          price: item.price,
+          quantity: item.quantity,
+        })),
+        orderNote,
+        paymentMethod: "standard",
+      });
+      if (!res.ok) return;
+      setOrderNumber(res.orderNumber ?? "CONFIRMED");
+      window.setTimeout(() => {
+        clearCart();
+        setOrderNumber(null);
+      }, 2200);
+    });
   };
 
   return (
@@ -184,9 +202,10 @@ export function CartDrawer() {
 
             {items.length > 0 && (
               <div className="pt-[18px] px-6 pb-6 border-t border-line flex flex-col gap-3">
-                {checkedOut && (
+                {orderNumber && (
                   <div className="py-3 px-3.5 rounded-[10px] bg-panel-pill text-[13px] text-fg">
-                    Order placed! Thank you for training with CHALK.
+                    Order <strong>{orderNumber}</strong> placed! Thank you for
+                    training with CHALK.
                   </div>
                 )}
                 <div className="flex items-baseline justify-between">
@@ -203,10 +222,11 @@ export function CartDrawer() {
                 <div className="flex flex-col gap-2">
                   <button
                     type="button"
-                    className="btn-pill-dark w-full"
+                    className="btn-pill-dark w-full disabled:opacity-65"
+                    disabled={isPending}
                     onClick={handleCheckout}
                   >
-                    CHECKOUT
+                    {isPending ? "PROCESSING..." : "CHECKOUT"}
                   </button>
                   <Link
                     href="/cart"

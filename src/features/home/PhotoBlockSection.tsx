@@ -4,23 +4,29 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { PHOTO_BLOCK_FRAMES } from "@/data/home";
+import { PHOTO_BLOCK_FRAMES, type PhotoBlockFrame } from "@/data/home";
 import { ReturnArrow } from "@/components/ui/Icons";
 
-export function PhotoBlockSection() {
+interface PhotoBlockSectionProps {
+  frames?: PhotoBlockFrame[];
+}
+
+export function PhotoBlockSection({
+  frames = PHOTO_BLOCK_FRAMES,
+}: PhotoBlockSectionProps) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setIndex((prev) => (prev + 1) % PHOTO_BLOCK_FRAMES.length);
+      setIndex((prev) => (prev + 1) % frames.length);
     }, 5200);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [frames.length]);
 
-  const frame = PHOTO_BLOCK_FRAMES[index];
+  const frame = frames[index] ?? frames[0];
 
   const handleNext = () => {
-    setIndex((prev) => (prev + 1) % PHOTO_BLOCK_FRAMES.length);
+    setIndex((prev) => (prev + 1) % frames.length);
   };
 
   return (
@@ -29,7 +35,7 @@ export function PhotoBlockSection() {
       aria-label="Made for the work showcase"
     >
       <div className="relative w-full h-[760px] max-[1023px]:h-[580px] max-[809px]:h-[480px] rounded-panel overflow-hidden bg-[#161616]">
-        {PHOTO_BLOCK_FRAMES.map((item, idx) => {
+        {frames.map((item, idx) => {
           const isCurrent = idx === index;
           return (
             <motion.div

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { PRODUCTS, type Product } from "@/data/products";
-import { REVIEWS } from "@/data/reviews";
+import { REVIEWS, type ReviewItem } from "@/data/reviews";
 import { useCartStore } from "@/store/useCartStore";
 import { AccordionItem, AccordionList } from "@/components/ui/Accordion";
 import { ProductCard } from "@/components/ui/ProductCard";
@@ -14,9 +14,15 @@ import { ProductLightbox } from "./ProductLightbox";
 
 interface ProductDetailProps {
   product: Product;
+  relatedProducts?: Product[];
+  matchedReview?: ReviewItem;
 }
 
-export function ProductDetail({ product }: ProductDetailProps) {
+export function ProductDetail({
+  product,
+  relatedProducts,
+  matchedReview: initialReview,
+}: ProductDetailProps) {
   const router = useRouter();
   const addItem = useCartStore((s) => s.addItem);
 
@@ -34,15 +40,18 @@ export function ProductDetail({ product }: ProductDetailProps) {
     .map((opt) => `${opt.label}: ${selectedOptions[opt.label]}`)
     .join(" / ");
 
-  const matchedReview = REVIEWS.find((r) => r.productSlug === product.slug);
+  const matchedReview =
+    initialReview ?? REVIEWS.find((r) => r.productSlug === product.slug);
 
-  const related = PRODUCTS.filter((p) => p.slug !== product.slug)
-    .sort(
-      (a, b) =>
-        Number(b.category === product.category) -
-        Number(a.category === product.category)
-    )
-    .slice(0, 4);
+  const related =
+    relatedProducts ??
+    PRODUCTS.filter((p) => p.slug !== product.slug)
+      .sort(
+        (a, b) =>
+          Number(b.category === product.category) -
+          Number(a.category === product.category)
+      )
+      .slice(0, 4);
 
   const handleAddToCart = () => {
     addItem(product, variantLabel, quantity);

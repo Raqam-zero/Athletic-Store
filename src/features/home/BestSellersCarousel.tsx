@@ -2,16 +2,22 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
-import { getProductsByCategory } from "@/data/products";
+import { getProductsByCategory, type Product } from "@/data/products";
 import { ProductCarouselCard } from "@/components/ui/ProductCard";
 import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
 
 const ARROW_BTN_CLASS =
   "w-[34px] h-[34px] rounded-[8px] border border-line bg-panel text-fg inline-flex items-center justify-center transition-colors duration-200 hover:bg-panel-pill hover:border-line-strong";
 
-export function BestSellersCarousel() {
+interface BestSellersCarouselProps {
+  products?: Product[];
+}
+
+export function BestSellersCarousel({
+  products,
+}: BestSellersCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const bestSellers = getProductsByCategory("best-sellers");
+  const bestSellers = products ?? getProductsByCategory("best-sellers");
 
   const scrollByCard = (direction: -1 | 1) => {
     const el = trackRef.current;

@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useTransition } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { submitContactMessage } from "@/actions/contact";
 import { ChevronDown, ReturnArrow } from "@/components/ui/Icons";
 
 const TOPICS = [
@@ -22,15 +23,26 @@ export function ContactForm() {
   const [topic, setTopic] = useState<string>(TOPICS[0]);
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSent(true);
-    setName("");
-    setEmail("");
-    setTopic(TOPICS[0]);
-    setMessage("");
+    setErrorMsg(null);
+
+    startTransition(async () => {
+      const res = await submitContactMessage({ name, email, topic, message });
+      if (!res.ok) {
+        setErrorMsg(res.error ?? "Could not send your message.");
+        return;
+      }
+      setSent(true);
+      setName("");
+      setEmail("");
+      setTopic(TOPICS[0]);
+      setMessage("");
+    });
   };
 
   return (
@@ -154,10 +166,23 @@ export function ContactForm() {
             </label>
 
             <div className="flex flex-col items-start gap-4 mt-1">
-              <button type="submit" className="btn-pill-light">
-                <span>SEND MESSAGE</span>
+              <button
+                type="submit"
+                className="btn-pill-light disabled:opacity-65"
+                disabled={isPending}
+              >
+                <span>{isPending ? "SENDING..." : "SEND MESSAGE"}</span>
                 <ReturnArrow />
               </button>
+
+              {errorMsg && (
+                <p
+                  role="alert"
+                  className="py-2.5 px-3.5 rounded-[8px] bg-red-500/20 backdrop-blur-[8px] text-[13px] text-white"
+                >
+                  {errorMsg}
+                </p>
+              )}
 
               {sent && (
                 <p

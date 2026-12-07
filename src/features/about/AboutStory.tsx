@@ -63,7 +63,13 @@ const BODY_CLASS =
 const MOBILE_PHOTO_CLASS =
   "block w-full rounded-card overflow-hidden aspect-square bg-panel-card mb-6";
 
-export function AboutStory() {
+interface AboutStoryProps {
+  productCount?: number;
+}
+
+export function AboutStory({
+  productCount = PRODUCTS.length,
+}: AboutStoryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const chapterRefs = useRef<(HTMLElement | null)[]>([]);
   const isCompact = useSyncExternalStore(
@@ -212,7 +218,7 @@ export function AboutStory() {
               that lasted one season.
             </p>
             <p className={BODY_CLASS}>
-              Today it’s {PRODUCTS.length} products and still one rule: if it
+              Today it’s {productCount} products and still one rule: if it
               doesn’t help the session, we don’t make it.
             </p>
             <div className="mt-3.5">
@@ -252,7 +258,7 @@ export function AboutStory() {
             <div className="w-full grid grid-cols-2 gap-x-7 gap-y-8 mt-5">
               <div className="pt-[18px] border-t border-line">
                 <p className="text-[46px] font-semibold tracking-[-0.045em] leading-none mb-2">
-                  {PRODUCTS.length}
+                  {productCount}
                 </p>
                 <p className="text-[13px] text-fg-muted">
                   products across three lines

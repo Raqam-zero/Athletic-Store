@@ -4,29 +4,33 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { HERO_SLIDES } from "@/data/home";
+import { HERO_SLIDES, type HeroSlide } from "@/data/home";
 
 const SLIDE_DURATION_MS = 5500;
 
 const HERO_PILL_BTN_CLASS =
   "inline-flex items-center justify-center h-12 px-7 rounded-full bg-btn-light text-btn-light-fg text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-[background-color,transform] duration-250 ease-[var(--ease-expo)] hover:bg-btn-light-hover hover:-translate-y-px max-[809px]:h-11 max-[809px]:px-[22px] max-[809px]:text-[13px]";
 
-export function HeroSlider() {
+interface HeroSliderProps {
+  slides?: HeroSlide[];
+}
+
+export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setActive((prev) => (prev + 1) % HERO_SLIDES.length);
+      setActive((prev) => (prev + 1) % slides.length);
     }, SLIDE_DURATION_MS);
     return () => window.clearInterval(timer);
-  }, [active]);
+  }, [active, slides.length]);
 
-  const slide = HERO_SLIDES[active];
+  const slide = slides[active] ?? slides[0];
 
   return (
     <section className="w-full m-0 p-0" aria-label="Featured collections">
       <div className="relative w-full h-[clamp(640px,calc(100svh-36px),900px)] max-[1023px]:h-[clamp(580px,calc(100svh-36px),780px)] max-[809px]:h-[clamp(540px,calc(100svh-36px),720px)] rounded-none overflow-hidden bg-[#161616]">
-        {HERO_SLIDES.map((item, idx) => {
+        {slides.map((item, idx) => {
           const isCurrent = idx === active;
           return (
             <motion.div
@@ -107,7 +111,7 @@ export function HeroSlider() {
           role="tablist"
           aria-label="Hero slides"
         >
-          {HERO_SLIDES.map((item, index) => (
+          {slides.map((item, index) => (
             <button
               key={item.id}
               type="button"

@@ -4,18 +4,24 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { REVIEWS } from "@/data/reviews";
+import { REVIEWS, type ReviewItem } from "@/data/reviews";
 import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
 
 const ARROW_BTN_CLASS =
   "w-[34px] h-[34px] rounded-[8px] border border-line bg-panel text-fg inline-flex items-center justify-center transition-colors duration-200 hover:bg-panel-pill hover:border-line-strong";
 
-export function ReviewsCarousel() {
-  const [index, setIndex] = useState(0);
-  const review = REVIEWS[index];
+interface ReviewsCarouselProps {
+  reviews?: ReviewItem[];
+}
 
-  const prev = () => setIndex((i) => (i - 1 + REVIEWS.length) % REVIEWS.length);
-  const next = () => setIndex((i) => (i + 1) % REVIEWS.length);
+export function ReviewsCarousel({
+  reviews = REVIEWS,
+}: ReviewsCarouselProps) {
+  const [index, setIndex] = useState(0);
+  const review = reviews[index] ?? reviews[0];
+
+  const prev = () => setIndex((i) => (i - 1 + reviews.length) % reviews.length);
+  const next = () => setIndex((i) => (i + 1) % reviews.length);
 
   return (
     <section className="home-section" aria-label="Verified customer reviews">
@@ -98,7 +104,7 @@ export function ReviewsCarousel() {
           <div className="flex items-center justify-between pt-2">
             <span className="text-[13px] font-semibold tabular-nums">
               {String(index + 1).padStart(2, "0")} /{" "}
-              {String(REVIEWS.length).padStart(2, "0")}
+              {String(reviews.length).padStart(2, "0")}
             </span>
 
             <div className="inline-flex items-center gap-1.5">

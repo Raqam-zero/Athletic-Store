@@ -116,16 +116,22 @@ function JustLandedDesktopStage({
   );
 }
 
-export function JustLandedSection() {
+interface JustLandedSectionProps {
+  products?: NonNullable<ReturnType<typeof getProductBySlug>>[];
+}
+
+export function JustLandedSection({ products }: JustLandedSectionProps) {
   const isCompact = useSyncExternalStore(
     subscribeCompact,
     getCompactSnapshot,
     getCompactServerSnapshot
   );
 
-  const newArrivals = NEW_ARRIVAL_SLUGS.map((s) => getProductBySlug(s)).filter(
-    (p): p is NonNullable<typeof p> => Boolean(p)
-  );
+  const newArrivals =
+    products ??
+    NEW_ARRIVAL_SLUGS.map((s) => getProductBySlug(s)).filter(
+      (p): p is NonNullable<typeof p> => Boolean(p)
+    );
 
   return (
     <section

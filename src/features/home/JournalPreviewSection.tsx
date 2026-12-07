@@ -3,11 +3,17 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { JOURNAL_ARTICLES } from "@/data/journal";
+import { JOURNAL_ARTICLES, type JournalArticle } from "@/data/journal";
 import { PlusIcon } from "@/components/ui/Icons";
 import { JournalCard } from "@/features/journal/JournalCard";
 
-export function JournalPreviewSection() {
+interface JournalPreviewSectionProps {
+  articles?: JournalArticle[];
+}
+
+export function JournalPreviewSection({
+  articles = JOURNAL_ARTICLES,
+}: JournalPreviewSectionProps) {
   return (
     <section className="home-section" aria-labelledby="journal-heading">
       <div className="section-header">
@@ -15,13 +21,15 @@ export function JournalPreviewSection() {
           FROM THE JOURNAL
         </h2>
         <Link href="/journal" className="section-header-action">
-          <span className="section-header-link">3 NEW THIS MONTH</span>
+          <span className="section-header-link">
+            {articles.length} NEW THIS MONTH
+          </span>
           <PlusIcon size={15} />
         </Link>
       </div>
 
       <div className="grid grid-cols-3 gap-[var(--grid-gap)] max-[809px]:grid-cols-1">
-        {JOURNAL_ARTICLES.map((article, idx) => (
+        {articles.map((article, idx) => (
           <motion.div
             key={article.slug}
             initial={{ opacity: 0, y: 28 }}

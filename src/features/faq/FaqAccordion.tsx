@@ -2,8 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { FAQ_ITEMS } from "@/data/faq";
-import { getProductBySlug } from "@/data/products";
+import { FAQ_ITEMS, type FaqItem } from "@/data/faq";
+import { getProductBySlug, type Product } from "@/data/products";
 import { AccordionItem, AccordionList } from "@/components/ui/Accordion";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
@@ -15,7 +15,15 @@ const GROUPS: { id: "fuel" | "train" | "lift" | "orders"; label: string }[] = [
   { id: "orders", label: "Orders" },
 ];
 
-export function FaqAccordion() {
+interface FaqAccordionProps {
+  faqs?: FaqItem[];
+  askedProducts?: Product[];
+}
+
+export function FaqAccordion({
+  faqs = FAQ_ITEMS,
+  askedProducts: initialAskedProducts,
+}: FaqAccordionProps) {
   const [activeGroup, setActiveGroup] = useState<
     "fuel" | "train" | "lift" | "orders"
   >("fuel");
@@ -24,9 +32,11 @@ export function FaqAccordion() {
   );
   const groupRefs = useRef<Record<string, HTMLElement | null>>({});
 
-  const askedProducts = ["whey-isolate", "training-tee"]
-    .map((s) => getProductBySlug(s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const askedProducts =
+    initialAskedProducts ??
+    ["whey-isolate", "training-tee"]
+      .map((s) => getProductBySlug(s))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -112,9 +122,7 @@ export function FaqAccordion() {
       <div className="grid grid-cols-[1.65fr_1fr] gap-14 items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-10">
         <div className="flex flex-col gap-14">
           {GROUPS.map((group) => {
-            const items = FAQ_ITEMS.filter(
-              (item) => item.category === group.id
-            );
+            const items = faqs.filter((item) => item.category === group.id);
             return (
               <section
                 key={group.id}

@@ -4,11 +4,19 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { CATEGORY_CARDS } from "@/data/home";
+import { CATEGORY_CARDS, type CategoryCardData } from "@/data/home";
 import { PRODUCTS } from "@/data/products";
 import { PlusIcon } from "@/components/ui/Icons";
 
-export function CategoryGrid() {
+interface CategoryGridProps {
+  categories?: CategoryCardData[];
+  totalProducts?: number;
+}
+
+export function CategoryGrid({
+  categories = CATEGORY_CARDS,
+  totalProducts = PRODUCTS.length,
+}: CategoryGridProps) {
   return (
     <section
       className="home-section"
@@ -20,14 +28,14 @@ export function CategoryGrid() {
         </h2>
         <Link href="/shop" className="section-header-action">
           <span className="section-header-link">
-            {PRODUCTS.length} PRODUCTS, 3 RANGES
+            {totalProducts} PRODUCTS, 3 RANGES
           </span>
           <PlusIcon size={15} />
         </Link>
       </div>
 
       <div className="grid grid-cols-3 gap-[var(--grid-gap)] max-[809px]:grid-cols-1 max-[809px]:gap-6">
-        {CATEGORY_CARDS.map((cat, idx) => (
+        {categories.map((cat, idx) => (
           <motion.div
             key={cat.slug}
             initial={{ opacity: 0, y: 28 }}

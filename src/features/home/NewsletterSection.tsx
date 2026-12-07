@@ -1,20 +1,34 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { subscribeNewsletter } from "@/actions/newsletter";
 import { ReturnArrow } from "@/components/ui/Icons";
 
 export function NewsletterSection() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [promoCode, setPromoCode] = useState("CHALK15");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
+    setErrorMsg(null);
+
+    startTransition(async () => {
+      const res = await subscribeNewsletter(email);
+      if (!res.ok) {
+        setErrorMsg(res.error ?? "Could not subscribe right now.");
+        return;
+      }
+      setPromoCode(res.promoCode);
+      setSubscribed(true);
+      setEmail("");
+    });
   };
 
   return (
@@ -46,18 +60,29 @@ export function NewsletterSection() {
               aria-label="Email address"
               className="flex-1 min-w-0 h-[50px] px-[18px] rounded-[10px] border border-transparent bg-white text-[14px] text-[#0e0e0e] outline-none transition-colors duration-200 focus:border-[#0e0e0e] placeholder:text-[#0e0e0e]/50"
             />
-            <button type="submit" className="btn-pill-dark">
-              <span>SUBSCRIBE</span>
+            <button
+              type="submit"
+              className="btn-pill-dark disabled:opacity-65"
+              disabled={isPending}
+            >
+              <span>{isPending ? "JOINING..." : "SUBSCRIBE"}</span>
               <ReturnArrow />
             </button>
           </form>
+
+          {errorMsg && (
+            <p className="mt-1 text-[13px] text-red-700 font-medium" role="alert">
+              {errorMsg}
+            </p>
+          )}
 
           {subscribed ? (
             <p
               className="mt-2 py-2.5 px-4 rounded-[8px] bg-[#0e0e0e] text-white text-[13px] font-medium"
               role="status"
             >
-              Welcome to CHALK — use code <strong>CHALK15</strong> at checkout.
+              Welcome to CHALK — use code <strong>{promoCode}</strong> at
+              checkout.
             </p>
           ) : (
             <p className="text-[12px] text-[#0e0e0e]/[0.56]">

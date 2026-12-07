@@ -18,6 +18,8 @@ import {
 
 interface ShopCatalogProps {
   initialCategory?: string;
+  products?: Product[];
+  counts?: ReturnType<typeof getCategoryCounts>;
 }
 
 const HEADINGS: Record<
@@ -63,32 +65,36 @@ const CAT_PILL_INACTIVE =
 const CAT_PILL_ACTIVE =
   "bg-btn-dark border-btn-dark text-btn-dark-fg hover:bg-btn-dark hover:border-btn-dark hover:text-btn-dark-fg";
 
-export function ShopCatalog({ initialCategory = "all" }: ShopCatalogProps) {
+export function ShopCatalog({
+  initialCategory = "all",
+  products = PRODUCTS,
+  counts: initialCounts,
+}: ShopCatalogProps) {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [activeSub, setActiveSub] = useState<string>("All");
   const [priceRange, setPriceRange] = useState<PriceRange>("all");
   const [tagFilter, setTagFilter] = useState<TagFilter>("all");
   const [sortBy, setSortBy] = useState<string>("best-selling");
 
-  const counts = getCategoryCounts();
+  const counts = initialCounts ?? getCategoryCounts();
   const meta = HEADINGS[initialCategory] ?? HEADINGS.all;
 
   const baseProducts = useMemo<Product[]>(() => {
     if (initialCategory === "best-sellers") {
-      return PRODUCTS.filter((p) => p.isBestSeller);
+      return products.filter((p) => p.isBestSeller);
     }
     if (initialCategory === "new-arrivals") {
-      return PRODUCTS.filter((p) => p.isNewArrival);
+      return products.filter((p) => p.isNewArrival);
     }
     if (
       initialCategory === "fuel" ||
       initialCategory === "train" ||
       initialCategory === "lift"
     ) {
-      return PRODUCTS.filter((p) => p.category === initialCategory);
+      return products.filter((p) => p.category === initialCategory);
     }
-    return PRODUCTS;
-  }, [initialCategory]);
+    return products;
+  }, [initialCategory, products]);
 
   const subcategories = useMemo(() => {
     const uniq = Array.from(new Set(baseProducts.map((p) => p.subcategory)));

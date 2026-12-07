@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { PRODUCTS } from "@/data/products";
-import { FAQ_ITEMS } from "@/data/faq";
+import { PRODUCTS, type Product } from "@/data/products";
+import { FAQ_ITEMS, type FaqItem } from "@/data/faq";
 import { CloseIcon, ReturnArrow, SearchIcon } from "@/components/ui/Icons";
 
 const SUGGESTED_SEARCHES = [
@@ -22,9 +22,16 @@ const SUGGESTED_SEARCHES = [
 interface SearchDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  products?: Product[];
+  faqs?: FaqItem[];
 }
 
-export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
+export function SearchDrawer({
+  isOpen,
+  onClose,
+  products = PRODUCTS,
+  faqs = FAQ_ITEMS,
+}: SearchDrawerProps) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -61,7 +68,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
   const trimmed = query.trim().toLowerCase();
 
   const matchedProducts = trimmed
-    ? PRODUCTS.filter(
+    ? products.filter(
         (p) =>
           p.name.toLowerCase().includes(trimmed) ||
           p.categoryLabel.toLowerCase().includes(trimmed) ||
@@ -69,10 +76,10 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
           p.description.toLowerCase().includes(trimmed) ||
           p.highlights.some((h) => h.toLowerCase().includes(trimmed))
       )
-    : PRODUCTS.filter((p) => p.isBestSeller || p.isNewArrival).slice(0, 6);
+    : products.filter((p) => p.isBestSeller || p.isNewArrival).slice(0, 6);
 
   const matchedFaqs = trimmed
-    ? FAQ_ITEMS.filter(
+    ? faqs.filter(
         (f) =>
           f.question.toLowerCase().includes(trimmed) ||
           f.answer.toLowerCase().includes(trimmed) ||

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JOURNAL_ARTICLES } from "@/data/journal";
 import { JournalCard } from "@/features/journal/JournalCard";
+import { getJournalArticles } from "@/lib/supabase/queries/journal";
 
 export const metadata: Metadata = {
   title: "Journal",
@@ -9,7 +9,9 @@ export const metadata: Metadata = {
     "Short, honest reads on fuel, training and setting up a gym at home.",
 };
 
-export default function JournalPage() {
+export default async function JournalPage() {
+  const articles = await getJournalArticles();
+
   return (
     <div className="page-wrap">
       <nav className="breadcrumb" aria-label="Breadcrumb">
@@ -24,7 +26,7 @@ export default function JournalPage() {
       </p>
 
       <div className="grid grid-cols-3 gap-[var(--grid-gap)] max-[809px]:grid-cols-1">
-        {JOURNAL_ARTICLES.map((article, idx) => (
+        {articles.map((article, idx) => (
           <JournalCard
             key={article.slug}
             article={article}

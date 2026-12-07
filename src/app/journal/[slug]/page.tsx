@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { JOURNAL_ARTICLES } from "@/data/journal";
 import { JournalArticleView } from "@/features/journal/JournalArticleView";
+import {
+  getJournalArticleBySlug,
+  getJournalArticles,
+} from "@/lib/supabase/queries/journal";
 
-export function generateStaticParams() {
-  return JOURNAL_ARTICLES.map((a) => ({ slug: a.slug }));
+export async function generateStaticParams() {
+  const articles = await getJournalArticles();
+  return articles.map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({
@@ -13,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = JOURNAL_ARTICLES.find((a) => a.slug === slug);
+  const article = await getJournalArticleBySlug(slug);
   if (!article) return { title: "Journal" };
   return {
     title: article.title,
@@ -27,13 +31,14 @@ export default async function JournalArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const idx = JOURNAL_ARTICLES.findIndex((a) => a.slug === slug);
+  const articles = await getJournalArticles();
+  const idx = articles.findIndex((a) => a.slug === slug);
   if (idx === -1) notFound();
 
-  const article = JOURNAL_ARTICLES[idx];
-  const prevArticle = idx > 0 ? JOURNAL_ARTICLES[idx - 1] : null;
+  const article = articles[idx];
+  const prevArticle = idx > 0 ? articles[idx - 1] : null;
   const nextArticle =
-    idx < JOURNAL_ARTICLES.length - 1 ? JOURNAL_ARTICLES[idx + 1] : null;
+    idx < articles.length - 1 ? articles[idx + 1] : null;
 
   return (
     <JournalArticleView

@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { getProductBySlug } from "@/data/products";
+import { getProductBySlug, type Product } from "@/data/products";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
 
@@ -15,10 +15,16 @@ const DROP_SLUGS = [
   "sleeveless-tee",
 ];
 
-export function TrainingDropSection() {
-  const dropProducts = DROP_SLUGS.map((s) => getProductBySlug(s)).filter(
-    (p): p is NonNullable<typeof p> => Boolean(p)
-  );
+interface TrainingDropSectionProps {
+  products?: Product[];
+}
+
+export function TrainingDropSection({ products }: TrainingDropSectionProps) {
+  const dropProducts =
+    products ??
+    DROP_SLUGS.map((s) => getProductBySlug(s)).filter(
+      (p): p is NonNullable<typeof p> => Boolean(p)
+    );
 
   return (
     <section className="home-section" aria-label="The Training Drop">

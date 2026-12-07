@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ShopCatalog } from "@/features/shop/ShopCatalog";
+import { getCategoryCounts, getProducts } from "@/lib/supabase/queries/products";
 
 const VALID_CATEGORIES = [
   "fuel",
@@ -39,8 +40,22 @@ export default async function ShopCategoryPage({
   params: Promise<{ category: string }>;
 }) {
   const { category } = await params;
-  if (!VALID_CATEGORIES.includes(category as (typeof VALID_CATEGORIES)[number])) {
+  if (
+    !VALID_CATEGORIES.includes(category as (typeof VALID_CATEGORIES)[number])
+  ) {
     notFound();
   }
-  return <ShopCatalog initialCategory={category} />;
+
+  const [products, counts] = await Promise.all([
+    getProducts(),
+    getCategoryCounts(),
+  ]);
+
+  return (
+    <ShopCatalog
+      initialCategory={category}
+      products={products}
+      counts={counts}
+    />
+  );
 }

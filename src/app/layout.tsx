@@ -6,6 +6,8 @@ import { Header } from "@/components/layout/Header/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { CartDrawer } from "@/features/cart/CartDrawer";
+import { getProducts } from "@/lib/supabase/queries/products";
+import { getFaqItems } from "@/lib/supabase/queries/faq";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -27,11 +29,13 @@ export const metadata: Metadata = {
     "One store for the whole session: protein and hydration, training apparel and home-gym iron. Plain labels, tested batches.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [products, faqs] = await Promise.all([getProducts(), getFaqItems()]);
+
   return (
     <html
       lang="en"
@@ -46,7 +50,7 @@ export default function RootLayout({
         <StoreHydration />
         <SmoothScroll />
         <AnnouncementBar />
-        <Header />
+        <Header products={products} faqs={faqs} />
         <CartDrawer />
         <main>{children}</main>
         <Footer />

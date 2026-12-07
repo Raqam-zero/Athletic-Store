@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import { CartView } from "@/features/cart/CartView";
+import { getProductsBySlugs } from "@/lib/supabase/queries/products";
 
 export const metadata: Metadata = {
   title: "Cart",
-  description:
-    "Review your CHALK cart, free shipping progress over $60, order notes, and express checkout.",
+  description: "Review your CHALK cart, free shipping progress and checkout.",
 };
 
-export default function CartPage() {
-  return <CartView />;
+const PAIRS_SLUGS = [
+  "whey-isolate",
+  "training-tee",
+  "hex-dumbbell-pair",
+  "electrolyte-mix",
+];
+
+export default async function CartPage() {
+  const pairsProducts = await getProductsBySlugs(PAIRS_SLUGS);
+  return <CartView pairsProducts={pairsProducts} />;
 }

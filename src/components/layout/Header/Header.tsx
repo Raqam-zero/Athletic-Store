@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { selectCartTotalItems, useCartStore } from "@/store/useCartStore";
-import { getProductBySlug } from "@/data/products";
+import { PRODUCTS, type Product } from "@/data/products";
+import { FAQ_ITEMS, type FaqItem } from "@/data/faq";
 import { NAV_LINKS } from "@/data/navigation";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { BagIcon, MenuIcon, SearchIcon, UserIcon } from "@/components/ui/Icons";
@@ -18,7 +19,15 @@ const FEATURED_SLUGS = ["whey-isolate", "training-tee", "cast-kettlebell"];
 const ICON_BTN_CLASS =
   "relative inline-flex items-center justify-center p-1 border-0 outline-none bg-transparent shadow-none text-current cursor-pointer transition-[opacity,transform] duration-200 ease-[var(--ease-expo)] hover:opacity-72 focus:outline-none focus-visible:outline-none focus-visible:opacity-65";
 
-export function Header() {
+interface HeaderProps {
+  products?: Product[];
+  faqs?: FaqItem[];
+}
+
+export function Header({
+  products = PRODUCTS,
+  faqs = FAQ_ITEMS,
+}: HeaderProps) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const totalItems = useCartStore(selectCartTotalItems);
@@ -43,9 +52,9 @@ export function Header() {
   const setSearchOpen = (open: boolean) =>
     setSearchOpenPath(open ? pathname : null);
 
-  const featuredProducts = FEATURED_SLUGS.map((s) => getProductBySlug(s)).filter(
-    (p): p is NonNullable<typeof p> => Boolean(p)
-  );
+  const featuredProducts = FEATURED_SLUGS.map((slug) =>
+    products.find((p) => p.slug === slug)
+  ).filter((p): p is Product => Boolean(p));
 
   // Track scroll position to switch overlaid homepage header to solid surface
   useEffect(() => {
@@ -213,6 +222,8 @@ export function Header() {
       <SearchDrawer
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
+        products={products}
+        faqs={faqs}
       />
 
       <MobileNavDrawer
