@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { setLocale } from "@/actions/locale";
-import { getLocaleDir, LOCALE_OPTIONS, type Locale } from "@/i18n/config";
+import { LOCALE_OPTIONS, type Locale } from "@/i18n/config";
 import { ChevronDown } from "@/components/ui/Icons";
 import { usePageTransition } from "@/components/motion/PageTransitionProvider";
 
@@ -140,8 +140,6 @@ export function LanguageSelect() {
     switchLocaleWithTransition(nextLocale, async () => {
       const res = await setLocale(nextLocale);
       if (res.ok && res.locale) {
-        document.documentElement.lang = res.locale;
-        document.documentElement.dir = getLocaleDir(res.locale);
         startTransition(() => {
           router.refresh();
         });

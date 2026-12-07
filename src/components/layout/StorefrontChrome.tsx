@@ -34,34 +34,24 @@ export function StorefrontChrome({
     const mainEl = mainRef.current;
     if (!mainEl) return;
 
-    // On initial cold load (replayKey === 0), keep above-the-fold text instant for 100/100 LCP;
-    // on any page navigation or language switch (replayKey > 0), replay all visible text reveals
-    // right as the left-to-right solid curtain peels open.
+    // On initial cold load (replayKey === 0), keep above-the-fold text & images instant for 100/100 LCP;
+    // on any page navigation or language switch (replayKey > 0), replay all visible text & card wipes
+    // in sync with the 142deg View Transition diagonal sweep.
     const animateVisibleNow = replayKey > 0;
     let cleanupMain: (() => void) | null = null;
     let cleanupFooter: (() => void) | null = null;
-    let startTimer: number | null = null;
 
-    const runReveal = () => {
+    const raf = window.requestAnimationFrame(() => {
       cleanupMain = setupOrraTextReveal(mainEl, { animateVisibleNow });
       if (footerWrapRef.current && scope === "locale" && replayKey > 0) {
         cleanupFooter = setupOrraTextReveal(footerWrapRef.current, {
           animateVisibleNow: true,
         });
       }
-    };
-
-    if (animateVisibleNow) {
-      startTimer = window.setTimeout(runReveal, 160);
-    } else {
-      startTimer = window.requestAnimationFrame(runReveal);
-    }
+    });
 
     return () => {
-      if (startTimer !== null) {
-        if (animateVisibleNow) window.clearTimeout(startTimer);
-        else window.cancelAnimationFrame(startTimer);
-      }
+      window.cancelAnimationFrame(raf);
       cleanupMain?.();
       cleanupFooter?.();
     };

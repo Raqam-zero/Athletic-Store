@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -15,7 +16,7 @@ import { useLocale } from "next-intl";
 import type { Locale } from "@/i18n/config";
 import { restoreAllTextAnimations } from "./textRevealEngine";
 
-export type TransitionPhase = "idle" | "exiting" | "covered" | "entering";
+export type TransitionPhase = "idle" | "transitioning";
 export type TransitionScope = "route" | "locale";
 
 interface PageTransitionContextValue {
@@ -37,16 +38,20 @@ const PageTransitionContext = createContext<PageTransitionContextValue>({
   switchLocaleWithTransition: () => {},
 });
 
-const STRIP_COUNT = 5;
-const STRIPS = Array.from({ length: STRIP_COUNT }, (_, i) => i);
+interface ViewTransitionHandle {
+  ready: Promise<void>;
+  finished: Promise<void>;
+  skipTransition?: () => void;
+}
 
-// Cover (solid in): 45ms stagger × 4 + 380ms duration = 560ms total
-// Commit route/locale at 440ms so Next.js swaps right as the screen hits 100% solid
-const COVER_COMMIT_DELAY_MS = 440;
-const COVER_COMPLETE_MS = 560;
-// Reveal (solid out, one-by-one left -> right with rotate): 65ms stagger × 4 + 540ms = 800ms
-const REVEAL_TOTAL_MS = 840;
-const SAFETY_TIMEOUT_MS = 2600;
+type DocumentWithVT = Document & {
+  startViewTransition?: (
+    updateCallback: () => void | Promise<void>
+  ) => ViewTransitionHandle;
+};
+
+const VT_COMMIT_TIMEOUT_MS = 2500;
+const FALLBACK_WIPE_MS = 620;
 
 export function usePageTransition() {
   return useContext(PageTransitionContext);
@@ -63,147 +68,117 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
   const prevPathnameRef = useRef(pathname);
   const prevLocaleRef = useRef(locale);
-  const phaseRef = useRef<TransitionPhase>("idle");
-  const coverReadyAtRef = useRef<number>(0);
-  const commitTimerRef = useRef<number | null>(null);
-  const coveredTimerRef = useRef<number | null>(null);
-  const enterTimerRef = useRef<number | null>(null);
-  const waitRevealTimerRef = useRef<number | null>(null);
-  const safetyTimerRef = useRef<number | null>(null);
+  const vtResolveRef = useRef<(() => void) | null>(null);
+  const vtTimeoutRef = useRef<number | null>(null);
+  const fallbackTimerRef = useRef<number | null>(null);
 
-  const updatePhase = useCallback((next: TransitionPhase) => {
-    phaseRef.current = next;
-    setPhase(next);
-  }, []);
-
-  const clearTimers = useCallback(() => {
-    if (commitTimerRef.current) {
-      window.clearTimeout(commitTimerRef.current);
-      commitTimerRef.current = null;
+  const releasePendingViewTransition = useCallback(() => {
+    if (vtTimeoutRef.current) {
+      window.clearTimeout(vtTimeoutRef.current);
+      vtTimeoutRef.current = null;
     }
-    if (coveredTimerRef.current) {
-      window.clearTimeout(coveredTimerRef.current);
-      coveredTimerRef.current = null;
-    }
-    if (enterTimerRef.current) {
-      window.clearTimeout(enterTimerRef.current);
-      enterTimerRef.current = null;
-    }
-    if (waitRevealTimerRef.current) {
-      window.clearTimeout(waitRevealTimerRef.current);
-      waitRevealTimerRef.current = null;
-    }
-    if (safetyTimerRef.current) {
-      window.clearTimeout(safetyTimerRef.current);
-      safetyTimerRef.current = null;
+    if (vtResolveRef.current) {
+      const resolve = vtResolveRef.current;
+      vtResolveRef.current = null;
+      resolve();
     }
   }, []);
 
-  const startRevealPhase = useCallback(
-    (nextScope: TransitionScope) => {
-      clearTimers();
-      setScope(nextScope);
-      updatePhase("entering");
-      setReplayKey((k) => k + 1);
-
-      enterTimerRef.current = window.setTimeout(() => {
-        updatePhase("idle");
-      }, REVEAL_TOTAL_MS);
-    },
-    [clearTimers, updatePhase]
-  );
+  const runFallbackWipe = useCallback((nextScope: TransitionScope) => {
+    if (fallbackTimerRef.current) {
+      window.clearTimeout(fallbackTimerRef.current);
+    }
+    setScope(nextScope);
+    setPhase("transitioning");
+    setReplayKey((k) => k + 1);
+    fallbackTimerRef.current = window.setTimeout(() => {
+      setPhase("idle");
+      fallbackTimerRef.current = null;
+    }, FALLBACK_WIPE_MS);
+  }, []);
 
   /**
-   * Ensures the solid cover has finished closing before starting the left-to-right
-   * rotating strip reveal so the user always sees a crisp solid-to-reveal transition.
+   * Executes an Orra-Street-exact View Transition (`142deg` diagonal wipe,
+   * `0.6s cubic-bezier(0.27, 0, 0.51, 1)`), holding the snapshot until React
+   * commits the new route or locale in `useLayoutEffect`.
    */
-  const scheduleRevealAfterCover = useCallback(
-    (nextScope: TransitionScope) => {
-      const remainingMs = Math.max(0, coverReadyAtRef.current - performance.now());
-      if (remainingMs <= 16) {
-        window.requestAnimationFrame(() => startRevealPhase(nextScope));
+  const runViewTransition = useCallback(
+    (nextScope: TransitionScope, performUpdate: () => void | Promise<void>) => {
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      restoreAllTextAnimations();
+      releasePendingViewTransition();
+
+      if (reduced) {
+        void performUpdate();
         return;
       }
-      if (waitRevealTimerRef.current) {
-        window.clearTimeout(waitRevealTimerRef.current);
+
+      const doc = document as DocumentWithVT;
+      if (typeof doc.startViewTransition !== "function") {
+        // Fallback for browsers without View Transitions API
+        setScope(nextScope);
+        void performUpdate();
+        return;
       }
-      waitRevealTimerRef.current = window.setTimeout(() => {
-        startRevealPhase(nextScope);
-      }, remainingMs);
+
+      setScope(nextScope);
+      setPhase("transitioning");
+
+      const transition = doc.startViewTransition(
+        () =>
+          new Promise<void>((resolve) => {
+            vtResolveRef.current = resolve;
+            vtTimeoutRef.current = window.setTimeout(() => {
+              releasePendingViewTransition();
+            }, VT_COMMIT_TIMEOUT_MS);
+
+            void Promise.resolve(performUpdate()).catch(() => {
+              releasePendingViewTransition();
+            });
+          })
+      );
+
+      transition.ready
+        .then(() => {
+          setReplayKey((k) => k + 1);
+        })
+        .catch(() => {
+          // Ignore skipped/aborted transitions
+        });
+
+      transition.finished
+        .catch(() => {
+          // Ignore skipped/aborted transitions
+        })
+        .finally(() => {
+          setPhase("idle");
+        });
     },
-    [startRevealPhase]
+    [releasePendingViewTransition]
   );
 
   const navigateWithTransition = useCallback(
     (href: string) => {
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (reduced) {
+      runViewTransition("route", () => {
         router.push(href);
-        return;
-      }
-
-      clearTimers();
-      restoreAllTextAnimations();
-      setScope("route");
-      updatePhase("exiting");
-      coverReadyAtRef.current = performance.now() + COVER_COMPLETE_MS;
-
-      commitTimerRef.current = window.setTimeout(() => {
-        router.push(href);
-      }, COVER_COMMIT_DELAY_MS);
-
-      coveredTimerRef.current = window.setTimeout(() => {
-        if (phaseRef.current === "exiting") {
-          updatePhase("covered");
-        }
-      }, COVER_COMPLETE_MS);
-
-      safetyTimerRef.current = window.setTimeout(() => {
-        startRevealPhase("route");
-      }, SAFETY_TIMEOUT_MS);
+      });
     },
-    [router, clearTimers, updatePhase, startRevealPhase]
+    [router, runViewTransition]
   );
 
   const switchLocaleWithTransition = useCallback(
     (nextLocale: Locale, commitLocale: () => Promise<void>) => {
       if (nextLocale === locale) return;
-
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (reduced) {
-        void commitLocale();
-        return;
-      }
-
-      clearTimers();
-      restoreAllTextAnimations();
-      setScope("locale");
-      updatePhase("exiting");
-      coverReadyAtRef.current = performance.now() + COVER_COMPLETE_MS;
-
-      commitTimerRef.current = window.setTimeout(() => {
-        void commitLocale();
-      }, COVER_COMMIT_DELAY_MS);
-
-      coveredTimerRef.current = window.setTimeout(() => {
-        if (phaseRef.current === "exiting") {
-          updatePhase("covered");
-        }
-      }, COVER_COMPLETE_MS);
-
-      safetyTimerRef.current = window.setTimeout(() => {
-        startRevealPhase("locale");
-      }, SAFETY_TIMEOUT_MS);
+      runViewTransition("locale", commitLocale);
     },
-    [locale, clearTimers, updatePhase, startRevealPhase]
+    [locale, runViewTransition]
   );
 
-  // Trigger left-to-right rotating solid-to-reveal whenever pathname updates
-  useEffect(() => {
+  // Release the View Transition snapshot synchronously right as the new route commits
+  useLayoutEffect(() => {
     if (prevPathnameRef.current === pathname) return;
     prevPathnameRef.current = pathname;
 
@@ -211,33 +186,36 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    if (phaseRef.current === "exiting" || phaseRef.current === "covered") {
-      scheduleRevealAfterCover("route");
+    if (vtResolveRef.current) {
+      releasePendingViewTransition();
     } else {
-      // Browser back/forward navigation without prior click exit
+      // Browser back/forward or non-VT browser: trigger fallback wipe + text replay
       const frame = window.requestAnimationFrame(() => {
-        startRevealPhase("route");
+        runFallbackWipe("route");
       });
       return () => window.cancelAnimationFrame(frame);
     }
-  }, [pathname, scheduleRevealAfterCover, startRevealPhase]);
+  }, [pathname, releasePendingViewTransition, runFallbackWipe]);
 
-  // Trigger left-to-right rotating solid-to-reveal once new locale commits
-  useEffect(() => {
+  // Sync html lang/dir & release View Transition synchronously right as the new locale commits
+  useLayoutEffect(() => {
     if (prevLocaleRef.current === locale) return;
     prevLocaleRef.current = locale;
 
-    if (phaseRef.current === "exiting" || phaseRef.current === "covered") {
-      scheduleRevealAfterCover("locale");
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+
+    if (vtResolveRef.current) {
+      releasePendingViewTransition();
     } else {
       const frame = window.requestAnimationFrame(() => {
-        startRevealPhase("locale");
+        runFallbackWipe("locale");
       });
       return () => window.cancelAnimationFrame(frame);
     }
-  }, [locale, scheduleRevealAfterCover, startRevealPhase]);
+  }, [locale, releasePendingViewTransition, runFallbackWipe]);
 
-  // Intercept internal <a> clicks globally so every Next.js <Link> plays the transition
+  // Intercept internal <a> clicks globally so every Next.js <Link> triggers the 142deg wipe
   useEffect(() => {
     const onDocumentClick = (e: MouseEvent) => {
       if (e.defaultPrevented) return;
@@ -287,7 +265,14 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     };
   }, [navigateWithTransition]);
 
-  useEffect(() => clearTimers, [clearTimers]);
+  useEffect(() => {
+    return () => {
+      releasePendingViewTransition();
+      if (fallbackTimerRef.current) {
+        window.clearTimeout(fallbackTimerRef.current);
+      }
+    };
+  }, [releasePendingViewTransition]);
 
   const value = useMemo<PageTransitionContextValue>(
     () => ({
@@ -303,29 +288,6 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   return (
     <PageTransitionContext.Provider value={value}>
       {children}
-
-      {/* Solid-to-reveal 5-column staggered left-to-right rotating curtain */}
-      {phase !== "idle" && (
-        <div
-          dir="ltr"
-          aria-hidden="true"
-          data-curtain-phase={phase}
-          className="orra-curtain-overlay"
-        >
-          {STRIPS.map((index) => (
-            <div key={index} className="orra-curtain-col">
-              <div
-                className="orra-curtain-strip"
-                style={
-                  {
-                    "--strip-index": index,
-                  } as React.CSSProperties
-                }
-              />
-            </div>
-          ))}
-        </div>
-      )}
     </PageTransitionContext.Provider>
   );
 }
