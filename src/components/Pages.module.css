@@ -202,23 +202,74 @@
 }
 
 .sortSelectWrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   color: var(--color-ink);
 }
 
 .sortSelect {
-  appearance: none;
-  -webkit-appearance: none;
-  border: none;
-  background: transparent;
+  height: 36px;
+  min-width: 158px;
+  padding: 0 34px 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-pill);
   font-size: 13px;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
   color: var(--color-ink);
   cursor: pointer;
-  outline: none;
-  padding-right: 4px;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sortSelect:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+}
+
+.sortSelect:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-color: var(--color-ink);
+}
+
+.sortSelectIcon {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink-secondary);
+  transition: transform 0.25s var(--ease-expo), color 0.2s ease;
+}
+
+.sortSelectWrap:hover .sortSelectIcon {
+  color: var(--color-ink);
+}
+
+@supports (appearance: base-select) {
+  .sortSelect::picker-icon {
+    display: none;
+  }
+
+  .sortSelect:open {
+    background-color: var(--color-white);
+    border-color: var(--color-ink);
+    box-shadow: 0 4px 14px rgba(14, 14, 14, 0.08);
+  }
+
+  .sortSelectWrap:has(.sortSelect:open) .sortSelectIcon {
+    transform: translateY(-50%) rotate(180deg);
+    color: var(--color-ink);
+  }
 }
 
 .emptyShopState {
@@ -1442,10 +1493,23 @@
 }
 
 .contactSelect {
-  appearance: none;
-  -webkit-appearance: none;
-  padding-right: 28px;
+  border-radius: 0;
+  font-weight: 400;
+  letter-spacing: 0;
+  padding: 10px 28px 10px 0;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.contactSelect:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.6);
+}
+
+.contactSelect:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-white);
+  box-shadow: 0 1px 0 0 var(--color-white);
 }
 
 .contactSelectArrow {
@@ -1457,11 +1521,63 @@
   pointer-events: none;
   display: inline-flex;
   align-items: center;
+  transition: transform 0.25s var(--ease-expo), color 0.2s ease;
+}
+
+.contactSelectWrap:hover .contactSelectArrow {
+  color: var(--color-white);
 }
 
 .contactSelect option {
-  background-color: #141414;
-  color: #ffffff;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+@supports (appearance: base-select) {
+  .contactSelect::picker-icon {
+    display: none;
+  }
+
+  .contactSelect:open {
+    border-bottom-color: var(--color-white);
+  }
+
+  .contactSelectWrap:has(.contactSelect:open) .contactSelectArrow {
+    transform: translateY(-50%) rotate(180deg);
+    color: var(--color-white);
+  }
+
+  .contactSelect::picker(select) {
+    background-color: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-md);
+    padding: 6px;
+    margin-top: 8px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+  }
+
+  .contactSelect option {
+    background-color: transparent;
+    color: var(--color-white-80);
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .contactSelect option:hover,
+  .contactSelect option:focus-visible {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+  }
+
+  .contactSelect option:checked {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .contactSelect option::checkmark {
+    color: var(--color-accent);
+  }
 }
 
 .contactSubmitBlock {

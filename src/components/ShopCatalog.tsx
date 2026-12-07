@@ -241,7 +241,9 @@ export function ShopCatalog({ initialCategory = "all" }: ShopCatalogProps) {
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
             </select>
-            <ChevronDown size={13} />
+            <span className={styles.sortSelectIcon} aria-hidden="true">
+              <ChevronDown size={13} />
+            </span>
           </div>
         </div>
       </div>
