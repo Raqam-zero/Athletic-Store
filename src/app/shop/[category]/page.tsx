@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ShopCatalog } from "@/components/ShopCatalog";
+
+const VALID_CATEGORIES = [
+  "fuel",
+  "train",
+  "lift",
+  "best-sellers",
+  "new-arrivals",
+] as const;
+
+const TITLES: Record<string, string> = {
+  fuel: "Fuel",
+  train: "Train",
+  lift: "Lift",
+  "best-sellers": "Best sellers",
+  "new-arrivals": "New arrivals",
+};
+
+export function generateStaticParams() {
+  return VALID_CATEGORIES.map((category) => ({ category }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}): Promise<Metadata> {
+  const { category } = await params;
+  return {
+    title: TITLES[category] ?? "Shop",
+  };
+}
+
+export default async function ShopCategoryPage({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}) {
+  const { category } = await params;
+  if (!VALID_CATEGORIES.includes(category as (typeof VALID_CATEGORIES)[number])) {
+    notFound();
+  }
+  return <ShopCatalog initialCategory={category} />;
+}

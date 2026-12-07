@@ -1,0 +1,177 @@
+.footerOuter {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 48px auto 24px;
+  padding-inline: var(--page-gutter);
+}
+
+.footerCard {
+  background-color: var(--color-surface-pill);
+  border-radius: var(--radius-lg);
+  padding: 56px 48px 28px;
+  overflow: hidden;
+}
+
+.topGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brandTitle {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.brandSub {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.colHeading {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 16px;
+}
+
+.linkList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-ink);
+  transition: opacity 0.2s ease;
+}
+
+.footerLink:hover {
+  opacity: 0.55;
+}
+
+.middleBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 0 36px;
+}
+
+.metaLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.copyright {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.paymentBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: 0.01em;
+}
+
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.legalLinks a {
+  transition: color 0.2s ease;
+}
+
+.legalLinks a:hover {
+  color: var(--color-ink);
+}
+
+.wordmarkWrap {
+  width: 100%;
+  padding-top: 8px;
+}
+
+.wordmarkImg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  .footerCard {
+    padding: 40px 28px 24px;
+  }
+
+  .topGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 809px) {
+  .footerCard {
+    padding: 32px 20px 20px;
+  }
+
+  .brandTitle {
+    font-size: 26px;
+  }
+
+  .topGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+
+  .middleBar {
+    flex-direction: column;
+  }
+
+  .legalLinks {
+    gap: 16px;
+  }
+}
