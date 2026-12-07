@@ -35,29 +35,37 @@ export function StorefrontChrome({
     if (!mainEl) return;
 
     // On initial cold load (replayKey === 0), keep above-the-fold text instant for 100/100 LCP;
-    // on any page navigation or language switch (replayKey > 0), replay all visible text reveals.
+    // on any page navigation or language switch (replayKey > 0), replay all visible text reveals
+    // right as the left-to-right solid curtain peels open.
     const animateVisibleNow = replayKey > 0;
     let cleanupMain: (() => void) | null = null;
     let cleanupFooter: (() => void) | null = null;
+    let startTimer: number | null = null;
 
-    const raf = window.requestAnimationFrame(() => {
+    const runReveal = () => {
       cleanupMain = setupOrraTextReveal(mainEl, { animateVisibleNow });
       if (footerWrapRef.current && scope === "locale" && replayKey > 0) {
         cleanupFooter = setupOrraTextReveal(footerWrapRef.current, {
           animateVisibleNow: true,
         });
       }
-    });
+    };
+
+    if (animateVisibleNow) {
+      startTimer = window.setTimeout(runReveal, 160);
+    } else {
+      startTimer = window.requestAnimationFrame(runReveal);
+    }
 
     return () => {
-      window.cancelAnimationFrame(raf);
+      if (startTimer !== null) {
+        if (animateVisibleNow) window.clearTimeout(startTimer);
+        else window.cancelAnimationFrame(startTimer);
+      }
       cleanupMain?.();
       cleanupFooter?.();
     };
   }, [pathname, locale, replayKey, scope]);
-
-  const shellPhase = scope === "locale" ? phase : "idle";
-  const mainPhase = scope === "locale" ? "idle" : phase;
 
   if (isBare) {
     return (
@@ -72,11 +80,11 @@ export function StorefrontChrome({
   }
 
   return (
-    <div data-transition-phase={shellPhase} className="orra-locale-shell">
+    <div className="orra-locale-shell">
       {header}
       <main
         ref={mainRef}
-        data-transition-phase={mainPhase}
+        data-transition-phase={phase}
         className="orra-page-stage"
       >
         {children}

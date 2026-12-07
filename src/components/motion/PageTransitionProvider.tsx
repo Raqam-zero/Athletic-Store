@@ -15,7 +15,7 @@ import { useLocale } from "next-intl";
 import type { Locale } from "@/i18n/config";
 import { restoreAllTextAnimations } from "./textRevealEngine";
 
-export type TransitionPhase = "idle" | "exiting" | "entering";
+export type TransitionPhase = "idle" | "exiting" | "covered" | "entering";
 export type TransitionScope = "route" | "locale";
 
 interface PageTransitionContextValue {
@@ -37,9 +37,16 @@ const PageTransitionContext = createContext<PageTransitionContextValue>({
   switchLocaleWithTransition: () => {},
 });
 
-const EXIT_DURATION_MS = 210;
-const ENTER_DURATION_MS = 520;
-const SAFETY_TIMEOUT_MS = 1800;
+const STRIP_COUNT = 5;
+const STRIPS = Array.from({ length: STRIP_COUNT }, (_, i) => i);
+
+// Cover (solid in): 45ms stagger × 4 + 380ms duration = 560ms total
+// Commit route/locale at 440ms so Next.js swaps right as the screen hits 100% solid
+const COVER_COMMIT_DELAY_MS = 440;
+const COVER_COMPLETE_MS = 560;
+// Reveal (solid out, one-by-one left -> right with rotate): 65ms stagger × 4 + 540ms = 800ms
+const REVEAL_TOTAL_MS = 840;
+const SAFETY_TIMEOUT_MS = 2600;
 
 export function usePageTransition() {
   return useContext(PageTransitionContext);
@@ -56,19 +63,35 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
   const prevPathnameRef = useRef(pathname);
   const prevLocaleRef = useRef(locale);
-  const pendingLocaleRef = useRef<Locale | null>(null);
-  const exitTimerRef = useRef<number | null>(null);
+  const phaseRef = useRef<TransitionPhase>("idle");
+  const coverReadyAtRef = useRef<number>(0);
+  const commitTimerRef = useRef<number | null>(null);
+  const coveredTimerRef = useRef<number | null>(null);
   const enterTimerRef = useRef<number | null>(null);
+  const waitRevealTimerRef = useRef<number | null>(null);
   const safetyTimerRef = useRef<number | null>(null);
 
+  const updatePhase = useCallback((next: TransitionPhase) => {
+    phaseRef.current = next;
+    setPhase(next);
+  }, []);
+
   const clearTimers = useCallback(() => {
-    if (exitTimerRef.current) {
-      window.clearTimeout(exitTimerRef.current);
-      exitTimerRef.current = null;
+    if (commitTimerRef.current) {
+      window.clearTimeout(commitTimerRef.current);
+      commitTimerRef.current = null;
+    }
+    if (coveredTimerRef.current) {
+      window.clearTimeout(coveredTimerRef.current);
+      coveredTimerRef.current = null;
     }
     if (enterTimerRef.current) {
       window.clearTimeout(enterTimerRef.current);
       enterTimerRef.current = null;
+    }
+    if (waitRevealTimerRef.current) {
+      window.clearTimeout(waitRevealTimerRef.current);
+      waitRevealTimerRef.current = null;
     }
     if (safetyTimerRef.current) {
       window.clearTimeout(safetyTimerRef.current);
@@ -76,18 +99,39 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const beginEnterPhase = useCallback(
+  const startRevealPhase = useCallback(
     (nextScope: TransitionScope) => {
       clearTimers();
       setScope(nextScope);
-      setPhase("entering");
+      updatePhase("entering");
       setReplayKey((k) => k + 1);
 
       enterTimerRef.current = window.setTimeout(() => {
-        setPhase("idle");
-      }, ENTER_DURATION_MS);
+        updatePhase("idle");
+      }, REVEAL_TOTAL_MS);
     },
-    [clearTimers]
+    [clearTimers, updatePhase]
+  );
+
+  /**
+   * Ensures the solid cover has finished closing before starting the left-to-right
+   * rotating strip reveal so the user always sees a crisp solid-to-reveal transition.
+   */
+  const scheduleRevealAfterCover = useCallback(
+    (nextScope: TransitionScope) => {
+      const remainingMs = Math.max(0, coverReadyAtRef.current - performance.now());
+      if (remainingMs <= 16) {
+        window.requestAnimationFrame(() => startRevealPhase(nextScope));
+        return;
+      }
+      if (waitRevealTimerRef.current) {
+        window.clearTimeout(waitRevealTimerRef.current);
+      }
+      waitRevealTimerRef.current = window.setTimeout(() => {
+        startRevealPhase(nextScope);
+      }, remainingMs);
+    },
+    [startRevealPhase]
   );
 
   const navigateWithTransition = useCallback(
@@ -103,18 +147,24 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       clearTimers();
       restoreAllTextAnimations();
       setScope("route");
-      setPhase("exiting");
+      updatePhase("exiting");
+      coverReadyAtRef.current = performance.now() + COVER_COMPLETE_MS;
 
-      exitTimerRef.current = window.setTimeout(() => {
+      commitTimerRef.current = window.setTimeout(() => {
         router.push(href);
-      }, EXIT_DURATION_MS);
+      }, COVER_COMMIT_DELAY_MS);
 
-      // Failsafe so the page can never remain hidden if navigation is cancelled
+      coveredTimerRef.current = window.setTimeout(() => {
+        if (phaseRef.current === "exiting") {
+          updatePhase("covered");
+        }
+      }, COVER_COMPLETE_MS);
+
       safetyTimerRef.current = window.setTimeout(() => {
-        beginEnterPhase("route");
+        startRevealPhase("route");
       }, SAFETY_TIMEOUT_MS);
     },
-    [router, clearTimers, beginEnterPhase]
+    [router, clearTimers, updatePhase, startRevealPhase]
   );
 
   const switchLocaleWithTransition = useCallback(
@@ -131,24 +181,28 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
       clearTimers();
       restoreAllTextAnimations();
-      pendingLocaleRef.current = nextLocale;
       setScope("locale");
-      setPhase("exiting");
+      updatePhase("exiting");
+      coverReadyAtRef.current = performance.now() + COVER_COMPLETE_MS;
 
-      exitTimerRef.current = window.setTimeout(() => {
+      commitTimerRef.current = window.setTimeout(() => {
         void commitLocale();
-      }, EXIT_DURATION_MS);
+      }, COVER_COMMIT_DELAY_MS);
 
-      // Failsafe in case locale refresh takes longer or fails
+      coveredTimerRef.current = window.setTimeout(() => {
+        if (phaseRef.current === "exiting") {
+          updatePhase("covered");
+        }
+      }, COVER_COMPLETE_MS);
+
       safetyTimerRef.current = window.setTimeout(() => {
-        pendingLocaleRef.current = null;
-        beginEnterPhase("locale");
+        startRevealPhase("locale");
       }, SAFETY_TIMEOUT_MS);
     },
-    [locale, clearTimers, beginEnterPhase]
+    [locale, clearTimers, updatePhase, startRevealPhase]
   );
 
-  // Trigger entering phase whenever route pathname updates (clicks + browser back/forward)
+  // Trigger left-to-right rotating solid-to-reveal whenever pathname updates
   useEffect(() => {
     if (prevPathnameRef.current === pathname) return;
     prevPathnameRef.current = pathname;
@@ -157,23 +211,31 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    const frame = window.requestAnimationFrame(() => {
-      beginEnterPhase("route");
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [pathname, beginEnterPhase]);
+    if (phaseRef.current === "exiting" || phaseRef.current === "covered") {
+      scheduleRevealAfterCover("route");
+    } else {
+      // Browser back/forward navigation without prior click exit
+      const frame = window.requestAnimationFrame(() => {
+        startRevealPhase("route");
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, [pathname, scheduleRevealAfterCover, startRevealPhase]);
 
-  // Trigger entering phase once the new locale's messages are committed by Next.js
+  // Trigger left-to-right rotating solid-to-reveal once new locale commits
   useEffect(() => {
     if (prevLocaleRef.current === locale) return;
     prevLocaleRef.current = locale;
-    pendingLocaleRef.current = null;
 
-    const frame = window.requestAnimationFrame(() => {
-      beginEnterPhase("locale");
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [locale, beginEnterPhase]);
+    if (phaseRef.current === "exiting" || phaseRef.current === "covered") {
+      scheduleRevealAfterCover("locale");
+    } else {
+      const frame = window.requestAnimationFrame(() => {
+        startRevealPhase("locale");
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, [locale, scheduleRevealAfterCover, startRevealPhase]);
 
   // Intercept internal <a> clicks globally so every Next.js <Link> plays the transition
   useEffect(() => {
@@ -208,7 +270,6 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
       if (url.origin !== window.location.origin) return;
 
-      // Ignore clicking the exact same page (or same page with only a hash jump)
       if (
         url.pathname === window.location.pathname &&
         url.search === window.location.search
@@ -226,7 +287,6 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     };
   }, [navigateWithTransition]);
 
-  // Clean up timers on unmount
   useEffect(() => clearTimers, [clearTimers]);
 
   const value = useMemo<PageTransitionContextValue>(
@@ -242,18 +302,30 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
   return (
     <PageTransitionContext.Provider value={value}>
-      {/* Sleek editorial hairline indicator during page or language transitions */}
-      <div
-        aria-hidden="true"
-        className={`orra-progress-bar ${
-          phase === "exiting"
-            ? "orra-progress-exiting"
-            : phase === "entering"
-              ? "orra-progress-entering"
-              : ""
-        }`}
-      />
       {children}
+
+      {/* Solid-to-reveal 5-column staggered left-to-right rotating curtain */}
+      {phase !== "idle" && (
+        <div
+          dir="ltr"
+          aria-hidden="true"
+          data-curtain-phase={phase}
+          className="orra-curtain-overlay"
+        >
+          {STRIPS.map((index) => (
+            <div key={index} className="orra-curtain-col">
+              <div
+                className="orra-curtain-strip"
+                style={
+                  {
+                    "--strip-index": index,
+                  } as React.CSSProperties
+                }
+              />
+            </div>
+          ))}
+        </div>
+      )}
     </PageTransitionContext.Provider>
   );
 }
