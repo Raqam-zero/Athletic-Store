@@ -29,7 +29,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={geistSans.variable}>
+    <html
+      lang="en"
+      className={geistSans.variable}
+      data-scroll-behavior="smooth"
+    >
       <body>
         <CartProvider>
           <AnnouncementBar />

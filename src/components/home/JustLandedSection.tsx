@@ -32,17 +32,14 @@ function getCompactServerSnapshot() {
   return false;
 }
 
-export function JustLandedSection() {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const isCompact = useSyncExternalStore(
-    subscribeCompact,
-    getCompactSnapshot,
-    getCompactServerSnapshot
-  );
+interface JustLandedDesktopStageProps {
+  newArrivals: NonNullable<ReturnType<typeof getProductBySlug>>[];
+}
 
-  const newArrivals = NEW_ARRIVAL_SLUGS.map((s) => getProductBySlug(s)).filter(
-    (p): p is NonNullable<typeof p> => Boolean(p)
-  );
+function JustLandedDesktopStage({
+  newArrivals,
+}: JustLandedDesktopStageProps) {
+  const stageRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -65,62 +62,78 @@ export function JustLandedSection() {
   const headlineScale = useTransform(smoothProgress, [0.08, 0.72], [1, 0.72]);
 
   return (
+    <div ref={stageRef} className={styles.justLandedScrollStage}>
+      <div className={styles.justLandedSticky}>
+        <motion.div
+          className={styles.justLandedBanner}
+          style={{ width: bannerWidth }}
+        >
+          <Image
+            src="/images/editorial/just-landed.jpg"
+            alt="Model holding a gym bag packed with CHALK gear"
+            width={2000}
+            height={1125}
+            loading="eager"
+            sizes="1392px"
+            className={styles.justLandedImg}
+          />
+          <div className={styles.justLandedScrim} />
+          <div className={styles.justLandedBadge}>
+            <span className="badge-white">WEEK 46, 6 NEW</span>
+          </div>
+          <div className={styles.justLandedText}>
+            <span className={styles.justLandedEyebrow}>NEW ARRIVALS</span>
+            <motion.h2
+              className={styles.justLandedHeadline}
+              style={{
+                scale: headlineScale,
+                transformOrigin: "left bottom",
+              }}
+            >
+              JUST LANDED.
+            </motion.h2>
+          </div>
+        </motion.div>
+
+        <motion.div
+          className={styles.justLandedRight}
+          style={{ opacity: gridOpacity, x: gridX }}
+        >
+          <div className={styles.justLandedGrid}>
+            {newArrivals.map((product) => (
+              <ProductCard
+                key={product.slug}
+                product={product}
+                variant="grid"
+                forceNewBadge
+                eager
+              />
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+export function JustLandedSection() {
+  const isCompact = useSyncExternalStore(
+    subscribeCompact,
+    getCompactSnapshot,
+    getCompactServerSnapshot
+  );
+
+  const newArrivals = NEW_ARRIVAL_SLUGS.map((s) => getProductBySlug(s)).filter(
+    (p): p is NonNullable<typeof p> => Boolean(p)
+  );
+
+  return (
     <section
       className={styles.justLandedTrack}
       aria-label="Just landed new arrivals"
     >
       {!isCompact ? (
-        <div ref={stageRef} className={styles.justLandedScrollStage}>
-          <div className={styles.justLandedSticky}>
-            <motion.div
-              className={styles.justLandedBanner}
-              style={{ width: bannerWidth }}
-            >
-              <Image
-                src="/images/editorial/just-landed.jpg"
-                alt="Model holding a gym bag packed with CHALK gear"
-                width={2000}
-                height={1125}
-                loading="eager"
-                sizes="1392px"
-                className={styles.justLandedImg}
-              />
-              <div className={styles.justLandedScrim} />
-              <div className={styles.justLandedBadge}>
-                <span className="badge-white">WEEK 46, 6 NEW</span>
-              </div>
-              <div className={styles.justLandedText}>
-                <span className={styles.justLandedEyebrow}>NEW ARRIVALS</span>
-                <motion.h2
-                  className={styles.justLandedHeadline}
-                  style={{
-                    scale: headlineScale,
-                    transformOrigin: "left bottom",
-                  }}
-                >
-                  JUST LANDED.
-                </motion.h2>
-              </div>
-            </motion.div>
-
-            <motion.div
-              className={styles.justLandedRight}
-              style={{ opacity: gridOpacity, x: gridX }}
-            >
-              <div className={styles.justLandedGrid}>
-                {newArrivals.map((product) => (
-                  <ProductCard
-                    key={product.slug}
-                    product={product}
-                    variant="grid"
-                    forceNewBadge
-                    eager
-                  />
-                ))}
-              </div>
-            </motion.div>
-          </div>
-        </div>
+        <JustLandedDesktopStage newArrivals={newArrivals} />
       ) : (
         <div className={styles.justLandedMobileWrap} style={{ display: "flex" }}>
           <div className={styles.justLandedMobileBanner}>
