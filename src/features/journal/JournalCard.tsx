@@ -28,6 +28,7 @@ export function JournalCard({
         width={article.coverWidth}
         height={article.coverHeight}
         priority={priority}
+        fetchPriority={priority ? "high" : undefined}
         sizes="(max-width: 809px) 94vw, 32vw"
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-800 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
       />

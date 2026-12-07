@@ -2,8 +2,8 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
 import {
   PRODUCTS,
   getCategoryCounts,
@@ -11,11 +11,12 @@ import {
 } from "@/data/products";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ChevronDown, CloseIcon, PlusIcon } from "@/components/ui/Icons";
-import {
-  ShopFilterPanel,
-  type PriceRange,
-  type TagFilter,
-} from "./ShopFilterPanel";
+import type { PriceRange, TagFilter } from "./ShopFilterPanel";
+
+const ShopFilterPanel = dynamic(
+  () => import("./ShopFilterPanel").then((m) => m.ShopFilterPanel),
+  { ssr: false }
+);
 
 interface ShopCatalogProps {
   initialCategory?: string;
@@ -189,7 +190,7 @@ export function ShopCatalog({
           }`}
         >
           <span>{t("all")}</span>
-          <span className="opacity-60 font-medium">{counts.all}</span>
+          <span className="opacity-80 font-medium">{counts.all}</span>
         </Link>
         <Link
           href="/shop/fuel"
@@ -198,7 +199,7 @@ export function ShopCatalog({
           }`}
         >
           <span>{t("fuel")}</span>
-          <span className="opacity-60 font-medium">{counts.fuel}</span>
+          <span className="opacity-80 font-medium">{counts.fuel}</span>
         </Link>
         <Link
           href="/shop/train"
@@ -207,7 +208,7 @@ export function ShopCatalog({
           }`}
         >
           <span>{t("train")}</span>
-          <span className="opacity-60 font-medium">{counts.train}</span>
+          <span className="opacity-80 font-medium">{counts.train}</span>
         </Link>
         <Link
           href="/shop/lift"
@@ -216,7 +217,7 @@ export function ShopCatalog({
           }`}
         >
           <span>{t("lift")}</span>
-          <span className="opacity-60 font-medium">{counts.lift}</span>
+          <span className="opacity-80 font-medium">{counts.lift}</span>
         </Link>
       </div>
 
@@ -288,16 +289,18 @@ export function ShopCatalog({
         </div>
       </div>
 
-      <ShopFilterPanel
-        isOpen={filtersOpen}
-        subcategories={subcategories}
-        activeSub={activeSub}
-        priceRange={priceRange}
-        tagFilter={tagFilter}
-        onSelectSub={setActiveSub}
-        onSelectPrice={setPriceRange}
-        onSelectTag={setTagFilter}
-      />
+      {filtersOpen && (
+        <ShopFilterPanel
+          isOpen={filtersOpen}
+          subcategories={subcategories}
+          activeSub={activeSub}
+          priceRange={priceRange}
+          tagFilter={tagFilter}
+          onSelectSub={setActiveSub}
+          onSelectPrice={setPriceRange}
+          onSelectTag={setTagFilter}
+        />
+      )}
 
       {filtered.length === 0 ? (
         <div className="py-16 px-6 rounded-card bg-panel-card flex flex-col items-center text-center gap-3.5">
@@ -316,18 +319,9 @@ export function ShopCatalog({
       ) : (
         <div className="product-grid-4">
           {filtered.map((product, idx) => (
-            <motion.div
-              key={product.slug}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: Math.min(idx, 7) * 0.04,
-                duration: 0.45,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-            >
+            <div key={product.slug}>
               <ProductCard product={product} priority={idx < 4} />
-            </motion.div>
+            </div>
           ))}
         </div>
       )}

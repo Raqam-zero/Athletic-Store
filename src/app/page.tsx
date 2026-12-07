@@ -1,15 +1,9 @@
 import React from "react";
+import dynamic from "next/dynamic";
 import { HeroSlider } from "@/features/home/HeroSlider";
 import { ManifestoSection } from "@/features/home/ManifestoSection";
 import { CategoryGrid } from "@/features/home/CategoryGrid";
 import { BestSellersCarousel } from "@/features/home/BestSellersCarousel";
-import { TrainingDropSection } from "@/features/home/TrainingDropSection";
-import { StandardSection } from "@/features/home/StandardSection";
-import { JustLandedSection } from "@/features/home/JustLandedSection";
-import { PhotoBlockSection } from "@/features/home/PhotoBlockSection";
-import { ReviewsCarousel } from "@/features/home/ReviewsCarousel";
-import { JournalPreviewSection } from "@/features/home/JournalPreviewSection";
-import { NewsletterSection } from "@/features/home/NewsletterSection";
 import {
   getCategoryCards,
   getHeroSlides,
@@ -19,6 +13,32 @@ import {
 import { getProducts } from "@/lib/supabase/queries/products";
 import { getReviews } from "@/lib/supabase/queries/reviews";
 import { getJournalArticles } from "@/lib/supabase/queries/journal";
+
+const TrainingDropSection = dynamic(() =>
+  import("@/features/home/TrainingDropSection").then(
+    (m) => m.TrainingDropSection
+  )
+);
+const StandardSection = dynamic(() =>
+  import("@/features/home/StandardSection").then((m) => m.StandardSection)
+);
+const JustLandedSection = dynamic(() =>
+  import("@/features/home/JustLandedSection").then((m) => m.JustLandedSection)
+);
+const PhotoBlockSection = dynamic(() =>
+  import("@/features/home/PhotoBlockSection").then((m) => m.PhotoBlockSection)
+);
+const ReviewsCarousel = dynamic(() =>
+  import("@/features/home/ReviewsCarousel").then((m) => m.ReviewsCarousel)
+);
+const JournalPreviewSection = dynamic(() =>
+  import("@/features/home/JournalPreviewSection").then(
+    (m) => m.JournalPreviewSection
+  )
+);
+const NewsletterSection = dynamic(() =>
+  import("@/features/home/NewsletterSection").then((m) => m.NewsletterSection)
+);
 
 const DROP_SLUGS = [
   "training-shorts",

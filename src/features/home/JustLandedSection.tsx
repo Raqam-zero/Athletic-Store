@@ -75,11 +75,11 @@ function JustLandedDesktopStage({
           style={{ width: bannerWidth }}
         >
           <Image
-            src="/images/editorial/just-landed.jpg"
+            src="/images/editorial/just-landed.webp"
             alt="Model holding a gym bag packed with CHALK gear"
             width={2000}
             height={1125}
-            loading="eager"
+            loading="lazy"
             sizes="1392px"
             className="absolute inset-0 w-full h-full object-cover object-top"
           />
@@ -113,7 +113,6 @@ function JustLandedDesktopStage({
                 key={product.slug}
                 product={product}
                 badge="NEW"
-                eager
               />
             ))}
           </div>
@@ -157,11 +156,11 @@ export function JustLandedSection({ products }: JustLandedSectionProps) {
         <div className="flex flex-col gap-5">
           <div className="relative w-full h-[460px] rounded-card overflow-hidden">
             <Image
-              src="/images/editorial/just-landed.jpg"
+              src="/images/editorial/just-landed.webp"
               alt="Model holding a gym bag packed with CHALK gear"
               width={2000}
               height={1125}
-              loading="eager"
+              loading="lazy"
               sizes="94vw"
               className="absolute inset-0 w-full h-full object-cover object-top"
             />
@@ -183,7 +182,6 @@ export function JustLandedSection({ products }: JustLandedSectionProps) {
                 key={product.slug}
                 product={product}
                 badge="NEW"
-                eager
               />
             ))}
           </div>

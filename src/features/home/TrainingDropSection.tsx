@@ -39,7 +39,7 @@ export function TrainingDropSection({ products }: TrainingDropSectionProps) {
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
           <Image
-            src="/images/editorial/training-drop.jpg"
+            src="/images/editorial/training-drop.webp"
             alt="Athlete drinking water in the blue training hoodie"
             width={1122}
             height={1402}

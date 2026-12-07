@@ -97,7 +97,8 @@ export function ProductDetail({
                 width={img.width}
                 height={img.height}
                 priority={idx < 2}
-                loading="eager"
+                fetchPriority={idx === 0 ? "high" : undefined}
+                loading={idx < 2 ? "eager" : "lazy"}
                 sizes="(max-width: 1023px) 48vw, 32vw"
                 className="w-full h-full object-cover transition-transform duration-650 ease-[var(--ease-expo)] group-hover:scale-[1.03]"
               />
@@ -275,7 +276,7 @@ export function ProductDetail({
 
         <div className="product-grid-4">
           {related.map((item) => (
-            <ProductCard key={item.slug} product={item} eager />
+            <ProductCard key={item.slug} product={item} />
           ))}
         </div>
       </section>

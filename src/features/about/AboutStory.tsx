@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
 import { PRODUCTS } from "@/data/products";
 import { ReturnArrow } from "@/components/ui/Icons";
 
@@ -24,25 +23,25 @@ function getCompactServerSnapshot() {
 
 const ABOUT_PHOTOS = [
   {
-    src: "/images/pages/about-01-track.jpg",
+    src: "/images/pages/about-01-track.webp",
     alt: "Three friends talking on a running track",
     width: 1254,
     height: 1254,
   },
   {
-    src: "/images/pages/about-02-garage.jpg",
+    src: "/images/pages/about-02-garage.webp",
     alt: "Athlete resting against the wall in a home gym",
     width: 1254,
     height: 1254,
   },
   {
-    src: "/images/pages/about-03-shaker.jpg",
+    src: "/images/pages/about-03-shaker.webp",
     alt: "Smiling athlete lifting a shaker in the gym",
     width: 1254,
     height: 1254,
   },
   {
-    src: "/images/pages/about-04-runner.jpg",
+    src: "/images/pages/about-04-runner.webp",
     alt: "Runner lying on the track after a session",
     width: 1254,
     height: 1254,
@@ -122,16 +121,14 @@ export function AboutStory({
               {ABOUT_PHOTOS.map((photo, idx) => {
                 const isCurrent = idx === activeIndex;
                 return (
-                  <motion.div
+                  <div
                     key={photo.src}
-                    className="absolute inset-0"
-                    initial={false}
-                    animate={{
+                    className="absolute inset-0 transition-[opacity,transform] duration-[650ms] ease-[var(--ease-expo)]"
+                    style={{
                       opacity: isCurrent ? 1 : 0,
-                      scale: isCurrent ? 1 : 1.035,
+                      transform: isCurrent ? "scale(1)" : "scale(1.035)",
+                      zIndex: isCurrent ? 2 : 1,
                     }}
-                    transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                    style={{ zIndex: isCurrent ? 2 : 1 }}
                   >
                     <Image
                       src={photo.src}
@@ -139,11 +136,12 @@ export function AboutStory({
                       width={photo.width}
                       height={photo.height}
                       priority={idx === 0}
-                      loading="eager"
+                      fetchPriority={idx === 0 ? "high" : "low"}
+                      loading={idx === 0 ? "eager" : "lazy"}
                       sizes="46vw"
                       className="w-full h-full object-cover"
                     />
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>

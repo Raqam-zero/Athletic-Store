@@ -86,7 +86,7 @@ export function NewsletterSection() {
               {t("newsletterSuccess", { code: promoCode })}
             </p>
           ) : (
-            <p className="text-[12px] text-[#0e0e0e]/[0.56]">
+            <p className="text-[12px] text-[#0e0e0e]/[0.76]">
               {t("newsletterPrivacyPrefix")}
               <Link
                 href="/legal#privacy"
@@ -101,7 +101,7 @@ export function NewsletterSection() {
 
         <div className="w-full -mt-[12%] max-[809px]:-mt-[4%]">
           <Image
-            src="/images/editorial/newsletter-group.jpg"
+            src="/images/editorial/newsletter-group.webp"
             alt="Six friends in CHALK clothing sitting on a bench"
             width={2880}
             height={1620}

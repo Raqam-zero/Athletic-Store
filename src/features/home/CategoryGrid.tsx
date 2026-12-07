@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
 import { CATEGORY_CARDS, type CategoryCardData } from "@/data/home";
 import { PRODUCTS } from "@/data/products";
 import { PlusIcon } from "@/components/ui/Icons";
@@ -38,18 +37,8 @@ export function CategoryGrid({
       </div>
 
       <div className="grid grid-cols-3 gap-[var(--grid-gap)] max-[809px]:grid-cols-1 max-[809px]:gap-6">
-        {categories.map((cat, idx) => (
-          <motion.div
-            key={cat.slug}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{
-              delay: idx * 0.08,
-              duration: 0.6,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-          >
+        {categories.map((cat) => (
+          <div key={cat.slug}>
             <Link
               href={`/shop/${cat.slug}`}
               className="group flex flex-col gap-3.5"
@@ -79,6 +68,8 @@ export function CategoryGrid({
                   alt={`${cat.title} range alternate view`}
                   width={cat.width}
                   height={cat.height}
+                  loading="lazy"
+                  fetchPriority="low"
                   sizes="(max-width: 809px) 94vw, 32vw"
                   className="absolute inset-0 w-full h-full object-cover opacity-0 transition-[opacity,transform] duration-[450ms,800ms] ease-[var(--ease-expo)] group-hover:opacity-100 group-hover:scale-[1.04]"
                 />
@@ -91,7 +82,7 @@ export function CategoryGrid({
                 </p>
               </div>
             </Link>
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>

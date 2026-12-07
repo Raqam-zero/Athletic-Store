@@ -178,7 +178,7 @@ export async function Footer() {
 
         <div className="w-full pt-2">
           <Image
-            src="/images/brand/chalk-wordmark.png"
+            src="/images/brand/chalk-wordmark.webp"
             alt="chalk."
             width={2582}
             height={722}

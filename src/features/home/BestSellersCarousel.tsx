@@ -68,7 +68,7 @@ export function BestSellersCarousel({
             key={product.slug}
             className="flex-none w-[calc((100%-32px)/3.15)] max-[1023px]:w-[calc((100%-16px)/2.15)] max-[809px]:w-[78%] snap-start"
           >
-            <ProductCarouselCard product={product} eager />
+            <ProductCarouselCard product={product} />
           </div>
         ))}
       </div>

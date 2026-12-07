@@ -55,7 +55,7 @@ export function PhotoBlockSection({
                 alt={item.alt}
                 width={item.width}
                 height={item.height}
-                loading="eager"
+                loading="lazy"
                 sizes="(max-width: 809px) 96vw, 1392px"
                 className="w-full h-full object-cover object-center"
               />
@@ -77,7 +77,7 @@ export function PhotoBlockSection({
           type="button"
           className="absolute right-7 bottom-7 z-[5] py-2 px-3 rounded-[6px] bg-btn-light text-btn-light-fg text-[12px] font-semibold tabular-nums transition-transform duration-200 ease-[var(--ease-expo)] hover:scale-[1.04] max-[809px]:right-5 max-[809px]:bottom-6"
           onClick={handleNext}
-          aria-label={`Next editorial frame (${frame.counter})`}
+          aria-label={`${frame.counter} — Next editorial frame`}
         >
           {frame.counter}
         </button>

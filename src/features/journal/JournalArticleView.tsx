@@ -28,6 +28,7 @@ export async function JournalArticleView({
           width={article.heroWidth}
           height={article.heroHeight}
           priority
+          fetchPriority="high"
           loading="eager"
           sizes="(max-width: 809px) 96vw, 1392px"
           className="absolute inset-0 w-full h-full object-cover"
@@ -93,7 +94,7 @@ export async function JournalArticleView({
                     alt={article.inlineCaption}
                     width={article.inlineWidth}
                     height={article.inlineHeight}
-                    loading="eager"
+                    loading="lazy"
                     sizes="(max-width: 720px) 94vw, 680px"
                     className="w-full h-auto block"
                   />

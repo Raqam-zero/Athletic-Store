@@ -52,6 +52,7 @@ function ProductCardMedia({
         height={primary.height}
         sizes={sizes}
         priority={priority}
+        fetchPriority={priority ? "high" : undefined}
         loading={eager ? "eager" : undefined}
         className="absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-[450ms,800ms] ease-[var(--ease-expo)] group-hover:scale-[1.04]"
       />
@@ -62,7 +63,8 @@ function ProductCardMedia({
           width={secondary.width}
           height={secondary.height}
           sizes={sizes}
-          loading={eager ? "eager" : undefined}
+          loading="lazy"
+          fetchPriority="low"
           className="absolute inset-0 w-full h-full object-cover opacity-0 scale-100 transition-[opacity,transform] duration-[450ms,800ms] ease-[var(--ease-expo)] group-hover:opacity-100 group-hover:scale-[1.04]"
         />
       )}

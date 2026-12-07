@@ -2,7 +2,6 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
 
 export function ManifestoSection() {
   const t = useTranslations("Home");
@@ -12,15 +11,9 @@ export function ManifestoSection() {
       className="w-full max-w-[var(--page-max-width)] mx-auto pt-[104px] pb-24 px-[var(--page-gutter)] flex justify-center max-[1023px]:pt-[76px] max-[1023px]:pb-[68px] max-[809px]:pt-14 max-[809px]:pb-12"
       aria-label="CHALK philosophy"
     >
-      <motion.p
-        className="type-statement max-w-[920px] text-center text-fg"
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      >
+      <p className="type-statement max-w-[920px] text-center text-fg">
         {t("manifesto")}
-      </motion.p>
+      </p>
     </section>
   );
 }

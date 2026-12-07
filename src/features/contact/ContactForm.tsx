@@ -61,11 +61,12 @@ export function ContactForm() {
         aria-labelledby="contact-heading"
       >
         <Image
-          src="/images/pages/contact-hero.jpg"
+          src="/images/pages/contact-hero.webp"
           alt="Athlete carrying parallettes in a studio"
           width={1942}
           height={809}
           priority
+          fetchPriority="high"
           loading="eager"
           sizes="(max-width: 809px) 96vw, 1392px"
           className="absolute inset-0 w-full h-full object-cover object-center"
@@ -74,7 +75,7 @@ export function ContactForm() {
 
         <motion.div
           className="relative z-[2] py-14 px-[52px] text-white flex flex-col gap-5 max-[1023px]:py-9 max-[1023px]:px-6"
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >

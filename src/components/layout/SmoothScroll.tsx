@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
-import { cancelFrame, frame } from "framer-motion";
+import type Lenis from "lenis";
 
 export function SmoothScroll() {
   const pathname = usePathname();
@@ -15,27 +14,42 @@ export function SmoothScroll() {
     ).matches;
     if (prefersReducedMotion) return;
 
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
-      anchors: true,
-      autoRaf: false,
-    });
+    let cancelled = false;
+    let rafId = 0;
 
-    lenisRef.current = lenis;
+    const init = async () => {
+      const { default: LenisCtor } = await import("lenis");
+      if (cancelled) return;
 
-    // Drive Lenis inside Framer Motion's frame loop so useScroll/useTransform stay lock-stepped
-    const update = (data: { timestamp: number }) => {
-      lenis.raf(data.timestamp);
+      const lenis = new LenisCtor({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.4,
+        anchors: true,
+        autoRaf: false,
+      });
+
+      lenisRef.current = lenis;
+
+      const tick = (time: number) => {
+        if (cancelled) return;
+        lenis.raf(time);
+        rafId = window.requestAnimationFrame(tick);
+      };
+      rafId = window.requestAnimationFrame(tick);
     };
-    frame.update(update, true);
+
+    const timer = window.setTimeout(() => {
+      void init();
+    }, 600);
 
     return () => {
-      cancelFrame(update);
-      lenis.destroy();
+      cancelled = true;
+      window.clearTimeout(timer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      lenisRef.current?.destroy();
       lenisRef.current = null;
     };
   }, []);

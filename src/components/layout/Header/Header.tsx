@@ -2,18 +2,30 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, motion } from "framer-motion";
 import { selectCartTotalItems, useCartStore } from "@/store/useCartStore";
 import { PRODUCTS, type Product } from "@/data/products";
 import { FAQ_ITEMS, type FaqItem } from "@/data/faq";
 import { NAV_LINKS } from "@/data/navigation";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { BagIcon, MenuIcon, SearchIcon, UserIcon } from "@/components/ui/Icons";
-import { SearchDrawer } from "@/features/search/SearchDrawer";
-import { MegaMenu } from "./MegaMenu";
-import { MobileNavDrawer } from "./MobileNavDrawer";
+
+const SearchDrawer = dynamic(
+  () => import("@/features/search/SearchDrawer").then((m) => m.SearchDrawer),
+  { ssr: false }
+);
+
+const MegaMenu = dynamic(
+  () => import("./MegaMenu").then((m) => m.MegaMenu),
+  { ssr: false }
+);
+
+const MobileNavDrawer = dynamic(
+  () => import("./MobileNavDrawer").then((m) => m.MobileNavDrawer),
+  { ssr: false }
+);
 
 const FEATURED_SLUGS = ["whey-isolate", "training-tee", "cast-kettlebell"];
 
@@ -45,6 +57,9 @@ export function Header({
   const [megaOpenPath, setMegaOpenPath] = useState<string | null>(null);
   const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
   const [searchOpenPath, setSearchOpenPath] = useState<string | null>(null);
+  const [hasMountedMega, setHasMountedMega] = useState(false);
+  const [hasMountedMobile, setHasMountedMobile] = useState(false);
+  const [hasMountedSearch, setHasMountedSearch] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const closeTimerRef = useRef<number | null>(null);
@@ -55,11 +70,18 @@ export function Header({
 
   const isOverlay = isHome && !scrolled && !megaOpen;
 
-  const setMegaOpen = (open: boolean) => setMegaOpenPath(open ? pathname : null);
-  const setMobileOpen = (open: boolean) =>
+  const setMegaOpen = (open: boolean) => {
+    if (open) setHasMountedMega(true);
+    setMegaOpenPath(open ? pathname : null);
+  };
+  const setMobileOpen = (open: boolean) => {
+    if (open) setHasMountedMobile(true);
     setMobileOpenPath(open ? pathname : null);
-  const setSearchOpen = (open: boolean) =>
+  };
+  const setSearchOpen = (open: boolean) => {
+    if (open) setHasMountedSearch(true);
     setSearchOpenPath(open ? pathname : null);
+  };
 
   const featuredProducts = FEATURED_SLUGS.map((slug) =>
     products.find((p) => p.slug === slug)
@@ -88,6 +110,7 @@ export function Header({
 
   const openMega = () => {
     if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    setHasMountedMega(true);
     setMegaOpenPath(pathname);
   };
 
@@ -209,39 +232,39 @@ export function Header({
           </div>
         </div>
 
-        <MegaMenu
-          isOpen={megaOpen}
-          featuredProducts={featuredProducts}
-          onMouseEnter={openMega}
-          onMouseLeave={scheduleCloseMega}
-        />
-      </header>
-
-      <AnimatePresence>
-        {megaOpen && (
-          <motion.div
-            className="fixed inset-0 bg-overlay z-[54]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setMegaOpen(false)}
+        {hasMountedMega && (
+          <MegaMenu
+            isOpen={megaOpen}
+            featuredProducts={featuredProducts}
+            onMouseEnter={openMega}
+            onMouseLeave={scheduleCloseMega}
           />
         )}
-      </AnimatePresence>
+      </header>
 
-      <SearchDrawer
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        products={products}
-        faqs={faqs}
-      />
+      {megaOpen && (
+        <div
+          className="fixed inset-0 bg-overlay z-[54]"
+          onClick={() => setMegaOpen(false)}
+        />
+      )}
 
-      <MobileNavDrawer
-        isOpen={mobileOpen}
-        totalItems={totalItems}
-        onClose={() => setMobileOpen(false)}
-      />
+      {hasMountedSearch && (
+        <SearchDrawer
+          isOpen={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          products={products}
+          faqs={faqs}
+        />
+      )}
+
+      {hasMountedMobile && (
+        <MobileNavDrawer
+          isOpen={mobileOpen}
+          totalItems={totalItems}
+          onClose={() => setMobileOpen(false)}
+        />
+      )}
     </>
   );
 }
