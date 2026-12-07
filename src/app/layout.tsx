@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Alexandria, Plus_Jakarta_Sans } from "next/font/google";
+import { Cairo, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { getLocaleDir } from "@/i18n/config";
@@ -22,7 +22,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const alexandria = Alexandria({
+const cairo = Cairo({
   variable: "--font-arabic",
   subsets: ["arabic", "latin"],
   weight: ["400", "500", "600", "700", "800"],
@@ -56,7 +56,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={getLocaleDir(locale)}
-      className={`${plusJakartaSans.variable} ${alexandria.variable}`}
+      className={`${plusJakartaSans.variable} ${cairo.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

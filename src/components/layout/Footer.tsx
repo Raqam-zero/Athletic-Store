@@ -18,7 +18,7 @@ export async function Footer() {
 
   return (
     <footer className="w-full max-w-[var(--page-max-width)] mx-auto mt-12 mb-6 px-[var(--page-gutter)]">
-      <div className="bg-panel-pill rounded-panel pt-14 px-12 pb-7 overflow-hidden max-[1023px]:pt-10 max-[1023px]:px-7 max-[1023px]:pb-6 max-[809px]:pt-8 max-[809px]:px-5 max-[809px]:pb-5">
+      <div className="bg-panel-pill rounded-panel pt-14 px-12 pb-7 overflow-visible max-[1023px]:pt-10 max-[1023px]:px-7 max-[1023px]:pb-6 max-[809px]:pt-8 max-[809px]:px-5 max-[809px]:pb-5">
         <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-10 pb-[52px] border-b border-line max-[1023px]:grid-cols-2 max-[1023px]:gap-8 max-[809px]:grid-cols-1 max-[809px]:gap-7 max-[809px]:pb-9">
           <div className="flex flex-col gap-2.5 max-[1023px]:col-span-full">
             <p

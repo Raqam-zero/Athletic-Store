@@ -1114,13 +1114,14 @@ html::-webkit-scrollbar-track {
   }
 }
 
-/* Arabic Typography (Alexandria — crisp geometric variable sans for Arabic UI & display) */
+/* Arabic Typography (Cairo — modern, balanced Arabic sans with generous vertical breathing room) */
 html[lang="ar"] {
-  --font-sans: var(--font-arabic), "Alexandria", var(--font-latin), sans-serif;
+  --font-sans: var(--font-arabic), "Cairo", var(--font-latin), sans-serif;
 }
 
 html[lang="ar"] body {
-  font-family: var(--font-arabic), "Alexandria", var(--font-latin), sans-serif;
+  font-family: var(--font-arabic), "Cairo", var(--font-latin), sans-serif;
+  line-height: 1.75;
 }
 
 html[lang="ar"] .type-hero,
@@ -1136,16 +1137,28 @@ html[lang="ar"] h3 {
 }
 
 html[lang="ar"] .type-hero,
-html[lang="ar"] .type-display-xl {
-  line-height: 1.15;
+html[lang="ar"] .type-display-xl,
+html[lang="ar"] h1 {
+  line-height: 1.32 !important;
 }
 
-html[lang="ar"] .type-section-h2 {
-  line-height: 1.2;
+html[lang="ar"] .type-section-h2,
+html[lang="ar"] h2 {
+  line-height: 1.38 !important;
+}
+
+html[lang="ar"] .type-h4,
+html[lang="ar"] .type-card-h3,
+html[lang="ar"] h3 {
+  line-height: 1.45 !important;
 }
 
 html[lang="ar"] .type-statement {
-  line-height: 1.42;
+  line-height: 1.65 !important;
+}
+
+html[lang="ar"] p {
+  line-height: 1.75;
 }
 
 /* Reduced motion */
