@@ -1,0 +1,371 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--color-overlay-backdrop);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer {
+  width: min(100vw, 540px);
+  height: 100%;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -16px 0 48px var(--color-shadow-md);
+}
+
+.top {
+  padding: 20px 24px 20px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.closeBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--color-surface-pill);
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.closeBtn:hover {
+  background-color: var(--color-surface-hover);
+}
+
+/* Crisp bordered input matching reference & DESIGN.md tokens */
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchBox:focus-within {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 1px var(--color-ink);
+}
+
+.searchBoxIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink-secondary);
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.searchBox:focus-within .searchBoxIcon {
+  color: var(--color-ink);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-ink);
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--color-ink-muted);
+}
+
+.searchInput::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.clearQueryBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background-color: var(--color-surface-pill);
+  color: var(--color-ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.clearQueryBtn:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-ink);
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sectionHeading {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.resultCount,
+.viewAllLink {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  transition: color 0.2s ease;
+}
+
+.viewAllLink:hover {
+  color: var(--color-ink);
+}
+
+/* Suggested searches capsule pills matching reference */
+.suggestionsWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.suggestionPill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.suggestionPill:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-surface-pill);
+}
+
+.suggestionPillActive,
+.suggestionPillActive:hover {
+  background-color: var(--color-btn-dark-bg);
+  border-color: var(--color-btn-dark-bg);
+  color: var(--color-btn-dark-ink);
+}
+
+/* Products 2-column grid following CHALK DESIGN.md */
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 14px;
+}
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.productMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-card);
+  overflow: hidden;
+}
+
+.productBadgeWrap {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+}
+
+.productImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-expo);
+}
+
+.productCard:hover .productImg {
+  transform: scale(1.04);
+}
+
+.productMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.productTitle {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.productSub {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.productPrice {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* FAQ search results */
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faqCard {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.faqCard:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-surface-pill);
+}
+
+.faqCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-ink-muted);
+}
+
+.faqCategory {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.faqQuestion {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  line-height: 1.35;
+}
+
+.faqAnswer {
+  font-size: 13px;
+  color: var(--color-ink-secondary);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Empty state */
+.emptyBlock {
+  padding: 28px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.emptyText {
+  font-size: 14px;
+  color: var(--color-ink-secondary);
+}
+
+.emptyResetBtn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: var(--color-btn-dark-bg);
+  color: var(--color-btn-dark-ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.emptyResetBtn:hover {
+  background-color: var(--color-btn-dark-hover);
+}
+
+@media (max-width: 639px) {
+  .top {
+    padding: 16px 18px;
+  }
+
+  .body {
+    padding: 20px 18px 28px;
+    gap: 28px;
+  }
+
+  .searchBox {
+    height: 48px;
+  }
+}
