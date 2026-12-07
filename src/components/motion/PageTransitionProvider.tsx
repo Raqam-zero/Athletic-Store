@@ -199,13 +199,14 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     }
   }, [pathname, releasePendingViewTransition, runFallbackWipe]);
 
-  // Sync html lang/dir & release View Transition synchronously right as the new locale commits
+  // Sync html lang/dir, scroll to top & release View Transition synchronously as new locale commits
   useLayoutEffect(() => {
     if (prevLocaleRef.current === locale) return;
     prevLocaleRef.current = locale;
 
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+    window.scrollTo({ top: 0, behavior: "instant" });
 
     if (vtResolveRef.current) {
       releasePendingViewTransition();

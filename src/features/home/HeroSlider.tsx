@@ -54,7 +54,7 @@ export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
       <div
         {...swipeHandlers}
         className={`relative w-full h-[clamp(640px,calc(100svh-36px),900px)] max-[1023px]:h-[clamp(580px,calc(100svh-36px),780px)] max-[809px]:h-[clamp(540px,calc(100svh-36px),720px)] rounded-none overflow-hidden bg-[#161616] ${
-          isDragging ? "cursor-grabbing select-none" : "cursor-grab"
+          isDragging ? "cursor-grabbing select-none [&_a]:pointer-events-none" : "cursor-grab"
         }`}
       >
         {slides.map((item, idx) => {

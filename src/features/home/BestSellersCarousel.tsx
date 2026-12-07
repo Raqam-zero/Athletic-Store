@@ -68,14 +68,14 @@ export function BestSellersCarousel({
         {...dragHandlers}
         className={`chalk-carousel-track flex gap-[var(--grid-gap)] overflow-x-auto pb-1 ${
           isDragging
-            ? "snap-none cursor-grabbing select-none"
-            : "snap-x snap-mandatory cursor-grab"
+            ? "cursor-grabbing select-none [&_a]:pointer-events-none"
+            : "cursor-grab"
         }`}
       >
         {bestSellers.map((product) => (
           <div
             key={product.slug}
-            className="flex-none w-[calc((100%-32px)/3.15)] max-[1023px]:w-[calc((100%-16px)/2.15)] max-[809px]:w-[78%] snap-start"
+            className="flex-none w-[calc((100%-32px)/3.15)] max-[1023px]:w-[calc((100%-16px)/2.15)] max-[809px]:w-[78%]"
           >
             <ProductCarouselCard product={product} />
           </div>

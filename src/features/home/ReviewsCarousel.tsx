@@ -34,7 +34,7 @@ export function ReviewsCarousel({
       <div
         {...swipeHandlers}
         className={`max-w-[1180px] mx-auto grid grid-cols-[440px_1fr] gap-16 items-center max-[1023px]:grid-cols-[320px_1fr] max-[1023px]:gap-9 max-[809px]:grid-cols-1 max-[809px]:gap-6 ${
-          isDragging ? "cursor-grabbing select-none" : "cursor-grab"
+          isDragging ? "cursor-grabbing select-none [&_a]:pointer-events-none" : "cursor-grab"
         }`}
       >
         <div className="relative w-full aspect-[440/560] max-[809px]:aspect-[4/4.6] rounded-card overflow-hidden bg-panel-card">

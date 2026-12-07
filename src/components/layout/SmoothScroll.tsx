@@ -2,11 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
 import type Lenis from "lenis";
 
 export function SmoothScroll() {
   const pathname = usePathname();
+  const locale = useLocale();
   const lenisRef = useRef<Lenis | null>(null);
+  const prevLocaleRef = useRef(locale);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -67,6 +70,14 @@ export function SmoothScroll() {
     }
     lenis.scrollTo(0, { immediate: true });
   }, [pathname]);
+
+  // Reset scroll to top immediately when switching language from the footer
+  useEffect(() => {
+    if (prevLocaleRef.current === locale) return;
+    prevLocaleRef.current = locale;
+    lenisRef.current?.scrollTo(0, { immediate: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [locale]);
 
   return null;
 }

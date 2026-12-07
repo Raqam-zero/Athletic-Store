@@ -2,15 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const DRAG_THRESHOLD_PX = 5;
-const MOMENTUM_MIN_VELOCITY = 0.12; // px per ms
+const DRAG_THRESHOLD_PX = 4;
+const MOMENTUM_MIN_VELOCITY = 0.14; // px per ms
 const MOMENTUM_FRICTION = 0.92;
+const CLICK_SUPPRESS_MS = 400;
 
 /**
- * Suppresses the immediate next click event at the `window` capture phase
- * (which fires before `document` capture listeners and Next.js `<Link>`).
+ * Suppresses any stray click event right after a drag or momentum-stop
+ * at the `window` capture phase (before `document` capture listeners & Next.js `<Link>`).
  */
-function suppressNextWindowClick() {
+function suppressPostDragClick() {
   let cleaned = false;
   const handler = (e: MouseEvent) => {
     e.preventDefault();
@@ -25,13 +26,14 @@ function suppressNextWindowClick() {
     window.clearTimeout(timer);
   };
   window.addEventListener("click", handler, true);
-  const timer = window.setTimeout(cleanup, 120);
+  const timer = window.setTimeout(cleanup, CLICK_SUPPRESS_MS);
 }
 
 /**
- * Smooth mouse drag-to-scroll with inertia/momentum for horizontal scrollable carousels.
- * Works identically in both LTR and RTL (`scrollLeft = startScrollLeft - dx`),
- * leaves native touch scrolling untouched, and suppresses accidental link clicks after dragging.
+ * Smooth, free-stopping mouse drag-to-scroll with gentle inertia for horizontal carousels.
+ * - Works identically in LTR and RTL (`scrollLeft = startScrollLeft - dx`).
+ * - Stops cleanly wherever the user releases (no snap-back jump).
+ * - Suppresses accidental link clicks after dragging or clicking to halt momentum.
  */
 export function useHorizontalDragScroll(
   trackRef: React.RefObject<HTMLDivElement | null>
@@ -41,19 +43,23 @@ export function useHorizontalDragScroll(
   const stateRef = useRef({
     pointerDown: false,
     dragging: false,
+    stoppedMomentum: false,
     startX: 0,
     startScrollLeft: 0,
     lastX: 0,
     lastTime: 0,
     velocity: 0,
+    lastDragEndAt: 0,
     rafId: 0,
   });
 
-  const stopMomentum = useCallback(() => {
+  const stopMomentum = useCallback((): boolean => {
     if (stateRef.current.rafId) {
       window.cancelAnimationFrame(stateRef.current.rafId);
       stateRef.current.rafId = 0;
+      return true;
     }
+    return false;
   }, []);
 
   const finishDrag = useCallback(() => {
@@ -62,16 +68,28 @@ export function useHorizontalDragScroll(
     if (!s.pointerDown) return;
 
     const wasDragging = s.dragging;
+    const wasMomentumStop = s.stoppedMomentum;
     s.pointerDown = false;
     s.dragging = false;
+    s.stoppedMomentum = false;
 
-    if (!wasDragging) return;
+    if (wasDragging || wasMomentumStop) {
+      s.lastDragEndAt = performance.now();
+      suppressPostDragClick();
+    }
 
-    suppressNextWindowClick();
+    if (!wasDragging) {
+      setIsDragging(false);
+      return;
+    }
 
-    // Apply brief smooth momentum glide before restoring scroll-snap
-    if (el && Math.abs(s.velocity) > MOMENTUM_MIN_VELOCITY) {
-      let v = s.velocity * 16; // convert px/ms -> px/frame (~16ms)
+    // Only apply gentle momentum if the user was still moving right before release
+    const timeSinceLastMove = performance.now() - s.lastTime;
+    const hasReleaseVelocity =
+      timeSinceLastMove < 70 && Math.abs(s.velocity) > MOMENTUM_MIN_VELOCITY;
+
+    if (el && hasReleaseVelocity) {
+      let v = s.velocity * 16; // px/ms -> px/frame
       const step = () => {
         if (!trackRef.current || Math.abs(v) < 0.45) {
           s.rafId = 0;
@@ -109,7 +127,6 @@ export function useHorizontalDragScroll(
       const dt = now - s.lastTime;
       if (dt > 0) {
         const instantVelocity = (e.clientX - s.lastX) / dt;
-        // Blend velocity to smooth noisy mouse reports
         s.velocity = s.velocity * 0.4 + instantVelocity * 0.6;
         s.lastX = e.clientX;
         s.lastTime = now;
@@ -134,17 +151,17 @@ export function useHorizontalDragScroll(
   const onMouseDown = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (e.button !== 0) return;
-      // Ignore drags starting on interactive form controls or buttons (like quick-add)
       const target = e.target as HTMLElement | null;
       if (target?.closest("button, input, select, textarea")) return;
 
       const el = trackRef.current;
       if (!el) return;
 
-      stopMomentum();
+      const haltedMomentum = stopMomentum();
       const s = stateRef.current;
       s.pointerDown = true;
       s.dragging = false;
+      s.stoppedMomentum = haltedMomentum;
       s.startX = e.clientX;
       s.startScrollLeft = el.scrollLeft;
       s.lastX = e.clientX;
@@ -154,6 +171,18 @@ export function useHorizontalDragScroll(
     [trackRef, stopMomentum]
   );
 
+  const onClickCapture = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const s = stateRef.current;
+    if (
+      s.dragging ||
+      s.stoppedMomentum ||
+      performance.now() - s.lastDragEndAt < CLICK_SUPPRESS_MS
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, []);
+
   const onDragStart = useCallback((e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
   }, []);
@@ -162,6 +191,7 @@ export function useHorizontalDragScroll(
     isDragging,
     dragHandlers: {
       onMouseDown,
+      onClickCapture,
       onDragStart,
     },
   };
@@ -183,6 +213,7 @@ export function useHorizontalSwipe({
   const [isDragging, setIsDragging] = useState(false);
   const startXRef = useRef<number | null>(null);
   const movedRef = useRef(false);
+  const lastDragEndAtRef = useRef(0);
   const callbacksRef = useRef({ onPrev, onNext });
 
   useEffect(() => {
@@ -207,13 +238,12 @@ export function useHorizontalSwipe({
       setIsDragging(false);
 
       if (didMove) {
-        suppressNextWindowClick();
+        lastDragEndAtRef.current = performance.now();
+        suppressPostDragClick();
       }
 
       if (Math.abs(dx) >= thresholdPx) {
         const isRtl = document.documentElement.dir === "rtl";
-        // In LTR: drag left (dx < 0) -> next; drag right (dx > 0) -> prev
-        // In RTL: drag right (dx > 0) -> next; drag left (dx < 0) -> prev
         const goNext = isRtl ? dx > 0 : dx < 0;
         if (goNext) callbacksRef.current.onNext();
         else callbacksRef.current.onPrev();
@@ -236,6 +266,16 @@ export function useHorizontalSwipe({
     movedRef.current = false;
   }, []);
 
+  const onClickCapture = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    if (
+      movedRef.current ||
+      performance.now() - lastDragEndAtRef.current < CLICK_SUPPRESS_MS
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, []);
+
   const onDragStart = useCallback((e: React.DragEvent<HTMLElement>) => {
     e.preventDefault();
   }, []);
@@ -244,6 +284,7 @@ export function useHorizontalSwipe({
     isDragging,
     swipeHandlers: {
       onMouseDown,
+      onClickCapture,
       onDragStart,
     },
   };
