@@ -126,6 +126,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
       setScope(nextScope);
       setPhase("transitioning");
+      document.documentElement.classList.add("orra-vt-active");
 
       const transition = doc.startViewTransition(
         () =>
@@ -154,6 +155,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
           // Ignore skipped/aborted transitions
         })
         .finally(() => {
+          document.documentElement.classList.remove("orra-vt-active");
           setPhase("idle");
         });
     },
@@ -267,6 +269,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     return () => {
+      document.documentElement.classList.remove("orra-vt-active");
       releasePendingViewTransition();
       if (fallbackTimerRef.current) {
         window.clearTimeout(fallbackTimerRef.current);
