@@ -8,6 +8,7 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { StorefrontChrome } from "@/components/layout/StorefrontChrome";
 import { CartDrawer } from "@/features/cart/CartDrawer";
 import { getProducts } from "@/lib/supabase/queries/products";
 import { getFaqItems } from "@/lib/supabase/queries/faq";
@@ -66,11 +67,18 @@ export default async function RootLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <StoreHydration />
           <SmoothScroll />
-          <AnnouncementBar />
-          <Header products={products} faqs={faqs} />
-          <CartDrawer />
-          <main>{children}</main>
-          <Footer />
+          <StorefrontChrome
+            header={
+              <>
+                <AnnouncementBar />
+                <Header products={products} faqs={faqs} />
+                <CartDrawer />
+              </>
+            }
+            footer={<Footer />}
+          >
+            {children}
+          </StorefrontChrome>
         </NextIntlClientProvider>
       </body>
     </html>
