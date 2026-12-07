@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { STANDARD_CARDS, type StandardCardData } from "@/data/home";
 import { PlusIcon } from "@/components/ui/Icons";
@@ -13,6 +14,7 @@ interface StandardSectionProps {
 export function StandardSection({
   cards = STANDARD_CARDS,
 }: StandardSectionProps) {
+  const t = useTranslations("Home");
   const [openIndex, setOpenIndex] = useState<string | null>(null);
 
   const toggle = (idx: string) => {
@@ -29,9 +31,9 @@ export function StandardSection({
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
-        ONE STANDARD
+        {t("oneStandardLine1")}
         <br />
-        FOR ALL OF IT.
+        {t("oneStandardLine2")}
       </motion.h2>
 
       <div className="grid grid-cols-4 gap-[var(--grid-gap)] max-[1023px]:grid-cols-2 max-[809px]:grid-cols-1">

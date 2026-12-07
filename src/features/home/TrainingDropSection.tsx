@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { getProductBySlug, type Product } from "@/data/products";
 import { ProductCard } from "@/components/ui/ProductCard";
@@ -20,6 +21,7 @@ interface TrainingDropSectionProps {
 }
 
 export function TrainingDropSection({ products }: TrainingDropSectionProps) {
+  const t = useTranslations("Home");
   const dropProducts =
     products ??
     DROP_SLUGS.map((s) => getProductBySlug(s)).filter(
@@ -27,7 +29,7 @@ export function TrainingDropSection({ products }: TrainingDropSectionProps) {
     );
 
   return (
-    <section className="home-section" aria-label="The Training Drop">
+    <section className="home-section" aria-label={t("dropTitle")}>
       <div className="grid grid-cols-2 gap-[var(--grid-gap)] items-stretch max-[1023px]:grid-cols-1">
         <motion.div
           className="group relative rounded-card overflow-hidden min-h-[620px] max-[1023px]:min-h-[500px] bg-[#1a1a1a] flex flex-col justify-between pt-5 px-8 pb-8"
@@ -47,16 +49,16 @@ export function TrainingDropSection({ products }: TrainingDropSectionProps) {
           <div className="chalk-drop-scrim absolute inset-0 z-[1]" />
 
           <div className="relative z-[2] self-start">
-            <span className="badge-white">DROP 01</span>
+            <span className="badge-white">{t("dropBadge")}</span>
           </div>
 
           <div className="relative z-[2] flex flex-col items-start gap-3.5">
             <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-white/80">
-              TRAIN
+              {t("dropEyebrow")}
             </span>
-            <h2 className="type-hero text-white">THE TRAINING DROP.</h2>
+            <h2 className="type-hero text-white">{t("dropTitle")}</h2>
             <Link href="/shop/train" className="btn-pill-light">
-              <span>SHOP APPAREL</span>
+              <span>{t("shopApparel")}</span>
               <ReturnArrow />
             </Link>
           </div>

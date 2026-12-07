@@ -1035,6 +1035,53 @@ html::-webkit-scrollbar-track {
     }
   }
 
+  /* Footer Language <select> with Flags (CHALK DESIGN.md base-select picker) */
+  .chalk-lang-select {
+    height: 36px;
+    padding: 0 30px 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  [dir="rtl"] .chalk-lang-select {
+    padding: 0 12px 0 30px;
+  }
+
+  .chalk-lang-select:hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-elevated);
+  }
+
+  .chalk-lang-select:focus-visible {
+    outline: none;
+    border-color: var(--color-ink);
+  }
+
+  @supports (appearance: base-select) {
+    .chalk-lang-select::picker-icon {
+      display: none;
+    }
+
+    .chalk-lang-select::picker(select) {
+      min-width: 170px;
+    }
+
+    .chalk-lang-select-wrap:has(.chalk-lang-select:open)
+      .chalk-lang-select-icon {
+      transform: translateY(-50%) rotate(180deg);
+    }
+  }
+
   /* Product Lightbox Dynamic Aspect-Ratio Fitsole Geometry */
   .chalk-lightbox-content {
     position: relative;

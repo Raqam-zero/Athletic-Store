@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { JOURNAL_ARTICLES, type JournalArticle } from "@/data/journal";
 import { PlusIcon } from "@/components/ui/Icons";
@@ -14,15 +15,17 @@ interface JournalPreviewSectionProps {
 export function JournalPreviewSection({
   articles = JOURNAL_ARTICLES,
 }: JournalPreviewSectionProps) {
+  const t = useTranslations("Home");
+
   return (
     <section className="home-section" aria-labelledby="journal-heading">
       <div className="section-header">
         <h2 id="journal-heading" className="type-section-h2">
-          FROM THE JOURNAL
+          {t("fromTheJournal")}
         </h2>
         <Link href="/journal" className="section-header-action">
           <span className="section-header-link">
-            {articles.length} NEW THIS MONTH
+            {t("newThisMonth", { count: articles.length })}
           </span>
           <PlusIcon size={15} />
         </Link>

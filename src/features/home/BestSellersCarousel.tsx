@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { getProductsByCategory, type Product } from "@/data/products";
 import { ProductCarouselCard } from "@/components/ui/ProductCard";
 import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
@@ -16,6 +17,7 @@ interface BestSellersCarouselProps {
 export function BestSellersCarousel({
   products,
 }: BestSellersCarouselProps) {
+  const t = useTranslations("Home");
   const trackRef = useRef<HTMLDivElement>(null);
   const bestSellers = products ?? getProductsByCategory("best-sellers");
 
@@ -30,11 +32,11 @@ export function BestSellersCarousel({
     <section className="home-section" aria-labelledby="best-sellers-heading">
       <div className="section-header">
         <h2 id="best-sellers-heading" className="type-section-h2">
-          BEST SELLERS
+          {t("bestSellers")}
         </h2>
         <div className="section-header-action">
           <Link href="/shop/best-sellers" className="section-header-link">
-            UPDATED EVERY MONDAY
+            {t("updatedMonday")}
           </Link>
           <div className="inline-flex items-center gap-1.5">
             <button

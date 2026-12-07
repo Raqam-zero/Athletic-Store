@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { selectCartTotalItems, useCartStore } from "@/store/useCartStore";
 import { PRODUCTS, type Product } from "@/data/products";
@@ -15,6 +16,13 @@ import { MegaMenu } from "./MegaMenu";
 import { MobileNavDrawer } from "./MobileNavDrawer";
 
 const FEATURED_SLUGS = ["whey-isolate", "training-tee", "cast-kettlebell"];
+
+const NAV_KEY_BY_HREF: Record<string, "home" | "shop" | "about" | "contact"> = {
+  "/": "home",
+  "/shop": "shop",
+  "/about": "about",
+  "/contact": "contact",
+};
 
 const ICON_BTN_CLASS =
   "relative inline-flex items-center justify-center p-1 border-0 outline-none bg-transparent shadow-none text-current cursor-pointer transition-[opacity,transform] duration-200 ease-[var(--ease-expo)] hover:opacity-72 focus:outline-none focus-visible:outline-none focus-visible:opacity-65";
@@ -29,6 +37,7 @@ export function Header({
   faqs = FAQ_ITEMS,
 }: HeaderProps) {
   const pathname = usePathname();
+  const tNav = useTranslations("Nav");
   const isHome = pathname === "/";
   const totalItems = useCartStore(selectCartTotalItems);
   const openDrawer = useCartStore((s) => s.openDrawer);
@@ -112,6 +121,7 @@ export function Header({
           <div className="flex items-center justify-self-start">
             <Link
               href="/"
+              dir="ltr"
               className="group inline-flex items-baseline text-[28px] font-bold tracking-[-0.06em] leading-none text-current transition-opacity duration-200 hover:opacity-78"
               aria-label="CHALK Home"
             >
@@ -128,6 +138,7 @@ export function Header({
           >
             {NAV_LINKS.map((item) => {
               const active = isActive(item.href);
+              const navKey = NAV_KEY_BY_HREF[item.href];
               return (
                 <Link
                   key={item.href}
@@ -143,7 +154,7 @@ export function Header({
                     if (item.hasMega) openMega();
                   }}
                 >
-                  {item.label}
+                  {navKey ? tNav(navKey) : item.label}
                 </Link>
               );
             })}
@@ -157,7 +168,7 @@ export function Header({
                 setMegaOpen(false);
                 setSearchOpen(true);
               }}
-              aria-label="Search products and FAQs"
+              aria-label={tNav("searchAria")}
               aria-expanded={searchOpen}
             >
               <SearchIcon size={24} />
@@ -167,7 +178,7 @@ export function Header({
               type="button"
               className={ICON_BTN_CLASS}
               onClick={openDrawer}
-              aria-label={`Open cart, ${totalItems} items`}
+              aria-label={tNav("cartAria", { count: totalItems })}
             >
               <BagIcon size={24} />
               {totalItems > 0 && (
@@ -180,9 +191,9 @@ export function Header({
             <ThemeToggle className={`${ICON_BTN_CLASS} text-[24px] leading-none`} />
 
             <Link
-              href="/contact"
+              href="/login"
               className={ICON_BTN_CLASS}
-              aria-label="Contact and support"
+              aria-label={tNav("accountAria")}
             >
               <UserIcon size={24} />
             </Link>
@@ -191,7 +202,7 @@ export function Header({
               type="button"
               className="hidden max-[1023px]:inline-flex relative items-center justify-center p-1 border-0 outline-none bg-transparent shadow-none text-current cursor-pointer transition-[opacity,transform] duration-200 ease-[var(--ease-expo)] hover:opacity-72 focus:outline-none focus-visible:outline-none focus-visible:opacity-65"
               onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
+              aria-label={tNav("menuAria")}
             >
               <MenuIcon size={24} />
             </button>

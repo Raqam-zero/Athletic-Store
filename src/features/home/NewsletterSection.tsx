@@ -3,11 +3,13 @@
 import React, { useState, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { subscribeNewsletter } from "@/actions/newsletter";
 import { ReturnArrow } from "@/components/ui/Icons";
 
 export function NewsletterSection() {
+  const t = useTranslations("Home");
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [promoCode, setPromoCode] = useState("CHALK15");
@@ -42,9 +44,9 @@ export function NewsletterSection() {
       >
         <div className="relative z-[2] flex flex-col items-center text-center px-6 max-w-[680px]">
           <h2 id="newsletter-heading" className="type-hero text-[#0e0e0e] mb-6">
-            15% OFF
+            {t("newsletterLine1")}
             <br />
-            YOUR FIRST ORDER
+            {t("newsletterLine2")}
           </h2>
 
           <form
@@ -56,8 +58,8 @@ export function NewsletterSection() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email address"
-              aria-label="Email address"
+              placeholder={t("emailPlaceholder")}
+              aria-label={t("emailPlaceholder")}
               className="flex-1 min-w-0 h-[50px] px-[18px] rounded-[10px] border border-transparent bg-white text-[14px] text-[#0e0e0e] outline-none transition-colors duration-200 focus:border-[#0e0e0e] placeholder:text-[#0e0e0e]/50"
             />
             <button
@@ -65,7 +67,7 @@ export function NewsletterSection() {
               className="btn-pill-dark disabled:opacity-65"
               disabled={isPending}
             >
-              <span>{isPending ? "JOINING..." : "SUBSCRIBE"}</span>
+              <span>{isPending ? t("joining") : t("subscribe")}</span>
               <ReturnArrow />
             </button>
           </form>
@@ -81,19 +83,18 @@ export function NewsletterSection() {
               className="mt-2 py-2.5 px-4 rounded-[8px] bg-[#0e0e0e] text-white text-[13px] font-medium"
               role="status"
             >
-              Welcome to CHALK — use code <strong>{promoCode}</strong> at
-              checkout.
+              {t("newsletterSuccess", { code: promoCode })}
             </p>
           ) : (
             <p className="text-[12px] text-[#0e0e0e]/[0.56]">
-              By subscribing you agree to the{" "}
+              {t("newsletterPrivacyPrefix")}
               <Link
                 href="/legal#privacy"
                 className="underline underline-offset-[3px]"
               >
-                Privacy Policy
+                {t("privacyPolicy")}
               </Link>
-              . Unsubscribe anytime.
+              {t("newsletterPrivacySuffix")}
             </p>
           )}
         </div>

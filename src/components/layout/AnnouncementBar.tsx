@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 // Initial static countdown (15d 04h 50m 22s = 1,313,422s) avoids SSR/CSR hydration mismatch
 const INITIAL_SECONDS = 15 * 86400 + 4 * 3600 + 50 * 60 + 22;
@@ -15,6 +16,7 @@ function formatParts(totalSeconds: number) {
 }
 
 export function AnnouncementBar() {
+  const t = useTranslations("Announcement");
   const [remaining, setRemaining] = useState(INITIAL_SECONDS);
 
   useEffect(() => {
@@ -34,9 +36,13 @@ export function AnnouncementBar() {
     >
       <div className="inline-flex items-center gap-2.5">
         <span className="text-[11px] font-semibold tracking-[0.04em] uppercase text-announcement-fg">
-          SALE STARTS IN
+          {t("saleStartsIn")}
         </span>
-        <div className="inline-flex items-center gap-[5px]" aria-live="off">
+        <div
+          className="inline-flex items-center gap-[5px]"
+          dir="ltr"
+          aria-live="off"
+        >
           {parts.map((value, idx) => (
             <span
               key={idx}

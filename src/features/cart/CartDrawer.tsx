@@ -3,6 +3,7 @@
 import React, { useState, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   selectCartSubtotal,
@@ -14,6 +15,7 @@ import { createOrder } from "@/actions/orders";
 import { CloseIcon, ReturnArrow } from "@/components/ui/Icons";
 
 export function CartDrawer() {
+  const t = useTranslations("Cart");
   const items = useCartStore((s) => s.items);
   const totalItems = useCartStore(selectCartTotalItems);
   const subtotal = useCartStore(selectCartSubtotal);
@@ -60,7 +62,7 @@ export function CartDrawer() {
     <AnimatePresence>
       {isDrawerOpen && (
         <motion.div
-          className="fixed inset-0 z-[90] bg-overlay flex justify-end"
+          className="fixed inset-0 z-[90] bg-overlay"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -68,9 +70,9 @@ export function CartDrawer() {
           onClick={closeDrawer}
         >
           <motion.aside
-            className="w-[min(100vw,440px)] h-full bg-panel text-fg flex flex-col shadow-[-16px_0_48px_var(--color-shadow-md)]"
+            className="fixed top-0 right-0 bottom-0 w-[min(100vw,440px)] h-full bg-panel text-fg flex flex-col shadow-[-16px_0_48px_var(--color-shadow-md)]"
             role="dialog"
-            aria-label="Shopping cart"
+            aria-label={t("yourCart")}
             data-lenis-prevent
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
@@ -81,7 +83,7 @@ export function CartDrawer() {
             <div className="pt-5 px-6 pb-4 border-b border-line">
               <div className="flex items-center justify-between mb-3.5">
                 <h2 className="text-[16px] font-semibold tracking-[-0.02em] uppercase">
-                  Your Cart ({totalItems})
+                  {t("yourCartCount", { count: totalItems })}
                 </h2>
                 <button
                   type="button"
@@ -94,8 +96,8 @@ export function CartDrawer() {
               </div>
               <p className="text-[13px] text-fg-secondary mb-2">
                 {remainingForFreeShipping === 0
-                  ? "You unlocked free US shipping."
-                  : `You’re $${remainingForFreeShipping} away from free shipping`}
+                  ? t("freeShippingUnlocked")
+                  : t("awayFromFreeShipping", { amount: remainingForFreeShipping })}
               </p>
               <div className="w-full h-1 rounded-full bg-panel-pill overflow-hidden">
                 <div
@@ -109,17 +111,17 @@ export function CartDrawer() {
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-start justify-center gap-4">
                   <p className="text-[22px] font-semibold tracking-[-0.03em] uppercase">
-                    Your cart is empty.
+                    {t("emptyTitle")}
                   </p>
                   <p className="text-[14px] text-fg-secondary">
-                    Start with everyday fuel, heavyweight apparel, or cast iron.
+                    {t("emptyDesc")}
                   </p>
                   <Link
                     href="/shop"
                     className="btn-pill-dark"
                     onClick={closeDrawer}
                   >
-                    <span>SHOP ALL</span>
+                    <span>{t("shopAll")}</span>
                     <ReturnArrow />
                   </Link>
                 </div>
@@ -190,7 +192,7 @@ export function CartDrawer() {
                             className="text-[12px] text-fg-muted underline underline-offset-[3px] hover:text-fg"
                             onClick={() => removeItem(item.id)}
                           >
-                            Remove
+                            {t("remove")}
                           </button>
                         </div>
                       </div>
@@ -210,14 +212,14 @@ export function CartDrawer() {
                 )}
                 <div className="flex items-baseline justify-between">
                   <span className="text-[13px] font-semibold uppercase text-fg-muted">
-                    Total
+                    {t("total")}
                   </span>
                   <span className="text-[24px] font-semibold tracking-[-0.03em]">
                     ${subtotal}
                   </span>
                 </div>
                 <p className="text-[12px] text-fg-muted">
-                  Taxes calculated at checkout.
+                  {t("taxesNote")}
                 </p>
                 <div className="flex flex-col gap-2">
                   <button
@@ -226,14 +228,14 @@ export function CartDrawer() {
                     disabled={isPending}
                     onClick={handleCheckout}
                   >
-                    {isPending ? "PROCESSING..." : "CHECKOUT"}
+                    {isPending ? t("processing") : t("checkout")}
                   </button>
                   <Link
                     href="/cart"
                     className="inline-flex items-center justify-center w-full p-3 rounded-[10px] border border-line text-[13px] font-semibold uppercase transition-colors duration-200 hover:bg-panel-pill"
                     onClick={closeDrawer}
                   >
-                    VIEW FULL CART
+                    {t("viewFullCart")}
                   </Link>
                 </div>
               </div>

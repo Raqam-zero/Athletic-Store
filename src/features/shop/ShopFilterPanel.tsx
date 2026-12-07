@@ -1,23 +1,11 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 
 export type PriceRange = "all" | "under-35" | "35-55" | "over-55";
 export type TagFilter = "all" | "best-seller" | "new";
-
-const PRICE_OPTIONS: [PriceRange, string][] = [
-  ["all", "All prices"],
-  ["under-35", "Under $35"],
-  ["35-55", "$35 – $55"],
-  ["over-55", "$55+"],
-];
-
-const HIGHLIGHT_OPTIONS: [TagFilter, string][] = [
-  ["all", "All items"],
-  ["best-seller", "Best sellers"],
-  ["new", "New arrivals"],
-];
 
 const CHIP_BASE =
   "py-[7px] px-3 rounded-[8px] border text-[12px] font-medium transition-all duration-180";
@@ -47,6 +35,21 @@ export function ShopFilterPanel({
   onSelectPrice,
   onSelectTag,
 }: ShopFilterPanelProps) {
+  const t = useTranslations("Shop");
+
+  const priceOptions: [PriceRange, string][] = [
+    ["all", t("allPrices")],
+    ["under-35", t("under35")],
+    ["35-55", t("between35And55")],
+    ["over-55", t("over55")],
+  ];
+
+  const highlightOptions: [TagFilter, string][] = [
+    ["all", t("allItems")],
+    ["best-seller", t("bestSellers")],
+    ["new", t("newArrivals")],
+  ];
+
   return (
     <AnimatePresence initial={false}>
       {isOpen && (
@@ -60,7 +63,7 @@ export function ShopFilterPanel({
           <div className="grid grid-cols-3 gap-6 py-5 px-6 mb-6 rounded-card bg-panel-card border border-line max-[1023px]:grid-cols-1">
             <div className="flex flex-col gap-2.5">
               <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted">
-                TYPE
+                {t("type")}
               </span>
               <div className="flex flex-wrap gap-2">
                 {subcategories.map((sub) => (
@@ -72,7 +75,7 @@ export function ShopFilterPanel({
                       activeSub === sub ? CHIP_ACTIVE : CHIP_INACTIVE
                     }`}
                   >
-                    {sub}
+                    {sub === "All" ? t("all") : sub}
                   </button>
                 ))}
               </div>
@@ -80,10 +83,10 @@ export function ShopFilterPanel({
 
             <div className="flex flex-col gap-2.5">
               <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted">
-                PRICE
+                {t("price")}
               </span>
               <div className="flex flex-wrap gap-2">
-                {PRICE_OPTIONS.map(([val, label]) => (
+                {priceOptions.map(([val, label]) => (
                   <button
                     key={val}
                     type="button"
@@ -100,10 +103,10 @@ export function ShopFilterPanel({
 
             <div className="flex flex-col gap-2.5">
               <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted">
-                HIGHLIGHT
+                {t("highlight")}
               </span>
               <div className="flex flex-wrap gap-2">
-                {HIGHLIGHT_OPTIONS.map(([val, label]) => (
+                {highlightOptions.map(([val, label]) => (
                   <button
                     key={val}
                     type="button"

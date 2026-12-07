@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
+import { getLocaleDir } from "@/i18n/config";
 import { StoreHydration } from "@/components/layout/StoreHydration";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header/Header";
@@ -34,11 +37,17 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [products, faqs] = await Promise.all([getProducts(), getFaqItems()]);
+  const [locale, messages, products, faqs] = await Promise.all([
+    getLocale(),
+    getMessages(),
+    getProducts(),
+    getFaqItems(),
+  ]);
 
   return (
     <html
-      lang="en"
+      lang={locale}
+      dir={getLocaleDir(locale)}
       className={geistSans.variable}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
@@ -47,13 +56,15 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
-        <StoreHydration />
-        <SmoothScroll />
-        <AnnouncementBar />
-        <Header products={products} faqs={faqs} />
-        <CartDrawer />
-        <main>{children}</main>
-        <Footer />
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <StoreHydration />
+          <SmoothScroll />
+          <AnnouncementBar />
+          <Header products={products} faqs={faqs} />
+          <CartDrawer />
+          <main>{children}</main>
+          <Footer />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

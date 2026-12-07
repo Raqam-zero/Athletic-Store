@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { CATEGORY_CARDS, type CategoryCardData } from "@/data/home";
 import { PRODUCTS } from "@/data/products";
@@ -17,6 +18,8 @@ export function CategoryGrid({
   categories = CATEGORY_CARDS,
   totalProducts = PRODUCTS.length,
 }: CategoryGridProps) {
+  const t = useTranslations("Home");
+
   return (
     <section
       className="home-section"
@@ -24,11 +27,11 @@ export function CategoryGrid({
     >
       <div className="section-header">
         <h2 id="shop-by-category-heading" className="type-section-h2">
-          SHOP BY CATEGORY
+          {t("shopByCategory")}
         </h2>
         <Link href="/shop" className="section-header-action">
           <span className="section-header-link">
-            {totalProducts} PRODUCTS, 3 RANGES
+            {t("productsRanges", { count: totalProducts })}
           </span>
           <PlusIcon size={15} />
         </Link>

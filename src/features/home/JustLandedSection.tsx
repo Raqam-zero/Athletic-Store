@@ -3,6 +3,7 @@
 import React, { useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { getProductBySlug } from "@/data/products";
 import { ProductCard } from "@/components/ui/ProductCard";
@@ -33,10 +34,14 @@ function getCompactServerSnapshot() {
 
 interface JustLandedDesktopStageProps {
   newArrivals: NonNullable<ReturnType<typeof getProductBySlug>>[];
+  eyebrow: string;
+  title: string;
 }
 
 function JustLandedDesktopStage({
   newArrivals,
+  eyebrow,
+  title,
 }: JustLandedDesktopStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -82,7 +87,7 @@ function JustLandedDesktopStage({
           </div>
           <div className="absolute left-7 right-7 bottom-6 z-[3] text-white flex flex-col gap-2">
             <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-white/80">
-              NEW ARRIVALS
+              {eyebrow}
             </span>
             <motion.h2
               className="text-[clamp(44px,6.2vw,96px)] font-semibold leading-[0.9] tracking-[-0.045em] uppercase whitespace-nowrap"
@@ -91,13 +96,13 @@ function JustLandedDesktopStage({
                 transformOrigin: "left bottom",
               }}
             >
-              JUST LANDED.
+              {title}
             </motion.h2>
           </div>
         </motion.div>
 
         <motion.div
-          className="flex-1 min-w-0 pl-5 flex items-center"
+          className="flex-1 min-w-0 ps-5 flex items-center"
           style={{ opacity: gridOpacity, x: gridX }}
         >
           <div className="w-full grid grid-cols-3 gap-4">
@@ -121,6 +126,7 @@ interface JustLandedSectionProps {
 }
 
 export function JustLandedSection({ products }: JustLandedSectionProps) {
+  const t = useTranslations("Home");
   const isCompact = useSyncExternalStore(
     subscribeCompact,
     getCompactSnapshot,
@@ -136,10 +142,14 @@ export function JustLandedSection({ products }: JustLandedSectionProps) {
   return (
     <section
       className="home-section relative"
-      aria-label="Just landed new arrivals"
+      aria-label={t("justLandedTitle")}
     >
       {!isCompact ? (
-        <JustLandedDesktopStage newArrivals={newArrivals} />
+        <JustLandedDesktopStage
+          newArrivals={newArrivals}
+          eyebrow={t("justLandedEyebrow")}
+          title={t("justLandedTitle")}
+        />
       ) : (
         <div className="flex flex-col gap-5">
           <div className="relative w-full h-[460px] rounded-card overflow-hidden">
@@ -158,9 +168,9 @@ export function JustLandedSection({ products }: JustLandedSectionProps) {
             </div>
             <div className="absolute left-7 right-7 bottom-6 z-[3] text-white flex flex-col gap-2">
               <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-white/80">
-                NEW ARRIVALS
+                {t("justLandedEyebrow")}
               </span>
-              <h2 className="type-hero">JUST LANDED.</h2>
+              <h2 className="type-hero">{t("justLandedTitle")}</h2>
             </div>
           </div>
 
@@ -179,7 +189,7 @@ export function JustLandedSection({ products }: JustLandedSectionProps) {
 
       <div className="flex justify-center mt-8">
         <Link href="/shop/new-arrivals" className="btn-pill-dark">
-          <span>SHOP NEW ARRIVALS</span>
+          <span>{t("shopNewArrivals")}</span>
           <ReturnArrow />
         </Link>
       </div>

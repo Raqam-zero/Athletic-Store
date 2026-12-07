@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { PRODUCTS, type Product } from "@/data/products";
 import { FAQ_ITEMS, type FaqItem } from "@/data/faq";
@@ -32,6 +33,7 @@ export function SearchDrawer({
   products = PRODUCTS,
   faqs = FAQ_ITEMS,
 }: SearchDrawerProps) {
+  const t = useTranslations("Search");
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -91,7 +93,7 @@ export function SearchDrawer({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[90] bg-overlay flex justify-end"
+          className="fixed inset-0 z-[90] bg-overlay"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -99,10 +101,10 @@ export function SearchDrawer({
           onClick={handleClose}
         >
           <motion.aside
-            className="w-[min(100vw,540px)] h-full bg-panel text-fg flex flex-col shadow-[-16px_0_48px_var(--color-shadow-md)]"
+            className="fixed top-0 right-0 bottom-0 w-[min(100vw,540px)] h-full bg-panel text-fg flex flex-col shadow-[-16px_0_48px_var(--color-shadow-md)]"
             role="dialog"
             aria-modal="true"
-            aria-label="Search products and FAQs"
+            aria-label={t("placeholder")}
             data-lenis-prevent
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
@@ -113,7 +115,7 @@ export function SearchDrawer({
             <div className="p-5 px-6 border-b border-line flex flex-col gap-4 max-[639px]:py-4 max-[639px]:px-[18px]">
               <div className="flex items-center justify-between">
                 <h2 className="text-[16px] font-semibold tracking-[-0.02em] uppercase text-fg">
-                  Search
+                  {t("title")}
                 </h2>
                 <button
                   type="button"
@@ -137,9 +139,9 @@ export function SearchDrawer({
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search for products and FAQs"
+                  placeholder={t("placeholder")}
                   className="chalk-search-input flex-1 min-w-0 h-full border-0 bg-transparent text-[15px] font-normal text-fg outline-none placeholder:text-fg-muted"
-                  aria-label="Search for products and FAQs"
+                  aria-label={t("placeholder")}
                 />
                 {query.length > 0 && (
                   <button
@@ -149,7 +151,7 @@ export function SearchDrawer({
                       setQuery("");
                       inputRef.current?.focus();
                     }}
-                    aria-label="Clear search query"
+                    aria-label={t("clearSearch")}
                   >
                     <CloseIcon size={14} />
                   </button>
@@ -161,10 +163,10 @@ export function SearchDrawer({
               {/* Suggested searches */}
               <section
                 className="flex flex-col gap-3.5"
-                aria-label="Suggested searches"
+                aria-label={t("suggestedSearches")}
               >
                 <h3 className="text-[18px] font-semibold tracking-[-0.025em] leading-[1.2] text-fg">
-                  Suggested searches
+                  {t("suggestedSearches")}
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {SUGGESTED_SEARCHES.map((term) => {
@@ -191,15 +193,14 @@ export function SearchDrawer({
               </section>
 
               {/* Products */}
-              <section className="flex flex-col gap-3.5" aria-label="Products">
+              <section className="flex flex-col gap-3.5" aria-label={t("products")}>
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="text-[18px] font-semibold tracking-[-0.025em] leading-[1.2] text-fg">
-                    Products
+                    {t("products")}
                   </h3>
                   {trimmed ? (
                     <span className="text-[12px] font-semibold tracking-[0.03em] uppercase text-fg-muted">
-                      {matchedProducts.length}{" "}
-                      {matchedProducts.length === 1 ? "result" : "results"}
+                      {matchedProducts.length}
                     </span>
                   ) : (
                     <Link
@@ -207,7 +208,7 @@ export function SearchDrawer({
                       className="text-[12px] font-semibold tracking-[0.03em] uppercase text-fg-muted transition-colors duration-200 hover:text-fg"
                       onClick={handleClose}
                     >
-                      [ SHOP ALL ]
+                      {t("shopAll")}
                     </Link>
                   )}
                 </div>
@@ -254,7 +255,7 @@ export function SearchDrawer({
                 ) : (
                   <div className="py-7 px-5 rounded-card bg-panel-card border border-line flex flex-col items-start gap-3">
                     <p className="text-[14px] text-fg-secondary">
-                      No products matched &ldquo;{query.trim()}&rdquo;.
+                      {t("noProducts", { query: query.trim() })}
                     </p>
                     {matchedFaqs.length === 0 && (
                       <button
@@ -265,7 +266,7 @@ export function SearchDrawer({
                           inputRef.current?.focus();
                         }}
                       >
-                        Clear search
+                        {t("clearSearch")}
                       </button>
                     )}
                   </div>
@@ -276,18 +277,18 @@ export function SearchDrawer({
               {matchedFaqs.length > 0 && (
                 <section
                   className="flex flex-col gap-3.5"
-                  aria-label="Matching FAQs"
+                  aria-label={t("faqs")}
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-[18px] font-semibold tracking-[-0.025em] leading-[1.2] text-fg">
-                      FAQs
+                      {t("faqs")}
                     </h3>
                     <Link
                       href="/faq"
                       className="text-[12px] font-semibold tracking-[0.03em] uppercase text-fg-muted transition-colors duration-200 hover:text-fg"
                       onClick={handleClose}
                     >
-                      [ ALL FAQS ]
+                      {t("allFaqs")}
                     </Link>
                   </div>
 

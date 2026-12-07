@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { NAV_LINKS } from "@/data/navigation";
 import { CloseIcon, ReturnArrow } from "@/components/ui/Icons";
@@ -11,6 +12,13 @@ interface MobileNavDrawerProps {
   totalItems: number;
   onClose: () => void;
 }
+
+const NAV_KEY_BY_HREF: Record<string, "home" | "shop" | "about" | "contact"> = {
+  "/": "home",
+  "/shop": "shop",
+  "/about": "about",
+  "/contact": "contact",
+};
 
 const MOBILE_NAV_LINK_CLASS =
   "text-[28px] font-semibold tracking-[-0.04em] uppercase py-1.5 text-fg";
@@ -23,11 +31,13 @@ export function MobileNavDrawer({
   totalItems,
   onClose,
 }: MobileNavDrawerProps) {
+  const tNav = useTranslations("Nav");
+
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[80] bg-overlay flex justify-end"
+          className="fixed inset-0 z-[80] bg-overlay"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -35,7 +45,7 @@ export function MobileNavDrawer({
           onClick={onClose}
         >
           <motion.div
-            className="w-[min(100vw,380px)] h-full bg-panel text-fg pt-5 px-6 pb-8 flex flex-col overflow-y-auto"
+            className="fixed top-0 right-0 bottom-0 w-[min(100vw,380px)] h-full bg-panel text-fg pt-5 px-6 pb-8 flex flex-col overflow-y-auto"
             data-lenis-prevent
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
@@ -46,6 +56,7 @@ export function MobileNavDrawer({
             <div className="flex items-center justify-between pb-5 border-b border-line">
               <Link
                 href="/"
+                dir="ltr"
                 className="inline-flex items-baseline text-[28px] font-bold tracking-[-0.06em] leading-none text-fg"
               >
                 chalk<span className="text-fg">.</span>
@@ -61,46 +72,52 @@ export function MobileNavDrawer({
             </div>
 
             <div className="flex flex-col gap-1.5 py-5 border-b border-line">
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={MOBILE_NAV_LINK_CLASS}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {NAV_LINKS.map((item) => {
+                const navKey = NAV_KEY_BY_HREF[item.href];
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={MOBILE_NAV_LINK_CLASS}
+                  >
+                    {navKey ? tNav(navKey) : item.label}
+                  </Link>
+                );
+              })}
               <Link href="/journal" className={MOBILE_NAV_LINK_CLASS}>
-                Journal
+                {tNav("journal")}
               </Link>
               <Link href="/faq" className={MOBILE_NAV_LINK_CLASS}>
-                FAQ
+                {tNav("faq")}
+              </Link>
+              <Link href="/login" className={MOBILE_NAV_LINK_CLASS}>
+                {tNav("login")}
               </Link>
             </div>
 
             <div className="py-5 grid grid-cols-2 gap-3">
               <Link href="/shop/fuel" className={MOBILE_CAT_CHIP_CLASS}>
-                <span>Fuel</span>
+                <span>{tNav("fuel")}</span>
                 <ReturnArrow size={13} />
               </Link>
               <Link href="/shop/train" className={MOBILE_CAT_CHIP_CLASS}>
-                <span>Train</span>
+                <span>{tNav("train")}</span>
                 <ReturnArrow size={13} />
               </Link>
               <Link href="/shop/lift" className={MOBILE_CAT_CHIP_CLASS}>
-                <span>Lift</span>
+                <span>{tNav("lift")}</span>
                 <ReturnArrow size={13} />
               </Link>
               <Link href="/shop/new-arrivals" className={MOBILE_CAT_CHIP_CLASS}>
-                <span>New</span>
+                <span>{tNav("new")}</span>
                 <ReturnArrow size={13} />
               </Link>
             </div>
 
             <div className="mt-auto pt-5 flex flex-wrap gap-4 text-[13px] text-fg-muted">
-              <Link href="/cart">View cart ({totalItems})</Link>
-              <Link href="/legal#shipping">Shipping</Link>
-              <Link href="/legal#privacy">Privacy</Link>
+              <Link href="/cart">{tNav("viewCart", { count: totalItems })}</Link>
+              <Link href="/legal#shipping">{tNav("shipping")}</Link>
+              <Link href="/legal#privacy">{tNav("privacy")}</Link>
             </div>
           </motion.div>
         </motion.div>

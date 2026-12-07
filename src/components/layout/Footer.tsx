@@ -1,7 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 import { InstagramIcon, TikTokIcon, YouTubeIcon } from "@/components/ui/Icons";
+import { LanguageSelect } from "./LanguageSelect";
 
 const PAYMENTS = ["VISA", "MC", "AMEX", "PayPal", "Shop Pay", "Apple Pay"];
 
@@ -11,79 +13,87 @@ const FOOTER_LINK_CLASS =
 const COL_HEADING_CLASS =
   "text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted mb-4";
 
-export function Footer() {
+export async function Footer() {
+  const t = await getTranslations("Footer");
+
   return (
     <footer className="w-full max-w-[var(--page-max-width)] mx-auto mt-12 mb-6 px-[var(--page-gutter)]">
       <div className="bg-panel-pill rounded-panel pt-14 px-12 pb-7 overflow-hidden max-[1023px]:pt-10 max-[1023px]:px-7 max-[1023px]:pb-6 max-[809px]:pt-8 max-[809px]:px-5 max-[809px]:pb-5">
         <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-10 pb-[52px] border-b border-line max-[1023px]:grid-cols-2 max-[1023px]:gap-8 max-[809px]:grid-cols-1 max-[809px]:gap-7 max-[809px]:pb-9">
           <div className="flex flex-col gap-2.5 max-[1023px]:col-span-full">
-            <p className="text-[32px] font-semibold tracking-[-0.045em] leading-none uppercase text-fg max-[809px]:text-[26px]">
-              FUEL. TRAIN. LIFT.
+            <p
+              dir="ltr"
+              className="self-start text-[32px] font-semibold tracking-[-0.045em] leading-none uppercase text-fg max-[809px]:text-[26px]"
+            >
+              {t("brandTitle")}
             </p>
-            <p className="text-[13px] text-fg-muted">
-              One store for the whole session.
-            </p>
+            <p className="text-[13px] text-fg-muted">{t("brandSub")}</p>
           </div>
 
           <div>
-            <p className={COL_HEADING_CLASS}>SHOP</p>
+            <p className={COL_HEADING_CLASS}>{t("shopHeading")}</p>
             <ul className="list-none flex flex-col gap-[11px]">
               <li>
                 <Link href="/shop/fuel" className={FOOTER_LINK_CLASS}>
-                  Fuel
+                  {t("fuel")}
                 </Link>
               </li>
               <li>
                 <Link href="/shop/train" className={FOOTER_LINK_CLASS}>
-                  Train
+                  {t("train")}
                 </Link>
               </li>
               <li>
                 <Link href="/shop/lift" className={FOOTER_LINK_CLASS}>
-                  Lift
+                  {t("lift")}
                 </Link>
               </li>
               <li>
                 <Link href="/shop/best-sellers" className={FOOTER_LINK_CLASS}>
-                  Best sellers
+                  {t("bestSellers")}
                 </Link>
               </li>
               <li>
                 <Link href="/shop/new-arrivals" className={FOOTER_LINK_CLASS}>
-                  New arrivals
+                  {t("newArrivals")}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <p className={COL_HEADING_CLASS}>HELP</p>
+            <p className={COL_HEADING_CLASS}>{t("helpHeading")}</p>
             <ul className="list-none flex flex-col gap-[11px]">
               <li>
                 <Link href="/about" className={FOOTER_LINK_CLASS}>
-                  About
+                  {t("about")}
                 </Link>
               </li>
               <li>
                 <Link href="/faq" className={FOOTER_LINK_CLASS}>
-                  FAQ
+                  {t("faq")}
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className={FOOTER_LINK_CLASS}>
-                  Contact
+                  {t("contact")}
                 </Link>
               </li>
               <li>
                 <Link href="/journal" className={FOOTER_LINK_CLASS}>
-                  Journal
+                  {t("journal")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/login" className={FOOTER_LINK_CLASS}>
+                  {t("account")}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <p className={COL_HEADING_CLASS}>FOLLOW</p>
+            <p className={COL_HEADING_CLASS}>{t("followHeading")}</p>
             <ul className="list-none flex flex-col gap-[11px]">
               <li>
                 <a
@@ -122,11 +132,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-start justify-between gap-5 pt-6 pb-9 max-[809px]:flex-col">
+        <div className="flex flex-wrap items-center justify-between gap-5 pt-6 pb-9 max-[809px]:flex-col max-[809px]:items-start">
           <div className="flex flex-col gap-4">
-            <p className="text-[12px] text-fg-muted">
-              © 2026 CHALK. All rights reserved.
-            </p>
+            <p className="text-[12px] text-fg-muted">{t("copyright")}</p>
             <div
               className="flex flex-wrap gap-1.5"
               aria-label="Accepted payment methods"
@@ -142,25 +150,29 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-6 text-[12px] text-fg-muted max-[809px]:gap-4">
-            <Link
-              href="/legal#privacy"
-              className="transition-colors duration-200 hover:text-fg"
-            >
-              Privacy policy
-            </Link>
-            <Link
-              href="/legal#shipping"
-              className="transition-colors duration-200 hover:text-fg"
-            >
-              Shipping policy
-            </Link>
-            <Link
-              href="/legal#terms"
-              className="transition-colors duration-200 hover:text-fg"
-            >
-              Terms of service
-            </Link>
+          <div className="flex flex-wrap items-center gap-6 max-[809px]:gap-4">
+            <div className="flex flex-wrap gap-6 text-[12px] text-fg-muted max-[809px]:gap-4">
+              <Link
+                href="/legal#privacy"
+                className="transition-colors duration-200 hover:text-fg"
+              >
+                {t("privacyPolicy")}
+              </Link>
+              <Link
+                href="/legal#shipping"
+                className="transition-colors duration-200 hover:text-fg"
+              >
+                {t("shippingPolicy")}
+              </Link>
+              <Link
+                href="/legal#terms"
+                className="transition-colors duration-200 hover:text-fg"
+              >
+                {t("termsOfService")}
+              </Link>
+            </div>
+
+            <LanguageSelect />
           </div>
         </div>
 

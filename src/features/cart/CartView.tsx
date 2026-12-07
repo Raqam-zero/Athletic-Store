@@ -3,6 +3,7 @@
 import React, { useState, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   selectCartSubtotal,
@@ -26,6 +27,8 @@ interface CartViewProps {
 }
 
 export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
+  const t = useTranslations("Cart");
+  const tNav = useTranslations("Nav");
   const items = useCartStore((s) => s.items);
   const subtotal = useCartStore(selectCartSubtotal);
   const freeShippingThreshold = useCartStore((s) => s.freeShippingThreshold);
@@ -98,18 +101,18 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
   return (
     <div className="page-wrap">
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+        <Link href="/">{tNav("home")}</Link>
         <span>/</span>
-        <span className="breadcrumb-current">Cart</span>
+        <span className="breadcrumb-current">{t("yourCart")}</span>
       </nav>
 
-      <h1 className="type-display-xl">YOUR CART</h1>
+      <h1 className="type-display-xl">{t("yourCart")}</h1>
 
       <div className="grid grid-cols-[1fr_420px] gap-16 mt-12 items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-9 max-[1023px]:mt-8">
         {/* Left column: Total, Free shipping tracker, Empty / Line items */}
         <div className="flex flex-col items-start">
           <p className="text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted">
-            TOTAL
+            {t("total")}
           </p>
           <p className="text-[92px] font-semibold tracking-[-0.05em] leading-[0.92] mt-2.5 mb-[18px] tabular-nums max-[1023px]:text-[72px]">
             ${finalTotal}
@@ -122,8 +125,8 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
 
           <p className="text-[13px] text-fg-muted mb-2.5">
             {remainingForFreeShipping === 0
-              ? "You unlocked free US shipping."
-              : `You’re $${remainingForFreeShipping} away from free shipping`}
+              ? t("freeShippingUnlocked")
+              : t("awayFromFreeShipping", { amount: remainingForFreeShipping })}
           </p>
           <div className="w-full max-w-[300px] h-[2px] rounded-full bg-line overflow-hidden mb-6">
             <div
@@ -134,9 +137,9 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
 
           {items.length === 0 ? (
             <div className="flex flex-col items-start gap-4">
-              <p className="text-[14px] text-fg-muted">Your cart is empty.</p>
+              <p className="text-[14px] text-fg-muted">{t("emptyTitle")}</p>
               <Link href="/shop" className="btn-pill-dark">
-                <span>SHOP ALL</span>
+                <span>{t("shopAll")}</span>
                 <ReturnArrow />
               </Link>
             </div>
@@ -210,7 +213,7 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
                           className="text-[12px] text-fg-muted underline underline-offset-[3px] hover:text-fg"
                           onClick={() => removeItem(item.id)}
                         >
-                          Remove
+                          {t("remove")}
                         </button>
                       </div>
                     </div>
@@ -224,14 +227,14 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
         {/* Right column: Order note, Promo code, Checkout & Express Checkout */}
         <div className="flex flex-col gap-3.5">
           <p className="text-[12px] text-fg-muted">
-            Taxes calculated at checkout.
+            {t("taxesNote")}
           </p>
 
           <textarea
             value={orderNote}
             onChange={(e) => setOrderNote(e.target.value)}
-            placeholder="Order note: leave at the door, please"
-            aria-label="Order note"
+            placeholder={t("orderNotePlaceholder")}
+            aria-label={t("orderNotePlaceholder")}
             className="w-full min-h-[92px] py-3.5 px-4 rounded-[10px] border border-line text-[14px] resize-y outline-none transition-colors duration-200 focus:border-fg bg-transparent"
           />
 
@@ -244,15 +247,15 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
                   setPromoInput(e.target.value);
                   if (promoError) setPromoError("");
                 }}
-                placeholder="Discount code (e.g. CHALK15)"
-                aria-label="Discount code"
+                placeholder={t("discountPlaceholder")}
+                aria-label={t("discountPlaceholder")}
                 className="flex-1 min-w-0 h-[42px] px-3.5 rounded-[8px] border border-line text-[13px] outline-none focus:border-fg bg-transparent"
               />
               <button
                 type="submit"
                 className="px-4 h-[42px] rounded-[8px] bg-panel-pill text-[12px] font-semibold uppercase transition-colors duration-200 hover:bg-panel-hover"
               >
-                Apply
+                {t("apply")}
               </button>
             </form>
           )}
@@ -266,7 +269,7 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
             onClick={() => handleCheckout("standard")}
             disabled={items.length === 0 || isPending}
           >
-            {isPending ? "PROCESSING..." : "CHECKOUT"}
+            {isPending ? t("processing") : t("checkout")}
           </button>
 
           {orderNumber && (
@@ -280,7 +283,7 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
           )}
 
           <div className="chalk-express-divider flex items-center gap-3 mt-1 text-[10px] font-semibold tracking-[0.08em] text-fg-muted">
-            <span>EXPRESS CHECKOUT</span>
+            <span>{t("expressCheckout")}</span>
           </div>
 
           <div className="grid grid-cols-3 gap-2">
@@ -315,7 +318,7 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
       <section className="related-section" aria-labelledby="pairs-heading">
         <div className="section-header">
           <h2 id="pairs-heading" className="type-card-h3">
-            PAIRS WELL WITH
+            {t("pairsWellWith")}
           </h2>
         </div>
         <div className="product-grid-4">
