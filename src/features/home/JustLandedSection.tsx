@@ -7,7 +7,6 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { getProductBySlug } from "@/data/products";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
-import styles from "./HomeSections.module.css";
 
 const NEW_ARRIVAL_SLUGS = [
   "protein-shake-12-pack",
@@ -62,10 +61,10 @@ function JustLandedDesktopStage({
   const headlineScale = useTransform(smoothProgress, [0.08, 0.72], [1, 0.72]);
 
   return (
-    <div ref={stageRef} className={styles.justLandedScrollStage}>
-      <div className={styles.justLandedSticky}>
+    <div ref={stageRef} className="relative h-[155vh] max-[1023px]:hidden">
+      <div className="sticky top-[84px] h-[720px] flex items-stretch overflow-hidden">
         <motion.div
-          className={styles.justLandedBanner}
+          className="relative h-full rounded-card overflow-hidden bg-[#2c241d] shrink-0 z-[2]"
           style={{ width: bannerWidth }}
         >
           <Image
@@ -75,16 +74,18 @@ function JustLandedDesktopStage({
             height={1125}
             loading="eager"
             sizes="1392px"
-            className={styles.justLandedImg}
+            className="absolute inset-0 w-full h-full object-cover object-top"
           />
-          <div className={styles.justLandedScrim} />
-          <div className={styles.justLandedBadge}>
+          <div className="chalk-just-landed-scrim absolute inset-0 z-[1]" />
+          <div className="absolute top-[18px] right-[18px] z-[3]">
             <span className="badge-white">WEEK 46, 6 NEW</span>
           </div>
-          <div className={styles.justLandedText}>
-            <span className={styles.justLandedEyebrow}>NEW ARRIVALS</span>
+          <div className="absolute left-7 right-7 bottom-6 z-[3] text-white flex flex-col gap-2">
+            <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-white/80">
+              NEW ARRIVALS
+            </span>
             <motion.h2
-              className={styles.justLandedHeadline}
+              className="text-[clamp(44px,6.2vw,96px)] font-semibold leading-[0.9] tracking-[-0.045em] uppercase whitespace-nowrap"
               style={{
                 scale: headlineScale,
                 transformOrigin: "left bottom",
@@ -96,10 +97,10 @@ function JustLandedDesktopStage({
         </motion.div>
 
         <motion.div
-          className={styles.justLandedRight}
+          className="flex-1 min-w-0 pl-5 flex items-center"
           style={{ opacity: gridOpacity, x: gridX }}
         >
-          <div className={styles.justLandedGrid}>
+          <div className="w-full grid grid-cols-3 gap-4">
             {newArrivals.map((product) => (
               <ProductCard
                 key={product.slug}
@@ -128,14 +129,14 @@ export function JustLandedSection() {
 
   return (
     <section
-      className={styles.justLandedTrack}
+      className="home-section relative"
       aria-label="Just landed new arrivals"
     >
       {!isCompact ? (
         <JustLandedDesktopStage newArrivals={newArrivals} />
       ) : (
-        <div className={styles.justLandedMobileWrap} style={{ display: "flex" }}>
-          <div className={styles.justLandedMobileBanner}>
+        <div className="flex flex-col gap-5">
+          <div className="relative w-full h-[460px] rounded-card overflow-hidden">
             <Image
               src="/images/editorial/just-landed.jpg"
               alt="Model holding a gym bag packed with CHALK gear"
@@ -143,19 +144,21 @@ export function JustLandedSection() {
               height={1125}
               loading="eager"
               sizes="94vw"
-              className={styles.justLandedImg}
+              className="absolute inset-0 w-full h-full object-cover object-top"
             />
-            <div className={styles.justLandedScrim} />
-            <div className={styles.justLandedBadge}>
+            <div className="chalk-just-landed-scrim absolute inset-0 z-[1]" />
+            <div className="absolute top-[18px] right-[18px] z-[3]">
               <span className="badge-white">WEEK 46, 6 NEW</span>
             </div>
-            <div className={styles.justLandedText}>
-              <span className={styles.justLandedEyebrow}>NEW ARRIVALS</span>
+            <div className="absolute left-7 right-7 bottom-6 z-[3] text-white flex flex-col gap-2">
+              <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-white/80">
+                NEW ARRIVALS
+              </span>
               <h2 className="type-hero">JUST LANDED.</h2>
             </div>
           </div>
 
-          <div className={styles.justLandedMobileGrid}>
+          <div className="grid grid-cols-2 gap-[var(--grid-gap)]">
             {newArrivals.map((product) => (
               <ProductCard
                 key={product.slug}
@@ -168,7 +171,7 @@ export function JustLandedSection() {
         </div>
       )}
 
-      <div className={styles.justLandedCtaWrap}>
+      <div className="flex justify-center mt-8">
         <Link href="/shop/new-arrivals" className="btn-pill-dark">
           <span>SHOP NEW ARRIVALS</span>
           <ReturnArrow />

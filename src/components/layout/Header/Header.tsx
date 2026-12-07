@@ -12,9 +12,11 @@ import { BagIcon, MenuIcon, SearchIcon, UserIcon } from "@/components/ui/Icons";
 import { SearchDrawer } from "@/features/search/SearchDrawer";
 import { MegaMenu } from "./MegaMenu";
 import { MobileNavDrawer } from "./MobileNavDrawer";
-import styles from "./Header.module.css";
 
 const FEATURED_SLUGS = ["whey-isolate", "training-tee", "cast-kettlebell"];
+
+const ICON_BTN_CLASS =
+  "relative inline-flex items-center justify-center p-1 border-0 outline-none bg-transparent shadow-none text-current cursor-pointer transition-[opacity,transform] duration-200 ease-[var(--ease-expo)] hover:opacity-72 focus:outline-none focus-visible:outline-none focus-visible:opacity-65";
 
 export function Header() {
   const pathname = usePathname();
@@ -88,27 +90,41 @@ export function Header() {
   return (
     <>
       <header
-        className={`${styles.headerWrap} ${
-          isHome ? styles.headerHome : ""
-        } ${isOverlay ? styles.headerOverlay : styles.headerSolid}`}
+        className={`sticky top-0 z-[60] w-full h-[76px] max-[639px]:h-[68px] transition-[background-color,color,border-color] duration-280 ${
+          isHome ? "-mb-[76px] max-[639px]:-mb-[68px]" : ""
+        } ${
+          isOverlay
+            ? "chalk-header-overlay bg-transparent text-white border-b border-transparent"
+            : "bg-[var(--color-header-solid-bg)] backdrop-blur-[12px] text-fg border-b border-line"
+        }`}
         onMouseLeave={scheduleCloseMega}
       >
-        <div className={styles.headerInner}>
-          <div className={styles.leftGroup}>
-            <Link href="/" className={styles.logo} aria-label="CHALK Home">
-              chalk<span className={styles.logoDot}>.</span>
+        <div className="w-full h-full px-10 grid grid-cols-[1fr_auto_1fr] items-center gap-5 max-[1023px]:px-5 max-[1023px]:grid-cols-[1fr_auto] max-[639px]:px-4">
+          <div className="flex items-center justify-self-start">
+            <Link
+              href="/"
+              className="group inline-flex items-baseline text-[28px] font-bold tracking-[-0.06em] leading-none text-current transition-opacity duration-200 hover:opacity-78"
+              aria-label="CHALK Home"
+            >
+              chalk
+              <span className="text-current transition-colors duration-200 group-hover:text-brand">
+                .
+              </span>
             </Link>
           </div>
 
-          <nav className={styles.centerNav} aria-label="Primary navigation">
+          <nav
+            className="inline-flex items-center justify-self-center gap-8 max-[1023px]:hidden"
+            aria-label="Primary navigation"
+          >
             {NAV_LINKS.map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`${styles.navLink} ${
-                    active ? styles.navLinkActive : ""
+                  className={`chalk-nav-link ${
+                    active ? "chalk-nav-link-active" : ""
                   }`}
                   onMouseEnter={() => {
                     if (item.hasMega) openMega();
@@ -124,10 +140,10 @@ export function Header() {
             })}
           </nav>
 
-          <div className={styles.rightGroup}>
+          <div className="flex items-center justify-self-end gap-[26px] max-[1023px]:gap-[18px] max-[639px]:gap-4">
             <button
               type="button"
-              className={styles.iconBtn}
+              className={ICON_BTN_CLASS}
               onClick={() => {
                 setMegaOpen(false);
                 setSearchOpen(true);
@@ -140,21 +156,23 @@ export function Header() {
 
             <button
               type="button"
-              className={styles.iconBtn}
+              className={ICON_BTN_CLASS}
               onClick={openDrawer}
               aria-label={`Open cart, ${totalItems} items`}
             >
               <BagIcon size={24} />
               {totalItems > 0 && (
-                <span className={styles.bagBadge}>{totalItems}</span>
+                <span className="absolute -top-0.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-brand text-brand-fg text-[10px] font-bold leading-none inline-flex items-center justify-center tabular-nums">
+                  {totalItems}
+                </span>
               )}
             </button>
 
-            <ThemeToggle className={styles.themeToggleBtn} />
+            <ThemeToggle className={`${ICON_BTN_CLASS} text-[24px] leading-none`} />
 
             <Link
               href="/contact"
-              className={styles.iconBtn}
+              className={ICON_BTN_CLASS}
               aria-label="Contact and support"
             >
               <UserIcon size={24} />
@@ -162,7 +180,7 @@ export function Header() {
 
             <button
               type="button"
-              className={`${styles.iconBtn} ${styles.menuToggle}`}
+              className="hidden max-[1023px]:inline-flex relative items-center justify-center p-1 border-0 outline-none bg-transparent shadow-none text-current cursor-pointer transition-[opacity,transform] duration-200 ease-[var(--ease-expo)] hover:opacity-72 focus:outline-none focus-visible:outline-none focus-visible:opacity-65"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
             >
@@ -182,7 +200,7 @@ export function Header() {
       <AnimatePresence>
         {megaOpen && (
           <motion.div
-            className={styles.megaBackdrop}
+            className="fixed inset-0 bg-overlay z-[54]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

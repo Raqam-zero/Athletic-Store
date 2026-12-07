@@ -6,7 +6,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { PRODUCTS } from "@/data/products";
 import { ReturnArrow } from "@/components/ui/Icons";
-import styles from "./AboutStory.module.css";
 
 function subscribeCompact(callback: () => void) {
   const mql = window.matchMedia("(max-width: 1023px)");
@@ -48,6 +47,21 @@ const ABOUT_PHOTOS = [
     height: 1254,
   },
 ];
+
+const STORY_BLOCK_CLASS =
+  "min-h-[620px] py-[72px] first:pt-24 last:border-b-0 last:pb-12 border-b border-line flex flex-col justify-center items-start max-[1023px]:min-h-0 max-[1023px]:py-9 max-[1023px]:first:py-9";
+
+const EYEBROW_CLASS =
+  "text-[12px] font-semibold tracking-[0.04em] uppercase text-fg-muted mb-4";
+
+const HEADING_CLASS =
+  "text-[52px] font-semibold leading-[0.94] tracking-[-0.045em] uppercase mb-[22px] max-[1023px]:text-[36px]";
+
+const BODY_CLASS =
+  "text-[16px] leading-[1.55] text-fg-secondary mb-3.5 max-w-[500px]";
+
+const MOBILE_PHOTO_CLASS =
+  "block w-full rounded-card overflow-hidden aspect-square bg-panel-card mb-6";
 
 export function AboutStory() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -91,17 +105,17 @@ export function AboutStory() {
         <span className="breadcrumb-current">About</span>
       </nav>
 
-      <div className={styles.aboutStickyLayout}>
+      <div className="grid grid-cols-2 gap-16 items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-0">
         {/* Desktop Sticky Crossfading Photo Column */}
         {!isCompact && (
-          <div className={styles.aboutStickyPhotoCol} aria-hidden="true">
-            <div className={styles.aboutStickyPhotoFrame}>
+          <div className="sticky top-[92px] max-[1023px]:hidden" aria-hidden="true">
+            <div className="relative w-full aspect-[1/1.04] max-h-[calc(100vh-120px)] rounded-card overflow-hidden bg-panel-card">
               {ABOUT_PHOTOS.map((photo, idx) => {
                 const isCurrent = idx === activeIndex;
                 return (
                   <motion.div
                     key={photo.src}
-                    className={styles.aboutPhotoLayer}
+                    className="absolute inset-0"
                     initial={false}
                     animate={{
                       opacity: isCurrent ? 1 : 0,
@@ -118,7 +132,7 @@ export function AboutStory() {
                       priority={idx === 0}
                       loading="eager"
                       sizes="46vw"
-                      className={styles.aboutImg}
+                      className="w-full h-full object-cover"
                     />
                   </motion.div>
                 );
@@ -128,17 +142,17 @@ export function AboutStory() {
         )}
 
         {/* Right Scrolling Chapters Column */}
-        <div className={styles.aboutChaptersCol}>
+        <div className="flex flex-col">
           {/* 01 / Why */}
           <section
             ref={(el) => {
               chapterRefs.current[0] = el;
             }}
             data-chapter-index="0"
-            className={styles.aboutStoryBlock}
+            className={STORY_BLOCK_CLASS}
           >
             {isCompact && (
-              <div className={styles.aboutMobilePhoto} style={{ display: "block" }}>
+              <div className={MOBILE_PHOTO_CLASS}>
                 <Image
                   src={ABOUT_PHOTOS[0].src}
                   alt={ABOUT_PHOTOS[0].alt}
@@ -147,18 +161,18 @@ export function AboutStory() {
                   priority
                   loading="eager"
                   sizes="94vw"
-                  className={styles.aboutImg}
+                  className="w-full h-full object-cover"
                 />
               </div>
             )}
 
-            <p className={styles.aboutEyebrow}>01 / WHY</p>
-            <h1 className={styles.aboutHeading}>
+            <p className={EYEBROW_CLASS}>01 / WHY</p>
+            <h1 className={HEADING_CLASS}>
               BUILT FOR THOSE
               <br />
-              <span className={styles.aboutHeadingMuted}>WHO SHOW UP.</span>
+              <span className="text-fg-muted">WHO SHOW UP.</span>
             </h1>
-            <p className={styles.aboutBody}>
+            <p className={BODY_CLASS}>
               CHALK makes what a training session needs and nothing else: what
               you drink, what you wear and what you lift.
             </p>
@@ -170,10 +184,10 @@ export function AboutStory() {
               chapterRefs.current[1] = el;
             }}
             data-chapter-index="1"
-            className={styles.aboutStoryBlock}
+            className={STORY_BLOCK_CLASS}
           >
             {isCompact && (
-              <div className={styles.aboutMobilePhoto} style={{ display: "block" }}>
+              <div className={MOBILE_PHOTO_CLASS}>
                 <Image
                   src={ABOUT_PHOTOS[1].src}
                   alt={ABOUT_PHOTOS[1].alt}
@@ -181,29 +195,29 @@ export function AboutStory() {
                   height={ABOUT_PHOTOS[1].height}
                   loading="eager"
                   sizes="94vw"
-                  className={styles.aboutImg}
+                  className="w-full h-full object-cover"
                 />
               </div>
             )}
 
-            <p className={styles.aboutEyebrow}>02 / WHO</p>
-            <h2 className={styles.aboutHeading}>
+            <p className={EYEBROW_CLASS}>02 / WHO</p>
+            <h2 className={HEADING_CLASS}>
               STARTED IN A
               <br />
-              <span className={styles.aboutHeadingMuted}>GARAGE GYM.</span>
+              <span className="text-fg-muted">GARAGE GYM.</span>
             </h2>
-            <p className={styles.aboutBody}>
+            <p className={BODY_CLASS}>
               I started CHALK in 2021 with one tub of protein and a shaker that
               didn’t leak. I was tired of neon labels I couldn’t read and kit
               that lasted one season.
             </p>
-            <p className={styles.aboutBody}>
+            <p className={BODY_CLASS}>
               Today it’s {PRODUCTS.length} products and still one rule: if it
               doesn’t help the session, we don’t make it.
             </p>
-            <div className={styles.aboutFounder}>
-              <p className={styles.aboutFounderName}>Sam Carter</p>
-              <p className={styles.aboutFounderRole}>Founder</p>
+            <div className="mt-3.5">
+              <p className="text-[15px] font-semibold text-fg">Sam Carter</p>
+              <p className="text-[13px] text-fg-muted">Founder</p>
             </div>
           </section>
 
@@ -213,10 +227,10 @@ export function AboutStory() {
               chapterRefs.current[2] = el;
             }}
             data-chapter-index="2"
-            className={styles.aboutStoryBlock}
+            className={STORY_BLOCK_CLASS}
           >
             {isCompact && (
-              <div className={styles.aboutMobilePhoto} style={{ display: "block" }}>
+              <div className={MOBILE_PHOTO_CLASS}>
                 <Image
                   src={ABOUT_PHOTOS[2].src}
                   alt={ABOUT_PHOTOS[2].alt}
@@ -224,39 +238,47 @@ export function AboutStory() {
                   height={ABOUT_PHOTOS[2].height}
                   loading="eager"
                   sizes="94vw"
-                  className={styles.aboutImg}
+                  className="w-full h-full object-cover"
                 />
               </div>
             )}
 
-            <p className={styles.aboutEyebrow}>03 / NUMBERS</p>
-            <h2 className={styles.aboutHeading}>
+            <p className={EYEBROW_CLASS}>03 / NUMBERS</p>
+            <h2 className={HEADING_CLASS}>
               THE SHOP
               <br />
-              <span className={styles.aboutHeadingMuted}>IN FOUR NUMBERS.</span>
+              <span className="text-fg-muted">IN FOUR NUMBERS.</span>
             </h2>
-            <div className={styles.aboutNumbersGrid}>
-              <div className={styles.aboutNumberItem}>
-                <p className={styles.aboutNumberVal}>{PRODUCTS.length}</p>
-                <p className={styles.aboutNumberLabel}>
+            <div className="w-full grid grid-cols-2 gap-x-7 gap-y-8 mt-5">
+              <div className="pt-[18px] border-t border-line">
+                <p className="text-[46px] font-semibold tracking-[-0.045em] leading-none mb-2">
+                  {PRODUCTS.length}
+                </p>
+                <p className="text-[13px] text-fg-muted">
                   products across three lines
                 </p>
               </div>
-              <div className={styles.aboutNumberItem}>
-                <p className={styles.aboutNumberVal}>100%</p>
-                <p className={styles.aboutNumberLabel}>
+              <div className="pt-[18px] border-t border-line">
+                <p className="text-[46px] font-semibold tracking-[-0.045em] leading-none mb-2">
+                  100%
+                </p>
+                <p className="text-[13px] text-fg-muted">
                   batches third-party tested
                 </p>
               </div>
-              <div className={styles.aboutNumberItem}>
-                <p className={styles.aboutNumberVal}>30 days</p>
-                <p className={styles.aboutNumberLabel}>
+              <div className="pt-[18px] border-t border-line">
+                <p className="text-[46px] font-semibold tracking-[-0.045em] leading-none mb-2">
+                  30 days
+                </p>
+                <p className="text-[13px] text-fg-muted">
                   taste guarantee on fuel
                 </p>
               </div>
-              <div className={styles.aboutNumberItem}>
-                <p className={styles.aboutNumberVal}>24 h</p>
-                <p className={styles.aboutNumberLabel}>
+              <div className="pt-[18px] border-t border-line">
+                <p className="text-[46px] font-semibold tracking-[-0.045em] leading-none mb-2">
+                  24 h
+                </p>
+                <p className="text-[13px] text-fg-muted">
                   from order to dispatch
                 </p>
               </div>
@@ -269,10 +291,10 @@ export function AboutStory() {
               chapterRefs.current[3] = el;
             }}
             data-chapter-index="3"
-            className={styles.aboutStoryBlock}
+            className={STORY_BLOCK_CLASS}
           >
             {isCompact && (
-              <div className={styles.aboutMobilePhoto} style={{ display: "block" }}>
+              <div className={MOBILE_PHOTO_CLASS}>
                 <Image
                   src={ABOUT_PHOTOS[3].src}
                   alt={ABOUT_PHOTOS[3].alt}
@@ -280,35 +302,41 @@ export function AboutStory() {
                   height={ABOUT_PHOTOS[3].height}
                   loading="eager"
                   sizes="94vw"
-                  className={styles.aboutImg}
+                  className="w-full h-full object-cover"
                 />
               </div>
             )}
 
-            <p className={styles.aboutEyebrow}>04 / HOW</p>
-            <h2 className={styles.aboutHeading}>
+            <p className={EYEBROW_CLASS}>04 / HOW</p>
+            <h2 className={HEADING_CLASS}>
               FEWER THINGS.
               <br />
-              <span className={styles.aboutHeadingMuted}>DONE PROPERLY.</span>
+              <span className="text-fg-muted">DONE PROPERLY.</span>
             </h2>
 
-            <div className={styles.aboutPillars}>
-              <div className={styles.aboutPillarRow}>
-                <p className={styles.aboutPillarTitle}>Short labels</p>
-                <p className={styles.aboutPillarDesc}>
+            <div className="w-full flex flex-col mt-5 mb-8">
+              <div className="grid grid-cols-[156px_1fr] gap-5 py-[18px] border-t border-line items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-1.5">
+                <p className="text-[14px] font-semibold text-fg">
+                  Short labels
+                </p>
+                <p className="text-[14px] leading-[1.5] text-fg-secondary">
                   If an ingredient doesn’t help the session, it isn’t in the
                   tub.
                 </p>
               </div>
-              <div className={styles.aboutPillarRow}>
-                <p className={styles.aboutPillarTitle}>Tested batches</p>
-                <p className={styles.aboutPillarDesc}>
+              <div className="grid grid-cols-[156px_1fr] gap-5 py-[18px] border-t border-line items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-1.5">
+                <p className="text-[14px] font-semibold text-fg">
+                  Tested batches
+                </p>
+                <p className="text-[14px] leading-[1.5] text-fg-secondary">
                   Every batch goes to an independent lab before it ships.
                 </p>
               </div>
-              <div className={styles.aboutPillarRow}>
-                <p className={styles.aboutPillarTitle}>Built to last</p>
-                <p className={styles.aboutPillarDesc}>
+              <div className="grid grid-cols-[156px_1fr] gap-5 py-[18px] border-t border-line items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-1.5">
+                <p className="text-[14px] font-semibold text-fg">
+                  Built to last
+                </p>
+                <p className="text-[14px] leading-[1.5] text-fg-secondary">
                   Seams, zips and coatings are chosen for years of training, not
                   one season.
                 </p>

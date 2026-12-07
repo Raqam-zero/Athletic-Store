@@ -12,8 +12,6 @@ import {
 import { getProductBySlug } from "@/data/products";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
-import drawerStyles from "./CartDrawer.module.css";
-import styles from "./CartView.module.css";
 
 const PAIRS_SLUGS = [
   "whey-isolate",
@@ -82,39 +80,43 @@ export function CartView() {
 
       <h1 className="type-display-xl">YOUR CART</h1>
 
-      <div className={styles.cartLayout}>
+      <div className="grid grid-cols-[1fr_420px] gap-16 mt-12 items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-9 max-[1023px]:mt-8">
         {/* Left column: Total, Free shipping tracker, Empty / Line items */}
-        <div className={styles.cartLeftCol}>
-          <p className={styles.cartTotalLabel}>TOTAL</p>
-          <p className={styles.cartTotalHero}>${finalTotal}</p>
+        <div className="flex flex-col items-start">
+          <p className="text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted">
+            TOTAL
+          </p>
+          <p className="text-[92px] font-semibold tracking-[-0.05em] leading-[0.92] mt-2.5 mb-[18px] tabular-nums max-[1023px]:text-[72px]">
+            ${finalTotal}
+          </p>
           {promoApplied && discount > 0 && (
-            <p className={styles.cartDiscountTag}>
+            <p className="text-[12px] font-semibold text-brand mb-2.5">
               CHALK15 applied (−${discount})
             </p>
           )}
 
-          <p className={styles.cartShippingCopy}>
+          <p className="text-[13px] text-fg-muted mb-2.5">
             {remainingForFreeShipping === 0
               ? "You unlocked free US shipping."
               : `You’re $${remainingForFreeShipping} away from free shipping`}
           </p>
-          <div className={styles.cartShippingTrack}>
+          <div className="w-full max-w-[300px] h-[2px] rounded-full bg-line overflow-hidden mb-6">
             <div
-              className={styles.cartShippingFill}
+              className="h-full bg-fg transition-[width] duration-350 ease-[var(--ease-expo)]"
               style={{ width: `${progress}%` }}
             />
           </div>
 
           {items.length === 0 ? (
-            <div className={styles.cartEmptyBlock}>
-              <p className={styles.cartEmptyText}>Your cart is empty.</p>
+            <div className="flex flex-col items-start gap-4">
+              <p className="text-[14px] text-fg-muted">Your cart is empty.</p>
               <Link href="/shop" className="btn-pill-dark">
                 <span>SHOP ALL</span>
                 <ReturnArrow />
               </Link>
             </div>
           ) : (
-            <div className={styles.cartItemList}>
+            <div className="w-full max-w-[640px] flex flex-col gap-4 mt-2">
               <AnimatePresence initial={false}>
                 {items.map((item) => (
                   <motion.div
@@ -124,11 +126,11 @@ export function CartView() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, height: 0, marginBottom: 0 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    className={drawerStyles.item}
+                    className="grid grid-cols-[76px_1fr] gap-3.5 pb-4 border-b border-line"
                   >
                     <Link
                       href={`/products/${item.slug}`}
-                      className={drawerStyles.thumb}
+                      className="w-[76px] h-[76px] rounded-[8px] bg-panel-card overflow-hidden"
                     >
                       <Image
                         src={item.image}
@@ -136,42 +138,42 @@ export function CartView() {
                         width={160}
                         height={160}
                         loading="eager"
-                        className={drawerStyles.thumbImg}
+                        className="w-full h-full object-cover"
                       />
                     </Link>
-                    <div className={drawerStyles.itemInfo}>
+                    <div className="flex flex-col justify-between gap-2">
                       <div>
-                        <div className={drawerStyles.itemHead}>
+                        <div className="flex justify-between gap-2">
                           <Link
                             href={`/products/${item.slug}`}
-                            className={drawerStyles.itemName}
+                            className="text-[13px] font-semibold uppercase"
                           >
                             {item.name}
                           </Link>
-                          <span className={drawerStyles.itemPrice}>
+                          <span className="text-[14px] font-semibold">
                             ${item.price * item.quantity}
                           </span>
                         </div>
-                        <p className={drawerStyles.itemVariant}>
+                        <p className="text-[12px] text-fg-muted">
                           {item.variantLabel}
                         </p>
                       </div>
-                      <div className={drawerStyles.itemActions}>
-                        <div className={drawerStyles.qty}>
+                      <div className="flex items-center justify-between">
+                        <div className="inline-flex items-center border border-line rounded-[8px] overflow-hidden">
                           <button
                             type="button"
-                            className={drawerStyles.qtyBtn}
+                            className="w-7 h-7 inline-flex items-center justify-center text-[14px] transition-colors duration-150 hover:bg-panel-pill"
                             onClick={() => updateQuantity(item.id, -1)}
                             aria-label="Decrease quantity"
                           >
                             −
                           </button>
-                          <span className={drawerStyles.qtyVal}>
+                          <span className="min-w-6 text-center text-[13px] font-semibold">
                             {item.quantity}
                           </span>
                           <button
                             type="button"
-                            className={drawerStyles.qtyBtn}
+                            className="w-7 h-7 inline-flex items-center justify-center text-[14px] transition-colors duration-150 hover:bg-panel-pill"
                             onClick={() => updateQuantity(item.id, 1)}
                             aria-label="Increase quantity"
                           >
@@ -180,7 +182,7 @@ export function CartView() {
                         </div>
                         <button
                           type="button"
-                          className={drawerStyles.removeBtn}
+                          className="text-[12px] text-fg-muted underline underline-offset-[3px] hover:text-fg"
                           onClick={() => removeItem(item.id)}
                         >
                           Remove
@@ -195,19 +197,21 @@ export function CartView() {
         </div>
 
         {/* Right column: Order note, Promo code, Checkout & Express Checkout */}
-        <div className={styles.cartRightCol}>
-          <p className={styles.cartTaxNote}>Taxes calculated at checkout.</p>
+        <div className="flex flex-col gap-3.5">
+          <p className="text-[12px] text-fg-muted">
+            Taxes calculated at checkout.
+          </p>
 
           <textarea
             value={orderNote}
             onChange={(e) => setOrderNote(e.target.value)}
             placeholder="Order note: leave at the door, please"
             aria-label="Order note"
-            className={styles.cartNoteBox}
+            className="w-full min-h-[92px] py-3.5 px-4 rounded-[10px] border border-line text-[14px] resize-y outline-none transition-colors duration-200 focus:border-fg bg-transparent"
           />
 
           {items.length > 0 && (
-            <form onSubmit={handleApplyPromo} className={styles.cartPromoForm}>
+            <form onSubmit={handleApplyPromo} className="flex gap-2">
               <input
                 type="text"
                 value={promoInput}
@@ -217,18 +221,23 @@ export function CartView() {
                 }}
                 placeholder="Discount code (e.g. CHALK15)"
                 aria-label="Discount code"
-                className={styles.cartPromoInput}
+                className="flex-1 min-w-0 h-[42px] px-3.5 rounded-[8px] border border-line text-[13px] outline-none focus:border-fg bg-transparent"
               />
-              <button type="submit" className={styles.cartPromoBtn}>
+              <button
+                type="submit"
+                className="px-4 h-[42px] rounded-[8px] bg-panel-pill text-[12px] font-semibold uppercase transition-colors duration-200 hover:bg-panel-hover"
+              >
                 Apply
               </button>
             </form>
           )}
-          {promoError && <p className={styles.cartPromoErr}>{promoError}</p>}
+          {promoError && (
+            <p className="text-[12px] text-fg-muted">{promoError}</p>
+          )}
 
           <button
             type="button"
-            className={`btn-pill-dark ${styles.cartCheckoutBtn}`}
+            className="btn-pill-dark w-full h-[50px] disabled:opacity-92"
             onClick={handleCheckout}
             disabled={items.length === 0}
           >
@@ -236,33 +245,36 @@ export function CartView() {
           </button>
 
           {checkedOut && (
-            <div className={drawerStyles.checkoutBanner} role="status">
+            <div
+              className="py-3 px-3.5 rounded-[10px] bg-panel-pill text-[13px] text-fg"
+              role="status"
+            >
               Order placed! Thank you for training with CHALK.
             </div>
           )}
 
-          <div className={styles.expressDivider}>
+          <div className="chalk-express-divider flex items-center gap-3 mt-1 text-[10px] font-semibold tracking-[0.08em] text-fg-muted">
             <span>EXPRESS CHECKOUT</span>
           </div>
 
-          <div className={styles.expressRow}>
+          <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
-              className={`${styles.expressBtn} ${styles.expressShopPay}`}
+              className="h-11 rounded-[8px] text-[13px] font-semibold bg-shop-pay text-white transition-opacity duration-200 hover:opacity-85"
               onClick={handleCheckout}
             >
               Shop Pay
             </button>
             <button
               type="button"
-              className={styles.expressBtn}
+              className="h-11 rounded-[8px] text-[13px] font-semibold text-btn-dark-fg bg-btn-dark transition-opacity duration-200 hover:opacity-85"
               onClick={handleCheckout}
             >
               Apple Pay
             </button>
             <button
               type="button"
-              className={styles.expressBtn}
+              className="h-11 rounded-[8px] text-[13px] font-semibold text-btn-dark-fg bg-btn-dark transition-opacity duration-200 hover:opacity-85"
               onClick={handleCheckout}
             >
               G Pay

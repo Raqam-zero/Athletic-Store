@@ -7,7 +7,6 @@ import { motion } from "framer-motion";
 import { getProductBySlug } from "@/data/products";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
-import styles from "./HomeSections.module.css";
 
 const DROP_SLUGS = [
   "training-shorts",
@@ -22,10 +21,10 @@ export function TrainingDropSection() {
   );
 
   return (
-    <section className={styles.section} aria-label="The Training Drop">
-      <div className={styles.dropSplit}>
+    <section className="home-section" aria-label="The Training Drop">
+      <div className="grid grid-cols-2 gap-[var(--grid-gap)] items-stretch max-[1023px]:grid-cols-1">
         <motion.div
-          className={styles.dropFeature}
+          className="group relative rounded-card overflow-hidden min-h-[620px] max-[1023px]:min-h-[500px] bg-[#1a1a1a] flex flex-col justify-between pt-5 px-8 pb-8"
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
@@ -37,19 +36,19 @@ export function TrainingDropSection() {
             width={1122}
             height={1402}
             sizes="(max-width: 1023px) 94vw, 48vw"
-            className={styles.dropFeatureImg}
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-800 ease-[var(--ease-expo)] group-hover:scale-[1.03]"
           />
-          <div className={styles.dropFeatureScrim} />
+          <div className="chalk-drop-scrim absolute inset-0 z-[1]" />
 
-          <div className={styles.dropTopBadge}>
+          <div className="relative z-[2] self-start">
             <span className="badge-white">DROP 01</span>
           </div>
 
-          <div className={styles.dropBottom}>
-            <span className={styles.dropEyebrow}>TRAIN</span>
-            <h2 className={`type-hero ${styles.dropTitle}`}>
-              THE TRAINING DROP.
-            </h2>
+          <div className="relative z-[2] flex flex-col items-start gap-3.5">
+            <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-white/80">
+              TRAIN
+            </span>
+            <h2 className="type-hero text-white">THE TRAINING DROP.</h2>
             <Link href="/shop/train" className="btn-pill-light">
               <span>SHOP APPAREL</span>
               <ReturnArrow />
@@ -57,7 +56,7 @@ export function TrainingDropSection() {
           </div>
         </motion.div>
 
-        <div className={styles.dropGrid}>
+        <div className="grid grid-cols-2 gap-[var(--grid-gap)]">
           {dropProducts.map((product, idx) => (
             <motion.div
               key={product.slug}

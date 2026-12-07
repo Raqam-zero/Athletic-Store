@@ -15,7 +15,6 @@ import {
   type PriceRange,
   type TagFilter,
 } from "./ShopFilterPanel";
-import styles from "./ShopCatalog.module.css";
 
 interface ShopCatalogProps {
   initialCategory?: string;
@@ -56,6 +55,13 @@ const HEADINGS: Record<
     crumb: "New arrivals",
   },
 };
+
+const CAT_PILL_BASE =
+  "inline-flex items-center gap-1.5 py-2.5 px-4 rounded-[10px] border text-[12px] font-semibold tracking-[0.03em] uppercase transition-all duration-200";
+const CAT_PILL_INACTIVE =
+  "border-line bg-panel text-fg hover:border-fg";
+const CAT_PILL_ACTIVE =
+  "bg-btn-dark border-btn-dark text-btn-dark-fg hover:bg-btn-dark hover:border-btn-dark hover:text-btn-dark-fg";
 
 export function ShopCatalog({ initialCategory = "all" }: ShopCatalogProps) {
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -144,68 +150,72 @@ export function ShopCatalog({ initialCategory = "all" }: ShopCatalogProps) {
         <span className="breadcrumb-current">{meta.crumb}</span>
       </nav>
 
-      <div className={styles.shopHeroRow}>
+      <div className="flex items-end justify-between gap-6 mb-8 max-[1023px]:flex-col max-[1023px]:items-start">
         <h1 className="type-display-xl">{meta.title}</h1>
-        <p className={styles.shopSubtitle}>{meta.subtitle}</p>
+        <p className="text-[15px] text-fg-secondary max-w-[320px] text-right max-[1023px]:text-left">
+          {meta.subtitle}
+        </p>
       </div>
 
       <div
-        className={styles.shopCategoryPills}
+        className="flex flex-wrap gap-2 mb-6"
         role="navigation"
         aria-label="Shop categories"
       >
         <Link
           href="/shop"
-          className={`${styles.catPill} ${
-            initialCategory === "all" ? styles.catPillActive : ""
+          className={`${CAT_PILL_BASE} ${
+            initialCategory === "all" ? CAT_PILL_ACTIVE : CAT_PILL_INACTIVE
           }`}
         >
           <span>ALL</span>
-          <span className={styles.catPillCount}>{counts.all}</span>
+          <span className="opacity-60 font-medium">{counts.all}</span>
         </Link>
         <Link
           href="/shop/fuel"
-          className={`${styles.catPill} ${
-            initialCategory === "fuel" ? styles.catPillActive : ""
+          className={`${CAT_PILL_BASE} ${
+            initialCategory === "fuel" ? CAT_PILL_ACTIVE : CAT_PILL_INACTIVE
           }`}
         >
           <span>FUEL</span>
-          <span className={styles.catPillCount}>{counts.fuel}</span>
+          <span className="opacity-60 font-medium">{counts.fuel}</span>
         </Link>
         <Link
           href="/shop/train"
-          className={`${styles.catPill} ${
-            initialCategory === "train" ? styles.catPillActive : ""
+          className={`${CAT_PILL_BASE} ${
+            initialCategory === "train" ? CAT_PILL_ACTIVE : CAT_PILL_INACTIVE
           }`}
         >
           <span>TRAIN</span>
-          <span className={styles.catPillCount}>{counts.train}</span>
+          <span className="opacity-60 font-medium">{counts.train}</span>
         </Link>
         <Link
           href="/shop/lift"
-          className={`${styles.catPill} ${
-            initialCategory === "lift" ? styles.catPillActive : ""
+          className={`${CAT_PILL_BASE} ${
+            initialCategory === "lift" ? CAT_PILL_ACTIVE : CAT_PILL_INACTIVE
           }`}
         >
           <span>LIFT</span>
-          <span className={styles.catPillCount}>{counts.lift}</span>
+          <span className="opacity-60 font-medium">{counts.lift}</span>
         </Link>
       </div>
 
-      <div className={styles.shopToolbar}>
-        <div className={styles.filterRow}>
+      <div className="flex items-center justify-between gap-4 py-3.5 border-t border-b border-line mb-6 max-[809px]:flex-row max-[809px]:flex-wrap">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            className={styles.filterToggleBtn}
+            className="inline-flex items-center gap-2 text-[14px] font-semibold text-fg py-1.5 pr-2.5 transition-opacity duration-200 hover:opacity-70"
             onClick={() => setFiltersOpen((o) => !o)}
             aria-expanded={filtersOpen}
           >
             <span>Filters</span>
             {activeFilterCount > 0 && (
-              <span className={styles.filterBadge}>{activeFilterCount}</span>
+              <span className="min-w-5 h-5 px-1.5 rounded-full bg-btn-dark text-btn-dark-fg text-[11px] font-semibold inline-flex items-center justify-center">
+                {activeFilterCount}
+              </span>
             )}
             <span
-              className={styles.filterToggleIcon}
+              className="inline-flex items-center justify-center transition-transform duration-250 ease-[var(--ease-expo)]"
               style={{ transform: filtersOpen ? "rotate(45deg)" : "none" }}
             >
               <PlusIcon size={12} />
@@ -216,7 +226,7 @@ export function ShopCatalog({ initialCategory = "all" }: ShopCatalogProps) {
             <button
               type="button"
               onClick={resetFilters}
-              className={styles.clearFiltersBtn}
+              className="inline-flex items-center gap-1 py-[5px] px-2.5 rounded-[6px] bg-panel-pill text-[12px] font-medium text-fg-secondary hover:text-fg"
             >
               <CloseIcon size={12} />
               <span>Clear</span>
@@ -224,26 +234,32 @@ export function ShopCatalog({ initialCategory = "all" }: ShopCatalogProps) {
           )}
         </div>
 
-        <div className={styles.sortGroup}>
+        <div className="inline-flex items-center gap-3.5 text-[13px] text-fg-muted whitespace-nowrap">
           <span>
             {filtered.length} {filtered.length === 1 ? "product" : "products"}
           </span>
-          <label htmlFor="shop-sort" className={styles.sortLabel}>
+          <label
+            htmlFor="shop-sort"
+            className="text-[11px] font-semibold tracking-[0.05em]"
+          >
             SORT
           </label>
-          <div className={styles.sortSelectWrap}>
+          <div className="chalk-sort-select-wrap relative inline-flex items-center text-fg">
             <select
               id="shop-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className={styles.sortSelect}
+              className="chalk-sort-select"
             >
               <option value="best-selling">Best selling</option>
               <option value="newest">Newest</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
             </select>
-            <span className={styles.sortSelectIcon} aria-hidden="true">
+            <span
+              className="chalk-sort-select-icon absolute right-0.5 top-1/2 -translate-y-1/2 pointer-events-none inline-flex items-center justify-center text-fg transition-[transform,opacity] duration-250 ease-[var(--ease-expo)]"
+              aria-hidden="true"
+            >
               <ChevronDown size={13} />
             </span>
           </div>
@@ -262,9 +278,9 @@ export function ShopCatalog({ initialCategory = "all" }: ShopCatalogProps) {
       />
 
       {filtered.length === 0 ? (
-        <div className={styles.emptyShopState}>
+        <div className="py-16 px-6 rounded-card bg-panel-card flex flex-col items-center text-center gap-3.5">
           <p className="type-h4">NO PRODUCTS MATCH THOSE FILTERS</p>
-          <p style={{ color: "var(--color-ink-secondary)", fontSize: 14 }}>
+          <p className="text-fg-secondary text-[14px]">
             Try clearing a filter to see the full {meta.crumb.toLowerCase()}{" "}
             range.
           </p>
@@ -296,14 +312,19 @@ export function ShopCatalog({ initialCategory = "all" }: ShopCatalogProps) {
       )}
 
       {/* Editorial About Chalk closing statement matching reference /shop */}
-      <section className={styles.shopAboutBlock} aria-label="About CHALK">
-        <p className={styles.shopAboutEyebrow}>ABOUT CHALK</p>
-        <p className={`type-statement ${styles.shopAboutStatement}`}>
+      <section
+        className="mt-24 pt-12 border-t border-line grid grid-cols-[240px_1fr] gap-8 items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-4 max-[1023px]:mt-16"
+        aria-label="About CHALK"
+      >
+        <p className="text-[12px] font-semibold tracking-[0.05em] uppercase text-fg-muted pt-2">
+          ABOUT CHALK
+        </p>
+        <p className="type-statement max-w-[780px] text-fg">
           Everything you need for the session,{" "}
-          <span className={styles.shopAboutMuted}>in one place.</span> Clean
-          fuel, training gear that lasts{" "}
-          <span className={styles.shopAboutMuted}>and equipment that</span>{" "}
-          earns its space at home.
+          <span className="text-fg-muted">in one place.</span> Clean fuel,
+          training gear that lasts{" "}
+          <span className="text-fg-muted">and equipment that</span> earns its
+          space at home.
         </p>
       </section>
     </div>

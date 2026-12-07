@@ -3,7 +3,6 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { PlusIcon } from "./Icons";
-import styles from "./Accordion.module.css";
 
 interface AccordionListProps {
   children: React.ReactNode;
@@ -13,9 +12,7 @@ interface AccordionListProps {
 export function AccordionList({ children, className }: AccordionListProps) {
   return (
     <div
-      className={
-        className ? `${styles.accordionList} ${className}` : styles.accordionList
-      }
+      className={`mt-2 border-t border-line${className ? ` ${className}` : ""}`}
     >
       {children}
     </div>
@@ -38,17 +35,17 @@ export function AccordionItem({
   children,
 }: AccordionItemProps) {
   return (
-    <div className={styles.accordionItem}>
+    <div className="border-b border-line">
       <button
         type="button"
-        className={styles.accordionTrigger}
+        className="w-full py-[18px] flex items-center justify-between text-[15px] font-medium text-fg text-left"
         onClick={onToggle}
         aria-expanded={isOpen}
       >
         <span className={titleClassName}>{title}</span>
         <span
-          className={`${styles.accordionIcon} ${
-            isOpen ? styles.accordionIconOpen : ""
+          className={`w-7 h-7 rounded-full border border-line inline-flex items-center justify-center shrink-0 transition-transform duration-250 ease-[var(--ease-expo)] ${
+            isOpen ? "rotate-45" : ""
           }`}
         >
           <PlusIcon size={12} />
@@ -66,7 +63,9 @@ export function AccordionItem({
             }}
             style={{ overflow: "hidden" }}
           >
-            <div className={styles.accordionBody}>{children}</div>
+            <div className="pb-[18px] text-[14px] leading-[1.55] text-fg-secondary">
+              {children}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

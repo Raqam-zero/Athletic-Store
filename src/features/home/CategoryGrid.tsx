@@ -7,11 +7,13 @@ import { motion } from "framer-motion";
 import { CATEGORY_CARDS } from "@/data/home";
 import { PRODUCTS } from "@/data/products";
 import { PlusIcon } from "@/components/ui/Icons";
-import styles from "./HomeSections.module.css";
 
 export function CategoryGrid() {
   return (
-    <section className={styles.section} aria-labelledby="shop-by-category-heading">
+    <section
+      className="home-section"
+      aria-labelledby="shop-by-category-heading"
+    >
       <div className="section-header">
         <h2 id="shop-by-category-heading" className="type-section-h2">
           SHOP BY CATEGORY
@@ -24,7 +26,7 @@ export function CategoryGrid() {
         </Link>
       </div>
 
-      <div className={styles.categoryGrid}>
+      <div className="grid grid-cols-3 gap-[var(--grid-gap)] max-[809px]:grid-cols-1 max-[809px]:gap-6">
         {CATEGORY_CARDS.map((cat, idx) => (
           <motion.div
             key={cat.slug}
@@ -37,11 +39,17 @@ export function CategoryGrid() {
               ease: [0.16, 1, 0.3, 1],
             }}
           >
-            <Link href={`/shop/${cat.slug}`} className={styles.categoryCard}>
-              <div className={styles.categoryMedia}>
-                <div className={styles.categoryTopBar}>
+            <Link
+              href={`/shop/${cat.slug}`}
+              className="group flex flex-col gap-3.5"
+            >
+              <div className="relative w-full aspect-[1161/1354] rounded-card overflow-hidden bg-panel-pill">
+                <div className="absolute top-3.5 left-3.5 right-3.5 z-[4] flex items-center justify-between">
                   <span className="badge-white">{cat.count} PRODUCTS</span>
-                  <span className={styles.squarePlus} aria-hidden="true">
+                  <span
+                    className="w-7 h-7 rounded-[6px] bg-btn-light text-btn-light-fg inline-flex items-center justify-center transition-transform duration-300 ease-[var(--ease-expo)] group-hover:rotate-90"
+                    aria-hidden="true"
+                  >
                     <PlusIcon size={13} />
                   </span>
                 </div>
@@ -51,7 +59,7 @@ export function CategoryGrid() {
                   width={cat.width}
                   height={cat.height}
                   sizes="(max-width: 809px) 94vw, 32vw"
-                  className={styles.categoryImgPrimary}
+                  className="absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-[450ms,800ms] ease-[var(--ease-expo)] group-hover:scale-[1.04]"
                 />
                 <Image
                   src={cat.hoverImage}
@@ -59,13 +67,15 @@ export function CategoryGrid() {
                   width={cat.width}
                   height={cat.height}
                   sizes="(max-width: 809px) 94vw, 32vw"
-                  className={styles.categoryImgHover}
+                  className="absolute inset-0 w-full h-full object-cover opacity-0 transition-[opacity,transform] duration-[450ms,800ms] ease-[var(--ease-expo)] group-hover:opacity-100 group-hover:scale-[1.04]"
                 />
               </div>
 
-              <div className={styles.categoryMeta}>
+              <div className="flex flex-col gap-1">
                 <h3 className="type-h4">{cat.title}</h3>
-                <p className={styles.categoryDesc}>{cat.description}</p>
+                <p className="text-[14px] text-fg-secondary">
+                  {cat.description}
+                </p>
               </div>
             </Link>
           </motion.div>

@@ -5,7 +5,9 @@ import Link from "next/link";
 import { getProductsByCategory } from "@/data/products";
 import { ProductCarouselCard } from "@/components/ui/ProductCard";
 import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
-import styles from "./HomeSections.module.css";
+
+const ARROW_BTN_CLASS =
+  "w-[34px] h-[34px] rounded-[8px] border border-line bg-panel text-fg inline-flex items-center justify-center transition-colors duration-200 hover:bg-panel-pill hover:border-line-strong";
 
 export function BestSellersCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -19,7 +21,7 @@ export function BestSellersCarousel() {
   };
 
   return (
-    <section className={styles.section} aria-labelledby="best-sellers-heading">
+    <section className="home-section" aria-labelledby="best-sellers-heading">
       <div className="section-header">
         <h2 id="best-sellers-heading" className="type-section-h2">
           BEST SELLERS
@@ -28,10 +30,10 @@ export function BestSellersCarousel() {
           <Link href="/shop/best-sellers" className="section-header-link">
             UPDATED EVERY MONDAY
           </Link>
-          <div className={styles.carouselArrows}>
+          <div className="inline-flex items-center gap-1.5">
             <button
               type="button"
-              className={styles.arrowBtn}
+              className={ARROW_BTN_CLASS}
               onClick={() => scrollByCard(-1)}
               aria-label="Scroll best sellers left"
             >
@@ -39,7 +41,7 @@ export function BestSellersCarousel() {
             </button>
             <button
               type="button"
-              className={styles.arrowBtn}
+              className={ARROW_BTN_CLASS}
               onClick={() => scrollByCard(1)}
               aria-label="Scroll best sellers right"
             >
@@ -49,9 +51,15 @@ export function BestSellersCarousel() {
         </div>
       </div>
 
-      <div ref={trackRef} className={styles.carouselTrack}>
+      <div
+        ref={trackRef}
+        className="chalk-carousel-track flex gap-[var(--grid-gap)] overflow-x-auto snap-x snap-mandatory pb-1"
+      >
         {bestSellers.map((product) => (
-          <div key={product.slug} className={styles.carouselItem}>
+          <div
+            key={product.slug}
+            className="flex-none w-[calc((100%-32px)/3.15)] max-[1023px]:w-[calc((100%-16px)/2.15)] max-[809px]:w-[78%] snap-start"
+          >
             <ProductCarouselCard product={product} eager />
           </div>
         ))}

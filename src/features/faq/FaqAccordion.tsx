@@ -7,7 +7,6 @@ import { getProductBySlug } from "@/data/products";
 import { AccordionItem, AccordionList } from "@/components/ui/Accordion";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
-import styles from "./FaqAccordion.module.css";
 
 const GROUPS: { id: "fuel" | "train" | "lift" | "orders"; label: string }[] = [
   { id: "fuel", label: "Fuel" },
@@ -81,13 +80,17 @@ export function FaqAccordion() {
       <h1 className="type-hero">
         QUESTIONS,
         <br />
-        <span className={styles.faqHeadingMuted}>ANSWERED.</span>
+        <span className="text-fg-muted">ANSWERED.</span>
       </h1>
-      <p className={styles.faqLead}>
+      <p className="text-[16px] text-fg-secondary mt-3.5">
         Pick what it is about: Fuel, Train, Lift or your order.
       </p>
 
-      <div className={styles.faqTabs} role="tablist" aria-label="FAQ sections">
+      <div
+        className="inline-flex flex-wrap gap-1 p-[5px] rounded-card bg-panel-pill mt-6 mb-12"
+        role="tablist"
+        aria-label="FAQ sections"
+      >
         {GROUPS.map((group) => (
           <button
             key={group.id}
@@ -95,8 +98,10 @@ export function FaqAccordion() {
             role="tab"
             aria-selected={activeGroup === group.id}
             onClick={() => jumpToGroup(group.id)}
-            className={`${styles.faqTab} ${
-              activeGroup === group.id ? styles.faqTabActive : ""
+            className={`py-[9px] px-[18px] rounded-[9px] text-[14px] font-medium transition-all duration-200 ${
+              activeGroup === group.id
+                ? "bg-btn-dark text-btn-dark-fg hover:bg-btn-dark hover:text-btn-dark-fg"
+                : "text-fg hover:bg-panel-subtle-hover"
             }`}
           >
             {group.label}
@@ -104,8 +109,8 @@ export function FaqAccordion() {
         ))}
       </div>
 
-      <div className={styles.faqLayout}>
-        <div className={styles.faqGroupsCol}>
+      <div className="grid grid-cols-[1.65fr_1fr] gap-14 items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-10">
+        <div className="flex flex-col gap-14">
           {GROUPS.map((group) => {
             const items = FAQ_ITEMS.filter(
               (item) => item.category === group.id
@@ -118,12 +123,12 @@ export function FaqAccordion() {
                 ref={(el) => {
                   groupRefs.current[group.id] = el;
                 }}
-                className={styles.faqSection}
+                className="scroll-mt-[108px]"
                 aria-labelledby={`faq-heading-${group.id}`}
               >
                 <h2
                   id={`faq-heading-${group.id}`}
-                  className={styles.faqGroupLabel}
+                  className="text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted mb-3"
                 >
                   {group.label.toUpperCase()}
                 </h2>
@@ -133,7 +138,7 @@ export function FaqAccordion() {
                     <AccordionItem
                       key={item.question}
                       title={item.question}
-                      titleClassName={styles.faqQuestion}
+                      titleClassName="text-[20px] font-medium tracking-[-0.02em] pr-4 max-[809px]:text-[17px]"
                       isOpen={Boolean(openQuestions[item.question])}
                       onToggle={() => toggleQuestion(item.question)}
                     >
@@ -146,9 +151,11 @@ export function FaqAccordion() {
           })}
         </div>
 
-        <aside className={styles.faqStickySidebar}>
-          <p className={styles.faqGroupLabel}>ASKED ABOUT</p>
-          <div className={styles.faqSidebarGrid}>
+        <aside className="sticky top-24 max-[1023px]:static">
+          <p className="text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted mb-3">
+            ASKED ABOUT
+          </p>
+          <div className="grid grid-cols-2 gap-3.5">
             {askedProducts.map((p) => (
               <ProductCard key={p.slug} product={p} eager />
             ))}
@@ -157,10 +164,13 @@ export function FaqAccordion() {
       </div>
 
       {/* Full-width Still Stuck? banner matching reference /faq */}
-      <section className={styles.faqStillStuckBanner} aria-label="Need more help">
-        <div className={styles.faqStillStuckCopy}>
+      <section
+        className="mt-16 py-9 px-10 rounded-card bg-panel-pill flex items-center justify-between gap-6 max-[1023px]:flex-col max-[1023px]:items-start max-[1023px]:py-7 max-[1023px]:px-6"
+        aria-label="Need more help"
+      >
+        <div className="flex flex-col gap-2 max-w-[520px]">
           <h2 className="type-card-h3">STILL STUCK?</h2>
-          <p className={styles.faqStillStuckText}>
+          <p className="text-[14px] leading-[1.5] text-fg-secondary">
             Write to us and a real person answers within one business day.
             Usually much sooner.
           </p>

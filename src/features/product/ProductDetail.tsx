@@ -11,7 +11,6 @@ import { AccordionItem, AccordionList } from "@/components/ui/Accordion";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { RefreshIcon, ShieldIcon, TruckIcon } from "@/components/ui/Icons";
 import { ProductLightbox } from "./ProductLightbox";
-import styles from "./ProductDetail.module.css";
 
 interface ProductDetailProps {
   product: Product;
@@ -70,14 +69,14 @@ export function ProductDetail({ product }: ProductDetailProps) {
         <span className="breadcrumb-current">{product.name}</span>
       </nav>
 
-      <div className={styles.pdpGrid}>
-        <div className={styles.pdpGallery}>
+      <div className="grid grid-cols-[1.45fr_1fr] gap-12 items-start max-[1023px]:grid-cols-1 max-[1023px]:gap-8">
+        <div className="grid grid-cols-2 gap-[var(--grid-gap)]">
           {product.images.map((img, idx) => (
             <button
               key={img.src}
               type="button"
               onClick={() => setLightboxIdx(idx)}
-              className={styles.pdpImageCard}
+              className="group relative aspect-square rounded-card overflow-hidden bg-panel-card w-full p-0 cursor-zoom-in"
               aria-label={`Zoom ${img.alt}`}
             >
               <Image
@@ -88,42 +87,49 @@ export function ProductDetail({ product }: ProductDetailProps) {
                 priority={idx < 2}
                 loading="eager"
                 sizes="(max-width: 1023px) 48vw, 32vw"
-                className={styles.pdpImg}
+                className="w-full h-full object-cover transition-transform duration-650 ease-[var(--ease-expo)] group-hover:scale-[1.03]"
               />
             </button>
           ))}
         </div>
 
-        <div className={styles.pdpBuyBox}>
-          <span className={styles.pdpCat}>
+        <div className="sticky top-[92px] flex flex-col gap-[18px] max-[1023px]:static">
+          <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-fg-muted">
             <Link href={`/shop/${product.category}`}>
               {product.categoryLabel.toUpperCase()}
             </Link>{" "}
             / {product.subcategory.toUpperCase()}
           </span>
-          <h1 className={styles.pdpTitle}>{product.name}</h1>
+          <h1 className="text-[40px] font-semibold leading-[0.96] tracking-[-0.045em] uppercase">
+            {product.name}
+          </h1>
           <button
             type="button"
             onClick={toggleReviewsAccordion}
-            className={styles.pdpRating}
-            style={{ alignSelf: "flex-start" }}
+            className="self-start text-[13px] text-fg-muted underline underline-offset-4"
           >
             {product.rating.toFixed(1)} ({product.reviewCount.toLocaleString()}{" "}
             reviews)
           </button>
-          <p className={styles.pdpPrice}>${product.price}</p>
-          <p className={styles.pdpDesc}>{product.description}</p>
+          <p className="text-[28px] font-semibold tracking-[-0.03em]">
+            ${product.price}
+          </p>
+          <p className="text-[15px] leading-[1.5] text-fg-secondary">
+            {product.description}
+          </p>
 
-          <div className={styles.pdpHighlights}>
+          <div className="flex flex-wrap gap-4 text-[13px] text-fg-muted">
             {product.highlights.map((h) => (
               <span key={h}>{h}</span>
             ))}
           </div>
 
           {product.options.map((group) => (
-            <div key={group.label} className={styles.optionGroup}>
-              <span className={styles.optionLabel}>{group.label}</span>
-              <div className={styles.optionPills}>
+            <div key={group.label} className="flex flex-col gap-2.5">
+              <span className="text-[13px] font-semibold text-fg">
+                {group.label}
+              </span>
+              <div className="flex flex-wrap gap-2">
                 {group.values.map((val) => {
                   const selected = selectedOptions[group.label] === val;
                   return (
@@ -137,8 +143,10 @@ export function ProductDetail({ product }: ProductDetailProps) {
                         }))
                       }
                       aria-pressed={selected}
-                      className={`${styles.optionPill} ${
-                        selected ? styles.optionPillSelected : ""
+                      className={`py-2.5 px-3.5 rounded-[9px] border bg-panel text-[12px] font-semibold uppercase tracking-[0.02em] text-fg transition-all duration-180 hover:border-fg ${
+                        selected
+                          ? "border-fg shadow-[inset_0_0_0_1px_var(--color-ink)]"
+                          : "border-line"
                       }`}
                     >
                       {val}
@@ -149,20 +157,20 @@ export function ProductDetail({ product }: ProductDetailProps) {
             </div>
           ))}
 
-          <div className={styles.pdpCartRow}>
-            <div className={styles.pdpQty}>
+          <div className="grid grid-cols-[112px_1fr] gap-2.5 mt-1.5">
+            <div className="flex items-center justify-between border border-line rounded-[10px] px-2 h-[50px]">
               <button
                 type="button"
-                className={styles.pdpQtyBtn}
+                className="w-[30px] h-[30px] inline-flex items-center justify-center text-[16px] font-medium"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 aria-label="Decrease quantity"
               >
                 −
               </button>
-              <span className={styles.pdpQtyVal}>{quantity}</span>
+              <span className="text-[14px] font-semibold">{quantity}</span>
               <button
                 type="button"
-                className={styles.pdpQtyBtn}
+                className="w-[30px] h-[30px] inline-flex items-center justify-center text-[16px] font-medium"
                 onClick={() => setQuantity((q) => q + 1)}
                 aria-label="Increase quantity"
               >
@@ -171,7 +179,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
             </div>
             <button
               type="button"
-              className={styles.pdpAddBtn}
+              className="h-[50px] w-full rounded-[10px] bg-btn-dark text-btn-dark-fg text-[14px] font-semibold transition-colors duration-200 hover:bg-btn-dark-hover"
               onClick={handleAddToCart}
             >
               {addedFeedback ? "Added to cart" : "Add to cart"}
@@ -180,26 +188,29 @@ export function ProductDetail({ product }: ProductDetailProps) {
 
           <button
             type="button"
-            className={styles.pdpBuyNow}
+            className="h-[50px] w-full rounded-[10px] bg-brand text-brand-fg text-[14px] font-semibold transition-colors duration-200 hover:bg-brand-hover"
             onClick={handleBuyNow}
           >
             Buy it now
           </button>
 
-          <Link href="/cart" className={styles.pdpMorePay}>
+          <Link
+            href="/cart"
+            className="text-center text-[12px] text-fg-muted underline underline-offset-4"
+          >
             More payment options
           </Link>
 
-          <div className={styles.pdpTrustList}>
-            <div className={styles.pdpTrustRow}>
+          <div className="flex flex-col gap-2.5 pt-2">
+            <div className="flex items-center gap-2.5 text-[13px] text-fg-secondary">
               <TruckIcon />
               <span>Free shipping over $60, 2 to 5 days</span>
             </div>
-            <div className={styles.pdpTrustRow}>
+            <div className="flex items-center gap-2.5 text-[13px] text-fg-secondary">
               <RefreshIcon />
               <span>30-day returns, taste guarantee on fuel</span>
             </div>
-            <div className={styles.pdpTrustRow}>
+            <div className="flex items-center gap-2.5 text-[13px] text-fg-secondary">
               <ShieldIcon />
               <span>Secure checkout: Shop Pay, Apple Pay, cards</span>
             </div>
@@ -226,10 +237,8 @@ export function ProductDetail({ product }: ProductDetailProps) {
                 isOpen={openAccordion === "Reviews"}
                 onToggle={toggleReviewsAccordion}
               >
-                <p style={{ color: "var(--color-ink)", marginBottom: 6 }}>
-                  {matchedReview.quote}
-                </p>
-                <p style={{ fontSize: 12, color: "var(--color-ink-muted)" }}>
+                <p className="text-fg mb-1.5">{matchedReview.quote}</p>
+                <p className="text-[12px] text-fg-muted">
                   {matchedReview.handle} · {matchedReview.role} ·{" "}
                   {product.rating.toFixed(1)} / 5.0
                 </p>

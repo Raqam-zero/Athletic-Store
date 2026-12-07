@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ChevronDown, ReturnArrow } from "@/components/ui/Icons";
-import styles from "./ContactForm.module.css";
 
 const TOPICS = [
   "Order and delivery",
@@ -13,6 +12,9 @@ const TOPICS = [
   "Wholesale",
   "Something else",
 ] as const;
+
+const FIELD_INPUT_CLASS =
+  "w-full bg-transparent border-0 border-b border-white/[0.28] py-2.5 text-white text-[14px] outline-none transition-colors duration-200 focus:border-b-white placeholder:text-white/45";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -32,8 +34,11 @@ export function ContactForm() {
   };
 
   return (
-    <div className="page-wrap" style={{ paddingTop: 6 }}>
-      <section className={styles.contactCard} aria-labelledby="contact-heading">
+    <div className="page-wrap !pt-1.5">
+      <section
+        className="relative w-full min-h-[752px] rounded-panel overflow-hidden bg-[#141414] grid grid-cols-[540px_1fr] items-center max-[1023px]:min-h-[620px] max-[1023px]:grid-cols-1"
+        aria-labelledby="contact-heading"
+      >
         <Image
           src="/images/pages/contact-hero.jpg"
           alt="Athlete carrying parallettes in a studio"
@@ -42,17 +47,19 @@ export function ContactForm() {
           priority
           loading="eager"
           sizes="(max-width: 809px) 96vw, 1392px"
-          className={styles.contactBg}
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div className={styles.contactScrim} />
+        <div className="chalk-contact-scrim absolute inset-0 z-[1]" />
 
         <motion.div
-          className={styles.contactFormCol}
+          className="relative z-[2] py-14 px-[52px] text-white flex flex-col gap-5 max-[1023px]:py-9 max-[1023px]:px-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className={styles.contactEyebrow}>CONTACT</span>
+          <span className="text-[12px] font-semibold tracking-[0.05em] uppercase text-white/80">
+            CONTACT
+          </span>
           <h1 id="contact-heading" className="type-hero">
             GOT A
             <br />
@@ -60,14 +67,19 @@ export function ContactForm() {
             <br />
             WE ANSWER
           </h1>
-          <p className={styles.contactLead}>
+          <p className="text-[14px] text-white/80">
             Fill in the form and we reply within one business day.
           </p>
 
-          <form className={styles.contactForm} onSubmit={handleSubmit}>
-            <div className={styles.contactRow2}>
-              <label className={styles.contactField}>
-                <span className={styles.contactFieldLabel}>NAME</span>
+          <form
+            className="flex flex-col gap-[22px] mt-2"
+            onSubmit={handleSubmit}
+          >
+            <div className="grid grid-cols-2 gap-5 max-[1023px]:grid-cols-1">
+              <label className="flex flex-col gap-2">
+                <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-white/80">
+                  NAME
+                </span>
                 <input
                   type="text"
                   required
@@ -77,12 +89,14 @@ export function ContactForm() {
                     if (sent) setSent(false);
                   }}
                   placeholder="Your name"
-                  className={styles.contactInput}
+                  className={FIELD_INPUT_CLASS}
                 />
               </label>
 
-              <label className={styles.contactField}>
-                <span className={styles.contactFieldLabel}>EMAIL</span>
+              <label className="flex flex-col gap-2">
+                <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-white/80">
+                  EMAIL
+                </span>
                 <input
                   type="email"
                   required
@@ -92,18 +106,20 @@ export function ContactForm() {
                     if (sent) setSent(false);
                   }}
                   placeholder="you@email.com"
-                  className={styles.contactInput}
+                  className={FIELD_INPUT_CLASS}
                 />
               </label>
             </div>
 
-            <label className={styles.contactField}>
-              <span className={styles.contactFieldLabel}>TOPIC</span>
-              <div className={styles.contactSelectWrap}>
+            <label className="flex flex-col gap-2">
+              <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-white/80">
+                TOPIC
+              </span>
+              <div className="chalk-contact-select-wrap relative w-full">
                 <select
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className={styles.contactSelect}
+                  className="chalk-contact-select"
                 >
                   {TOPICS.map((item) => (
                     <option key={item} value={item}>
@@ -111,14 +127,19 @@ export function ContactForm() {
                     </option>
                   ))}
                 </select>
-                <span className={styles.contactSelectArrow} aria-hidden="true">
+                <span
+                  className="chalk-contact-select-arrow absolute right-0 top-1/2 -translate-y-1/2 text-white/80 pointer-events-none inline-flex items-center transition-[transform,color] duration-250 ease-[var(--ease-expo)]"
+                  aria-hidden="true"
+                >
                   <ChevronDown size={15} />
                 </span>
               </div>
             </label>
 
-            <label className={styles.contactField}>
-              <span className={styles.contactFieldLabel}>MESSAGE</span>
+            <label className="flex flex-col gap-2">
+              <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-white/80">
+                MESSAGE
+              </span>
               <textarea
                 rows={3}
                 required
@@ -128,25 +149,34 @@ export function ContactForm() {
                   if (sent) setSent(false);
                 }}
                 placeholder="How can we help?"
-                className={styles.contactTextarea}
+                className={FIELD_INPUT_CLASS}
               />
             </label>
 
-            <div className={styles.contactSubmitBlock}>
+            <div className="flex flex-col items-start gap-4 mt-1">
               <button type="submit" className="btn-pill-light">
                 <span>SEND MESSAGE</span>
                 <ReturnArrow />
               </button>
 
               {sent && (
-                <p role="status" className={styles.contactSuccess}>
+                <p
+                  role="status"
+                  className="py-2.5 px-3.5 rounded-[8px] bg-white/[0.14] backdrop-blur-[8px] text-[13px] text-white"
+                >
                   Message received — our team will reply within one business
                   day.
                 </p>
               )}
 
-              <p className={styles.contactOrEmail}>
-                OR EMAIL <a href="mailto:support@chalk.co">SUPPORT@CHALK.CO</a>
+              <p className="text-[11px] font-semibold tracking-[0.04em] uppercase text-white/80">
+                OR EMAIL{" "}
+                <a
+                  href="mailto:support@chalk.co"
+                  className="underline underline-offset-4 text-white"
+                >
+                  SUPPORT@CHALK.CO
+                </a>
               </p>
             </div>
           </form>

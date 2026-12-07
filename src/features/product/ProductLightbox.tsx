@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import type { ProductImage } from "@/data/products";
-import styles from "./ProductLightbox.module.css";
 
 interface ProductLightboxProps {
   productName: string;
@@ -228,7 +227,7 @@ export function ProductLightbox({
     <AnimatePresence>
       {activeImage && (
         <motion.div
-          className={styles.lightboxOverlay}
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden touch-none"
           data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -239,15 +238,15 @@ export function ProductLightbox({
           aria-label={`${productName} photo viewer`}
         >
           <div
-            className={styles.lightboxBg}
+            className="fixed inset-0 bg-[rgb(30,30,30)] opacity-90 z-[100]"
             onClick={handleClose}
             aria-hidden="true"
           />
 
-          <div className={styles.lightboxToolbar}>
+          <div className="fixed top-0 right-0 z-[106] flex items-center">
             <button
               type="button"
-              className={styles.lightboxClose}
+              className="w-11 h-11 p-2.5 border-0 rounded-none bg-[rgba(30,30,30,0.6)] text-[rgb(204,204,204)] inline-flex items-center justify-center cursor-pointer transition-colors duration-200 hover:text-white hover:bg-[rgba(30,30,30,0.8)]"
               onClick={handleClose}
               aria-label="Close photo viewer"
               title="Close"
@@ -256,6 +255,7 @@ export function ProductLightbox({
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="currentColor"
+                className="w-6 h-6 block"
                 aria-hidden="true"
               >
                 <path d="M12 10.6L6.6 5.2 5.2 6.6l5.4 5.4-5.4 5.4 1.4 1.4 5.4-5.4 5.4 5.4 1.4-1.4-5.4-5.4 5.4-5.4-1.4-1.4-5.4 5.4z" />
@@ -267,18 +267,19 @@ export function ProductLightbox({
             <>
               <button
                 type="button"
-                className={`${styles.lightboxNavBtn} ${styles.lightboxNavPrev} ${
-                  zoomed ? styles.lightboxNavHidden : ""
+                className={`group fixed top-1/2 -translate-y-1/2 left-0 z-[105] w-[70px] h-[100px] border-0 rounded-none bg-transparent p-0 pl-1.5 flex items-center justify-start cursor-pointer transition-[opacity,visibility] duration-250 ${
+                  zoomed ? "opacity-0 invisible pointer-events-none" : ""
                 }`}
                 onClick={goPrev}
                 aria-label="Previous photo"
                 title="Previous"
               >
-                <span className={styles.lightboxNavBox}>
+                <span className="w-[38px] h-[38px] p-[7px] rounded-none bg-[rgba(30,30,30,0.6)] text-[rgb(204,204,204)] inline-flex items-center justify-center transition-colors duration-200 group-hover:text-white group-hover:bg-[rgba(30,30,30,0.8)]">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="currentColor"
+                    className="w-6 h-6 block"
                     aria-hidden="true"
                   >
                     <path d="M11.28 15.7l-1.34 1.37L5 12l4.94-5.07 1.34 1.38-2.68 2.72H19v1.94H8.6z" />
@@ -287,18 +288,19 @@ export function ProductLightbox({
               </button>
               <button
                 type="button"
-                className={`${styles.lightboxNavBtn} ${styles.lightboxNavNext} ${
-                  zoomed ? styles.lightboxNavHidden : ""
+                className={`group fixed top-1/2 -translate-y-1/2 right-0 z-[105] w-[70px] h-[100px] border-0 rounded-none bg-transparent p-0 pr-1.5 flex items-center justify-end cursor-pointer transition-[opacity,visibility] duration-250 ${
+                  zoomed ? "opacity-0 invisible pointer-events-none" : ""
                 }`}
                 onClick={goNext}
                 aria-label="Next photo"
                 title="Next"
               >
-                <span className={styles.lightboxNavBox}>
+                <span className="w-[38px] h-[38px] p-[7px] rounded-none bg-[rgba(30,30,30,0.6)] text-[rgb(204,204,204)] inline-flex items-center justify-center transition-colors duration-200 group-hover:text-white group-hover:bg-[rgba(30,30,30,0.8)]">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="currentColor"
+                    className="w-6 h-6 block"
                     aria-hidden="true"
                   >
                     <path d="M15.4 12.97l-2.68 2.72 1.34 1.38L19 12l-4.94-5.07-1.34 1.38 2.68 2.72H5v1.94z" />
@@ -309,7 +311,7 @@ export function ProductLightbox({
           )}
 
           <div
-            className={styles.lightboxStage}
+            className="relative z-[102] w-full h-full py-11 flex items-center justify-center overflow-hidden"
             onClick={(e) => {
               if (e.target === e.currentTarget) handleClose();
             }}
@@ -323,9 +325,9 @@ export function ProductLightbox({
             >
               <div
                 ref={mediaRef}
-                className={`${styles.lightboxContent} ${
-                  zoomed ? styles.lightboxContentZoomed : ""
-                } ${isDraggingPan ? styles.lightboxContentDragging : ""}`}
+                className={`chalk-lightbox-content ${
+                  zoomed ? "!cursor-grab" : ""
+                } ${isDraggingPan ? "!cursor-grabbing !transition-none" : ""}`}
                 style={
                   {
                     "--img-w": activeImage.width,
@@ -348,7 +350,7 @@ export function ProductLightbox({
                   priority
                   loading="eager"
                   unoptimized
-                  className={styles.lightboxImg}
+                  className="w-full h-full object-contain block rounded-none pointer-events-none select-none"
                   draggable={false}
                 />
               </div>

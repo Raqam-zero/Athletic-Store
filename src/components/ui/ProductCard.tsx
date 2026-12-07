@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Product } from "@/data/products";
-import styles from "./ProductCard.module.css";
 
 interface ProductCardMediaProps {
   product: Product;
@@ -26,12 +25,12 @@ function ProductCardMedia({
 
   return (
     <div
-      className={
-        mediaClassName ? `${styles.media} ${mediaClassName}` : styles.media
-      }
+      className={`relative w-full aspect-square rounded-card bg-panel-card overflow-hidden${
+        mediaClassName ? ` ${mediaClassName}` : ""
+      }`}
     >
       {badgeText && (
-        <div className={styles.badgeWrap}>
+        <div className="absolute top-3 left-3 z-[3]">
           <span className="badge-accent">{badgeText}</span>
         </div>
       )}
@@ -43,7 +42,7 @@ function ProductCardMedia({
         sizes={sizes}
         priority={priority}
         loading={eager ? "eager" : undefined}
-        className={styles.imgPrimary}
+        className="absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-[450ms,800ms] ease-[var(--ease-expo)] group-hover:scale-[1.04]"
       />
       {secondary.src !== primary.src && (
         <Image
@@ -53,7 +52,7 @@ function ProductCardMedia({
           height={secondary.height}
           sizes={sizes}
           loading={eager ? "eager" : undefined}
-          className={styles.imgHover}
+          className="absolute inset-0 w-full h-full object-cover opacity-0 scale-100 transition-[opacity,transform] duration-[450ms,800ms] ease-[var(--ease-expo)] group-hover:opacity-100 group-hover:scale-[1.04]"
         />
       )}
     </div>
@@ -77,7 +76,10 @@ export function ProductCard({
   const badgeText = badge === undefined ? product.badge : badge;
 
   return (
-    <Link href={`/products/${product.slug}`} className={styles.card}>
+    <Link
+      href={`/products/${product.slug}`}
+      className="group flex flex-col gap-3"
+    >
       <ProductCardMedia
         product={product}
         badgeText={badgeText}
@@ -85,12 +87,18 @@ export function ProductCard({
         priority={priority}
         eager={eager}
       />
-      <div className={styles.meta}>
-        <div className={styles.metaLeft}>
-          <span className={styles.title}>{product.name}</span>
-          <span className={styles.sub}>{product.subtitle}</span>
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-[3px] min-w-0">
+          <span className="text-[13px] font-semibold leading-[1.3] tracking-[0.01em] uppercase text-fg">
+            {product.name}
+          </span>
+          <span className="text-[13px] font-normal text-fg-muted leading-[1.35]">
+            {product.subtitle}
+          </span>
         </div>
-        <span className={styles.priceRight}>${product.price}</span>
+        <span className="text-[14px] font-semibold text-fg whitespace-nowrap">
+          ${product.price}
+        </span>
       </div>
     </Link>
   );
@@ -110,24 +118,31 @@ export function ProductCarouselCard({
   eager = false,
 }: ProductCarouselCardProps) {
   return (
-    <Link href={`/products/${product.slug}`} className={styles.card}>
+    <Link
+      href={`/products/${product.slug}`}
+      className="group flex flex-col gap-3"
+    >
       <ProductCardMedia
         product={product}
         badgeText={badge}
-        mediaClassName={styles.mediaCarousel}
+        mediaClassName="!aspect-[4/5]"
         sizes="(max-width: 809px) 82vw, (max-width: 1023px) 46vw, 31vw"
         priority={priority}
         eager={eager}
       />
-      <div className={styles.meta}>
-        <div className={styles.metaLeft}>
-          <span className={styles.title}>{product.name}</span>
-          <span className={styles.sub}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-[3px] min-w-0">
+          <span className="text-[13px] font-semibold leading-[1.3] tracking-[0.01em] uppercase text-fg">
+            {product.name}
+          </span>
+          <span className="text-[13px] font-normal text-fg-muted leading-[1.35]">
             {product.subcategory},{" "}
-            <span className={styles.priceInline}>${product.price}</span>
+            <span className="text-fg font-semibold">${product.price}</span>
           </span>
         </div>
-        <span className={styles.viewTag}>[ VIEW ]</span>
+        <span className="text-[12px] font-semibold tracking-[0.02em] text-fg whitespace-nowrap transition-opacity duration-200 group-hover:opacity-60">
+          [ VIEW ]
+        </span>
       </div>
     </Link>
   );

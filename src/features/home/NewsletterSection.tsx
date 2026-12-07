@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ReturnArrow } from "@/components/ui/Icons";
-import styles from "./HomeSections.module.css";
 
 export function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -19,25 +18,25 @@ export function NewsletterSection() {
   };
 
   return (
-    <section className={styles.section} aria-labelledby="newsletter-heading">
+    <section className="home-section" aria-labelledby="newsletter-heading">
       <motion.div
-        className={styles.newsletterCard}
+        className="relative w-full rounded-panel overflow-hidden bg-[#e7dfd8] flex flex-col items-center pt-14 max-[809px]:pt-11"
         initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className={styles.newsletterCopy}>
-          <h2
-            id="newsletter-heading"
-            className={`type-hero ${styles.newsletterTitle}`}
-          >
+        <div className="relative z-[2] flex flex-col items-center text-center px-6 max-w-[680px]">
+          <h2 id="newsletter-heading" className="type-hero text-[#0e0e0e] mb-6">
             15% OFF
             <br />
             YOUR FIRST ORDER
           </h2>
 
-          <form className={styles.newsletterForm} onSubmit={handleSubmit}>
+          <form
+            className="flex items-stretch gap-2.5 w-full max-w-[510px] mb-3.5 max-[809px]:flex-col"
+            onSubmit={handleSubmit}
+          >
             <input
               type="email"
               required
@@ -45,7 +44,7 @@ export function NewsletterSection() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email address"
               aria-label="Email address"
-              className={styles.newsletterInput}
+              className="flex-1 min-w-0 h-[50px] px-[18px] rounded-[10px] border border-transparent bg-white text-[14px] text-[#0e0e0e] outline-none transition-colors duration-200 focus:border-[#0e0e0e] placeholder:text-[#0e0e0e]/50"
             />
             <button type="submit" className="btn-pill-dark">
               <span>SUBSCRIBE</span>
@@ -54,15 +53,18 @@ export function NewsletterSection() {
           </form>
 
           {subscribed ? (
-            <p className={styles.newsletterSuccess} role="status">
+            <p
+              className="mt-2 py-2.5 px-4 rounded-[8px] bg-[#0e0e0e] text-white text-[13px] font-medium"
+              role="status"
+            >
               Welcome to CHALK — use code <strong>CHALK15</strong> at checkout.
             </p>
           ) : (
-            <p className={styles.newsletterPrivacy}>
+            <p className="text-[12px] text-[#0e0e0e]/[0.56]">
               By subscribing you agree to the{" "}
               <Link
                 href="/legal#privacy"
-                style={{ textDecoration: "underline", textUnderlineOffset: 3 }}
+                className="underline underline-offset-[3px]"
               >
                 Privacy Policy
               </Link>
@@ -71,14 +73,14 @@ export function NewsletterSection() {
           )}
         </div>
 
-        <div className={styles.newsletterPhotoWrap}>
+        <div className="w-full -mt-[12%] max-[809px]:-mt-[4%]">
           <Image
             src="/images/editorial/newsletter-group.jpg"
             alt="Six friends in CHALK clothing sitting on a bench"
             width={2880}
             height={1620}
             sizes="(max-width: 809px) 96vw, 1392px"
-            className={styles.newsletterPhoto}
+            className="w-full h-auto block"
           />
         </div>
       </motion.div>

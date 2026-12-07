@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import styles from "./AnnouncementBar.module.css";
 
 // Initial static countdown (15d 04h 50m 22s = 1,313,422s) avoids SSR/CSR hydration mismatch
 const INITIAL_SECONDS = 15 * 86400 + 4 * 3600 + 50 * 60 + 22;
@@ -28,12 +27,21 @@ export function AnnouncementBar() {
   const parts = formatParts(remaining);
 
   return (
-    <div className={styles.bar} role="region" aria-label="Sale countdown">
-      <div className={styles.inner}>
-        <span className={styles.label}>SALE STARTS IN</span>
-        <div className={styles.tiles} aria-live="off">
+    <div
+      className="w-full h-9 px-4 flex items-center justify-center bg-announcement-bg text-announcement-fg border-b border-white/[0.06]"
+      role="region"
+      aria-label="Sale countdown"
+    >
+      <div className="inline-flex items-center gap-2.5">
+        <span className="text-[11px] font-semibold tracking-[0.04em] uppercase text-announcement-fg">
+          SALE STARTS IN
+        </span>
+        <div className="inline-flex items-center gap-[5px]" aria-live="off">
           {parts.map((value, idx) => (
-            <span key={idx} className={styles.tile}>
+            <span
+              key={idx}
+              className="min-w-6 h-[22px] px-[5px] rounded-[4px] bg-announcement-tile-bg text-announcement-tile-fg text-[11px] font-bold leading-none inline-flex items-center justify-center tabular-nums"
+            >
               {value}
             </span>
           ))}

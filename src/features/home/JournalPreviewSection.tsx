@@ -6,12 +6,10 @@ import { motion } from "framer-motion";
 import { JOURNAL_ARTICLES } from "@/data/journal";
 import { PlusIcon } from "@/components/ui/Icons";
 import { JournalCard } from "@/features/journal/JournalCard";
-import journalStyles from "@/features/journal/Journal.module.css";
-import styles from "./HomeSections.module.css";
 
 export function JournalPreviewSection() {
   return (
-    <section className={styles.section} aria-labelledby="journal-heading">
+    <section className="home-section" aria-labelledby="journal-heading">
       <div className="section-header">
         <h2 id="journal-heading" className="type-section-h2">
           FROM THE JOURNAL
@@ -22,7 +20,7 @@ export function JournalPreviewSection() {
         </Link>
       </div>
 
-      <div className={journalStyles.journalGrid}>
+      <div className="grid grid-cols-3 gap-[var(--grid-gap)] max-[809px]:grid-cols-1">
         {JOURNAL_ARTICLES.map((article, idx) => (
           <motion.div
             key={article.slug}

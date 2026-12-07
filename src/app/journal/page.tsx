@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JOURNAL_ARTICLES } from "@/data/journal";
 import { JournalCard } from "@/features/journal/JournalCard";
-import styles from "@/features/journal/Journal.module.css";
 
 export const metadata: Metadata = {
   title: "Journal",
@@ -20,11 +19,11 @@ export default function JournalPage() {
       </nav>
 
       <h1 className="type-hero">THE JOURNAL</h1>
-      <p className={styles.journalIndexLead}>
+      <p className="text-[16px] text-fg-secondary mt-3.5 mb-9">
         Short, honest reads on fuel, training and setting up a gym at home.
       </p>
 
-      <div className={styles.journalGrid}>
+      <div className="grid grid-cols-3 gap-[var(--grid-gap)] max-[809px]:grid-cols-1">
         {JOURNAL_ARTICLES.map((article, idx) => (
           <JournalCard
             key={article.slug}

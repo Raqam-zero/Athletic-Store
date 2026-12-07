@@ -5,13 +5,18 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { NAV_LINKS } from "@/data/navigation";
 import { CloseIcon, ReturnArrow } from "@/components/ui/Icons";
-import styles from "./Header.module.css";
 
 interface MobileNavDrawerProps {
   isOpen: boolean;
   totalItems: number;
   onClose: () => void;
 }
+
+const MOBILE_NAV_LINK_CLASS =
+  "text-[28px] font-semibold tracking-[-0.04em] uppercase py-1.5 text-fg";
+
+const MOBILE_CAT_CHIP_CLASS =
+  "inline-flex items-center justify-between py-3 px-3.5 rounded-[10px] bg-panel-pill text-[13px] font-semibold uppercase";
 
 export function MobileNavDrawer({
   isOpen,
@@ -22,7 +27,7 @@ export function MobileNavDrawer({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className={styles.mobileOverlay}
+          className="fixed inset-0 z-[80] bg-overlay flex justify-end"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -30,7 +35,7 @@ export function MobileNavDrawer({
           onClick={onClose}
         >
           <motion.div
-            className={styles.mobileDrawer}
+            className="w-[min(100vw,380px)] h-full bg-panel text-fg pt-5 px-6 pb-8 flex flex-col overflow-y-auto"
             data-lenis-prevent
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
@@ -38,13 +43,16 @@ export function MobileNavDrawer({
             transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className={styles.mobileHeader}>
-              <Link href="/" className={styles.mobileLogo}>
-                chalk<span className={styles.mobileLogoDot}>.</span>
+            <div className="flex items-center justify-between pb-5 border-b border-line">
+              <Link
+                href="/"
+                className="inline-flex items-baseline text-[28px] font-bold tracking-[-0.06em] leading-none text-fg"
+              >
+                chalk<span className="text-fg">.</span>
               </Link>
               <button
                 type="button"
-                className={styles.mobileClose}
+                className="p-1.5 inline-flex items-center justify-center text-fg"
                 onClick={onClose}
                 aria-label="Close navigation menu"
               >
@@ -52,44 +60,44 @@ export function MobileNavDrawer({
               </button>
             </div>
 
-            <div className={styles.mobileNavList}>
+            <div className="flex flex-col gap-1.5 py-5 border-b border-line">
               {NAV_LINKS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={styles.mobileNavLink}
+                  className={MOBILE_NAV_LINK_CLASS}
                 >
                   {item.label}
                 </Link>
               ))}
-              <Link href="/journal" className={styles.mobileNavLink}>
+              <Link href="/journal" className={MOBILE_NAV_LINK_CLASS}>
                 Journal
               </Link>
-              <Link href="/faq" className={styles.mobileNavLink}>
+              <Link href="/faq" className={MOBILE_NAV_LINK_CLASS}>
                 FAQ
               </Link>
             </div>
 
-            <div className={styles.mobileCatSection}>
-              <Link href="/shop/fuel" className={styles.mobileCatChip}>
+            <div className="py-5 grid grid-cols-2 gap-3">
+              <Link href="/shop/fuel" className={MOBILE_CAT_CHIP_CLASS}>
                 <span>Fuel</span>
                 <ReturnArrow size={13} />
               </Link>
-              <Link href="/shop/train" className={styles.mobileCatChip}>
+              <Link href="/shop/train" className={MOBILE_CAT_CHIP_CLASS}>
                 <span>Train</span>
                 <ReturnArrow size={13} />
               </Link>
-              <Link href="/shop/lift" className={styles.mobileCatChip}>
+              <Link href="/shop/lift" className={MOBILE_CAT_CHIP_CLASS}>
                 <span>Lift</span>
                 <ReturnArrow size={13} />
               </Link>
-              <Link href="/shop/new-arrivals" className={styles.mobileCatChip}>
+              <Link href="/shop/new-arrivals" className={MOBILE_CAT_CHIP_CLASS}>
                 <span>New</span>
                 <ReturnArrow size={13} />
               </Link>
             </div>
 
-            <div className={styles.mobileFooterLinks}>
+            <div className="mt-auto pt-5 flex flex-wrap gap-4 text-[13px] text-fg-muted">
               <Link href="/cart">View cart ({totalItems})</Link>
               <Link href="/legal#shipping">Shipping</Link>
               <Link href="/legal#privacy">Privacy</Link>

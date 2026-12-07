@@ -6,7 +6,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { PHOTO_BLOCK_FRAMES } from "@/data/home";
 import { ReturnArrow } from "@/components/ui/Icons";
-import styles from "./HomeSections.module.css";
 
 export function PhotoBlockSection() {
   const [index, setIndex] = useState(0);
@@ -26,16 +25,16 @@ export function PhotoBlockSection() {
 
   return (
     <section
-      className={styles.section}
+      className="home-section"
       aria-label="Made for the work showcase"
     >
-      <div className={styles.photoBlockFrame}>
+      <div className="relative w-full h-[760px] max-[1023px]:h-[580px] max-[809px]:h-[480px] rounded-panel overflow-hidden bg-[#161616]">
         {PHOTO_BLOCK_FRAMES.map((item, idx) => {
           const isCurrent = idx === index;
           return (
             <motion.div
               key={item.id}
-              className={styles.photoBlockImgWrap}
+              className="absolute inset-0"
               initial={false}
               animate={{
                 opacity: isCurrent ? 1 : 0,
@@ -52,18 +51,16 @@ export function PhotoBlockSection() {
                 height={item.height}
                 loading="eager"
                 sizes="(max-width: 809px) 96vw, 1392px"
-                className={styles.heroImg}
+                className="w-full h-full object-cover object-center"
               />
             </motion.div>
           );
         })}
 
-        <div className={styles.photoBlockScrim} />
+        <div className="chalk-photo-scrim absolute inset-0 z-[2]" />
 
-        <div className={styles.photoBlockContent}>
-          <h2 className={`type-hero ${styles.heroHeadline}`}>
-            {frame.headline}
-          </h2>
+        <div className="absolute left-[52px] bottom-12 z-[4] flex flex-col items-start gap-6 max-w-[500px] max-[1023px]:left-7 max-[1023px]:bottom-8 max-[809px]:left-5 max-[809px]:bottom-6 max-[809px]:gap-4">
+          <h2 className="type-hero text-white">{frame.headline}</h2>
           <Link href={frame.ctaHref} className="btn-pill-light">
             <span>{frame.ctaLabel}</span>
             <ReturnArrow />
@@ -72,7 +69,7 @@ export function PhotoBlockSection() {
 
         <button
           type="button"
-          className={styles.photoBlockCounter}
+          className="absolute right-7 bottom-7 z-[5] py-2 px-3 rounded-[6px] bg-btn-light text-btn-light-fg text-[12px] font-semibold tabular-nums transition-transform duration-200 ease-[var(--ease-expo)] hover:scale-[1.04] max-[809px]:right-5 max-[809px]:bottom-6"
           onClick={handleNext}
           aria-label={`Next editorial frame (${frame.counter})`}
         >

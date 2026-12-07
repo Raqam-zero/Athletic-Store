@@ -11,7 +11,6 @@ import {
   useCartStore,
 } from "@/store/useCartStore";
 import { CloseIcon, ReturnArrow } from "@/components/ui/Icons";
-import styles from "./CartDrawer.module.css";
 
 export function CartDrawer() {
   const items = useCartStore((s) => s.items);
@@ -26,7 +25,10 @@ export function CartDrawer() {
   const clearCart = useCartStore((s) => s.clearCart);
   const [checkedOut, setCheckedOut] = useState(false);
 
-  const progress = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
+  const progress = Math.min(
+    100,
+    Math.round((subtotal / freeShippingThreshold) * 100)
+  );
 
   const handleCheckout = () => {
     setCheckedOut(true);
@@ -40,7 +42,7 @@ export function CartDrawer() {
     <AnimatePresence>
       {isDrawerOpen && (
         <motion.div
-          className={styles.backdrop}
+          className="fixed inset-0 z-[90] bg-overlay flex justify-end"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -48,7 +50,7 @@ export function CartDrawer() {
           onClick={closeDrawer}
         >
           <motion.aside
-            className={styles.drawer}
+            className="w-[min(100vw,440px)] h-full bg-panel text-fg flex flex-col shadow-[-16px_0_48px_var(--color-shadow-md)]"
             role="dialog"
             aria-label="Shopping cart"
             data-lenis-prevent
@@ -58,36 +60,40 @@ export function CartDrawer() {
             transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className={styles.top}>
-              <div className={styles.topRow}>
-                <h2 className={styles.title}>Your Cart ({totalItems})</h2>
+            <div className="pt-5 px-6 pb-4 border-b border-line">
+              <div className="flex items-center justify-between mb-3.5">
+                <h2 className="text-[16px] font-semibold tracking-[-0.02em] uppercase">
+                  Your Cart ({totalItems})
+                </h2>
                 <button
                   type="button"
-                  className={styles.closeBtn}
+                  className="w-[34px] h-[34px] rounded-[8px] bg-panel-pill inline-flex items-center justify-center transition-colors duration-200 hover:bg-panel-hover"
                   onClick={closeDrawer}
                   aria-label="Close cart"
                 >
                   <CloseIcon />
                 </button>
               </div>
-              <p className={styles.shippingText}>
+              <p className="text-[13px] text-fg-secondary mb-2">
                 {remainingForFreeShipping === 0
                   ? "You unlocked free US shipping."
                   : `You’re $${remainingForFreeShipping} away from free shipping`}
               </p>
-              <div className={styles.shippingBar}>
+              <div className="w-full h-1 rounded-full bg-panel-pill overflow-hidden">
                 <div
-                  className={styles.shippingFill}
+                  className="h-full bg-fg transition-[width] duration-350 ease-[var(--ease-expo)]"
                   style={{ width: `${progress}%` }}
                 />
               </div>
             </div>
 
-            <div className={styles.body}>
+            <div className="flex-1 overflow-y-auto py-5 px-6">
               {items.length === 0 ? (
-                <div className={styles.empty}>
-                  <p className={styles.emptyTitle}>Your cart is empty.</p>
-                  <p className={styles.emptyText}>
+                <div className="h-full flex flex-col items-start justify-center gap-4">
+                  <p className="text-[22px] font-semibold tracking-[-0.03em] uppercase">
+                    Your cart is empty.
+                  </p>
+                  <p className="text-[14px] text-fg-secondary">
                     Start with everyday fuel, heavyweight apparel, or cast iron.
                   </p>
                   <Link
@@ -100,12 +106,15 @@ export function CartDrawer() {
                   </Link>
                 </div>
               ) : (
-                <div className={styles.list}>
+                <div className="flex flex-col gap-4">
                   {items.map((item) => (
-                    <div key={item.id} className={styles.item}>
+                    <div
+                      key={item.id}
+                      className="grid grid-cols-[76px_1fr] gap-3.5 pb-4 border-b border-line"
+                    >
                       <Link
                         href={`/products/${item.slug}`}
-                        className={styles.thumb}
+                        className="w-[76px] h-[76px] rounded-[8px] bg-panel-card overflow-hidden"
                         onClick={closeDrawer}
                       >
                         <Image
@@ -113,40 +122,44 @@ export function CartDrawer() {
                           alt={item.name}
                           width={160}
                           height={160}
-                          className={styles.thumbImg}
+                          className="w-full h-full object-cover"
                         />
                       </Link>
-                      <div className={styles.itemInfo}>
+                      <div className="flex flex-col justify-between gap-2">
                         <div>
-                          <div className={styles.itemHead}>
+                          <div className="flex justify-between gap-2">
                             <Link
                               href={`/products/${item.slug}`}
-                              className={styles.itemName}
+                              className="text-[13px] font-semibold uppercase"
                               onClick={closeDrawer}
                             >
                               {item.name}
                             </Link>
-                            <span className={styles.itemPrice}>
+                            <span className="text-[14px] font-semibold">
                               ${item.price * item.quantity}
                             </span>
                           </div>
-                          <p className={styles.itemVariant}>{item.variantLabel}</p>
+                          <p className="text-[12px] text-fg-muted">
+                            {item.variantLabel}
+                          </p>
                         </div>
 
-                        <div className={styles.itemActions}>
-                          <div className={styles.qty}>
+                        <div className="flex items-center justify-between">
+                          <div className="inline-flex items-center border border-line rounded-[8px] overflow-hidden">
                             <button
                               type="button"
-                              className={styles.qtyBtn}
+                              className="w-7 h-7 inline-flex items-center justify-center text-[14px] transition-colors duration-150 hover:bg-panel-pill"
                               onClick={() => updateQuantity(item.id, -1)}
                               aria-label="Decrease quantity"
                             >
                               −
                             </button>
-                            <span className={styles.qtyVal}>{item.quantity}</span>
+                            <span className="min-w-6 text-center text-[13px] font-semibold">
+                              {item.quantity}
+                            </span>
                             <button
                               type="button"
-                              className={styles.qtyBtn}
+                              className="w-7 h-7 inline-flex items-center justify-center text-[14px] transition-colors duration-150 hover:bg-panel-pill"
                               onClick={() => updateQuantity(item.id, 1)}
                               aria-label="Increase quantity"
                             >
@@ -156,7 +169,7 @@ export function CartDrawer() {
 
                           <button
                             type="button"
-                            className={styles.removeBtn}
+                            className="text-[12px] text-fg-muted underline underline-offset-[3px] hover:text-fg"
                             onClick={() => removeItem(item.id)}
                           >
                             Remove
@@ -170,28 +183,34 @@ export function CartDrawer() {
             </div>
 
             {items.length > 0 && (
-              <div className={styles.footer}>
+              <div className="pt-[18px] px-6 pb-6 border-t border-line flex flex-col gap-3">
                 {checkedOut && (
-                  <div className={styles.checkoutBanner}>
+                  <div className="py-3 px-3.5 rounded-[10px] bg-panel-pill text-[13px] text-fg">
                     Order placed! Thank you for training with CHALK.
                   </div>
                 )}
-                <div className={styles.totalRow}>
-                  <span className={styles.totalLabel}>Total</span>
-                  <span className={styles.totalVal}>${subtotal}</span>
+                <div className="flex items-baseline justify-between">
+                  <span className="text-[13px] font-semibold uppercase text-fg-muted">
+                    Total
+                  </span>
+                  <span className="text-[24px] font-semibold tracking-[-0.03em]">
+                    ${subtotal}
+                  </span>
                 </div>
-                <p className={styles.taxNote}>Taxes calculated at checkout.</p>
-                <div className={styles.ctaGroup}>
+                <p className="text-[12px] text-fg-muted">
+                  Taxes calculated at checkout.
+                </p>
+                <div className="flex flex-col gap-2">
                   <button
                     type="button"
-                    className={`btn-pill-dark ${styles.fullBtn}`}
+                    className="btn-pill-dark w-full"
                     onClick={handleCheckout}
                   >
                     CHECKOUT
                   </button>
                   <Link
                     href="/cart"
-                    className={styles.secondaryLink}
+                    className="inline-flex items-center justify-center w-full p-3 rounded-[10px] border border-line text-[13px] font-semibold uppercase transition-colors duration-200 hover:bg-panel-pill"
                     onClick={closeDrawer}
                   >
                     VIEW FULL CART
