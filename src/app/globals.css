@@ -1289,8 +1289,38 @@ html.orra-vt-active::view-transition-new(root) {
   opacity: 0;
 }
 
+/* ==========================================================================
+   Initial Load / Full Refresh Brand Logo Intro Preloader
+   ========================================================================== */
+html.chalk-intro-active [data-header-logo] {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+.chalk-intro-char {
+  animation: chalk-intro-char-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--char-index, 0) * 42ms);
+}
+
+@keyframes chalk-intro-char-in {
+  0% {
+    transform: translate3d(0, -115%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .chalk-intro-overlay {
+    display: none !important;
+  }
+
+  html.chalk-intro-active [data-header-logo] {
+    opacity: 1 !important;
+  }
+
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {

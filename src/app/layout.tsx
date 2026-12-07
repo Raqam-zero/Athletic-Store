@@ -10,6 +10,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { StorefrontChrome } from "@/components/layout/StorefrontChrome";
 import { PageTransitionProvider } from "@/components/motion/PageTransitionProvider";
+import { BrandIntroPreloader } from "@/components/motion/BrandIntroPreloader";
 import { CartDrawer } from "@/features/cart/CartDrawer";
 import { getProducts } from "@/lib/supabase/queries/products";
 import { getFaqItems } from "@/lib/supabase/queries/faq";
@@ -67,6 +68,7 @@ export default async function RootLayout({
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <PageTransitionProvider>
+            <BrandIntroPreloader />
             <StoreHydration />
             <SmoothScroll />
             <StorefrontChrome

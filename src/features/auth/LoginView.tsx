@@ -186,6 +186,7 @@ export function LoginView() {
         <Link
           href="/"
           dir="ltr"
+          data-header-logo
           className="text-[36px] font-bold tracking-[-0.06em] leading-none text-fg mb-8 transition-opacity duration-200 hover:opacity-75"
           aria-label="CHALK Home"
         >

@@ -145,6 +145,7 @@ export function Header({
             <Link
               href="/"
               dir="ltr"
+              data-header-logo
               className="group inline-flex items-baseline text-[28px] font-bold tracking-[-0.06em] leading-none text-current transition-opacity duration-200 hover:opacity-78"
               aria-label="CHALK Home"
             >
