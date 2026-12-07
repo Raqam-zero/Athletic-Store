@@ -105,8 +105,8 @@
   height: 48px;
   padding: 0 28px;
   border-radius: 999px;
-  background-color: var(--color-white);
-  color: var(--color-ink);
+  background-color: var(--color-btn-light-bg);
+  color: var(--color-btn-light-ink);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -115,7 +115,7 @@
 }
 
 .heroPillBtn:hover {
-  background-color: var(--color-surface-pill);
+  background-color: var(--color-btn-light-hover);
   transform: translateY(-1px);
 }
 
@@ -284,8 +284,8 @@
   width: 28px;
   height: 28px;
   border-radius: 6px;
-  background-color: var(--color-white);
-  color: var(--color-ink);
+  background-color: var(--color-btn-light-bg);
+  color: var(--color-btn-light-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -327,7 +327,7 @@
   height: 34px;
   border-radius: 8px;
   border: 1px solid var(--color-border);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   color: var(--color-ink);
   display: inline-flex;
   align-items: center;
@@ -533,8 +533,8 @@
   width: 28px;
   height: 28px;
   border-radius: 6px;
-  background-color: var(--color-white);
-  color: var(--color-ink);
+  background-color: var(--color-btn-light-bg);
+  color: var(--color-btn-light-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -810,8 +810,8 @@
   z-index: 5;
   padding: 8px 12px;
   border-radius: 6px;
-  background-color: var(--color-white);
-  color: var(--color-ink);
+  background-color: var(--color-btn-light-bg);
+  color: var(--color-btn-light-ink);
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -1105,7 +1105,7 @@
 }
 
 .newsletterTitle {
-  color: var(--color-ink);
+  color: #0e0e0e;
   margin-bottom: 24px;
 }
 
@@ -1125,32 +1125,32 @@
   padding: 0 18px;
   border-radius: 10px;
   border: 1px solid transparent;
-  background-color: var(--color-white);
+  background-color: #ffffff;
   font-size: 14px;
-  color: var(--color-ink);
+  color: #0e0e0e;
   outline: none;
   transition: border-color 0.2s ease;
 }
 
 .newsletterInput:focus {
-  border-color: var(--color-ink);
+  border-color: #0e0e0e;
 }
 
 .newsletterInput::placeholder {
-  color: var(--color-ink-muted);
+  color: rgba(14, 14, 14, 0.5);
 }
 
 .newsletterPrivacy {
   font-size: 12px;
-  color: var(--color-ink-muted);
+  color: rgba(14, 14, 14, 0.56);
 }
 
 .newsletterSuccess {
   margin-top: 8px;
   padding: 10px 16px;
   border-radius: 8px;
-  background-color: var(--color-ink);
-  color: var(--color-white);
+  background-color: #0e0e0e;
+  color: #ffffff;
   font-size: 13px;
   font-weight: 500;
 }

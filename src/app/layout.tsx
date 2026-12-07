@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { CartProvider } from "@/context/CartContext";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Header } from "@/components/Header";
@@ -15,6 +16,8 @@ const geistSans = Geist({
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("chalk-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.toggle("dark",t==="dark");document.documentElement.style.colorScheme=t;}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: {
@@ -35,16 +38,22 @@ export default function RootLayout({
       lang="en"
       className={geistSans.variable}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
-        <CartProvider>
-          <SmoothScroll />
-          <AnnouncementBar />
-          <Header />
-          <CartDrawer />
-          <main>{children}</main>
-          <Footer />
-        </CartProvider>
+        <ThemeProvider>
+          <CartProvider>
+            <SmoothScroll />
+            <AnnouncementBar />
+            <Header />
+            <CartDrawer />
+            <main>{children}</main>
+            <Footer />
+          </CartProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

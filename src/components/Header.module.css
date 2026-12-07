@@ -22,7 +22,7 @@
 }
 
 .headerSolid {
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: var(--color-header-solid-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--color-ink);
@@ -122,7 +122,8 @@
 }
 
 /* Borderless, clean icons — zero box, zero border, zero outline */
-.iconBtn {
+.iconBtn,
+.themeToggleBtn {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -137,15 +138,23 @@
   transition: opacity 0.2s ease, transform 0.2s var(--ease-expo);
 }
 
-.iconBtn:hover {
+.themeToggleBtn {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.iconBtn:hover,
+.themeToggleBtn:hover {
   opacity: 0.72;
 }
 
-.iconBtn:focus {
+.iconBtn:focus,
+.themeToggleBtn:focus {
   outline: none;
 }
 
-.iconBtn:focus-visible {
+.iconBtn:focus-visible,
+.themeToggleBtn:focus-visible {
   outline: none;
   opacity: 0.65;
 }
@@ -159,7 +168,7 @@
   padding-inline: 4px;
   border-radius: 999px;
   background-color: var(--color-accent);
-  color: var(--color-white);
+  color: var(--color-accent-ink);
   font-size: 10px;
   font-weight: 700;
   line-height: 1;
@@ -177,7 +186,7 @@
 .megaBackdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(14, 14, 14, 0.26);
+  background-color: var(--color-overlay-backdrop);
   z-index: 54;
 }
 
@@ -187,11 +196,11 @@
   left: 0;
   right: 0;
   top: 100%;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   color: var(--color-ink);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 24px 48px rgba(14, 14, 14, 0.1);
+  box-shadow: 0 24px 48px var(--color-shadow-md);
   z-index: 58;
 }
 
@@ -364,7 +373,7 @@
   position: fixed;
   inset: 0;
   z-index: 80;
-  background-color: rgba(14, 14, 14, 0.45);
+  background-color: var(--color-overlay-backdrop);
   display: flex;
   justify-content: flex-end;
 }
@@ -372,7 +381,7 @@
 .mobileDrawer {
   width: min(100vw, 380px);
   height: 100%;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   color: var(--color-ink);
   padding: 20px 24px 32px;
   display: flex;

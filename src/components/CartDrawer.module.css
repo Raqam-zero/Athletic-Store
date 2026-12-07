@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 90;
-  background-color: rgba(14, 14, 14, 0.45);
+  background-color: var(--color-overlay-backdrop);
   display: flex;
   justify-content: flex-end;
 }
@@ -10,10 +10,11 @@
 .drawer {
   width: min(100vw, 440px);
   height: 100%;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
   display: flex;
   flex-direction: column;
-  box-shadow: -16px 0 48px rgba(14, 14, 14, 0.14);
+  box-shadow: -16px 0 48px var(--color-shadow-md);
 }
 
 .top {

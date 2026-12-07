@@ -39,7 +39,7 @@
   padding: 10px 16px;
   border-radius: 10px;
   border: 1px solid var(--color-border);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -53,9 +53,9 @@
 }
 
 .catPillActive {
-  background-color: var(--color-ink);
-  border-color: var(--color-ink);
-  color: var(--color-white);
+  background-color: var(--color-btn-dark-bg);
+  border-color: var(--color-btn-dark-bg);
+  color: var(--color-btn-dark-ink);
 }
 
 .catPillCount {
@@ -101,8 +101,8 @@
   height: 20px;
   padding-inline: 6px;
   border-radius: 999px;
-  background-color: var(--color-ink);
-  color: var(--color-white);
+  background-color: var(--color-btn-dark-bg);
+  color: var(--color-btn-dark-ink);
   font-size: 11px;
   font-weight: 600;
   display: inline-flex;
@@ -167,7 +167,7 @@
 .subChip {
   padding: 7px 12px;
   border-radius: 8px;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   font-size: 12px;
   font-weight: 500;
@@ -181,9 +181,9 @@
 }
 
 .subChipActive {
-  background-color: var(--color-ink);
-  border-color: var(--color-ink);
-  color: var(--color-white);
+  background-color: var(--color-btn-dark-bg);
+  border-color: var(--color-btn-dark-bg);
+  color: var(--color-btn-dark-ink);
 }
 
 .sortGroup {
@@ -261,9 +261,9 @@
   }
 
   .sortSelect:open {
-    background-color: var(--color-white);
+    background-color: var(--color-surface-elevated);
     border-color: var(--color-ink);
-    box-shadow: 0 4px 14px rgba(14, 14, 14, 0.08);
+    box-shadow: 0 4px 14px var(--color-shadow-sm);
   }
 
   .sortSelectWrap:has(.sortSelect:open) .sortSelectIcon {
@@ -459,7 +459,7 @@
   padding: 10px 14px;
   border-radius: 9px;
   border: 1px solid var(--color-border);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -513,15 +513,15 @@
   height: 50px;
   width: 100%;
   border-radius: 10px;
-  background-color: var(--color-ink);
-  color: var(--color-white);
+  background-color: var(--color-btn-dark-bg);
+  color: var(--color-btn-dark-ink);
   font-size: 14px;
   font-weight: 600;
   transition: background-color 0.2s ease;
 }
 
 .pdpAddBtn:hover {
-  background-color: #242424;
+  background-color: var(--color-btn-dark-hover);
 }
 
 .pdpBuyNow {
@@ -529,7 +529,7 @@
   width: 100%;
   border-radius: 10px;
   background-color: var(--color-accent);
-  color: var(--color-white);
+  color: var(--color-accent-ink);
   font-size: 14px;
   font-weight: 600;
   transition: background-color 0.2s ease;
@@ -1180,7 +1180,7 @@
 }
 
 .articleDarkCard {
-  background-color: var(--color-ink);
+  background-color: #141416;
   color: var(--color-white);
   border-radius: var(--radius-lg);
   padding: 28px 32px;
@@ -1189,11 +1189,12 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
+  border: 1px solid var(--color-border);
   transition: background-color 0.25s ease, transform 0.25s var(--ease-expo);
 }
 
 .articleDarkCard:hover {
-  background-color: #1c1c1c;
+  background-color: #1d1d21;
   transform: translateY(-2px);
 }
 
@@ -1278,13 +1279,13 @@
 }
 
 .faqTab:hover {
-  background-color: rgba(14, 14, 14, 0.06);
+  background-color: var(--color-surface-subtle-hover);
 }
 
 .faqTabActive,
 .faqTabActive:hover {
-  background-color: var(--color-ink);
-  color: var(--color-white);
+  background-color: var(--color-btn-dark-bg);
+  color: var(--color-btn-dark-ink);
 }
 
 .faqLayout {
@@ -1529,7 +1530,7 @@
 }
 
 .contactSelect option {
-  background-color: var(--color-ink);
+  background-color: #141414;
   color: var(--color-white);
 }
 
@@ -1570,8 +1571,8 @@
   }
 
   .contactSelect option:checked {
-    background-color: var(--color-white);
-    color: var(--color-ink);
+    background-color: var(--color-btn-light-bg);
+    color: var(--color-btn-light-ink);
     font-weight: 600;
   }
 
@@ -1818,8 +1819,8 @@
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--color-white);
-  background-color: var(--color-ink);
+  color: var(--color-btn-dark-ink);
+  background-color: var(--color-btn-dark-bg);
   transition: opacity 0.2s ease;
 }
 
@@ -1828,7 +1829,8 @@
 }
 
 .expressShopPay {
-  background-color: #5a31f4;
+  background-color: var(--color-shop-pay);
+  color: var(--color-white);
 }
 
 @media (max-width: 1023px) {

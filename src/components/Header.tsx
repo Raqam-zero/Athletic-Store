@@ -9,6 +9,7 @@ import { useCart } from "@/context/CartContext";
 import { getProductBySlug, PRODUCTS } from "@/data/products";
 import { MEGA_MENU_COLUMNS } from "@/data/site";
 import { ProductCard } from "./ProductCard";
+import { ThemeToggle } from "./ThemeToggle";
 import {
   BagIcon,
   CloseIcon,
@@ -184,6 +185,8 @@ export function Header() {
                 <span className={styles.bagBadge}>{totalItems}</span>
               )}
             </button>
+
+            <ThemeToggle className={styles.themeToggleBtn} />
 
             <Link
               href="/contact"
