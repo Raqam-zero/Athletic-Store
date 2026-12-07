@@ -69,6 +69,9 @@ export interface JournalArticle {
   author: string;
   date: string;
   excerpt: string;
+  heroImage: string;
+  heroWidth: number;
+  heroHeight: number;
   coverImage: string;
   coverWidth: number;
   coverHeight: number;
@@ -352,6 +355,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     date: "November 4, 2026",
     excerpt:
       "Less than the internet says, more than most people eat. Here is how to find your number and reach it without counting every bite.",
+    heroImage: "/images/journal/protein-hero.jpg",
+    heroWidth: 1920,
+    heroHeight: 819,
     coverImage: "/images/journal/protein-cover.jpg",
     coverWidth: 1000,
     coverHeight: 1250,
@@ -421,6 +427,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     date: "October 21, 2026",
     excerpt:
       "You do not need a six-day split to get stronger. Three focused full-body sessions give every muscle the work it needs—and four days to actually grow.",
+    heroImage: "/images/journal/sessions-hero.jpg",
+    heroWidth: 1942,
+    heroHeight: 809,
     coverImage: "/images/journal/sessions-cover.jpg",
     coverWidth: 1000,
     coverHeight: 1250,
@@ -486,6 +495,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     date: "October 7, 2026",
     excerpt:
       "Six pieces of kit, one corner of a room and every movement you need. Here is the list, the prices and the first session.",
+    heroImage: "/images/journal/home-gym-hero.jpg",
+    heroWidth: 1942,
+    heroHeight: 809,
     coverImage: "/images/journal/home-gym-cover.jpg",
     coverWidth: 1000,
     coverHeight: 1250,

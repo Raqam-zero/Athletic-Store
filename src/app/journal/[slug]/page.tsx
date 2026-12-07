@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { JOURNAL_ARTICLES } from "@/data/site";
+import { ArrowLeft, ArrowRight } from "@/components/Icons";
 import styles from "@/components/Pages.module.css";
 
 export function generateStaticParams() {
@@ -38,129 +39,146 @@ export default async function JournalArticlePage({
     idx < JOURNAL_ARTICLES.length - 1 ? JOURNAL_ARTICLES[idx + 1] : null;
 
   return (
-    <article className={styles.articleWrap}>
-      <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span>/</span>
-        <Link href="/journal">Journal</Link>
-        <span>/</span>
-        <span className="breadcrumb-current">{article.category}</span>
-      </nav>
-
-      <div className={styles.articleMeta}>
-        <span>{article.category}</span>
-        <span>·</span>
-        <span>{article.author}</span>
-        <span>·</span>
-        <span>{article.date}</span>
-        <span>·</span>
-        <span>{article.readTime} READ</span>
-      </div>
-
-      <h1 className={`type-hero ${styles.articleTitle}`}>{article.title}</h1>
-      <p className={styles.articleExcerpt}>{article.excerpt}</p>
-
-      <div className={styles.articleCover}>
+    <article className={styles.pageWrap} style={{ paddingTop: 6 }}>
+      {/* Full-width editorial hero banner */}
+      <header className={styles.articleHero}>
         <Image
-          src={article.coverImage}
+          src={article.heroImage}
           alt={article.title}
-          width={article.coverWidth}
-          height={article.coverHeight}
+          width={article.heroWidth}
+          height={article.heroHeight}
           priority
-          sizes="(max-width: 820px) 94vw, 772px"
-          className={styles.articleCoverImg}
+          loading="eager"
+          sizes="(max-width: 809px) 96vw, 1392px"
+          className={styles.articleHeroImg}
         />
-      </div>
+        <div className={styles.articleHeroScrim} />
+        <div className={styles.articleHeroContent}>
+          <span className={styles.articleHeroCat}>{article.category}</span>
+          <h1 className={`type-hero ${styles.articleHeroTitle}`}>
+            {article.title}
+          </h1>
+          <div className={styles.articleHeroMeta}>
+            <span>{article.author}</span>
+            <span>{article.date}</span>
+            <span>{article.readTime.toLowerCase()} read</span>
+          </div>
+        </div>
+      </header>
 
-      <div className={styles.inShortBox}>
-        <p className={styles.inShortTitle}>IN SHORT</p>
-        <ul className={styles.inShortList}>
-          {article.inShort.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-      </div>
+      {/* Narrow centered editorial reading column */}
+      <div className={styles.articleReadingCol}>
+        <p className={styles.articleExcerpt}>{article.excerpt}</p>
 
-      <p className={styles.articleP}>{article.intro}</p>
+        <div className={styles.inShortBlock}>
+          <p className={styles.inShortTitle}>IN SHORT</p>
+          <ul className={styles.inShortList}>
+            {article.inShort.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </div>
 
-      {article.sections.map((sec, i) => (
-        <section key={sec.heading} className={styles.articleSection}>
-          <h2 className={styles.articleH2}>{sec.heading}</h2>
-          {sec.paragraphs.map((p) => (
-            <p key={p} className={styles.articleP}>
-              {p}
-            </p>
-          ))}
-          {sec.bullets && (
-            <ul className={styles.articleBullets}>
-              {sec.bullets.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          )}
+        <p className={styles.articleP}>{article.intro}</p>
 
-          {i === 1 && (
-            <figure className={styles.articleFigure}>
-              <div className={styles.articleCover}>
-                <Image
-                  src={article.inlineImage}
-                  alt={article.inlineCaption}
-                  width={article.inlineWidth}
-                  height={article.inlineHeight}
-                  sizes="(max-width: 820px) 94vw, 772px"
-                  className={styles.articleCoverImg}
-                />
-              </div>
-              <figcaption className={styles.articleCaption}>
-                {article.inlineCaption}
-              </figcaption>
-            </figure>
-          )}
+        {article.sections.map((sec, i) => (
+          <section key={sec.heading} className={styles.articleSection}>
+            <h2 className={styles.articleH2}>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => (
+              <p key={p} className={styles.articleP}>
+                {p}
+              </p>
+            ))}
+            {sec.bullets && (
+              <ul className={styles.articleBullets}>
+                {sec.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            )}
+
+            {i === 1 && (
+              <figure className={styles.articleFigure}>
+                <div className={styles.articleInlineFrame}>
+                  <Image
+                    src={article.inlineImage}
+                    alt={article.inlineCaption}
+                    width={article.inlineWidth}
+                    height={article.inlineHeight}
+                    loading="eager"
+                    sizes="(max-width: 720px) 94vw, 680px"
+                    className={styles.articleCoverImg}
+                  />
+                </div>
+                <figcaption className={styles.articleCaption}>
+                  {article.inlineCaption}
+                </figcaption>
+              </figure>
+            )}
+
+            {i === 2 && (
+              <blockquote className={styles.articlePullQuote}>
+                {article.pullQuote}
+              </blockquote>
+            )}
+          </section>
+        ))}
+
+        <section className={styles.articleSection}>
+          <h2 className={styles.articleH2}>The short version</h2>
+          <p className={styles.articleP}>{article.shortVersion}</p>
         </section>
-      ))}
 
-      <blockquote className={styles.articlePullQuote}>
-        {article.pullQuote}
-      </blockquote>
-
-      <section className={styles.articleSection}>
-        <h2 className={styles.articleH2}>The short version</h2>
-        <p className={styles.articleP}>{article.shortVersion}</p>
-      </section>
-
-      <div className={styles.articleSources}>
-        <p style={{ fontWeight: 600, marginBottom: 8, color: "var(--color-ink)" }}>
-          Sources
-        </p>
-        <ul style={{ paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
-          {article.sources.map((src) => (
-            <li key={src}>{src}</li>
-          ))}
-        </ul>
+        <div className={styles.articleSources}>
+          <p className={styles.inShortTitle}>SOURCES</p>
+          <ol className={styles.articleSourcesList}>
+            {article.sources.map((src) => (
+              <li key={src}>{src}</li>
+            ))}
+          </ol>
+        </div>
       </div>
 
-      <nav className={styles.articleNav} aria-label="Adjacent articles">
-        {prevArticle ? (
-          <Link href={`/journal/${prevArticle.slug}`} className={styles.articleNavLink}>
-            <span style={{ fontSize: 12, color: "var(--color-ink-muted)" }}>
-              Previous article · {prevArticle.readTime}
+      {/* Full-width dark Previous / Next article banners */}
+      <nav
+        className={`${styles.articleDarkNav} ${
+          prevArticle && nextArticle ? styles.articleDarkNavSplit : ""
+        }`}
+        aria-label="Adjacent articles"
+      >
+        {prevArticle && (
+          <Link
+            href={`/journal/${prevArticle.slug}`}
+            className={styles.articleDarkCard}
+          >
+            <div className={styles.articleDarkTop}>
+              <span className={styles.articleDarkLabel}>PREVIOUS ARTICLE</span>
+              <ArrowLeft size={16} />
+            </div>
+            <span className={`type-section-h2 ${styles.articleDarkTitle}`}>
+              {prevArticle.title}
             </span>
-            <span style={{ fontWeight: 600 }}>{prevArticle.title}</span>
+            <span className={styles.articleDarkMeta}>
+              {prevArticle.readTime}
+            </span>
           </Link>
-        ) : (
-          <div style={{ flex: 1 }} />
         )}
 
         {nextArticle && (
           <Link
             href={`/journal/${nextArticle.slug}`}
-            className={styles.articleNavLink}
-            style={{ textAlign: "right" }}
+            className={styles.articleDarkCard}
           >
-            <span style={{ fontSize: 12, color: "var(--color-ink-muted)" }}>
-              Next article · {nextArticle.readTime}
+            <div className={styles.articleDarkTop}>
+              <span className={styles.articleDarkLabel}>NEXT ARTICLE</span>
+              <ArrowRight size={16} />
+            </div>
+            <span className={`type-section-h2 ${styles.articleDarkTitle}`}>
+              {nextArticle.title}
             </span>
-            <span style={{ fontWeight: 600 }}>{nextArticle.title}</span>
+            <span className={styles.articleDarkMeta}>
+              {nextArticle.readTime}
+            </span>
           </Link>
         )}
       </nav>
