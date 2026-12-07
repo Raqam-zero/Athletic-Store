@@ -1311,6 +1311,22 @@ html.chalk-intro-active [data-header-logo] {
   }
 }
 
+.chalk-intro-waiting-dot {
+  animation: chalk-intro-dot-pulse 900ms ease-in-out infinite;
+}
+
+@keyframes chalk-intro-dot-pulse {
+  0%,
+  100% {
+    color: var(--color-accent);
+    opacity: 1;
+  }
+  50% {
+    color: currentColor;
+    opacity: 0.35;
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .chalk-intro-overlay {

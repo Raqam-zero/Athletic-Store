@@ -23,19 +23,25 @@ interface PageTransitionContextValue {
   phase: TransitionPhase;
   scope: TransitionScope;
   replayKey: number;
+  introRunId: number;
+  isLocaleDataPending: boolean;
   navigateWithTransition: (href: string) => void;
   switchLocaleWithTransition: (
     nextLocale: Locale,
-    commitLocale: () => Promise<void>
+    commitLocale: () => Promise<boolean>
   ) => void;
+  notifyIntroComplete: (wasLocaleSwitch: boolean) => void;
 }
 
 const PageTransitionContext = createContext<PageTransitionContextValue>({
   phase: "idle",
   scope: "route",
   replayKey: 0,
+  introRunId: 0,
+  isLocaleDataPending: false,
   navigateWithTransition: () => {},
   switchLocaleWithTransition: () => {},
+  notifyIntroComplete: () => {},
 });
 
 interface ViewTransitionHandle {
@@ -52,6 +58,7 @@ type DocumentWithVT = Document & {
 
 const VT_COMMIT_TIMEOUT_MS = 2500;
 const FALLBACK_WIPE_MS = 620;
+const LOCALE_DB_SAFETY_TIMEOUT_MS = 12000;
 
 export function usePageTransition() {
   return useContext(PageTransitionContext);
@@ -65,12 +72,15 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<TransitionPhase>("idle");
   const [scope, setScope] = useState<TransitionScope>("route");
   const [replayKey, setReplayKey] = useState(0);
+  const [introRunId, setIntroRunId] = useState(0);
+  const [pendingLocale, setPendingLocale] = useState<Locale | null>(null);
 
   const prevPathnameRef = useRef(pathname);
   const prevLocaleRef = useRef(locale);
   const vtResolveRef = useRef<(() => void) | null>(null);
   const vtTimeoutRef = useRef<number | null>(null);
   const fallbackTimerRef = useRef<number | null>(null);
+  const localeSafetyTimerRef = useRef<number | null>(null);
 
   const releasePendingViewTransition = useCallback(() => {
     if (vtTimeoutRef.current) {
@@ -81,6 +91,13 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       const resolve = vtResolveRef.current;
       vtResolveRef.current = null;
       resolve();
+    }
+  }, []);
+
+  const clearLocaleSafetyTimer = useCallback(() => {
+    if (localeSafetyTimerRef.current) {
+      window.clearTimeout(localeSafetyTimerRef.current);
+      localeSafetyTimerRef.current = null;
     }
   }, []);
 
@@ -98,9 +115,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   /**
-   * Executes an Orra-Street-exact View Transition (`142deg` diagonal wipe,
-   * `0.6s cubic-bezier(0.27, 0, 0.51, 1)`), holding the snapshot until React
-   * commits the new route or locale in `useLayoutEffect`.
+   * Executes the exact Orra-Street 142deg View Transition wipe for route navigation.
    */
   const runViewTransition = useCallback(
     (nextScope: TransitionScope, performUpdate: () => void | Promise<void>) => {
@@ -118,7 +133,6 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
       const doc = document as DocumentWithVT;
       if (typeof doc.startViewTransition !== "function") {
-        // Fallback for browsers without View Transitions API
         setScope(nextScope);
         void performUpdate();
         return;
@@ -171,13 +185,54 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     [router, runViewTransition]
   );
 
+  /**
+   * Switching language shows the centered Brand Intro Preloader and holds it
+   * until the server action + router.refresh() finishes loading translated DB data.
+   */
   const switchLocaleWithTransition = useCallback(
-    (nextLocale: Locale, commitLocale: () => Promise<void>) => {
+    (nextLocale: Locale, commitLocale: () => Promise<boolean>) => {
       if (nextLocale === locale) return;
-      runViewTransition("locale", commitLocale);
+
+      restoreAllTextAnimations();
+      releasePendingViewTransition();
+      clearLocaleSafetyTimer();
+
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      if (reduced) {
+        void commitLocale();
+        return;
+      }
+
+      setScope("locale");
+      setPendingLocale(nextLocale);
+      setIntroRunId((id) => id + 1);
+
+      localeSafetyTimerRef.current = window.setTimeout(() => {
+        setPendingLocale(null);
+      }, LOCALE_DB_SAFETY_TIMEOUT_MS);
+
+      void commitLocale()
+        .then((ok) => {
+          if (!ok) {
+            clearLocaleSafetyTimer();
+            setPendingLocale(null);
+          }
+        })
+        .catch(() => {
+          clearLocaleSafetyTimer();
+          setPendingLocale(null);
+        });
     },
-    [locale, runViewTransition]
+    [locale, releasePendingViewTransition, clearLocaleSafetyTimer]
   );
+
+  const notifyIntroComplete = useCallback((wasLocaleSwitch: boolean) => {
+    if (wasLocaleSwitch) {
+      setReplayKey((k) => k + 1);
+    }
+  }, []);
 
   // Release the View Transition snapshot synchronously right as the new route commits
   useLayoutEffect(() => {
@@ -191,7 +246,6 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     if (vtResolveRef.current) {
       releasePendingViewTransition();
     } else {
-      // Browser back/forward or non-VT browser: trigger fallback wipe + text replay
       const frame = window.requestAnimationFrame(() => {
         runFallbackWipe("route");
       });
@@ -199,7 +253,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     }
   }, [pathname, releasePendingViewTransition, runFallbackWipe]);
 
-  // Sync html lang/dir, scroll to top & release View Transition synchronously as new locale commits
+  // Sync html lang/dir & scroll to top as soon as the new locale's DB data commits to the DOM
   useLayoutEffect(() => {
     if (prevLocaleRef.current === locale) return;
     prevLocaleRef.current = locale;
@@ -207,16 +261,15 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
     window.scrollTo({ top: 0, behavior: "instant" });
+    clearLocaleSafetyTimer();
 
-    if (vtResolveRef.current) {
-      releasePendingViewTransition();
-    } else {
-      const frame = window.requestAnimationFrame(() => {
-        runFallbackWipe("locale");
-      });
-      return () => window.cancelAnimationFrame(frame);
-    }
-  }, [locale, releasePendingViewTransition, runFallbackWipe]);
+    // Release BrandIntroPreloader hold on the next microtask/frame so React doesn't complain
+    const releaseTimer = window.setTimeout(() => {
+      setPendingLocale((current) => (current === locale ? null : current));
+    }, 0);
+
+    return () => window.clearTimeout(releaseTimer);
+  }, [locale, clearLocaleSafetyTimer]);
 
   // Intercept internal <a> clicks globally so every Next.js <Link> triggers the 142deg wipe
   useEffect(() => {
@@ -272,21 +325,36 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     return () => {
       document.documentElement.classList.remove("orra-vt-active");
       releasePendingViewTransition();
+      clearLocaleSafetyTimer();
       if (fallbackTimerRef.current) {
         window.clearTimeout(fallbackTimerRef.current);
       }
     };
-  }, [releasePendingViewTransition]);
+  }, [releasePendingViewTransition, clearLocaleSafetyTimer]);
+
+  const isLocaleDataPending = pendingLocale !== null && pendingLocale !== locale;
 
   const value = useMemo<PageTransitionContextValue>(
     () => ({
       phase,
       scope,
       replayKey,
+      introRunId,
+      isLocaleDataPending,
       navigateWithTransition,
       switchLocaleWithTransition,
+      notifyIntroComplete,
     }),
-    [phase, scope, replayKey, navigateWithTransition, switchLocaleWithTransition]
+    [
+      phase,
+      scope,
+      replayKey,
+      introRunId,
+      isLocaleDataPending,
+      navigateWithTransition,
+      switchLocaleWithTransition,
+      notifyIntroComplete,
+    ]
   );
 
   return (

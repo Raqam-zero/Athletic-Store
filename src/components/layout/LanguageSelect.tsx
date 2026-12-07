@@ -143,7 +143,9 @@ export function LanguageSelect() {
         startTransition(() => {
           router.refresh();
         });
+        return true;
       }
+      return false;
     });
   };
 
