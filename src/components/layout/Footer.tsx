@@ -1,11 +1,28 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { FacebookIcon, MapPinIcon, PhoneIcon } from "@/components/ui/Icons";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LanguageSelect } from "./LanguageSelect";
 
-const PAYMENTS = ["VISA", "MC", "AMEX", "PayPal", "Shop Pay", "Apple Pay"];
+const PAYMENTS = [
+  {
+    id: "vodafone-cash",
+    labelKey: "paymentVodafoneCash",
+    icon: "/images/payments/vodafone-cash.svg",
+  },
+  {
+    id: "instapay",
+    labelKey: "paymentInstapay",
+    icon: "/images/payments/instapay.svg",
+  },
+  {
+    id: "bank-card",
+    labelKey: "paymentBankCard",
+    icon: "/images/payments/bank-card.svg",
+  },
+] as const;
 
 const FOOTER_LINK_CLASS =
   "inline-flex items-center gap-2 text-[15px] font-medium text-fg transition-opacity duration-200 hover:opacity-55";
@@ -150,15 +167,22 @@ export async function Footer() {
           <div className="flex flex-col gap-4">
             <p className="text-[12px] text-fg-muted">{t("copyright")}</p>
             <div
-              className="flex flex-wrap gap-1.5"
+              className="flex flex-wrap gap-2"
               aria-label="Accepted payment methods"
             >
               {PAYMENTS.map((p) => (
                 <span
-                  key={p}
-                  className="inline-flex items-center justify-center py-[5px] px-[9px] rounded-[5px] bg-panel border border-line text-[11px] font-semibold text-fg tracking-[0.01em]"
+                  key={p.id}
+                  className="inline-flex items-center gap-2 py-[6px] px-[11px] rounded-[7px] bg-panel border border-line text-[12px] font-semibold text-fg tracking-[0.01em]"
                 >
-                  {p}
+                  <Image
+                    src={p.icon}
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="w-[18px] h-[18px] shrink-0"
+                  />
+                  <span>{t(p.labelKey)}</span>
                 </span>
               ))}
             </div>

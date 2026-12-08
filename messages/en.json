@@ -217,7 +217,10 @@
     "branchesHeading": "Branches in Kafr El-Sheikh",
     "branch1": "Next to Vodafone, by Viva Store",
     "branch2": "Next to City Club",
-    "deliveryBadge": "Delivery to all governorates — in-store & online"
+    "deliveryBadge": "Delivery to all governorates — in-store & online",
+    "paymentVodafoneCash": "Vodafone Cash",
+    "paymentInstapay": "InstaPay",
+    "paymentBankCard": "Bank Card"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",

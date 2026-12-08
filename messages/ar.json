@@ -217,7 +217,10 @@
     "branchesHeading": "الفروع في كفر الشيخ",
     "branch1": "بجوار فودافون عند محل Viva",
     "branch2": "بجوار City Club",
-    "deliveryBadge": "التوصيل لكل المحافظات — في الفروع وأونلاين"
+    "deliveryBadge": "التوصيل لكل المحافظات — في الفروع وأونلاين",
+    "paymentVodafoneCash": "فودافون كاش",
+    "paymentInstapay": "إنستا باي",
+    "paymentBankCard": "كارت بنكي"
   },
   "MegaMenu": {
     "fuelTitle": "المكملات",
