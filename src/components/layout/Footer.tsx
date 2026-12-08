@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { InstagramIcon, TikTokIcon, YouTubeIcon } from "@/components/ui/Icons";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -25,19 +24,12 @@ export async function Footer() {
             <Link
               href="/"
               dir="ltr"
-              className="self-start inline-flex items-center gap-3 transition-opacity duration-200 hover:opacity-80"
+              className="self-start inline-flex items-center transition-opacity duration-200 hover:opacity-80"
               aria-label="Athletic Home"
             >
-              <Image
-                src="/images/brand/athletic-icon.png"
-                alt=""
-                width={40}
-                height={40}
-                className="w-10 h-10 rounded-[10px] shrink-0"
-              />
               <BrandLogo
                 variant="wordmark"
-                className="h-[24px] max-[809px]:h-[20px] text-[#171B40] dark:text-[#C0F20A]"
+                className="h-[26px] max-[809px]:h-[22px] text-[#171B40] dark:text-[#C0F20A]"
               />
             </Link>
             <p className="text-[13px] text-fg-muted">{t("brandSub")}</p>

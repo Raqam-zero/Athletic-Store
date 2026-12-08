@@ -7,11 +7,11 @@ interface BrandLogoProps {
 
 const VARIANT_CONFIG = {
   wordmark: {
-    src: "/images/brand/athletic-wordmark-white.png",
+    src: "/images/brand/athletic-wordmark.svg",
     aspectRatio: "471 / 99",
   },
   mark: {
-    src: "/images/brand/athletic-mark-white.png",
+    src: "/images/brand/athletic-mark.svg",
     aspectRatio: "566 / 380",
   },
 } as const;
