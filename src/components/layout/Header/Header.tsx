@@ -10,6 +10,7 @@ import { PRODUCTS, type Product } from "@/data/products";
 import { FAQ_ITEMS, type FaqItem } from "@/data/faq";
 import { NAV_LINKS } from "@/data/navigation";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { BagIcon, MenuIcon, SearchIcon, UserIcon } from "@/components/ui/Icons";
 
 const SearchDrawer = dynamic(
@@ -146,13 +147,17 @@ export function Header({
               href="/"
               dir="ltr"
               data-header-logo
-              className="group inline-flex items-baseline text-[28px] font-bold tracking-[-0.06em] leading-none text-current transition-opacity duration-200 hover:opacity-78"
-              aria-label="CHALK Home"
+              className={`inline-flex items-center leading-none transition-[opacity,color] duration-200 hover:opacity-78 ${
+                isOverlay
+                  ? "text-white"
+                  : "text-[#171B40] dark:text-[#C0F20A]"
+              }`}
+              aria-label="Athletic Home"
             >
-              chalk
-              <span className="text-current transition-colors duration-200 group-hover:text-brand">
-                .
-              </span>
+              <BrandLogo
+                variant="wordmark"
+                className="h-[26px] max-[639px]:h-[22px]"
+              />
             </Link>
           </div>
 

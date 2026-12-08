@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { usePageTransition } from "./PageTransitionProvider";
 
 type IntroStage = "reveal" | "fly" | "handoff" | "done";
-
-const LETTERS = ["c", "h", "a", "l", "k", "."] as const;
 
 const REVEAL_HOLD_MS = 680;
 const FLY_DURATION_MS = 820;
@@ -257,7 +256,7 @@ function BrandIntroSession({
       <div
         ref={logoRef}
         dir="ltr"
-        className="chalk-intro-logo relative z-[2] inline-flex items-baseline text-[clamp(56px,8.5vw,108px)] font-bold leading-none text-fg select-none will-change-transform origin-center"
+        className="chalk-intro-logo relative z-[2] inline-flex items-center leading-none text-[#171B40] dark:text-[#C0F20A] select-none will-change-transform origin-center"
         style={
           isFlyingOrHandoff && flyStyle
             ? {
@@ -276,30 +275,12 @@ function BrandIntroSession({
               }
         }
       >
-        {LETTERS.map((char, idx) => {
-          const isDot = char === ".";
-          return (
-            <span
-              key={`${char}-${idx}`}
-              className={`inline-block overflow-hidden align-baseline ${
-                idx < LETTERS.length - 1 ? "mr-[-0.06em]" : ""
-              }`}
-            >
-              <span
-                className={`chalk-intro-char inline-block will-change-transform ${
-                  isDot && isWaitingForData ? "chalk-intro-waiting-dot" : ""
-                }`}
-                style={
-                  {
-                    "--char-index": idx,
-                  } as React.CSSProperties
-                }
-              >
-                {char}
-              </span>
-            </span>
-          );
-        })}
+        <BrandLogo
+          variant="wordmark"
+          className={`w-[clamp(220px,36vw,420px)] chalk-intro-logo-reveal ${
+            isWaitingForData ? "chalk-intro-waiting-logo" : ""
+          }`}
+        />
       </div>
     </div>
   );

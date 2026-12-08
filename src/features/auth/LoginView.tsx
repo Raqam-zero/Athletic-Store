@@ -10,6 +10,7 @@ import {
   sendMagicLink,
 } from "@/actions/auth";
 import { ArrowLeft, ReturnArrow } from "@/components/ui/Icons";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 type AuthStep = "email" | "credentials" | "reset";
@@ -187,10 +188,10 @@ export function LoginView() {
           href="/"
           dir="ltr"
           data-header-logo
-          className="text-[36px] font-bold tracking-[-0.06em] leading-none text-fg mb-8 transition-opacity duration-200 hover:opacity-75"
-          aria-label="CHALK Home"
+          className="inline-flex items-center leading-none text-[#171B40] dark:text-[#C0F20A] mb-8 transition-opacity duration-200 hover:opacity-75"
+          aria-label="Athletic Home"
         >
-          chalk<span className="text-brand">.</span>
+          <BrandLogo variant="wordmark" className="h-[32px]" />
         </Link>
 
         {step !== "reset" ? (

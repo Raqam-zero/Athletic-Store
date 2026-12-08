@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { InstagramIcon, TikTokIcon, YouTubeIcon } from "@/components/ui/Icons";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LanguageSelect } from "./LanguageSelect";
 
 const PAYMENTS = ["VISA", "MC", "AMEX", "PayPal", "Shop Pay", "Apple Pay"];
@@ -20,13 +21,25 @@ export async function Footer() {
     <footer className="w-full max-w-[var(--page-max-width)] mx-auto mt-12 mb-6 px-[var(--page-gutter)]">
       <div className="bg-panel-pill rounded-panel pt-14 px-12 pb-7 overflow-visible max-[1023px]:pt-10 max-[1023px]:px-7 max-[1023px]:pb-6 max-[809px]:pt-8 max-[809px]:px-5 max-[809px]:pb-5">
         <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-10 pb-[52px] border-b border-line max-[1023px]:grid-cols-2 max-[1023px]:gap-8 max-[809px]:grid-cols-1 max-[809px]:gap-7 max-[809px]:pb-9">
-          <div className="flex flex-col gap-2.5 max-[1023px]:col-span-full">
-            <p
+          <div className="flex flex-col gap-3 max-[1023px]:col-span-full">
+            <Link
+              href="/"
               dir="ltr"
-              className="self-start text-[32px] font-semibold tracking-[-0.045em] leading-none uppercase text-fg max-[809px]:text-[26px]"
+              className="self-start inline-flex items-center gap-3 transition-opacity duration-200 hover:opacity-80"
+              aria-label="Athletic Home"
             >
-              {t("brandTitle")}
-            </p>
+              <Image
+                src="/images/brand/athletic-icon.png"
+                alt=""
+                width={40}
+                height={40}
+                className="w-10 h-10 rounded-[10px] shrink-0"
+              />
+              <BrandLogo
+                variant="wordmark"
+                className="h-[24px] max-[809px]:h-[20px] text-[#171B40] dark:text-[#C0F20A]"
+              />
+            </Link>
             <p className="text-[13px] text-fg-muted">{t("brandSub")}</p>
           </div>
 
@@ -176,14 +189,10 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="w-full pt-2">
-          <Image
-            src="/images/brand/chalk-wordmark.webp"
-            alt="chalk."
-            width={2582}
-            height={722}
-            sizes="(max-width: 809px) 92vw, 1320px"
-            className="chalk-footer-wordmark-img w-full h-auto block transition-[filter] duration-250"
+        <div className="w-full pt-4" dir="ltr" role="img" aria-label="Athletic">
+          <BrandLogo
+            variant="wordmark"
+            className="w-full block text-[#171B40] dark:text-[#C0F20A] transition-colors duration-250"
           />
         </div>
       </div>

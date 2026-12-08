@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { NAV_LINKS } from "@/data/navigation";
 import { CloseIcon, ReturnArrow } from "@/components/ui/Icons";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 interface MobileNavDrawerProps {
   isOpen: boolean;
@@ -57,9 +58,10 @@ export function MobileNavDrawer({
               <Link
                 href="/"
                 dir="ltr"
-                className="inline-flex items-baseline text-[28px] font-bold tracking-[-0.06em] leading-none text-fg"
+                className="inline-flex items-center leading-none text-[#171B40] dark:text-[#C0F20A]"
+                aria-label="Athletic Home"
               >
-                chalk<span className="text-fg">.</span>
+                <BrandLogo variant="wordmark" className="h-[24px]" />
               </Link>
               <button
                 type="button"
