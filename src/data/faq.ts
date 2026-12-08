@@ -28,7 +28,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "fuel",
     question: "Can I return an opened tub?",
     answer:
-      "Yes—all Fuel products are backed by our 30-day taste guarantee. If you don't enjoy the flavor or mixability, write to support@athletic.co within 30 days for a refund or flavor swap.",
+      "Yes—all Fuel products are backed by our 30-day taste guarantee. If you don't enjoy the flavor or mixability, write to atleticstore1988@gmail.com within 30 days for a refund or flavor swap.",
   },
   {
     category: "fuel",
@@ -97,7 +97,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "orders",
     question: "Can I change or cancel my order?",
     answer:
-      "Email support@athletic.co within two hours of placing your order and we'll update or cancel it before dispatch.",
+      "Email atleticstore1988@gmail.com within two hours of placing your order and we'll update or cancel it before dispatch.",
   },
   {
     category: "orders",

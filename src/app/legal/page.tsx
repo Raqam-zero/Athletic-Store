@@ -30,11 +30,11 @@ export default async function LegalPage() {
           <p className="text-[15px] leading-[1.65] text-fg-secondary">
             {t("privacyBodyPrefix")}
             <a
-              href="mailto:support@athletic.co"
+              href="mailto:atleticstore1988@gmail.com"
               dir="ltr"
               className="text-fg underline underline-offset-[3px]"
             >
-              support@athletic.co
+              atleticstore1988@gmail.com
             </a>
             {t("privacyBodySuffix")}
           </p>

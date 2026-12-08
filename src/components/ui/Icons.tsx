@@ -267,3 +267,45 @@ export function YouTubeIcon({ size = 16 }: { size?: number }) {
     </svg>
   );
 }
+
+export function FacebookIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M11.4 17V10.6H13.6L14 8H11.4V6.4C11.4 5.65 11.65 5.15 12.75 5.15H14.1V2.85C13.85 2.82 13.05 2.75 12.15 2.75C10.2 2.75 8.85 3.92 8.85 6.1V8H6.6V10.6H8.85V17H11.4Z"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function PhoneIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M6.2 3.2H8.4L9.5 6.4L7.8 7.5C8.55 9.15 9.85 10.45 11.5 11.2L12.6 9.5L15.8 10.6V12.8C15.8 14.35 14.55 15.6 13 15.6C8.15 15.3 4.7 11.85 4.4 7C4.4 5.45 5.65 4.2 6.2 3.2Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function MapPinIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M10 17C10 17 15 12.6 15 8.5C15 5.74 12.76 3.5 10 3.5C7.24 3.5 5 5.74 5 8.5C5 12.6 10 17 10 17Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <circle cx="10" cy="8.5" r="1.8" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+

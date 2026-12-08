@@ -5,7 +5,14 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { submitContactMessage } from "@/actions/contact";
-import { ChevronDown, ReturnArrow } from "@/components/ui/Icons";
+import {
+  ChevronDown,
+  FacebookIcon,
+  MapPinIcon,
+  PhoneIcon,
+  ReturnArrow,
+  TruckIcon,
+} from "@/components/ui/Icons";
 
 const TOPIC_KEYS = [
   "topicOrder",
@@ -206,16 +213,102 @@ export function ContactForm() {
               <p className="text-[11px] font-semibold tracking-[0.04em] uppercase text-white/80">
                 {t("orEmail")}{" "}
                 <a
-                  href="mailto:support@athletic.co"
+                  href="mailto:atleticstore1988@gmail.com"
                   dir="ltr"
                   className="underline underline-offset-4 text-white"
                 >
-                  SUPPORT@ATHLETIC.CO
+                  atleticstore1988@gmail.com
                 </a>
               </p>
             </div>
           </form>
         </motion.div>
+      </section>
+
+      <section
+        className="mt-6 grid grid-cols-3 gap-4 max-[1023px]:grid-cols-1"
+        aria-label={t("branchesTitle")}
+      >
+        <div className="bg-panel-pill rounded-panel p-7 border border-line flex flex-col gap-3">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted">
+            <MapPinIcon size={15} />
+            <span>{t("branchesTitle")}</span>
+          </div>
+          <div className="flex flex-col gap-2.5 text-[14px] text-fg">
+            <div>
+              <p className="text-[12px] font-semibold text-fg-muted">
+                {t("branch1Label")}
+              </p>
+              <p className="font-medium leading-[1.45]">{t("branch1Value")}</p>
+            </div>
+            <div className="pt-2 border-t border-line">
+              <p className="text-[12px] font-semibold text-fg-muted">
+                {t("branch2Label")}
+              </p>
+              <p className="font-medium leading-[1.45]">{t("branch2Value")}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-panel-pill rounded-panel p-7 border border-line flex flex-col gap-3">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted">
+            <PhoneIcon size={15} />
+            <span>{t("directTitle")}</span>
+          </div>
+          <div className="flex flex-col gap-3 text-[14px]">
+            <div>
+              <p className="text-[12px] font-semibold text-fg-muted">
+                {t("phoneLabel")}
+              </p>
+              <a
+                href="tel:+201065056921"
+                dir="ltr"
+                className="inline-block font-semibold text-fg underline underline-offset-4 hover:opacity-70 transition-opacity"
+              >
+                01065056921
+              </a>
+            </div>
+            <div>
+              <p className="text-[12px] font-semibold text-fg-muted">
+                {t("emailDirectLabel")}
+              </p>
+              <a
+                href="mailto:atleticstore1988@gmail.com"
+                dir="ltr"
+                className="inline-block font-medium text-fg underline underline-offset-4 break-all hover:opacity-70 transition-opacity"
+              >
+                atleticstore1988@gmail.com
+              </a>
+            </div>
+            <div>
+              <p className="text-[12px] font-semibold text-fg-muted">
+                {t("facebookLabel")}
+              </p>
+              <a
+                href="https://www.facebook.com/Athleticeffect"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 font-medium text-fg underline underline-offset-4 hover:opacity-70 transition-opacity"
+              >
+                <FacebookIcon size={15} />
+                <span>Athletic Store EG</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-panel-pill rounded-panel p-7 border border-line flex flex-col gap-3">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.05em] uppercase text-fg-muted">
+            <TruckIcon size={15} />
+            <span>{t("deliveryTitle")}</span>
+          </div>
+          <p className="text-[15px] font-semibold text-fg leading-[1.45]">
+            {t("deliveryLine1")}
+          </p>
+          <p className="text-[14px] text-fg-secondary leading-[1.55]">
+            {t("deliveryLine2")}
+          </p>
+        </div>
       </section>
     </div>
   );

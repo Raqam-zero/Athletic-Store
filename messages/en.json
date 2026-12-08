@@ -194,11 +194,11 @@
     "resetError": "Could not send reset email."
   },
   "Footer": {
-    "brandTitle": "FUEL. TRAIN. LIFT.",
-    "brandSub": "One store for the whole session.",
+    "brandTitle": "Athletic Store EG",
+    "brandSub": "Kafr El-Sheikh, Egypt — One store for the whole session.",
     "shopHeading": "SHOP",
     "helpHeading": "HELP",
-    "followHeading": "FOLLOW",
+    "followHeading": "CONNECT",
     "fuel": "Fuel",
     "train": "Train",
     "lift": "Lift",
@@ -209,11 +209,15 @@
     "contact": "Contact",
     "journal": "Journal",
     "account": "Log in",
-    "copyright": "© 2026 ATHLETIC. All rights reserved.",
+    "copyright": "© 2026 Athletic Store EG. All rights reserved.",
     "privacyPolicy": "Privacy policy",
     "shippingPolicy": "Shipping policy",
     "termsOfService": "Terms of service",
-    "languageLabel": "Language"
+    "languageLabel": "Language",
+    "branchesHeading": "Branches in Kafr El-Sheikh",
+    "branch1": "Next to Vodafone, by Viva Store",
+    "branch2": "Next to City Club",
+    "deliveryBadge": "Delivery to all governorates — in-store & online"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -282,7 +286,7 @@
     "shopAll": "SHOP ALL"
   },
   "Contact": {
-    "eyebrow": "CONTACT",
+    "eyebrow": "ATHLETIC STORE EG — KAFR EL-SHEIKH",
     "titleLine1": "GOT A",
     "titleLine2": "QUESTION?",
     "titleLine3": "WE ANSWER",
@@ -303,7 +307,19 @@
     "sending": "SENDING...",
     "sentNotice": "Message received — our team will reply within one business day.",
     "errorNotice": "Could not send your message.",
-    "orEmail": "OR EMAIL"
+    "orEmail": "OR EMAIL",
+    "branchesTitle": "KAFR EL-SHEIKH BRANCHES",
+    "branch1Label": "Branch 1",
+    "branch1Value": "Next to Vodafone, by Viva Store — Kafr El-Sheikh",
+    "branch2Label": "Branch 2",
+    "branch2Value": "Next to City Club — Kafr El-Sheikh",
+    "directTitle": "DIRECT CONTACT",
+    "phoneLabel": "Phone",
+    "emailDirectLabel": "Email",
+    "facebookLabel": "Facebook",
+    "deliveryTitle": "DELIVERY & SHOPPING",
+    "deliveryLine1": "Delivery available to all Egyptian governorates.",
+    "deliveryLine2": "Shop online or visit us in-store at either Kafr El-Sheikh branch."
   },
   "Faq": {
     "breadcrumb": "FAQ",
@@ -330,14 +346,14 @@
     "nextArticle": "NEXT ARTICLE"
   },
   "Legal": {
-    "eyebrow": "ATHLETIC STORE",
+    "eyebrow": "ATHLETIC STORE EG",
     "title": "LEGAL",
     "subtitle": "Privacy, shipping and terms for the ATHLETIC store in one place.",
     "privacyTitle": "PRIVACY POLICY",
     "privacyBodyPrefix": "We collect only what we need to ship your order and answer your messages: your name, email, shipping address and order history. Payments are processed securely and we never see your card details. We do not sell your data. You can ask us to export or delete it at any time by writing to ",
     "privacyBodySuffix": ".",
     "shippingTitle": "SHIPPING POLICY",
-    "shippingBody": "Orders ship within 24 hours on business days. Delivery in the US takes 2 to 5 days and is free over $60. International orders take 5 to 10 days; duties are shown at checkout. You get a tracking link by email as soon as your parcel leaves the warehouse.",
+    "shippingBody": "We deliver to all Egyptian governorates, and you can shop online or visit either of our Kafr El-Sheikh branches (next to Vodafone by Viva Store, and next to City Club). Orders are dispatched promptly with tracking updates.",
     "termsTitle": "TERMS OF SERVICE",
     "termsBody": "Fuel comes with a 30-day taste guarantee, apparel and gear with 30-day returns in original condition, and iron with a 10-year warranty against defects. Prices are in US dollars and can change without notice. By placing an order you agree to these terms."
   }

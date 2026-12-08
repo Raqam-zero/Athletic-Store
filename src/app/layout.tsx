@@ -35,11 +35,11 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("chalk-the
 
 export const metadata: Metadata = {
   title: {
-    default: "ATHLETIC: Fuel, train and lift gear",
-    template: "%s | ATHLETIC",
+    default: "Athletic Store EG — Fuel, train and lift gear",
+    template: "%s | Athletic Store EG",
   },
   description:
-    "One store for the whole session: protein and hydration, training apparel and home-gym iron. Plain labels, tested batches.",
+    "Athletic Store EG in Kafr El-Sheikh — delivery to all Egyptian governorates, in-store & online.",
 };
 
 export default async function RootLayout({

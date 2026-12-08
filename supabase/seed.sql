@@ -89,7 +89,7 @@ insert into public.faqs (category, question, answer, sort_order) values
   ('fuel', 'Whey Isolate or Plant Protein?', 'Whey Isolate gives you 25 g of fast-digesting grass-fed dairy protein with minimal lactose and a light, clean texture. If you avoid dairy entirely, pair our ready-to-drink options or plant-based meals to hit 1.6–2.2 g/kg daily.', 1),
   ('fuel', 'Can I take electrolytes every day?', 'Yes. Our Electrolyte Mix has zero sugar and is balanced for active people who sweat regularly. Take one sachet in 500–750 ml of water around training or on hot days.', 2),
   ('fuel', 'Is ATHLETIC third-party tested?', 'Every single batch of ATHLETIC Fuel is sent to three independent laboratories to verify protein content, heavy-metal safety and purity before it leaves our warehouse.', 3),
-  ('fuel', 'Can I return an opened tub?', 'Yes—all Fuel products are backed by our 30-day taste guarantee. If you don''t enjoy the flavor or mixability, write to support@athletic.co within 30 days for a refund or flavor swap.', 4),
+  ('fuel', 'Can I return an opened tub?', 'Yes—all Fuel products are backed by our 30-day taste guarantee. If you don''t enjoy the flavor or mixability, write to atleticstore1988@gmail.com within 30 days for a refund or flavor swap.', 4),
   ('fuel', 'How should I store fuel products?', 'Keep tubs tightly sealed in a cool, dry cupboard away from direct sunlight and steam. Ready-to-drink shakes are shelf-stable until opened and taste best chilled.', 5),
   ('train', 'Which size should I take?', 'Training Tees and Shorts fit true to size with an athletic cut. The Heavyweight Hoodie has an intentional boxy fit—take your usual size for a relaxed drape or size down for a closer fit.', 6),
   ('train', 'How do I wash the tees and hoodies?', 'Machine wash cold (30°C) inside out with similar colors and skip fabric softener. Hang dry tees and dry hoodies flat to keep the 240–450 gsm cotton structure crisp.', 7),
@@ -100,7 +100,7 @@ insert into public.faqs (category, question, answer, sort_order) values
   ('orders', 'When will my order arrive?', 'Orders placed on business days dispatch within 24 hours. US delivery takes 2 to 5 business days and is free on orders over $60.', 12),
   ('orders', 'Do you ship outside the US?', 'Yes, we ship internationally in 5 to 10 business days. Duties and local taxes are calculated transparently at checkout.', 13),
   ('orders', 'How do I track my order?', 'As soon as your parcel leaves the warehouse, we email you a live carrier tracking link.', 14),
-  ('orders', 'Can I change or cancel my order?', 'Email support@athletic.co within two hours of placing your order and we''ll update or cancel it before dispatch.', 15),
+  ('orders', 'Can I change or cancel my order?', 'Email atleticstore1988@gmail.com within two hours of placing your order and we''ll update or cancel it before dispatch.', 15),
   ('orders', 'Can I send something back?', 'Unworn apparel and unused equipment can be returned within 30 days in original condition. Fuel products are covered by our 30-day taste guarantee.', 16),
   ('orders', 'Which payment methods do you accept?', 'We accept Visa, Mastercard, American Express, PayPal, Shop Pay, Apple Pay and Google Pay.', 17),
   ('orders', 'How do I use a discount code?', 'Enter your welcome or promo code in the discount field at checkout—for example, subscribe to our newsletter for 15% off your first order.', 18)

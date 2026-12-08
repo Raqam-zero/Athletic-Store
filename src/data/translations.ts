@@ -1627,7 +1627,7 @@ export const FAQ_TRANSLATIONS: Record<
     en: {
       question: "Can I return an opened tub?",
       answer:
-        "Yes—all Fuel products are backed by our 30-day taste guarantee. If you don't enjoy the flavor or mixability, write to support@athletic.co within 30 days for a refund or flavor swap.",
+        "Yes—all Fuel products are backed by our 30-day taste guarantee. If you don't enjoy the flavor or mixability, write to atleticstore1988@gmail.com within 30 days for a refund or flavor swap.",
     },
     ar: {
       question: "هل يمكنني إرجاع عبوة مفتوحة؟",
@@ -1869,22 +1869,22 @@ export const FAQ_TRANSLATIONS: Record<
     en: {
       question: "Can I change or cancel my order?",
       answer:
-        "Email support@athletic.co within two hours of placing your order and we'll update or cancel it before dispatch.",
+        "Email atleticstore1988@gmail.com within two hours of placing your order and we'll update or cancel it before dispatch.",
     },
     ar: {
       question: "هل يمكنني تعديل طلبي أو إلغاؤه؟",
       answer:
-        "راسلنا على support@athletic.co خلال ساعتين من إتمام الطلب وسنقوم بتعديله أو إلغائه قبل الشحن.",
+        "راسلنا على atleticstore1988@gmail.com خلال ساعتين من إتمام الطلب وسنقوم بتعديله أو إلغائه قبل الشحن.",
     },
     fr: {
       question: "Puis-je modifier ou annuler ma commande ?",
       answer:
-        "Écrivez à support@athletic.co dans les deux heures suivant la commande avant son expédition.",
+        "Écrivez à atleticstore1988@gmail.com dans les deux heures suivant la commande avant son expédition.",
     },
     de: {
       question: "Kann ich meine Bestellung ändern oder stornieren?",
       answer:
-        "Schreibe innerhalb von zwei Stunden an support@athletic.co, damit wir vor dem Versand anpassen können.",
+        "Schreibe innerhalb von zwei Stunden an atleticstore1988@gmail.com, damit wir vor dem Versand anpassen können.",
     },
   },
   "Can I send something back?": {

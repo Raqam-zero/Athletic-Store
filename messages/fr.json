@@ -194,11 +194,11 @@
     "resetError": "Impossible d'envoyer l'e-mail de réinitialisation."
   },
   "Footer": {
-    "brandTitle": "FUEL. TRAIN. LIFT.",
-    "brandSub": "Une seule boutique pour toute la séance.",
+    "brandTitle": "Athletic Store EG",
+    "brandSub": "Kafr El-Sheikh, Égypte — Une boutique pour toute la séance.",
     "shopHeading": "BOUTIQUE",
     "helpHeading": "AIDE",
-    "followHeading": "SUIVRE",
+    "followHeading": "CONTACT",
     "fuel": "Nutrition",
     "train": "Textile",
     "lift": "Équipement",
@@ -209,11 +209,15 @@
     "contact": "Contact",
     "journal": "Journal",
     "account": "Connexion",
-    "copyright": "© 2026 ATHLETIC. Tous droits réservés.",
+    "copyright": "© 2026 Athletic Store EG. Tous droits réservés.",
     "privacyPolicy": "Confidentialité",
     "shippingPolicy": "Livraison",
     "termsOfService": "Conditions d’utilisation",
-    "languageLabel": "Langue"
+    "languageLabel": "Langue",
+    "branchesHeading": "Boutiques à Kafr El-Sheikh",
+    "branch1": "À côté de Vodafone, près de Viva",
+    "branch2": "À côté de City Club",
+    "deliveryBadge": "Livraison dans tous les gouvernorats — en boutique et en ligne"
   },
   "MegaMenu": {
     "fuelTitle": "Nutrition",
@@ -282,7 +286,7 @@
     "shopAll": "TOUT VOIR"
   },
   "Contact": {
-    "eyebrow": "CONTACT",
+    "eyebrow": "ATHLETIC STORE EG — KAFR EL-SHEIKH",
     "titleLine1": "UNE",
     "titleLine2": "QUESTION ?",
     "titleLine3": "ON RÉPOND",
@@ -303,7 +307,19 @@
     "sending": "ENVOI...",
     "sentNotice": "Message reçu — notre équipe répondra sous un jour ouvré.",
     "errorNotice": "Impossible d’envoyer votre message.",
-    "orEmail": "OU ÉCRIVEZ À"
+    "orEmail": "OU ÉCRIVEZ À",
+    "branchesTitle": "NOS BOUTIQUES À KAFR EL-SHEIKH",
+    "branch1Label": "Boutique 1",
+    "branch1Value": "À côté de Vodafone, près de Viva — Kafr El-Sheikh",
+    "branch2Label": "Boutique 2",
+    "branch2Value": "À côté de City Club — Kafr El-Sheikh",
+    "directTitle": "CONTACT DIRECT",
+    "phoneLabel": "Téléphone",
+    "emailDirectLabel": "E-mail",
+    "facebookLabel": "Facebook",
+    "deliveryTitle": "LIVRAISON & ACHAT",
+    "deliveryLine1": "Livraison disponible dans tous les gouvernorats d’Égypte.",
+    "deliveryLine2": "Commandez en ligne ou visitez nos deux boutiques à Kafr El-Sheikh."
   },
   "Faq": {
     "breadcrumb": "FAQ",
@@ -330,14 +346,14 @@
     "nextArticle": "ARTICLE SUIVANT"
   },
   "Legal": {
-    "eyebrow": "BOUTIQUE ATHLETIC",
+    "eyebrow": "ATHLETIC STORE EG",
     "title": "MENTIONS LÉGALES",
     "subtitle": "Confidentialité, livraison et conditions générales de la boutique ATHLETIC.",
     "privacyTitle": "POLITIQUE DE CONFIDENTIALITÉ",
     "privacyBodyPrefix": "Nous collectons uniquement les données nécessaires à l’expédition de vos commandes et à nos réponses : nom, e-mail, adresse et historique. Les paiements sont sécurisés et nous ne vendons jamais vos données. Écrivez à ",
     "privacyBodySuffix": " pour toute demande.",
     "shippingTitle": "POLITIQUE DE LIVRAISON",
-    "shippingBody": "Expédition sous 24 h ouvrées. Livraison en 2 à 5 jours (gratuite dès 60 $ aux États-Unis) et 5 à 10 jours à l’international avec lien de suivi envoyé par e-mail.",
+    "shippingBody": "Livraison dans tous les gouvernorats d’Égypte, ainsi qu’en boutique à Kafr El-Sheikh (à côté de Vodafone près de Viva, et à côté de City Club) et en ligne.",
     "termsTitle": "CONDITIONS D’UTILISATION",
     "termsBody": "Garantie goût 30 jours sur la nutrition, retours 30 jours sur les vêtements et accessoires, et garantie 10 ans sur la fonte contre les défauts de fabrication."
   }

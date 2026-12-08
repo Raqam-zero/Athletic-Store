@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { InstagramIcon, TikTokIcon, YouTubeIcon } from "@/components/ui/Icons";
+import { FacebookIcon, MapPinIcon, PhoneIcon } from "@/components/ui/Icons";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LanguageSelect } from "./LanguageSelect";
 
@@ -25,7 +25,7 @@ export async function Footer() {
               href="/"
               dir="ltr"
               className="self-start inline-flex items-center transition-opacity duration-200 hover:opacity-80"
-              aria-label="Athletic Home"
+              aria-label="Athletic Store EG Home"
             >
               <BrandLogo
                 variant="wordmark"
@@ -33,6 +33,18 @@ export async function Footer() {
               />
             </Link>
             <p className="text-[13px] text-fg-muted">{t("brandSub")}</p>
+
+            <div className="mt-1 flex flex-col gap-1.5 text-[12px] text-fg-secondary">
+              <p className="inline-flex items-center gap-1.5 font-semibold text-fg">
+                <MapPinIcon size={14} />
+                <span>{t("branchesHeading")}</span>
+              </p>
+              <p className="text-fg-muted">• {t("branch1")}</p>
+              <p className="text-fg-muted">• {t("branch2")}</p>
+              <p className="mt-1 text-[12px] font-medium text-fg">
+                {t("deliveryBadge")}
+              </p>
+            </div>
           </div>
 
           <div>
@@ -102,35 +114,32 @@ export async function Footer() {
             <ul className="list-none flex flex-col gap-[11px]">
               <li>
                 <a
-                  href="https://instagram.com"
+                  href="https://www.facebook.com/Athleticeffect"
                   target="_blank"
                   rel="noreferrer"
                   className={FOOTER_LINK_CLASS}
                 >
-                  <InstagramIcon />
-                  <span>Instagram</span>
+                  <FacebookIcon />
+                  <span>Athletic Store EG</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="https://tiktok.com"
-                  target="_blank"
-                  rel="noreferrer"
+                  href="tel:+201065056921"
+                  dir="ltr"
                   className={FOOTER_LINK_CLASS}
                 >
-                  <TikTokIcon />
-                  <span>TikTok</span>
+                  <PhoneIcon />
+                  <span>01065056921</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className={FOOTER_LINK_CLASS}
+                  href="mailto:atleticstore1988@gmail.com"
+                  dir="ltr"
+                  className="inline-flex items-center gap-2 text-[13px] font-medium text-fg-muted break-all transition-colors duration-200 hover:text-fg"
                 >
-                  <YouTubeIcon />
-                  <span>YouTube</span>
+                  atleticstore1988@gmail.com
                 </a>
               </li>
             </ul>
