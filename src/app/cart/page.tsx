@@ -4,7 +4,7 @@ import { getProductsBySlugs } from "@/lib/supabase/queries/products";
 
 export const metadata: Metadata = {
   title: "Cart",
-  description: "Review your CHALK cart, free shipping progress and checkout.",
+  description: "Review your ATHLETIC cart, free shipping progress and checkout.",
 };
 
 const PAIRS_SLUGS = [

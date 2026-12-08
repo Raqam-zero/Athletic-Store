@@ -12,7 +12,7 @@ export function NewsletterSection() {
   const t = useTranslations("Home");
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-  const [promoCode, setPromoCode] = useState("CHALK15");
+  const [promoCode, setPromoCode] = useState("ATHLETIC15");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -102,7 +102,7 @@ export function NewsletterSection() {
         <div className="w-full -mt-[12%] max-[809px]:-mt-[4%]">
           <Image
             src="/images/editorial/newsletter-group.webp"
-            alt="Six friends in CHALK clothing sitting on a bench"
+            alt="Six friends in ATHLETIC clothing sitting on a bench"
             width={2880}
             height={1620}
             sizes="(max-width: 809px) 96vw, 1392px"

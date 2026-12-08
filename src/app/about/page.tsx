@@ -5,7 +5,7 @@ import { getProducts } from "@/lib/supabase/queries/products";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "CHALK makes what a training session needs and nothing else: what you drink, what you wear and what you lift.",
+    "ATHLETIC makes what a training session needs and nothing else: what you drink, what you wear and what you lift.",
 };
 
 export default async function AboutPage() {

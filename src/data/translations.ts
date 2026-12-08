@@ -1601,24 +1601,24 @@ export const FAQ_TRANSLATIONS: Record<
         "Ja. Unser Elektrolyt-Mix ist zuckerfrei und für aktive Menschen abgestimmt — ein Stick in 500–750 ml Wasser.",
     },
   },
-  "Is CHALK third-party tested?": {
+  "Is ATHLETIC third-party tested?": {
     en: {
-      question: "Is CHALK third-party tested?",
+      question: "Is ATHLETIC third-party tested?",
       answer:
-        "Every single batch of CHALK Fuel is sent to three independent laboratories to verify protein content, heavy-metal safety and purity before it leaves our warehouse.",
+        "Every single batch of ATHLETIC Fuel is sent to three independent laboratories to verify protein content, heavy-metal safety and purity before it leaves our warehouse.",
     },
     ar: {
-      question: "هل منتجات CHALK مفحوصة من جهات مستقلة؟",
+      question: "هل منتجات ATHLETIC مفحوصة من جهات مستقلة؟",
       answer:
-        "تُرسل كل دفعة من مكملات CHALK إلى ثلاثة مختبرات مستقلة للتحقق من نسبة البروتين والنقاء وسلامة المعادن الثقيلة قبل الشحن.",
+        "تُرسل كل دفعة من مكملات ATHLETIC إلى ثلاثة مختبرات مستقلة للتحقق من نسبة البروتين والنقاء وسلامة المعادن الثقيلة قبل الشحن.",
     },
     fr: {
-      question: "Les produits CHALK sont-ils testés par des laboratoires tiers ?",
+      question: "Les produits ATHLETIC sont-ils testés par des laboratoires tiers ?",
       answer:
         "Chaque lot est analysé par trois laboratoires indépendants pour vérifier pureté et teneur en protéines.",
     },
     de: {
-      question: "Wird CHALK von unabhängigen Laboren getestet?",
+      question: "Wird ATHLETIC von unabhängigen Laboren getestet?",
       answer:
         "Jede einzelne Charge wird von drei unabhängigen Laboren auf Proteingehalt, Reinheit und Sicherheit geprüft.",
     },
@@ -1627,7 +1627,7 @@ export const FAQ_TRANSLATIONS: Record<
     en: {
       question: "Can I return an opened tub?",
       answer:
-        "Yes—all Fuel products are backed by our 30-day taste guarantee. If you don't enjoy the flavor or mixability, write to support@chalk.co within 30 days for a refund or flavor swap.",
+        "Yes—all Fuel products are backed by our 30-day taste guarantee. If you don't enjoy the flavor or mixability, write to support@athletic.co within 30 days for a refund or flavor swap.",
     },
     ar: {
       question: "هل يمكنني إرجاع عبوة مفتوحة؟",
@@ -1869,22 +1869,22 @@ export const FAQ_TRANSLATIONS: Record<
     en: {
       question: "Can I change or cancel my order?",
       answer:
-        "Email support@chalk.co within two hours of placing your order and we'll update or cancel it before dispatch.",
+        "Email support@athletic.co within two hours of placing your order and we'll update or cancel it before dispatch.",
     },
     ar: {
       question: "هل يمكنني تعديل طلبي أو إلغاؤه؟",
       answer:
-        "راسلنا على support@chalk.co خلال ساعتين من إتمام الطلب وسنقوم بتعديله أو إلغائه قبل الشحن.",
+        "راسلنا على support@athletic.co خلال ساعتين من إتمام الطلب وسنقوم بتعديله أو إلغائه قبل الشحن.",
     },
     fr: {
       question: "Puis-je modifier ou annuler ma commande ?",
       answer:
-        "Écrivez à support@chalk.co dans les deux heures suivant la commande avant son expédition.",
+        "Écrivez à support@athletic.co dans les deux heures suivant la commande avant son expédition.",
     },
     de: {
       question: "Kann ich meine Bestellung ändern oder stornieren?",
       answer:
-        "Schreibe innerhalb von zwei Stunden an support@chalk.co, damit wir vor dem Versand anpassen können.",
+        "Schreibe innerhalb von zwei Stunden an support@athletic.co, damit wir vor dem Versand anpassen können.",
     },
   },
   "Can I send something back?": {
@@ -1940,17 +1940,17 @@ export const FAQ_TRANSLATIONS: Record<
     ar: {
       question: "كيف أستخدم كود الخصم؟",
       answer:
-        "أدخل كود الخصم في خانة الكوبون داخل السلة — مثل CHALK15 للحصول على خصم 15% على طلبك الأول.",
+        "أدخل كود الخصم في خانة الكوبون داخل السلة — مثل ATHLETIC15 للحصول على خصم 15% على طلبك الأول.",
     },
     fr: {
       question: "Comment utiliser un code promo ?",
       answer:
-        "Saisissez votre code dans le champ dédié au panier — par exemple CHALK15 pour -15 % sur votre première commande.",
+        "Saisissez votre code dans le champ dédié au panier — par exemple ATHLETIC15 pour -15 % sur votre première commande.",
     },
     de: {
       question: "Wie löse ich einen Rabattcode ein?",
       answer:
-        "Gib deinen Code einfach im Rabattfeld im Warenkorb ein — z. B. CHALK15 für 15 % auf deine erste Bestellung.",
+        "Gib deinen Code einfach im Rabattfeld im Warenkorb ein — z. B. ATHLETIC15 für 15 % auf deine erste Bestellung.",
     },
   },
 };

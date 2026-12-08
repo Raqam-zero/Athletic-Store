@@ -66,10 +66,10 @@ export const PRODUCTS: Product[] = [
       { label: "Size", values: ["30 servings", "60 servings"] },
     ],
     images: [
-      { src: "/images/products/whey-isolate-1.webp", alt: "CHALK Whey Isolate tub", width: 1254, height: 1254 },
-      { src: "/images/products/whey-isolate-2.webp", alt: "CHALK Whey Isolate held by athlete", width: 1254, height: 1254 },
-      { src: "/images/products/whey-isolate-3.webp", alt: "CHALK Whey Isolate detail view", width: 1000, height: 1000 },
-      { src: "/images/products/whey-isolate-4.webp", alt: "CHALK Whey Isolate prepared shake", width: 1200, height: 1200 },
+      { src: "/images/products/whey-isolate-1.webp", alt: "ATHLETIC Whey Isolate tub", width: 1254, height: 1254 },
+      { src: "/images/products/whey-isolate-2.webp", alt: "ATHLETIC Whey Isolate held by athlete", width: 1254, height: 1254 },
+      { src: "/images/products/whey-isolate-3.webp", alt: "ATHLETIC Whey Isolate detail view", width: 1000, height: 1000 },
+      { src: "/images/products/whey-isolate-4.webp", alt: "ATHLETIC Whey Isolate prepared shake", width: 1200, height: 1200 },
     ],
     accordions: [
       {
@@ -102,10 +102,10 @@ export const PRODUCTS: Product[] = [
     highlights: ["Zero sugar", "1000 mg sodium", "Informed Sport"],
     options: [{ label: "Flavor", values: ["Lemon", "Berry", "Watermelon"] }],
     images: [
-      { src: "/images/products/electrolyte-mix-1.webp", alt: "CHALK Electrolyte Mix box", width: 1254, height: 1254 },
-      { src: "/images/products/electrolyte-mix-2.webp", alt: "CHALK Electrolyte Mix in use", width: 1254, height: 1254 },
-      { src: "/images/products/electrolyte-mix-3.webp", alt: "CHALK Electrolyte Mix sachet", width: 1000, height: 1000 },
-      { src: "/images/products/electrolyte-mix-4.webp", alt: "CHALK Electrolyte Mix hydration bottle", width: 1200, height: 1200 },
+      { src: "/images/products/electrolyte-mix-1.webp", alt: "ATHLETIC Electrolyte Mix box", width: 1254, height: 1254 },
+      { src: "/images/products/electrolyte-mix-2.webp", alt: "ATHLETIC Electrolyte Mix in use", width: 1254, height: 1254 },
+      { src: "/images/products/electrolyte-mix-3.webp", alt: "ATHLETIC Electrolyte Mix sachet", width: 1000, height: 1000 },
+      { src: "/images/products/electrolyte-mix-4.webp", alt: "ATHLETIC Electrolyte Mix hydration bottle", width: 1200, height: 1200 },
     ],
     accordions: [
       {
@@ -140,10 +140,10 @@ export const PRODUCTS: Product[] = [
       { label: "Flavor", values: ["Chocolate brownie", "Peanut", "Salted caramel", "Cookies"] },
     ],
     images: [
-      { src: "/images/products/protein-bar-box-1.webp", alt: "CHALK Protein Bar Box", width: 1254, height: 1254 },
-      { src: "/images/products/protein-bar-box-2.webp", alt: "CHALK Protein Bar in use", width: 1254, height: 1254 },
-      { src: "/images/products/protein-bar-box-3.webp", alt: "CHALK Protein Bar texture", width: 1000, height: 1000 },
-      { src: "/images/products/protein-bar-box-4.webp", alt: "CHALK Protein Bar gym bag pack", width: 1200, height: 1200 },
+      { src: "/images/products/protein-bar-box-1.webp", alt: "ATHLETIC Protein Bar Box", width: 1254, height: 1254 },
+      { src: "/images/products/protein-bar-box-2.webp", alt: "ATHLETIC Protein Bar in use", width: 1254, height: 1254 },
+      { src: "/images/products/protein-bar-box-3.webp", alt: "ATHLETIC Protein Bar texture", width: 1000, height: 1000 },
+      { src: "/images/products/protein-bar-box-4.webp", alt: "ATHLETIC Protein Bar gym bag pack", width: 1200, height: 1200 },
     ],
     accordions: [
       {
@@ -176,10 +176,10 @@ export const PRODUCTS: Product[] = [
     highlights: ["Zero sugar", "150 mg caffeine", "Sparkling"],
     options: [{ label: "Flavor", values: ["Citrus", "Berry"] }],
     images: [
-      { src: "/images/products/energy-drink-12-pack-1.webp", alt: "CHALK Energy Drink 12-pack", width: 1000, height: 1000 },
-      { src: "/images/products/energy-drink-12-pack-2.webp", alt: "CHALK Energy Drink lifestyle", width: 1200, height: 1200 },
-      { src: "/images/products/energy-drink-12-pack-3.webp", alt: "CHALK Energy Drink can detail", width: 1000, height: 1000 },
-      { src: "/images/products/energy-drink-12-pack-4.webp", alt: "CHALK Energy Drink chilled", width: 1200, height: 1200 },
+      { src: "/images/products/energy-drink-12-pack-1.webp", alt: "ATHLETIC Energy Drink 12-pack", width: 1000, height: 1000 },
+      { src: "/images/products/energy-drink-12-pack-2.webp", alt: "ATHLETIC Energy Drink lifestyle", width: 1200, height: 1200 },
+      { src: "/images/products/energy-drink-12-pack-3.webp", alt: "ATHLETIC Energy Drink can detail", width: 1000, height: 1000 },
+      { src: "/images/products/energy-drink-12-pack-4.webp", alt: "ATHLETIC Energy Drink chilled", width: 1200, height: 1200 },
     ],
     accordions: [
       {
@@ -212,10 +212,10 @@ export const PRODUCTS: Product[] = [
     highlights: ["20 g protein", "Ready to drink", "Shelf stable"],
     options: [{ label: "Flavor", values: ["Chocolate", "Coffee", "Vanilla"] }],
     images: [
-      { src: "/images/products/protein-shake-12-pack-1.webp", alt: "CHALK Protein Shake 12-pack", width: 1000, height: 1000 },
-      { src: "/images/products/protein-shake-12-pack-2.webp", alt: "CHALK Protein Shake lifestyle", width: 1200, height: 1200 },
-      { src: "/images/products/protein-shake-12-pack-3.webp", alt: "CHALK Protein Shake bottle", width: 1000, height: 1000 },
-      { src: "/images/products/protein-shake-12-pack-4.webp", alt: "CHALK Protein Shake post training", width: 1200, height: 1200 },
+      { src: "/images/products/protein-shake-12-pack-1.webp", alt: "ATHLETIC Protein Shake 12-pack", width: 1000, height: 1000 },
+      { src: "/images/products/protein-shake-12-pack-2.webp", alt: "ATHLETIC Protein Shake lifestyle", width: 1200, height: 1200 },
+      { src: "/images/products/protein-shake-12-pack-3.webp", alt: "ATHLETIC Protein Shake bottle", width: 1000, height: 1000 },
+      { src: "/images/products/protein-shake-12-pack-4.webp", alt: "ATHLETIC Protein Shake post training", width: 1200, height: 1200 },
     ],
     accordions: [
       {
@@ -253,10 +253,10 @@ export const PRODUCTS: Product[] = [
       { label: "Size", values: ["XS", "S", "M", "L", "XL"] },
     ],
     images: [
-      { src: "/images/products/training-tee-1.webp", alt: "CHALK Training Tee in Slate", width: 1254, height: 1254 },
-      { src: "/images/products/training-tee-2.webp", alt: "CHALK Training Tee in use", width: 1254, height: 1254 },
-      { src: "/images/products/training-tee-3.webp", alt: "CHALK Training Tee fabric detail", width: 1000, height: 1000 },
-      { src: "/images/products/training-tee-4.webp", alt: "CHALK Training Tee back fit", width: 1200, height: 1200 },
+      { src: "/images/products/training-tee-1.webp", alt: "ATHLETIC Training Tee in Slate", width: 1254, height: 1254 },
+      { src: "/images/products/training-tee-2.webp", alt: "ATHLETIC Training Tee in use", width: 1254, height: 1254 },
+      { src: "/images/products/training-tee-3.webp", alt: "ATHLETIC Training Tee fabric detail", width: 1000, height: 1000 },
+      { src: "/images/products/training-tee-4.webp", alt: "ATHLETIC Training Tee back fit", width: 1200, height: 1200 },
     ],
     accordions: [
       {
@@ -294,10 +294,10 @@ export const PRODUCTS: Product[] = [
       { label: "Size", values: ["S", "M", "L", "XL"] },
     ],
     images: [
-      { src: "/images/products/heavyweight-hoodie-1.webp", alt: "CHALK Heavyweight Hoodie in Ice", width: 1254, height: 1254 },
-      { src: "/images/products/heavyweight-hoodie-2.webp", alt: "CHALK Heavyweight Hoodie worn", width: 1254, height: 1254 },
-      { src: "/images/products/heavyweight-hoodie-3.webp", alt: "CHALK Heavyweight Hoodie stitch detail", width: 1000, height: 1000 },
-      { src: "/images/products/heavyweight-hoodie-4.webp", alt: "CHALK Heavyweight Hoodie studio", width: 1200, height: 1200 },
+      { src: "/images/products/heavyweight-hoodie-1.webp", alt: "ATHLETIC Heavyweight Hoodie in Ice", width: 1254, height: 1254 },
+      { src: "/images/products/heavyweight-hoodie-2.webp", alt: "ATHLETIC Heavyweight Hoodie worn", width: 1254, height: 1254 },
+      { src: "/images/products/heavyweight-hoodie-3.webp", alt: "ATHLETIC Heavyweight Hoodie stitch detail", width: 1000, height: 1000 },
+      { src: "/images/products/heavyweight-hoodie-4.webp", alt: "ATHLETIC Heavyweight Hoodie studio", width: 1200, height: 1200 },
     ],
     accordions: [
       {
@@ -332,8 +332,8 @@ export const PRODUCTS: Product[] = [
       { label: "Size", values: ["S", "M", "L", "XL"] },
     ],
     images: [
-      { src: "/images/products/training-shorts-1.webp", alt: "CHALK Training Shorts in Black", width: 1000, height: 1000 },
-      { src: "/images/products/training-shorts-2.webp", alt: "CHALK Training Shorts worn in training", width: 1200, height: 1200 },
+      { src: "/images/products/training-shorts-1.webp", alt: "ATHLETIC Training Shorts in Black", width: 1000, height: 1000 },
+      { src: "/images/products/training-shorts-2.webp", alt: "ATHLETIC Training Shorts worn in training", width: 1200, height: 1200 },
     ],
     accordions: [
       {
@@ -368,10 +368,10 @@ export const PRODUCTS: Product[] = [
       { label: "Size", values: ["S", "M", "L", "XL"] },
     ],
     images: [
-      { src: "/images/products/sleeveless-tee-1.webp", alt: "CHALK Sleeveless Tee in Black", width: 1000, height: 1000 },
-      { src: "/images/products/sleeveless-tee-2.webp", alt: "CHALK Sleeveless Tee worn in training", width: 1200, height: 1200 },
-      { src: "/images/products/sleeveless-tee-3.webp", alt: "CHALK Sleeveless Tee fabric", width: 1000, height: 1000 },
-      { src: "/images/products/sleeveless-tee-4.webp", alt: "CHALK Sleeveless Tee detail", width: 1200, height: 1200 },
+      { src: "/images/products/sleeveless-tee-1.webp", alt: "ATHLETIC Sleeveless Tee in Black", width: 1000, height: 1000 },
+      { src: "/images/products/sleeveless-tee-2.webp", alt: "ATHLETIC Sleeveless Tee worn in training", width: 1200, height: 1200 },
+      { src: "/images/products/sleeveless-tee-3.webp", alt: "ATHLETIC Sleeveless Tee fabric", width: 1000, height: 1000 },
+      { src: "/images/products/sleeveless-tee-4.webp", alt: "ATHLETIC Sleeveless Tee detail", width: 1200, height: 1200 },
     ],
     accordions: [
       {
@@ -403,14 +403,14 @@ export const PRODUCTS: Product[] = [
     highlights: ["Washed cotton", "Adjustable", "One size"],
     options: [{ label: "Color", values: ["Black", "Stone", "Sage"] }],
     images: [
-      { src: "/images/products/training-cap-1.webp", alt: "CHALK Training Cap in Black", width: 1000, height: 1000 },
-      { src: "/images/products/training-cap-2.webp", alt: "CHALK Training Cap in use", width: 1200, height: 1200 },
+      { src: "/images/products/training-cap-1.webp", alt: "ATHLETIC Training Cap in Black", width: 1000, height: 1000 },
+      { src: "/images/products/training-cap-2.webp", alt: "ATHLETIC Training Cap in use", width: 1200, height: 1200 },
     ],
     accordions: [
       {
         title: "Details",
         content:
-          "Unstructured 6-panel crown in brushed cotton twill with moisture-wicking internal sweatband, embroidered CHALK logo and matte metal buckle.",
+          "Unstructured 6-panel crown in brushed cotton twill with moisture-wicking internal sweatband, embroidered ATHLETIC logo and matte metal buckle.",
       },
       {
         title: "Fit and care",
@@ -437,8 +437,8 @@ export const PRODUCTS: Product[] = [
     highlights: ["Cold 24 h", "750 ml", "Carry loop"],
     options: [{ label: "Color", values: ["Graphite"] }],
     images: [
-      { src: "/images/products/insulated-bottle-1.webp", alt: "CHALK Insulated Bottle in Graphite", width: 1000, height: 1000 },
-      { src: "/images/products/insulated-bottle-2.webp", alt: "CHALK Insulated Bottle lifestyle", width: 1200, height: 1200 },
+      { src: "/images/products/insulated-bottle-1.webp", alt: "ATHLETIC Insulated Bottle in Graphite", width: 1000, height: 1000 },
+      { src: "/images/products/insulated-bottle-2.webp", alt: "ATHLETIC Insulated Bottle lifestyle", width: 1200, height: 1200 },
     ],
     accordions: [
       {
@@ -474,10 +474,10 @@ export const PRODUCTS: Product[] = [
     highlights: ["Cast iron", "Flat base", "Wide handle"],
     options: [{ label: "Weight", values: ["8 kg", "12 kg", "16 kg"] }],
     images: [
-      { src: "/images/products/cast-kettlebell-1.webp", alt: "CHALK Cast Kettlebell", width: 1000, height: 1000 },
-      { src: "/images/products/cast-kettlebell-2.webp", alt: "CHALK Cast Kettlebell in use", width: 1200, height: 1200 },
-      { src: "/images/products/cast-kettlebell-3.webp", alt: "CHALK Cast Kettlebell handle grip", width: 1000, height: 1000 },
-      { src: "/images/products/cast-kettlebell-4.webp", alt: "CHALK Cast Kettlebell base", width: 1000, height: 1000 },
+      { src: "/images/products/cast-kettlebell-1.webp", alt: "ATHLETIC Cast Kettlebell", width: 1000, height: 1000 },
+      { src: "/images/products/cast-kettlebell-2.webp", alt: "ATHLETIC Cast Kettlebell in use", width: 1200, height: 1200 },
+      { src: "/images/products/cast-kettlebell-3.webp", alt: "ATHLETIC Cast Kettlebell handle grip", width: 1000, height: 1000 },
+      { src: "/images/products/cast-kettlebell-4.webp", alt: "ATHLETIC Cast Kettlebell base", width: 1000, height: 1000 },
     ],
     accordions: [
       {
@@ -510,8 +510,8 @@ export const PRODUCTS: Product[] = [
     highlights: ["Sold as a pair", "Rubber coated", "Knurled grip"],
     options: [{ label: "Weight", values: ["5 kg", "10 kg", "15 kg"] }],
     images: [
-      { src: "/images/products/hex-dumbbell-pair-1.webp", alt: "CHALK Hex Dumbbell Pair", width: 1254, height: 1254 },
-      { src: "/images/products/hex-dumbbell-pair-2.webp", alt: "CHALK Hex Dumbbell Pair in use", width: 1254, height: 1254 },
+      { src: "/images/products/hex-dumbbell-pair-1.webp", alt: "ATHLETIC Hex Dumbbell Pair", width: 1254, height: 1254 },
+      { src: "/images/products/hex-dumbbell-pair-2.webp", alt: "ATHLETIC Hex Dumbbell Pair in use", width: 1254, height: 1254 },
     ],
     accordions: [
       {
@@ -544,8 +544,8 @@ export const PRODUCTS: Product[] = [
     highlights: ["Firm density", "33 cm", "Hollow core"],
     options: [{ label: "Texture", values: ["Grid"] }],
     images: [
-      { src: "/images/products/foam-roller-1.webp", alt: "CHALK Foam Roller", width: 1254, height: 1254 },
-      { src: "/images/products/foam-roller-2.webp", alt: "CHALK Foam Roller in use", width: 778, height: 972 },
+      { src: "/images/products/foam-roller-1.webp", alt: "ATHLETIC Foam Roller", width: 1254, height: 1254 },
+      { src: "/images/products/foam-roller-2.webp", alt: "ATHLETIC Foam Roller in use", width: 778, height: 972 },
     ],
     accordions: [
       {
@@ -578,10 +578,10 @@ export const PRODUCTS: Product[] = [
     highlights: ["Fabric", "Non-slip", "3 levels"],
     options: [{ label: "Resistance", values: ["Set", "Light", "Medium", "Heavy"] }],
     images: [
-      { src: "/images/products/resistance-bands-1.webp", alt: "CHALK Resistance Bands set", width: 1000, height: 1000 },
-      { src: "/images/products/resistance-bands-2.webp", alt: "CHALK Resistance Bands lifestyle", width: 1200, height: 1200 },
-      { src: "/images/products/resistance-bands-3.webp", alt: "CHALK Resistance Bands texture", width: 1000, height: 1000 },
-      { src: "/images/products/resistance-bands-4.webp", alt: "CHALK Resistance Bands training", width: 1000, height: 1000 },
+      { src: "/images/products/resistance-bands-1.webp", alt: "ATHLETIC Resistance Bands set", width: 1000, height: 1000 },
+      { src: "/images/products/resistance-bands-2.webp", alt: "ATHLETIC Resistance Bands lifestyle", width: 1200, height: 1200 },
+      { src: "/images/products/resistance-bands-3.webp", alt: "ATHLETIC Resistance Bands texture", width: 1000, height: 1000 },
+      { src: "/images/products/resistance-bands-4.webp", alt: "ATHLETIC Resistance Bands training", width: 1000, height: 1000 },
     ],
     accordions: [
       {
@@ -617,8 +617,8 @@ export const PRODUCTS: Product[] = [
       { label: "Size", values: ["S", "M", "L", "XL"] },
     ],
     images: [
-      { src: "/images/products/training-gloves-1.webp", alt: "CHALK Training Gloves in Black", width: 1000, height: 1000 },
-      { src: "/images/products/training-gloves-2.webp", alt: "CHALK Training Gloves in use", width: 1200, height: 1200 },
+      { src: "/images/products/training-gloves-1.webp", alt: "ATHLETIC Training Gloves in Black", width: 1000, height: 1000 },
+      { src: "/images/products/training-gloves-2.webp", alt: "ATHLETIC Training Gloves in use", width: 1200, height: 1200 },
     ],
     accordions: [
       {

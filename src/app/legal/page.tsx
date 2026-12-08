@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Legal",
-  description: "Privacy, shipping and terms for the CHALK store in one place.",
+  description: "Privacy, shipping and terms for the ATHLETIC store in one place.",
 };
 
 export default async function LegalPage() {
@@ -30,11 +30,11 @@ export default async function LegalPage() {
           <p className="text-[15px] leading-[1.65] text-fg-secondary">
             {t("privacyBodyPrefix")}
             <a
-              href="mailto:support@chalk.co"
+              href="mailto:support@athletic.co"
               dir="ltr"
               className="text-fg underline underline-offset-[3px]"
             >
-              support@chalk.co
+              support@athletic.co
             </a>
             {t("privacyBodySuffix")}
           </p>

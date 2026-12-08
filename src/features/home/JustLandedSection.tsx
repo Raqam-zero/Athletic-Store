@@ -76,7 +76,7 @@ function JustLandedDesktopStage({
         >
           <Image
             src="/images/editorial/just-landed.webp"
-            alt="Model holding a gym bag packed with CHALK gear"
+            alt="Model holding a gym bag packed with ATHLETIC gear"
             width={2000}
             height={1125}
             loading="lazy"
@@ -156,7 +156,7 @@ export function JustLandedSection({ products }: JustLandedSectionProps) {
           <div className="relative w-full h-[460px] rounded-card overflow-hidden">
             <Image
               src="/images/editorial/just-landed.webp"
-              alt="Model holding a gym bag packed with CHALK gear"
+              alt="Model holding a gym bag packed with ATHLETIC gear"
               width={2000}
               height={1125}
               loading="lazy"

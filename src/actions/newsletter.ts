@@ -11,7 +11,7 @@ export interface NewsletterResult {
   error?: string;
 }
 
-const PROMO_CODE = "CHALK15";
+const PROMO_CODE = "ATHLETIC15";
 
 export async function subscribeNewsletter(
   rawEmail: string

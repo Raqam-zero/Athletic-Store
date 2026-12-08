@@ -552,7 +552,7 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       {
         title: "التفاصيل",
         content:
-          "قطن ممشّط مسامي بوزن 220 جم/م² مع فتحات ذراع مقوّاة وشعار CHALK هادئ على الصدر. معالج مسبقاً ضد الانكماش.",
+          "قطن ممشّط مسامي بوزن 220 جم/م² مع فتحات ذراع مقوّاة وشعار ATHLETIC هادئ على الصدر. معالج مسبقاً ضد الانكماش.",
       },
       {
         title: "المقاس والعناية",
@@ -590,7 +590,7 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       {
         title: "Details",
         content:
-          "Unstructured 6-panel crown in brushed cotton twill with moisture-wicking internal sweatband, embroidered CHALK logo and matte metal buckle.",
+          "Unstructured 6-panel crown in brushed cotton twill with moisture-wicking internal sweatband, embroidered ATHLETIC logo and matte metal buckle.",
       },
       {
         title: "Fit and care",
@@ -602,7 +602,7 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       {
         title: "التفاصيل",
         content:
-          "قبعة مرنة من 6 أجزاء بقطن تويل ناعم مع شريط داخلي ماص للعرق وشعار CHALK مطرّز ومشبك معدني مطفي.",
+          "قبعة مرنة من 6 أجزاء بقطن تويل ناعم مع شريط داخلي ماص للعرق وشعار ATHLETIC مطرّز ومشبك معدني مطفي.",
       },
       {
         title: "المقاس والعناية",
@@ -614,7 +614,7 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       {
         title: "Détails",
         content:
-          "Calotte souple 6 panneaux en sergé de coton brossé avec bandeau intérieur absorbant, logo CHALK brodé et boucle métallique mate.",
+          "Calotte souple 6 panneaux en sergé de coton brossé avec bandeau intérieur absorbant, logo ATHLETIC brodé et boucle métallique mate.",
       },
       {
         title: "Coupe et entretien",
@@ -626,7 +626,7 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       {
         title: "Details",
         content:
-          "Unstrukturierte 6-Panel-Krone aus gebürstetem Baumwolltwill mit feuchtigkeitsableitendem Schweißband, gesticktem CHALK-Logo und matter Metallschnalle.",
+          "Unstrukturierte 6-Panel-Krone aus gebürstetem Baumwolltwill mit feuchtigkeitsableitendem Schweißband, gesticktem ATHLETIC-Logo und matter Metallschnalle.",
       },
       {
         title: "Passform und Pflege",
@@ -1539,10 +1539,10 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     de: "Athlet schnürt seine Laufschuhe auf einer roten Laufbahn",
   },
   "slide-2": {
-    en: "Athlete in a CHALK hoodie doing a lunge in the gym",
-    ar: "رياضي يرتدي هودي CHALK ويؤدي تمرين الطعن في الصالة",
-    fr: "Athlète en sweat CHALK faisant une fente à la salle",
-    de: "Athlet im CHALK-Hoodie beim Ausfallschritt im Studio",
+    en: "Athlete in a ATHLETIC hoodie doing a lunge in the gym",
+    ar: "رياضي يرتدي هودي ATHLETIC ويؤدي تمرين الطعن في الصالة",
+    fr: "Athlète en sweat ATHLETIC faisant une fente à la salle",
+    de: "Athlet im ATHLETIC-Hoodie beim Ausfallschritt im Studio",
   },
   "slide-3": {
     en: "Athlete standing on a stadium running track",
@@ -1605,10 +1605,10 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     de: "Läuferin auf Asphalt im Abendlicht",
   },
   "frame-2": {
-    en: "Athlete in a CHALK tee sitting in a dark studio",
-    ar: "رياضي يرتدي تيشيرت CHALK يجلس في استوديو داكن",
-    fr: "Athlète en t-shirt CHALK assis dans un studio sombre",
-    de: "Athlet im CHALK-Shirt in einem dunklen Studio",
+    en: "Athlete in a ATHLETIC tee sitting in a dark studio",
+    ar: "رياضي يرتدي تيشيرت ATHLETIC يجلس في استوديو داكن",
+    fr: "Athlète en t-shirt ATHLETIC assis dans un studio sombre",
+    de: "Athlet im ATHLETIC-Shirt in einem dunklen Studio",
   },
   "frame-3": {
     en: "Shaker and electrolyte sachets on a running track",
@@ -1635,15 +1635,15 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     de: "Kundin dehnt sich auf einer blauen Laufbahn",
   },
   "review-4": {
-    en: "Athlete wearing CHALK Heavyweight Hoodie",
-    ar: "رياضية ترتدي هودي CHALK الثقيل",
-    fr: "Athlète portant le sweat épais CHALK",
-    de: "Athletin im CHALK Schweren Hoodie",
+    en: "Athlete wearing ATHLETIC Heavyweight Hoodie",
+    ar: "رياضية ترتدي هودي ATHLETIC الثقيل",
+    fr: "Athlète portant le sweat épais ATHLETIC",
+    de: "Athletin im ATHLETIC Schweren Hoodie",
   },
   "review-5": {
-    en: "Athlete training with CHALK Hex Dumbbell Pair",
-    ar: "رياضية تتمرن بزوج الدمبل السداسي من CHALK",
-    fr: "Athlète s'entraînant avec la paire d'haltères hexagonaux CHALK",
-    de: "Athletin trainiert mit dem CHALK Hex-Kurzhantel-Paar",
+    en: "Athlete training with ATHLETIC Hex Dumbbell Pair",
+    ar: "رياضية تتمرن بزوج الدمبل السداسي من ATHLETIC",
+    fr: "Athlète s'entraînant avec la paire d'haltères hexagonaux ATHLETIC",
+    de: "Athletin trainiert mit dem ATHLETIC Hex-Kurzhantel-Paar",
   },
 };

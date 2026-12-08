@@ -61,7 +61,7 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
   const handleApplyPromo = (e: React.FormEvent) => {
     e.preventDefault();
     const code = promoInput.trim().toUpperCase();
-    if (code === "CHALK15") {
+    if (code === "ATHLETIC15") {
       setPromoApplied(true);
       setPromoError("");
     } else if (code.length > 0) {
@@ -83,7 +83,7 @@ export function CartView({ pairsProducts: initialPairs }: CartViewProps) {
           price: item.price,
           quantity: item.quantity,
         })),
-        promoCode: promoApplied ? "CHALK15" : null,
+        promoCode: promoApplied ? "ATHLETIC15" : null,
         orderNote,
         paymentMethod,
       });

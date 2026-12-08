@@ -206,11 +206,11 @@ export function ContactForm() {
               <p className="text-[11px] font-semibold tracking-[0.04em] uppercase text-white/80">
                 {t("orEmail")}{" "}
                 <a
-                  href="mailto:support@chalk.co"
+                  href="mailto:support@athletic.co"
                   dir="ltr"
                   className="underline underline-offset-4 text-white"
                 >
-                  SUPPORT@CHALK.CO
+                  SUPPORT@ATHLETIC.CO
                 </a>
               </p>
             </div>

@@ -67,7 +67,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "slide-2",
     image: "/images/hero/slide-2.webp",
-    alt: "Athlete in a CHALK hoodie doing a lunge in the gym",
+    alt: "Athlete in a ATHLETIC hoodie doing a lunge in the gym",
     width: 1810,
     height: 869,
     headline: "The training drop",
@@ -218,7 +218,7 @@ export const PHOTO_BLOCK_FRAMES: PhotoBlockFrame[] = [
     ctaLabel: "SHOP ALL",
     ctaHref: "/shop",
     image: "/images/editorial/photo-block-2.webp",
-    alt: "Athlete in a CHALK tee sitting in a dark studio",
+    alt: "Athlete in a ATHLETIC tee sitting in a dark studio",
     width: 1848,
     height: 851,
   },

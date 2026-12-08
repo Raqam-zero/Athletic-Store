@@ -47,7 +47,7 @@ export async function createOrder(
   );
   const normalizedPromo = input.promoCode?.trim().toUpperCase() || null;
   const discount =
-    normalizedPromo === "CHALK15" ? Math.round(subtotal * 0.15) : 0;
+    normalizedPromo === "ATHLETIC15" ? Math.round(subtotal * 0.15) : 0;
   const total = Math.max(0, subtotal - discount);
   const orderNumber = generateOrderNumber();
 

@@ -20,15 +20,15 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     category: "fuel",
-    question: "Is CHALK third-party tested?",
+    question: "Is ATHLETIC third-party tested?",
     answer:
-      "Every single batch of CHALK Fuel is sent to three independent laboratories to verify protein content, heavy-metal safety and purity before it leaves our warehouse.",
+      "Every single batch of ATHLETIC Fuel is sent to three independent laboratories to verify protein content, heavy-metal safety and purity before it leaves our warehouse.",
   },
   {
     category: "fuel",
     question: "Can I return an opened tub?",
     answer:
-      "Yes—all Fuel products are backed by our 30-day taste guarantee. If you don't enjoy the flavor or mixability, write to support@chalk.co within 30 days for a refund or flavor swap.",
+      "Yes—all Fuel products are backed by our 30-day taste guarantee. If you don't enjoy the flavor or mixability, write to support@athletic.co within 30 days for a refund or flavor swap.",
   },
   {
     category: "fuel",
@@ -97,7 +97,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "orders",
     question: "Can I change or cancel my order?",
     answer:
-      "Email support@chalk.co within two hours of placing your order and we'll update or cancel it before dispatch.",
+      "Email support@athletic.co within two hours of placing your order and we'll update or cancel it before dispatch.",
   },
   {
     category: "orders",
