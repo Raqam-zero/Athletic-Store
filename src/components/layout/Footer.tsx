@@ -28,8 +28,8 @@ export async function Footer() {
               aria-label="Athletic Store EG Home"
             >
               <BrandLogo
-                variant="wordmark"
-                className="h-[26px] max-[809px]:h-[22px] text-[#171B40] dark:text-[#C0F20A]"
+                variant="mark"
+                className="h-[36px] max-[809px]:h-[30px] text-[#171B40] dark:text-[#C0F20A]"
               />
             </Link>
             <p className="text-[13px] text-fg-muted">{t("brandSub")}</p>
