@@ -5,6 +5,20 @@ import { usePathname } from "next/navigation";
 import { useLocale } from "next-intl";
 import type Lenis from "lenis";
 
+let activeLenis: Lenis | null = null;
+
+/**
+ * Scrolls the page through the active Lenis instance when available,
+ * falling back to native `window.scrollTo` when reduced motion or pre-init.
+ */
+export function scrollWithLenis(top: number, immediate = false) {
+  if (activeLenis) {
+    activeLenis.scrollTo(top, { immediate });
+  } else if (typeof window !== "undefined") {
+    window.scrollTo({ top, behavior: immediate ? "instant" : "smooth" });
+  }
+}
+
 export function SmoothScroll() {
   const pathname = usePathname();
   const locale = useLocale();
@@ -35,6 +49,7 @@ export function SmoothScroll() {
       });
 
       lenisRef.current = lenis;
+      activeLenis = lenis;
 
       const tick = (time: number) => {
         if (cancelled) return;
@@ -52,6 +67,7 @@ export function SmoothScroll() {
       cancelled = true;
       window.clearTimeout(timer);
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (activeLenis === lenisRef.current) activeLenis = null;
       lenisRef.current?.destroy();
       lenisRef.current = null;
     };

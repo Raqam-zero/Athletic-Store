@@ -4,10 +4,10 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { getLocaleDir } from "@/i18n/config";
 import { StoreHydration } from "@/components/layout/StoreHydration";
-import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { CustomScrollbar } from "@/components/layout/CustomScrollbar";
 import { StorefrontChrome } from "@/components/layout/StorefrontChrome";
 import { PageTransitionProvider } from "@/components/motion/PageTransitionProvider";
 import { BrandIntroPreloader } from "@/components/motion/BrandIntroPreloader";
@@ -71,10 +71,10 @@ export default async function RootLayout({
             <BrandIntroPreloader />
             <StoreHydration />
             <SmoothScroll />
+            <CustomScrollbar />
             <StorefrontChrome
               header={
                 <>
-                  <AnnouncementBar />
                   <Header products={products} faqs={faqs} />
                   <CartDrawer />
                 </>

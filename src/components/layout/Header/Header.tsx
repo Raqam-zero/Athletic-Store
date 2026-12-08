@@ -140,7 +140,7 @@ export function Header({
         }`}
         onMouseLeave={scheduleCloseMega}
       >
-        <div className="w-full h-full px-10 grid grid-cols-[1fr_auto_1fr] items-center gap-5 max-[1023px]:px-5 max-[1023px]:grid-cols-[1fr_auto] max-[639px]:px-4">
+        <div className="w-full h-full ps-10 pe-16 grid grid-cols-[1fr_auto_1fr] items-center gap-5 max-[1023px]:ps-5 max-[1023px]:pe-14 max-[1023px]:grid-cols-[1fr_auto] max-[809px]:px-4">
           <div className="flex items-center justify-self-start">
             <Link
               href="/"

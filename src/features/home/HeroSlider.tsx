@@ -53,7 +53,7 @@ export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
     <section className="w-full m-0 p-0" aria-label="Featured collections">
       <div
         {...swipeHandlers}
-        className={`relative w-full h-[clamp(640px,calc(100svh-36px),900px)] max-[1023px]:h-[clamp(580px,calc(100svh-36px),780px)] max-[809px]:h-[clamp(540px,calc(100svh-36px),720px)] rounded-none overflow-hidden bg-[#161616] ${
+        className={`relative w-full h-[clamp(640px,100svh,920px)] max-[1023px]:h-[clamp(580px,100svh,800px)] max-[809px]:h-[clamp(540px,100svh,740px)] rounded-none overflow-hidden bg-[#161616] ${
           isDragging ? "cursor-grabbing select-none [&_a]:pointer-events-none" : "cursor-grab"
         }`}
       >
@@ -123,7 +123,7 @@ export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
         </div>
 
         <div
-          className="absolute end-12 bottom-8 z-[5] flex items-center gap-2 max-[1023px]:end-6 max-[1023px]:bottom-6 max-[809px]:inset-x-[18px] max-[809px]:bottom-5"
+          className="absolute end-16 bottom-8 z-[5] flex items-center gap-2 max-[1023px]:end-14 max-[1023px]:bottom-6 max-[809px]:inset-x-[18px] max-[809px]:bottom-5"
           role="tablist"
           aria-label="Hero slides"
         >
