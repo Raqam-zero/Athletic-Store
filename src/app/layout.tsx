@@ -65,7 +65,7 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body>
+      <body id="chalk-page-root">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <PageTransitionProvider>
             <BrandIntroPreloader />

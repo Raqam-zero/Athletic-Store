@@ -8,10 +8,14 @@ import { scrollWithLenis } from "./SmoothScroll";
 // Initial static countdown (15d 04h 50m 22s) avoids SSR/CSR hydration mismatch
 const INITIAL_SECONDS = 15 * 86400 + 4 * 3600 + 50 * 60 + 22;
 
-const MAX_RAIL_WIDTH = 44; // Wide rail at very top or very bottom
-const MIN_RAIL_WIDTH = 12; // Sleek native-like scrollbar width while scrolling
-const EDGE_ZONE_PX = 280; // Scroll distance over which rail narrows / widens
-const TRACK_PAD_PX = 10;
+const BAR_WIDTH = 60; // Exact Oryzo-style architectural tab width
+const DESKTOP_BAR_HEIGHT = 248; // Tall enough for dot + rotated label + 4 countdown tiles
+const MOBILE_BAR_HEIGHT = 100; // Exact Oryzo mobile height
+const DESKTOP_PEEK_WIDTH = 14; // Visible strip when scrolled on desktop (60 - 46 = 14px)
+const MOBILE_PEEK_WIDTH = 8; // Visible strip on mobile (60 - 52 = 8px)
+const MOBILE_BREAKPOINT = 809; // Matches CHALK's max-[809px] mobile breakpoint
+const TOP_EXPAND_THRESHOLD_PX = 8; // Expand full tab only at the top of the page
+const DAMP_SPEED = 11; // Smooth exponential glide speed for horizontal retract/reveal
 
 const BARE_ROUTES = ["/login"];
 
@@ -24,7 +28,7 @@ function formatParts(totalSeconds: number) {
   return [days, hours, minutes, seconds].map((n) => String(n).padStart(2, "0"));
 }
 
-function VerticalSaleCountdown() {
+function TabSaleCountdown() {
   const t = useTranslations("Announcement");
   const [remaining, setRemaining] = useState(INITIAL_SECONDS);
 
@@ -38,53 +42,67 @@ function VerticalSaleCountdown() {
   const parts = formatParts(remaining);
 
   return (
-    <>
-      <span className="text-[10px] font-semibold tracking-[0.14em] uppercase text-announcement-fg whitespace-nowrap [writing-mode:vertical-rl] ltr:rotate-180">
-        {t("saleStartsIn")}
-      </span>
-      <div className="flex flex-col items-center gap-[5px]" dir="ltr">
+    <div
+      aria-live="off"
+      className="chalk-scroll-indicator__inner w-full h-full py-[14px] flex flex-col items-center justify-between pointer-events-none"
+    >
+      {/* Oryzo signature top dot */}
+      <span
+        aria-hidden="true"
+        className="chalk-scroll-indicator__dot shrink-0 w-[6px] h-[6px] rounded-full"
+      />
+
+      {/* Rotated uppercase label — horizontal text rotated +/-90deg preserves Arabic ligatures cleanly */}
+      <div className="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+        <span className="chalk-scroll-indicator__label block whitespace-nowrap text-[10px] font-semibold tracking-[0.12em] rtl:tracking-normal uppercase leading-none ltr:rotate-90 rtl:-rotate-90">
+          {t("saleStartsIn")}
+        </span>
+      </div>
+
+      {/* Live ticking countdown tiles (centered in 60px -> 18px..42px, safely beyond the 14px retracted strip) */}
+      <div className="flex flex-col items-center gap-[4px] shrink-0" dir="ltr">
         {parts.map((value, idx) => (
           <span
             key={idx}
-            className="w-[24px] h-[22px] rounded-[4px] bg-announcement-tile-bg text-announcement-tile-fg text-[10px] font-bold leading-none inline-flex items-center justify-center tabular-nums"
+            className="chalk-scroll-indicator__tile w-[24px] h-[19px] rounded-[3px] text-[10px] font-bold leading-none inline-flex items-center justify-center tabular-nums"
           >
             {value}
           </span>
         ))}
       </div>
-    </>
+    </div>
   );
 }
 
 /**
- * Project-specific custom page scrollbar (replacing the browser's outer scrollbar
- * while leaving internal drawer/modal scrollbars untouched):
+ * Oryzo.ai-inspired floating architectural custom scrollbar:
  *
- * - At the very top OR very bottom of the page: expands to a wide 44px editorial rail
- *   displaying the live "Sale starts in" label & countdown tiles vertically along the Y-axis.
- * - As the user scrolls away from the top/bottom edges: the vertical label & countdown
- *   fade out gradually and the rail narrows smoothly into a sleek 12px browser-like scrollbar.
- * - Supports smooth dragging of the thumb, clicking anywhere on the track to scroll,
- *   and 60fps synchronization with Lenis SmoothScroll.
+ * - No full-height track and no rounded chrome: a single crisp rectangular tab
+ *   pinned to the viewport end edge (`right: 0` in LTR, `left: 0` in RTL).
+ * - During the initial BrandIntroPreloader, starts tucked off-screen and glides
+ *   into view once the intro hands off to the page.
+ * - At the top of the page (`scrollY <= 8` on desktop/tablet), expands fully to
+ *   60px wide displaying the live CHALK sale countdown (dot + rotated label + tiles).
+ * - As soon as the user scrolls down, smoothly retracts horizontally off the edge,
+ *   leaving a sleek 14px solid thumb strip (8px × 100px on mobile) that tracks
+ *   vertical scroll progress 1:1 from top to bottom.
+ * - Supports 1:1 vertical dragging with Pointer Events synced directly to Lenis.
  */
 export function CustomScrollbar() {
   const pathname = usePathname();
   const locale = useLocale();
 
-  const railRef = useRef<HTMLDivElement | null>(null);
-  const bgRef = useRef<HTMLDivElement | null>(null);
-  const contentRef = useRef<HTMLDivElement | null>(null);
-  const thumbRef = useRef<HTMLDivElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
 
   const metricsRef = useRef({
     maxScroll: 0,
-    thumbTop: TRACK_PAD_PX,
-    thumbHeight: 64,
-    usableTrack: 600,
+    usableTravel: 600,
+    barHeight: DESKTOP_BAR_HEIGHT,
   });
 
   const dragRef = useRef({
     active: false,
+    pointerId: -1,
     startY: 0,
     startScrollY: 0,
   });
@@ -93,194 +111,228 @@ export function CustomScrollbar() {
     (route) => pathname === route || pathname.startsWith(`${route}/`)
   );
 
-  // 60fps rAF scroll/resize sync (updates DOM styles directly — zero React re-renders per scroll)
   useEffect(() => {
     if (isBare) return;
 
+    const bar = barRef.current;
+    if (!bar) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const getDirSign = () =>
+      document.documentElement.dir === "rtl" ? -1 : 1;
+
+    const isIntroActive = () =>
+      document.documentElement.classList.contains("chalk-intro-active");
+
+    let dirSign = getDirSign();
+    const initIsMobile = (window.innerWidth || 1280) <= MOBILE_BREAKPOINT;
+    const initPeekWidth = initIsMobile ? MOBILE_PEEK_WIDTH : DESKTOP_PEEK_WIDTH;
+    let currentX = isIntroActive()
+      ? (BAR_WIDTH + 2) * dirSign
+      : initIsMobile || window.scrollY > TOP_EXPAND_THRESHOLD_PX
+        ? (BAR_WIDTH - initPeekWidth) * dirSign
+        : 0;
+    let lastTime = 0;
     let rafId = 0;
+    let lastAriaPercent = -1;
 
-    const update = () => {
+    const renderFrame = (now: number) => {
       rafId = 0;
-      const rail = railRef.current;
-      const bg = bgRef.current;
-      const content = contentRef.current;
-      const thumb = thumbRef.current;
-      if (!rail || !bg || !content || !thumb) return;
+      const el = barRef.current;
+      if (!el) return;
 
+      const dt = lastTime > 0 ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+
+      const nextDirSign = getDirSign();
+      if (nextDirSign !== dirSign) {
+        currentX = -currentX;
+        dirSign = nextDirSign;
+      }
+
+      const viewportW = window.innerWidth || 1280;
       const viewportH = window.innerHeight || 900;
       const scrollH = document.documentElement.scrollHeight || viewportH;
       const maxScroll = Math.max(0, scrollH - viewportH);
       const scrollY = Math.min(maxScroll, Math.max(0, window.scrollY));
 
       if (maxScroll <= 8) {
-        rail.style.opacity = "0";
-        rail.style.pointerEvents = "none";
+        el.style.opacity = "0";
+        el.style.pointerEvents = "none";
         return;
       }
 
-      rail.style.opacity = "1";
-      rail.style.pointerEvents = "auto";
+      const isMobile = viewportW <= MOBILE_BREAKPOINT;
+      const barHeight = isMobile
+        ? MOBILE_BAR_HEIGHT
+        : Math.min(DESKTOP_BAR_HEIGHT, Math.max(180, Math.floor(viewportH * 0.48)));
+      const peekWidth = isMobile ? MOBILE_PEEK_WIDTH : DESKTOP_PEEK_WIDTH;
+      const retractX = (BAR_WIDTH - peekWidth) * dirSign;
+      const offscreenX = (BAR_WIDTH + 2) * dirSign;
 
       const progress = scrollY / maxScroll;
+      const usableTravel = Math.max(1, viewportH - barHeight);
+      const targetY = progress * usableTravel;
 
-      // Edge proximity: 1 at very top OR very bottom, smoothly easing to 0 in the middle
-      const topFactor = Math.max(0, 1 - scrollY / EDGE_ZONE_PX);
-      const bottomFactor =
-        maxScroll > EDGE_ZONE_PX
-          ? Math.max(0, 1 - (maxScroll - scrollY) / EDGE_ZONE_PX)
-          : 0;
-      const rawEdge = Math.max(topFactor, bottomFactor);
-      const edge = rawEdge * rawEdge * (3 - 2 * rawEdge); // smoothstep
+      const introRunning = isIntroActive();
+      const isExpanded =
+        !introRunning && !isMobile && scrollY <= TOP_EXPAND_THRESHOLD_PX;
 
-      const width = MIN_RAIL_WIDTH + (MAX_RAIL_WIDTH - MIN_RAIL_WIDTH) * edge;
-      rail.style.width = `${width.toFixed(2)}px`;
+      let targetX = retractX;
+      if (introRunning) {
+        targetX = offscreenX;
+      } else if (isExpanded) {
+        targetX = 0;
+      }
 
-      // Dark editorial backdrop fades smoothly away as the rail narrows
-      bg.style.opacity = edge.toFixed(3);
-
-      // Vertical announcement text + countdown fades out gradually as you scroll
-      const contentOpacity = Math.max(0, Math.min(1, (edge - 0.12) / 0.88));
-      content.style.opacity = contentOpacity.toFixed(3);
-      content.style.transform = `scale(${(0.86 + 0.14 * edge).toFixed(4)})`;
-      content.style.visibility = contentOpacity < 0.02 ? "hidden" : "visible";
-
-      // Thumb height & Y-position along track
-      const usableTrack = Math.max(60, viewportH - TRACK_PAD_PX * 2);
-      const thumbHeight = Math.max(
-        48,
-        Math.min(usableTrack * 0.42, (viewportH / scrollH) * usableTrack)
-      );
-      const thumbTop = TRACK_PAD_PX + progress * (usableTrack - thumbHeight);
+      if (prefersReducedMotion) {
+        currentX = targetX;
+      } else {
+        const factor = 1 - Math.exp(-DAMP_SPEED * dt);
+        currentX += (targetX - currentX) * factor;
+        if (Math.abs(targetX - currentX) < 0.08) {
+          currentX = targetX;
+        }
+      }
 
       metricsRef.current = {
         maxScroll,
-        thumbTop,
-        thumbHeight,
-        usableTrack,
+        usableTravel,
+        barHeight,
       };
 
-      thumb.style.height = `${thumbHeight.toFixed(1)}px`;
-      thumb.style.transform = `translate3d(0, ${thumbTop.toFixed(1)}px, 0)`;
+      el.style.height = `${barHeight}px`;
+      el.style.opacity = isMobile ? "0.8" : "1";
+      el.style.pointerEvents = introRunning ? "none" : "auto";
+      el.style.transform = `translate3d(${currentX.toFixed(2)}px, ${targetY.toFixed(2)}px, 0)`;
+      el.setAttribute("data-expanded", isExpanded ? "true" : "false");
 
-      // Morph thumb styling cleanly from thin bright edge bar (wide rail) -> classic pill (narrow rail)
-      const thumbWidth = 6 - 2.5 * edge; // 6px narrow -> 3.5px when wide
-      thumb.style.width = `${thumbWidth.toFixed(2)}px`;
-      thumb.setAttribute("data-wide", edge > 0.35 ? "true" : "false");
-    };
+      const pct = Math.round(progress * 100);
+      if (pct !== lastAriaPercent) {
+        lastAriaPercent = pct;
+        el.setAttribute("aria-valuenow", String(pct));
+      }
 
-    const scheduleUpdate = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(update);
+      // Keep running only while horizontal slide is still settling
+      if (Math.abs(targetX - currentX) >= 0.08) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      } else {
+        lastTime = 0;
       }
     };
 
-    update();
+    const scheduleFrame = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
 
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    scheduleFrame();
 
-    const resizeObs = new ResizeObserver(scheduleUpdate);
+    window.addEventListener("scroll", scheduleFrame, { passive: true });
+    window.addEventListener("resize", scheduleFrame, { passive: true });
+
+    const resizeObs = new ResizeObserver(scheduleFrame);
     resizeObs.observe(document.documentElement);
+
+    const classObs = new MutationObserver(scheduleFrame);
+    classObs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "dir"],
+    });
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("scroll", scheduleFrame);
+      window.removeEventListener("resize", scheduleFrame);
       resizeObs.disconnect();
+      classObs.disconnect();
     };
   }, [isBare, pathname, locale]);
 
-  // Global mouse drag handlers for smooth thumb dragging synced with Lenis
+  // Global pointer drag handlers for 1:1 vertical scrubbing synced with Lenis
   useEffect(() => {
-    const onMouseMove = (e: MouseEvent) => {
-      if (!dragRef.current.active) return;
+    const onPointerMove = (e: PointerEvent) => {
+      if (!dragRef.current.active || e.pointerId !== dragRef.current.pointerId) {
+        return;
+      }
       e.preventDefault();
-      const { maxScroll, thumbHeight, usableTrack } = metricsRef.current;
-      const trackSpan = Math.max(1, usableTrack - thumbHeight);
+      const { maxScroll, usableTravel } = metricsRef.current;
+      if (maxScroll <= 0 || usableTravel <= 0) return;
+
       const dy = e.clientY - dragRef.current.startY;
       const nextScroll = Math.min(
         maxScroll,
-        Math.max(0, dragRef.current.startScrollY + (dy / trackSpan) * maxScroll)
+        Math.max(0, dragRef.current.startScrollY + (dy / usableTravel) * maxScroll)
       );
       scrollWithLenis(nextScroll, true);
     };
 
-    const onMouseUp = () => {
+    const endDrag = () => {
       if (!dragRef.current.active) return;
       dragRef.current.active = false;
-      thumbRef.current?.setAttribute("data-dragging", "false");
+      dragRef.current.pointerId = -1;
+      barRef.current?.setAttribute("data-dragging", "false");
+      document.body.classList.remove("chalk-scrollbar-dragging");
     };
 
-    window.addEventListener("mousemove", onMouseMove, { passive: false });
-    window.addEventListener("mouseup", onMouseUp);
-    window.addEventListener("blur", onMouseUp);
+    window.addEventListener("pointermove", onPointerMove, { passive: false });
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    window.addEventListener("blur", endDrag);
     return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("mouseup", onMouseUp);
-      window.removeEventListener("blur", onMouseUp);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", endDrag);
+      window.removeEventListener("blur", endDrag);
+      document.body.classList.remove("chalk-scrollbar-dragging");
     };
   }, []);
 
   if (isBare) return null;
 
-  const handleTrackMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
-    const { maxScroll, thumbHeight, usableTrack } = metricsRef.current;
-    if (maxScroll <= 0) return;
-
-    const trackSpan = Math.max(1, usableTrack - thumbHeight);
-    const clickRatio = Math.min(
-      1,
-      Math.max(0, (e.clientY - TRACK_PAD_PX - thumbHeight / 2) / trackSpan)
-    );
-    scrollWithLenis(clickRatio * maxScroll, false);
-  };
-
-  const handleThumbMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
-    e.stopPropagation();
     e.preventDefault();
     dragRef.current = {
       active: true,
+      pointerId: e.pointerId,
       startY: e.clientY,
       startScrollY: window.scrollY,
     };
-    thumbRef.current?.setAttribute("data-dragging", "true");
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore if synthetic event lacks pointer capture support
+    }
+    barRef.current?.setAttribute("data-dragging", "true");
+    document.body.classList.add("chalk-scrollbar-dragging");
   };
 
   return (
     <aside
-      ref={railRef}
-      role="region"
       aria-label="Page scrollbar and sale countdown"
-      onMouseDown={handleTrackMouseDown}
-      className="chalk-custom-scrollbar fixed top-0 bottom-0 end-0 z-[75] w-[44px] select-none max-[809px]:hidden cursor-pointer"
+      className="chalk-scroll-indicator fixed top-0 end-0 z-[75] w-0 h-dvh pointer-events-none select-none"
     >
-      {/* Solid dark editorial backdrop when expanded at top or bottom */}
       <div
-        ref={bgRef}
-        aria-hidden="true"
-        className="absolute inset-0 bg-announcement-bg border-s border-white/[0.08] pointer-events-none"
-      />
-
-      {/* Vertical Y-axis Sale Countdown (fades out smoothly as user scrolls) */}
-      <div
-        ref={contentRef}
-        aria-live="off"
-        className="absolute inset-0 flex flex-col items-center justify-center gap-3.5 py-6 px-1 pointer-events-none origin-center"
-      >
-        <VerticalSaleCountdown />
-      </div>
-
-      {/* Interactive Scrollbar Thumb */}
-      <div
-        ref={thumbRef}
-        onMouseDown={handleThumbMouseDown}
-        data-wide="true"
+        ref={barRef}
+        role="scrollbar"
+        aria-controls="chalk-page-root"
+        aria-orientation="vertical"
+        aria-label="Page scroll position"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={0}
+        data-expanded="true"
         data-dragging="false"
-        aria-hidden="true"
-        className="chalk-custom-scrollbar-thumb absolute top-0 end-[3px] rounded-full will-change-transform cursor-grab active:cursor-grabbing"
-      />
+        onPointerDown={handlePointerDown}
+        className="chalk-scroll-indicator__bar absolute top-0 end-0 w-[60px] h-[248px] pointer-events-auto touch-none select-none will-change-transform"
+      >
+        <TabSaleCountdown />
+      </div>
     </aside>
   );
 }

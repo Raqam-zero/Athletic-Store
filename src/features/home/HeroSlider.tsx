@@ -123,7 +123,7 @@ export function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
         </div>
 
         <div
-          className="absolute end-16 bottom-8 z-[5] flex items-center gap-2 max-[1023px]:end-14 max-[1023px]:bottom-6 max-[809px]:inset-x-[18px] max-[809px]:bottom-5"
+          className="absolute end-20 bottom-8 z-[5] flex items-center gap-2 max-[1023px]:end-[72px] max-[1023px]:bottom-6 max-[809px]:inset-x-[18px] max-[809px]:bottom-5"
           role="tablist"
           aria-label="Hero slides"
         >
