@@ -72,15 +72,15 @@
   --color-header-solid-bg: rgba(255, 255, 255, 0.96);
 
   /* Announcement Bar */
-  --color-announcement-bg: #0e0e0e;
+  --color-announcement-bg: #0b1b4a;
   --color-announcement-ink: #ffffff;
   --color-announcement-tile-bg: #ffffff;
-  --color-announcement-tile-ink: #0e0e0e;
+  --color-announcement-tile-ink: #0b1b4a;
 
   /* Inverted & Pill Buttons */
   --color-btn-dark-bg: #0e0e0e;
   --color-btn-dark-ink: #ffffff;
-  --color-btn-dark-hover: #242424;
+  --color-btn-dark-hover: #0b1b4a;
   --color-btn-light-bg: #ffffff;
   --color-btn-light-ink: #0e0e0e;
   --color-btn-light-hover: #f2f2f0;
@@ -95,23 +95,23 @@
   --color-shadow-sm: rgba(14, 14, 14, 0.08);
   --color-shadow-md: rgba(14, 14, 14, 0.14);
 
-  /* Brand & Express Accents */
-  --color-accent: #050fff;
-  --color-accent-hover: #040cd6;
+  /* Brand & Express Accents (Light Mode: #0B1B4A) */
+  --color-accent: #0b1b4a;
+  --color-accent-hover: #142b6e;
   --color-accent-ink: #ffffff;
-  --color-shop-pay: #5a31f4;
+  --color-shop-pay: #0b1b4a;
 
   /* Custom Scrollbar */
   --scrollbar-track: #ffffff;
-  --scrollbar-thumb: rgba(14, 14, 14, 0.22);
-  --scrollbar-thumb-hover: rgba(14, 14, 14, 0.48);
-  --scrollbar-thumb-active: #0e0e0e;
+  --scrollbar-thumb: rgba(11, 27, 74, 0.22);
+  --scrollbar-thumb-hover: rgba(11, 27, 74, 0.48);
+  --scrollbar-thumb-active: #0b1b4a;
 
-  /* Oryzo-style Floating Page Scrollbar Tab (Light Mode: obsidian tab over hero & crisp white canvas) */
-  --oryzo-bar-bg: #0e0e0e;
+  /* Oryzo-style Floating Page Scrollbar Tab (Light Mode: #0B1B4A tab over hero & crisp white canvas) */
+  --oryzo-bar-bg: #0b1b4a;
   --oryzo-bar-fg: #ffffff;
   --oryzo-bar-tile-bg: #ffffff;
-  --oryzo-bar-tile-fg: #0e0e0e;
+  --oryzo-bar-tile-fg: #0b1b4a;
   --oryzo-bar-border: rgba(255, 255, 255, 0.14);
 
   /* Typography — Plus Jakarta Sans for Latin (en/fr/de), Alexandria for Arabic (ar) */
@@ -139,7 +139,7 @@
 .dark {
   color-scheme: dark;
 
-  /* Core Palette — Dark Mode */
+  /* Core Palette — Dark Mode (Pure Black Canvas) */
   --color-bg: #0b0b0c;
   --color-ink: #f5f5f3;
   --color-ink-secondary: rgba(245, 245, 243, 0.78);
@@ -161,13 +161,13 @@
   /* Announcement Bar */
   --color-announcement-bg: #141416;
   --color-announcement-ink: #f5f5f3;
-  --color-announcement-tile-bg: #f5f5f3;
-  --color-announcement-tile-ink: #0e0e0e;
+  --color-announcement-tile-bg: #c6ff00;
+  --color-announcement-tile-ink: #0b0b0c;
 
   /* Inverted & Pill Buttons */
   --color-btn-dark-bg: #f5f5f3;
   --color-btn-dark-ink: #0e0e0e;
-  --color-btn-dark-hover: #dfdfd9;
+  --color-btn-dark-hover: #c6ff00;
   --color-btn-light-bg: #ffffff;
   --color-btn-light-ink: #0e0e0e;
   --color-btn-light-hover: #e8e8e6;
@@ -177,23 +177,23 @@
   --color-shadow-sm: rgba(0, 0, 0, 0.34);
   --color-shadow-md: rgba(0, 0, 0, 0.55);
 
-  /* Brand Accent (lifted cobalt for dark contrast) */
-  --color-accent: #2e54ff;
-  --color-accent-hover: #4668ff;
-  --color-accent-ink: #ffffff;
+  /* Brand Accent (Dark Mode: #C6FF00 with crisp dark ink) */
+  --color-accent: #c6ff00;
+  --color-accent-hover: #d4ff3d;
+  --color-accent-ink: #0b0b0c;
 
   /* Custom Scrollbar */
   --scrollbar-track: #0b0b0c;
   --scrollbar-thumb: rgba(245, 245, 243, 0.22);
   --scrollbar-thumb-hover: rgba(245, 245, 243, 0.46);
-  --scrollbar-thumb-active: #f5f5f3;
+  --scrollbar-thumb-active: #c6ff00;
 
-  /* Oryzo-style Floating Page Scrollbar Tab (Dark Mode: warm chalk off-white tab on dark canvas) */
-  --oryzo-bar-bg: #f5f5f3;
-  --oryzo-bar-fg: #0e0e0e;
-  --oryzo-bar-tile-bg: #0e0e0e;
-  --oryzo-bar-tile-fg: #f5f5f3;
-  --oryzo-bar-border: rgba(14, 14, 14, 0.14);
+  /* Oryzo-style Floating Page Scrollbar Tab (Dark Mode: #C6FF00 tab on black canvas) */
+  --oryzo-bar-bg: #c6ff00;
+  --oryzo-bar-fg: #0b0b0c;
+  --oryzo-bar-tile-bg: #0b0b0c;
+  --oryzo-bar-tile-fg: #c6ff00;
+  --oryzo-bar-border: rgba(11, 11, 12, 0.14);
 }
 
 @media (max-width: 1023px) {
