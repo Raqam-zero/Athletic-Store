@@ -1588,6 +1588,289 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+  {
+    slug: "adidas-trefoil-fleece-tracksuit",
+    name: "Adidas Trefoil Fleece Tracksuit — Jet Black",
+    category: "fleece",
+    categoryLabel: "Fleece Sets",
+    subcategory: "Winter Fleece",
+    price: 84,
+    subtitle: "Brushed cotton fleece · Hoodie & cuffed joggers",
+    badge: "BEST SELLER",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 284,
+    description:
+      "Iconic jet-black Adidas Originals Trefoil fleece tracksuit featuring a heavyweight pullover hoodie with bold white chest Trefoil print and matching tapered fleece joggers.",
+    highlights: [
+      "Heavyweight brushed cotton-blend fleece",
+      "Iconic white Trefoil chest & hip branding",
+      "Kangaroo pocket & tapered ribbed cuffs",
+    ],
+    options: [
+      { label: "Color", values: ["Jet Black"] },
+      { label: "Size", values: ["S", "M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      {
+        src: "/images/products/adidas-trefoil-fleece-tracksuit-1.webp",
+        alt: "Adidas Originals black Trefoil fleece hoodie flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/adidas-trefoil-fleece-tracksuit-2.webp",
+        alt: "Adidas Originals black Trefoil fleece joggers flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/adidas-trefoil-fleece-tracksuit-3.webp",
+        alt: "Athlete wearing full black Adidas Trefoil fleece tracksuit on gym bench",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "80% cotton / 20% recycled polyester heavyweight brushed fleece with bold screen-printed Trefoil logo, double-layer drawstring hood, and elastic-waist joggers.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic fit. Machine wash cold inside out; do not iron over logo; hang dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "white-mesh-running-sneakers",
+    name: "Essential Mesh Running Sneakers — Pure White",
+    category: "sneakers",
+    categoryLabel: "Sneakers",
+    subcategory: "Running",
+    price: 68,
+    subtitle: "Lightweight EVA midsole · Breathable mesh",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.8,
+    reviewCount: 162,
+    description:
+      "Clean pure-white everyday running and gym sneakers built with breathable open-mesh panels, tonal synthetic overlays, cushioned charcoal collar lining, and featherlight sculpted EVA midsole.",
+    highlights: [
+      "Breathable open-mesh & tonal overlays",
+      "Featherlight cushioned EVA midsole",
+      "Padded charcoal collar & heel pull tab",
+    ],
+    options: [
+      { label: "Color", values: ["Pure White"] },
+      { label: "Size", values: ["40", "41", "42", "43", "44", "45"] },
+    ],
+    images: [
+      {
+        src: "/images/products/white-mesh-running-sneakers-1.webp",
+        alt: "Pure white breathable mesh everyday running sneakers pair",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Breathable engineered mesh upper with supportive synthetic mudguard, soft charcoal textile collar lining, cushioned EVA foam midsole, and durable rubber tread.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing for daily training and walking. Wipe clean with a damp cloth and mild soap.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "camo-sport-clogs",
+    name: "LiteRide Camo Recovery Clogs — Slate & Black",
+    category: "sneakers",
+    categoryLabel: "Sneakers",
+    subcategory: "Sport Clogs",
+    price: 44,
+    subtitle: "Perforated foam · Pivoting heel strap",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 193,
+    description:
+      "Ultra-lightweight post-workout recovery clogs in slate-blue and charcoal camouflage featuring breathable 360-degree perforated uppers, massaging footbed nubs, and a pivoting heel strap.",
+    highlights: [
+      "360° breathable perforated foam upper",
+      "Cushioned recovery footbed & pivoting strap",
+      "Waterproof, quick-rinse post-gym comfort",
+    ],
+    options: [
+      { label: "Color", values: ["Slate Camo / Black"] },
+      { label: "Size", values: ["40", "41", "42", "43", "44", "45"] },
+    ],
+    images: [
+      {
+        src: "/images/products/camo-sport-clogs-1.webp",
+        alt: "Slate and black camouflage perforated recovery sport clogs",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Soft molded closed-cell foam with slate camo print, massaging textured footbed, pivoting backstrap for locked-in or slip-on wear, and non-marking outsole.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed roomy fit. Rinse with cool water and mild soap; keep out of extreme direct heat.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "grey-camo-polo-tracksuit",
+    name: "Summer Camo Polo Tracksuit — Grey & Light Grey",
+    category: "tracksuits",
+    categoryLabel: "Tracksuits",
+    subcategory: "Summer Sets",
+    price: 58,
+    subtitle: "Breathable piqué polo · Matching summer joggers",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.8,
+    reviewCount: 128,
+    description:
+      "Two-piece summer athletic set pairing a short-sleeve grey micro-camo polo with crisp white contrast collar and cuffs alongside lightweight light-grey drawstring joggers.",
+    highlights: [
+      "Breathable summer micro-camo piqué polo",
+      "Crisp white contrast collar & sleeve trim",
+      "Lightweight light-grey drawstring joggers",
+    ],
+    options: [
+      { label: "Color", values: ["Grey Camo / Light Grey"] },
+      { label: "Size", values: ["S", "M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      {
+        src: "/images/products/grey-camo-polo-tracksuit-1.webp",
+        alt: "Grey camo short-sleeve polo and light grey summer jogger set flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Breathable cotton-poly micro-piqué polo shirt with contrast white ribbed collar and cuff trim, paired with lightweight summer-weight tapered joggers.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Regular athletic fit. Machine wash cold with like colors; hang dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "burgundy-camo-polo-tracksuit",
+    name: "Summer Camo Polo Tracksuit — Burgundy & Black",
+    category: "tracksuits",
+    categoryLabel: "Tracksuits",
+    subcategory: "Summer Sets",
+    price: 58,
+    subtitle: "Breathable piqué polo · Matching black joggers",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.8,
+    reviewCount: 135,
+    description:
+      "Two-piece summer tracksuit pairing a burgundy micro-camo short-sleeve polo with crisp white collar and sleek jet-black lightweight joggers for warm-weather comfort.",
+    highlights: [
+      "Burgundy micro-camo breathable polo",
+      "Crisp white collar & embroidered chest crest",
+      "Lightweight jet-black tapered joggers",
+    ],
+    options: [
+      { label: "Color", values: ["Burgundy Camo / Black"] },
+      { label: "Size", values: ["S", "M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      {
+        src: "/images/products/burgundy-camo-polo-tracksuit-1.webp",
+        alt: "Burgundy camo short-sleeve polo and black summer jogger set flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Lightweight breathable cotton-blend piqué polo with white contrast collar and matching summer-weight jet-black drawstring joggers.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Regular athletic fit. Machine wash cold inside out; hang dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "matte-white-shaker-bottle",
+    name: "Matte White Gym Shaker Bottle — 700ml",
+    category: "bags",
+    categoryLabel: "School Bags",
+    subcategory: "Accessories",
+    price: 18,
+    subtitle: "BPA-free · Leak-proof flip cap & measurement scale",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 210,
+    description:
+      "Minimalist matte-white 700ml gym shaker bottle with embossed ml/oz volume markings, integrated carry loop, and leak-proof snap-lock flip spout for smooth mixing anywhere.",
+    highlights: [
+      "700ml / 24oz embossed measurement scale",
+      "Leak-proof snap-lock flip cap & carry loop",
+      "BPA-free, odor-resistant & dishwasher safe",
+    ],
+    options: [
+      { label: "Color", values: ["Matte White"] },
+      { label: "Size", values: ["700 ml"] },
+    ],
+    images: [
+      {
+        src: "/images/products/matte-white-shaker-bottle-1.webp",
+        alt: "Minimalist matte white 700ml gym shaker bottle with flip cap",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Food-grade BPA-free polypropylene body with matte finish, embossed oz/ml markings, twist-tight lid, snap-lock drinking spout, and integrated carry loop.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Fits standard car and gym cup holders. Top-rack dishwasher safe; rinse promptly after shakes.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {

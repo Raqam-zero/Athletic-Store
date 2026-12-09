@@ -3207,6 +3207,330 @@ export const PRODUCT_TRANSLATIONS: Record<
       ],
     },
   },
+  "adidas-trefoil-fleece-tracksuit": {
+    en: {
+      name: "Adidas Trefoil Fleece Tracksuit — Jet Black",
+      subtitle: "Brushed cotton fleece · Hoodie & cuffed joggers",
+      category_label: "Fleece Sets",
+      subcategory: "Winter Fleece",
+      description:
+        "Iconic jet-black Adidas Originals Trefoil fleece tracksuit featuring a heavyweight pullover hoodie with bold white chest Trefoil print and matching tapered fleece joggers.",
+      highlights: [
+        "Heavyweight brushed cotton-blend fleece",
+        "Iconic white Trefoil chest & hip branding",
+        "Kangaroo pocket & tapered ribbed cuffs",
+      ],
+    },
+    ar: {
+      name: "ترنج أديداس تريفويل ميلتون شتوي — أسود فاحم",
+      subtitle: "قطن ميلتون ثقيل · هودي + بنطلون جوجر",
+      category_label: "ترنجات شتوي",
+      subcategory: "ميلتون شتوي",
+      description:
+        "ترنج أديداس أوريجينالز باللون الأسود الفاحم مع شعار تريفويل أبيض بارز على الصدر والبنطلون، مصنوع من قطن ميلتون شتوي مبطّن ودافئ.",
+      highlights: [
+        "قطن ميلتون شتوي ثقيل ومبطّن من الداخل",
+        "شعار Adidas Trefoil الأبيض الأيقوني",
+        "جيب أمامي وأساور مطاطية محكمة",
+      ],
+    },
+    fr: {
+      name: "Survêtement Molleton Adidas Trefoil — Noir Intense",
+      subtitle: "Molleton gratté · Sweat & jogging",
+      category_label: "Ensembles Molleton",
+      subcategory: "Molleton Hiver",
+      description:
+        "Survêtement Adidas Originals noir intense composé d’un sweat à capuche à grand logo Trèfle blanc et d’un jogging fuselé assorti.",
+      highlights: [
+        "Molleton de coton épais et chaud",
+        "Logo Adidas Trefoil blanc emblématique",
+        "Poche kangourou et chevilles côtelées",
+      ],
+    },
+    de: {
+      name: "Adidas Trefoil Fleece-Trainingsanzug — Tiefschwarz",
+      subtitle: "Angerautes Baumwollfleece · Hoodie & Jogger",
+      category_label: "Fleece-Sets",
+      subcategory: "Winter-Fleece",
+      description:
+        "Ikonischer tiefschwarzer Adidas Originals Trefoil Fleece-Trainingsanzug mit weißem Brust-Trefoil-Print und passender Jogginghose.",
+      highlights: [
+        "Schweres angerautes Baumwollfleece",
+        "Ikonisches weißes Trefoil-Logo",
+        "Kängurutasche & Rippbündchen",
+      ],
+    },
+  },
+  "white-mesh-running-sneakers": {
+    en: {
+      name: "Essential Mesh Running Sneakers — Pure White",
+      subtitle: "Lightweight EVA midsole · Breathable mesh",
+      category_label: "Sneakers",
+      subcategory: "Running",
+      description:
+        "Clean pure-white everyday running and gym sneakers built with breathable open-mesh panels, tonal synthetic overlays, cushioned charcoal collar lining, and featherlight sculpted EVA midsole.",
+      highlights: [
+        "Breathable open-mesh & tonal overlays",
+        "Featherlight cushioned EVA midsole",
+        "Padded charcoal collar & heel pull tab",
+      ],
+    },
+    ar: {
+      name: "كوتشي جري شبكي خفيف — أبيض نقي",
+      subtitle: "نعل EVA خفيف · شبكة مسامية للتهوية",
+      category_label: "كوتشيات",
+      subcategory: "جري",
+      description:
+        "كوتشي جري وتمرين يومي باللون الأبيض النقي مع شبكة مسامية للتهوية وبطانة كاحل ناعمة ونعل EVA فائق الخفة.",
+      highlights: [
+        "شبكة مسامية عالية التهوية",
+        "نعل EVA خفيف ومريح للمشي والجري",
+        "بطانة كاحل ناعمة وعروة سحب خلفية",
+      ],
+    },
+    fr: {
+      name: "Baskets Running Mesh — Blanc Pur",
+      subtitle: "Semelle EVA légère · Mesh respirant",
+      category_label: "Baskets",
+      subcategory: "Running",
+      description:
+        "Baskets de running blanc pur pour le sport et le quotidien, dotées de panneaux mesh respirants et d’une semelle EVA ultra-légère.",
+      highlights: [
+        "Mesh respirant et renforts ton sur ton",
+        "Semelle intermédiaire EVA ultra-légère",
+        "Col matelassé anthracite et languette talon",
+      ],
+    },
+    de: {
+      name: "Essential Mesh-Laufschuhe — Reinweiß",
+      subtitle: "Leichte EVA-Sohle · Atmungsaktives Mesh",
+      category_label: "Sneaker",
+      subcategory: "Running",
+      description:
+        "Reinweiße Alltags- und Laufschuhe mit atmungsaktivem Mesh, gepolstertem Anthrazit-Kragen und federleichter EVA-Mittelsohle.",
+      highlights: [
+        "Atmungsaktives Mesh & tonale Overlays",
+        "Federleichte gedämpfte EVA-Mittelsohle",
+        "Gepolsterter Schaft & Fersenschlaufe",
+      ],
+    },
+  },
+  "camo-sport-clogs": {
+    en: {
+      name: "LiteRide Camo Recovery Clogs — Slate & Black",
+      subtitle: "Perforated foam · Pivoting heel strap",
+      category_label: "Sneakers",
+      subcategory: "Sport Clogs",
+      description:
+        "Ultra-lightweight post-workout recovery clogs in slate-blue and charcoal camouflage featuring breathable 360-degree perforated uppers, massaging footbed nubs, and a pivoting heel strap.",
+      highlights: [
+        "360° breathable perforated foam upper",
+        "Cushioned recovery footbed & pivoting strap",
+        "Waterproof, quick-rinse post-gym comfort",
+      ],
+    },
+    ar: {
+      name: "كروكس رياضي مموّه لايت رايد — رمادي × أسود",
+      subtitle: "فوم مخرّم للتهوية · حزام خلفي متحرك",
+      category_label: "كوتشيات",
+      subcategory: "كروكس رياضي",
+      description:
+        "كروكس رياضي فائق الخفة بنقشة مموّهة رمادي وأسود مع فتحات تهوية 360 درجة ونعل داخلي مريح وحزام خلفي متحرك ومقاوم للماء.",
+      highlights: [
+        "تهوية 360 درجة وخامة فوم فائقة الخفة",
+        "فرش داخلي مريح وحزام خلفي متحرك",
+        "مقاوم للماء وسهل التنظيف بعد التمرين",
+      ],
+    },
+    fr: {
+      name: "Sabots Sport Camo LiteRide — Ardoise & Noir",
+      subtitle: "Mousse perforée · Bride talon pivotante",
+      category_label: "Baskets",
+      subcategory: "Sabots Sport",
+      description:
+        "Sabots de récupération ultra-légers camouflage ardoise et noir avec dessus perforé respirant, semelle massante et bride pivotante.",
+      highlights: [
+        "Mousse perforée respirante à 360°",
+        "Semelle confort et bride pivotante",
+        "Imperméable et facile à rincer",
+      ],
+    },
+    de: {
+      name: "LiteRide Camo Recovery-Clogs — Schiefer & Schwarz",
+      subtitle: "Perforierter Schaum · Klappbarer Fersenriemen",
+      category_label: "Sneaker",
+      subcategory: "Sport-Clogs",
+      description:
+        "Ultraleichte Recovery-Clogs in Schiefer-Schwarz-Camo mit 360°-Belüftung, gedämpftem Fußbett und schwenkbarem Fersenriemen.",
+      highlights: [
+        "360° atmungsaktiver perforierter Schaum",
+        "Gedämpftes Fußbett & schwenkbarer Riemen",
+        "Wasserfest und leicht abzuspülen",
+      ],
+    },
+  },
+  "grey-camo-polo-tracksuit": {
+    en: {
+      name: "Summer Camo Polo Tracksuit — Grey & Light Grey",
+      subtitle: "Breathable piqué polo · Matching summer joggers",
+      category_label: "Tracksuits",
+      subcategory: "Summer Sets",
+      description:
+        "Two-piece summer athletic set pairing a short-sleeve grey micro-camo polo with crisp white contrast collar and cuffs alongside lightweight light-grey drawstring joggers.",
+      highlights: [
+        "Breathable summer micro-camo piqué polo",
+        "Crisp white contrast collar & sleeve trim",
+        "Lightweight light-grey drawstring joggers",
+      ],
+    },
+    ar: {
+      name: "ترنج صيفي بولو مموّه — رمادي × رمادي فاتح",
+      subtitle: "تيشيرت بولو بيكيه · بنطلون صيفي خفيف",
+      category_label: "ترنجات رياضية",
+      subcategory: "ترنجات صيفي",
+      description:
+        "ترنج صيفي قطعتين يجمع بين تيشيرت بولو رمادي بنقشة ميكرو كامو مع ياقة بيضاء أنيقة وبنطلون جوجر رمادي فاتح خفيف.",
+      highlights: [
+        "تيشيرت بولو بيكيه صيفي مسامي",
+        "ياقة وأكمام بيضاء متباينة أنيقة",
+        "بنطلون جوجر رمادي فاتح خفيف",
+      ],
+    },
+    fr: {
+      name: "Ensemble Polo Été Camo — Gris & Gris Clair",
+      subtitle: "Polo piqué respirant · Jogging léger",
+      category_label: "Survêtements",
+      subcategory: "Ensembles Été",
+      description:
+        "Ensemble d’été 2 pièces associant un polo micro-camo gris à col blanc contrasté et un jogging léger gris clair à cordon.",
+      highlights: [
+        "Polo piqué micro-camo respirant",
+        "Col et bordures de manches blancs",
+        "Jogging léger gris clair à cordon",
+      ],
+    },
+    de: {
+      name: "Sommer Camo-Polo-Trainingsanzug — Grau & Hellgrau",
+      subtitle: "Atmungsaktives Piqué-Polo · Leichte Jogginghose",
+      category_label: "Trainingsanzüge",
+      subcategory: "Sommer-Sets",
+      description:
+        "Zweiteiliges Sommer-Set aus grauem Mikro-Camo-Poloshirt mit weißem Kragen und leichter hellgrauer Jogginghose.",
+      highlights: [
+        "Atmungsaktives Sommer-Piqué-Poloshirt",
+        "Weißer Kontrastkragen & Ärmelabschlüsse",
+        "Leichte hellgraue Jogginghose",
+      ],
+    },
+  },
+  "burgundy-camo-polo-tracksuit": {
+    en: {
+      name: "Summer Camo Polo Tracksuit — Burgundy & Black",
+      subtitle: "Breathable piqué polo · Matching black joggers",
+      category_label: "Tracksuits",
+      subcategory: "Summer Sets",
+      description:
+        "Two-piece summer tracksuit pairing a burgundy micro-camo short-sleeve polo with crisp white collar and sleek jet-black lightweight joggers for warm-weather comfort.",
+      highlights: [
+        "Burgundy micro-camo breathable polo",
+        "Crisp white collar & embroidered chest crest",
+        "Lightweight jet-black tapered joggers",
+      ],
+    },
+    ar: {
+      name: "ترنج صيفي بولو مموّه — نبيتي × أسود",
+      subtitle: "تيشيرت بولو بيكيه · بنطلون أسود خفيف",
+      category_label: "ترنجات رياضية",
+      subcategory: "ترنجات صيفي",
+      description:
+        "ترنج صيفي قطعتين يجمع بين تيشيرت بولو نبيتي بنقشة ميكرو كامو مع ياقة بيضاء وبنطلون جوجر أسود خفيف ومريح للصيف.",
+      highlights: [
+        "تيشيرت بولو نبيتي مسامي للصيف",
+        "ياقة بيضاء وشعار مطرّز على الصدر",
+        "بنطلون جوجر أسود فاحم خفيف",
+      ],
+    },
+    fr: {
+      name: "Ensemble Polo Été Camo — Bordeaux & Noir",
+      subtitle: "Polo piqué respirant · Jogging noir léger",
+      category_label: "Survêtements",
+      subcategory: "Ensembles Été",
+      description:
+        "Ensemble d’été 2 pièces associant un polo micro-camo bordeaux à col blanc et un jogging noir léger fuselé.",
+      highlights: [
+        "Polo bordeaux micro-camo respirant",
+        "Col blanc et écusson brodé poitrine",
+        "Jogging fuselé noir léger",
+      ],
+    },
+    de: {
+      name: "Sommer Camo-Polo-Trainingsanzug — Burgunder & Schwarz",
+      subtitle: "Atmungsaktives Piqué-Polo · Schwarze Jogginghose",
+      category_label: "Trainingsanzüge",
+      subcategory: "Sommer-Sets",
+      description:
+        "Zweiteiliges Sommer-Set aus burgunderrotem Mikro-Camo-Poloshirt mit weißem Kragen und leichter schwarzer Jogginghose.",
+      highlights: [
+        "Atmungsaktives burgunderrotes Camo-Polo",
+        "Weißer Kragen & gesticktes Brustemblem",
+        "Leichte schwarze schmale Jogginghose",
+      ],
+    },
+  },
+  "matte-white-shaker-bottle": {
+    en: {
+      name: "Matte White Gym Shaker Bottle — 700ml",
+      subtitle: "BPA-free · Leak-proof flip cap & measurement scale",
+      category_label: "School Bags",
+      subcategory: "Accessories",
+      description:
+        "Minimalist matte-white 700ml gym shaker bottle with embossed ml/oz volume markings, integrated carry loop, and leak-proof snap-lock flip spout for smooth mixing anywhere.",
+      highlights: [
+        "700ml / 24oz embossed measurement scale",
+        "Leak-proof snap-lock flip cap & carry loop",
+        "BPA-free, odor-resistant & dishwasher safe",
+      ],
+    },
+    ar: {
+      name: "شيكر جيم أبيض مطفي — 700 مل",
+      subtitle: "خالي من BPA · غطاء محكم ضد التسريب",
+      category_label: "شنط مدارس",
+      subcategory: "إكسسوارات",
+      description:
+        "شيكر رياضي أبيض مطفي بسعة 700 مل مع تدريج قياس بارز وحلقة حمل مدمجة وغطاء محكم الإغلاق مانع للتسريب.",
+      highlights: [
+        "سعة 700 مل مع تدريج قياس واضح",
+        "غطاء محكم مانع للتسريب مع حلقة حمل",
+        "آمن صحياً وخالي من BPA ومقاوم للروائح",
+      ],
+    },
+    fr: {
+      name: "Shaker de Sport Blanc Mat — 700 ml",
+      subtitle: "Sans BPA · Bouchon étanche & graduations",
+      category_label: "Sacs d’École",
+      subcategory: "Accessoires",
+      description:
+        "Shaker de sport blanc mat minimaliste de 700 ml avec graduations en relief, boucle de transport intégrée et bouchon étanche.",
+      highlights: [
+        "Graduations 700 ml / 24 oz en relief",
+        "Bouchon clapet étanche et boucle de transport",
+        "Sans BPA, anti-odeurs et passe au lave-vaisselle",
+      ],
+    },
+    de: {
+      name: "Matte Weiße Gym-Shaker-Flasche — 700 ml",
+      subtitle: "BPA-frei · Auslaufsicherer Klappdeckel",
+      category_label: "Schulrucksäcke",
+      subcategory: "Zubehör",
+      description:
+        "Minimalistischer matt-weißer 700-ml-Gym-Shaker mit geprägter Skala, Trageschlaufe und auslaufsicherem Klappverschluss.",
+      highlights: [
+        "700 ml / 24 oz geprägte Messskala",
+        "Auslaufsicherer Verschluss & Trageschlaufe",
+        "BPA-frei, geruchsresistent & spülmaschinenfest",
+      ],
+    },
+  },
 };
 
 export const REVIEW_TRANSLATIONS: Record<

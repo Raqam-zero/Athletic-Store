@@ -313,6 +313,42 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
     fr: "Noir / Rouge Carmin",
     de: "Schwarz / Karmesinrot",
   },
+  "Pure White": {
+    en: "Pure White",
+    ar: "أبيض نقي",
+    fr: "Blanc Pur",
+    de: "Reinweiß",
+  },
+  "Slate Camo / Black": {
+    en: "Slate Camo / Black",
+    ar: "رمادي مموّه / أسود",
+    fr: "Camo Ardoise / Noir",
+    de: "Schiefer-Camo / Schwarz",
+  },
+  "Grey Camo / Light Grey": {
+    en: "Grey Camo / Light Grey",
+    ar: "رمادي مموّه / رمادي فاتح",
+    fr: "Camo Gris / Gris Clair",
+    de: "Grau-Camo / Hellgrau",
+  },
+  "Burgundy Camo / Black": {
+    en: "Burgundy Camo / Black",
+    ar: "نبيتي مموّه / أسود",
+    fr: "Camo Bordeaux / Noir",
+    de: "Burgunder-Camo / Schwarz",
+  },
+  "Matte White": {
+    en: "Matte White",
+    ar: "أبيض مطفي",
+    fr: "Blanc Mat",
+    de: "Mattweiß",
+  },
+  "700 ml": {
+    en: "700 ml",
+    ar: "700 مل",
+    fr: "700 ml",
+    de: "700 ml",
+  },
 };
 
 export function localizeProductOptions(
@@ -2805,6 +2841,306 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
         title: "Passform und Pflege",
         content:
           "Fällt größengetreu in EU-Größen aus. Sanft mit weicher Bürste reinigen und lufttrocknen.",
+      },
+    ],
+  },
+  "adidas-trefoil-fleece-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "80% cotton / 20% recycled polyester heavyweight brushed fleece with bold screen-printed Trefoil logo, double-layer drawstring hood, and elastic-waist joggers.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic fit. Machine wash cold inside out; do not iron over logo; hang dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "80% قطن و20% بوليستر ميلتون شتوي مبطّن مع شعار Trefoil مطبوع، كابتشو مزدوج بأربطة، وبنطلون جوجر بخصر مطاطي.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية مريحة. يُغسل بماء بارد مقلوباً ولا يُكوى فوق الشعار.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "80 % coton / 20 % polyester recyclé, molleton gratté épais, logo Trèfle sérigraphié, capuche doublée et jogging taille élastique.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique décontractée. Laver à froid sur l’envers ; ne pas repasser le logo.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "80 % Baumwolle / 20 % recyceltes Polyester, schweres Fleece mit Trefoil-Print, doppellagige Kapuze und Jogginghose.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Entspannte sportliche Passform. Auf links kalt waschen, Logo nicht bügeln.",
+      },
+    ],
+  },
+  "white-mesh-running-sneakers": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Breathable engineered mesh upper with supportive synthetic mudguard, soft charcoal textile collar lining, cushioned EVA foam midsole, and durable rubber tread.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing for daily training and walking. Wipe clean with a damp cloth and mild soap.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "جزء علوي من الشبكة المسامية مع دعامات جانبية وبطانة كاحل ناعمة ونعل EVA خفيف ومقاوم للصدمات.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاسات أوروبية قياسية للجري والمشي اليومي. يُنظّف بقطعة قماش مبللة وصابون لطيف.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Empeigne en mesh respirant, renforts synthétiques, doublure de col anthracite douce, semelle mousse EVA et semelle caoutchouc.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Taille EU standard. Nettoyer au chiffon humide avec du savon doux.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Atmungsaktives Mesh-Obermaterial, synthetische Overlays, weiches Kragenfutter, gedämpfte EVA-Mittelsohle und Gummi-Profil.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Fällt größengetreu in EU-Größen aus. Mit feuchtem Tuch und milder Seife reinigen.",
+      },
+    ],
+  },
+  "camo-sport-clogs": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Soft molded closed-cell foam with slate camo print, massaging textured footbed, pivoting backstrap for locked-in or slip-on wear, and non-marking outsole.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed roomy fit. Rinse with cool water and mild soap; keep out of extreme direct heat.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "فوم ناعم مقولب بنقشة مموّهة، فرش داخلي مريح، حزام خلفي متحرك للارتداء السريع أو الثابت، ونعل لا يترك أثراً.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة مريحة وواسعة. يُشطف بماء بارد وصابون لطيف ويُحفظ بعيداً عن الحرارة المباشرة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Mousse souple moulée motif camo ardoise, assise plantaire texturée, bride arrière pivotante et semelle non marquante.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe ample confortable. Rincer à l’eau fraîche et au savon doux.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Weicher geformter Schaum im Schiefer-Camo-Look, strukturiertes Fußbett, schwenkbarer Fersenriemen und abriebfeste Sohle.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Lockere Passform. Mit kaltem Wasser und milder Seife abspülen.",
+      },
+    ],
+  },
+  "grey-camo-polo-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Breathable cotton-poly micro-piqué polo shirt with contrast white ribbed collar and cuff trim, paired with lightweight summer-weight tapered joggers.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Regular athletic fit. Machine wash cold with like colors; hang dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "تيشيرت بولو بيكيه قطني مسامي بياقة وأكمام بيضاء متباينة مع بنطلون جوجر صيفي خفيف.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية قياسية. يُغسل بماء بارد مع ألوان مشابهة ويُجفف في الهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Polo en micro-piqué respirant à col et bordures blancs, assorti à un jogging léger fuselé.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique standard. Lavage à froid avec des couleurs similaires.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Atmungsaktives Mikro-Piqué-Poloshirt mit weißem Kragen, kombiniert mit leichter schmaler Sommer-Jogginghose.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Sportliche Regular-Fit-Passform. Kalt mit ähnlichen Farben waschen.",
+      },
+    ],
+  },
+  "burgundy-camo-polo-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Lightweight breathable cotton-blend piqué polo with white contrast collar and matching summer-weight jet-black drawstring joggers.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Regular athletic fit. Machine wash cold inside out; hang dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "تيشيرت بولو قطني خفيف ومسامي بياقة بيضاء متباينة مع بنطلون جوجر صيفي أسود بأربطة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية قياسية. يُغسل بماء بارد مقلوباً ويُجفف في الهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Polo léger en piqué coton mélangé à col blanc contrasté et jogging d’été noir à cordon.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique standard. Lavage à froid sur l’envers ; sécher à l’air libre.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Leichtes Piqué-Poloshirt mit weißem Kragen und passende schwarze Sommer-Jogginghose mit Kordelzug.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Sportliche Regular-Fit-Passform. Auf links kalt waschen, lufttrocknen.",
+      },
+    ],
+  },
+  "matte-white-shaker-bottle": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Food-grade BPA-free polypropylene body with matte finish, embossed oz/ml markings, twist-tight lid, snap-lock drinking spout, and integrated carry loop.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Fits standard car and gym cup holders. Top-rack dishwasher safe; rinse promptly after shakes.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "بولي بروبيلين غذائي خالي من BPA بلمسة مطفية وتدريج قياس بارز وغطاء محكم الإغلاق وحلقة حمل مدمجة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مناسب لحوامل الأكواب القياسية وآمن للرف العلوي في غسالة الأطباق. يُشطف بعد الاستخدام مباشرة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Polypropylène alimentaire sans BPA finition mate, graduations ml/oz en relief, couvercle vissé étanche et boucle de transport.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Compatible porte-gobelets standard. Passe au panier supérieur du lave-vaisselle.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Lebensmittelechtes BPA-freies Polypropylen mit mattem Finish, geprägter ml/oz-Skala, dichtem Schraubdeckel und Trageschlaufe.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Passt in gängige Getränkehalter. Spülmaschinenfest im oberen Fach.",
       },
     ],
   },
