@@ -235,6 +235,36 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
     fr: "Blanc / Noir",
     de: "Weiß / Schwarz",
   },
+  "Forest Green / Cream": {
+    en: "Forest Green / Cream",
+    ar: "أخضر زيتي / كريمي",
+    fr: "Vert Forêt / Crème",
+    de: "Waldgrün / Creme",
+  },
+  "Dusty Rose / Black": {
+    en: "Dusty Rose / Black",
+    ar: "كشمير / أسود",
+    fr: "Rose Poudré / Noir",
+    de: "Altrosa / Schwarz",
+  },
+  "Charcoal / Yellow": {
+    en: "Charcoal / Yellow",
+    ar: "رمادي فحمي / أصفر",
+    fr: "Anthracite / Jaune",
+    de: "Anthrazit / Gelb",
+  },
+  "Black / Silver Camo": {
+    en: "Black / Silver Camo",
+    ar: "أسود / فضي مموّه",
+    fr: "Noir / Camo Argent",
+    de: "Schwarz / Silber-Camo",
+  },
+  "One Size (17\")": {
+    en: "One Size (17\")",
+    ar: "مقاس موحّد (17 بوصة)",
+    fr: "Taille unique (43 cm)",
+    de: "Einheitsgröße (17 Zoll)",
+  },
 };
 
 export function localizeProductOptions(
@@ -2227,6 +2257,206 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
         title: "Passform und Pflege",
         content:
           "Entspannte sportliche Passform. Weißes Oberteil und schwarze Hose separat kalt waschen.",
+      },
+    ],
+  },
+  "forest-green-backpack": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Durable water-repellent nylon shell with contrast cream zip tracks, padded inner book sleeve, two front organizer pockets, side bottle holders, and removable plush charm.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "17-inch everyday school capacity with adjustable padded straps. Spot clean with mild soap and damp cloth.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة نايلون متينة مقاومة للماء مع سحّابات كريمي متباينة، جيب داخلي مبطّن للكتب، جيبان أماميان منظمان، حاملات زجاجات جانبية، وميدالية دبدوب قابلة للفصل.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس 17 بوصة مناسب للمدرسة اليومية مع أحزمة مبطّنة قابلة للتعديل. يُنظّف بقطعة قماش مبللة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Nylon déperlant résistant avec zips crème contrastés, compartiment intérieur rembourré, deux poches avant et porte-clés peluche amovible.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Format scolaire 43 cm avec bretelles réglables matelassées. Nettoyer à l’éponge humide.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Strapazierfähiges wasserabweisendes Nylon mit cremefarbenen Reißverschlüssen, gepolstertem Innenfach, zwei Fronttaschen und abnehmbarem Teddy-Anhänger.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "17-Zoll-Schulformat mit verstellbaren gepolsterten Gurten. Mit feuchtem Tuch abwischen.",
+      },
+    ],
+  },
+  "cat-dusty-rose-backpack": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "600D abrasion-resistant polyester canvas with reinforced bottom panel, roomy A4/laptop main compartment, zippered front utility pocket, and top grab handle.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "17-inch standard school & campus capacity with cushioned adjustable straps. Wipe clean with a damp cloth.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "كانفاس بوليستر 600D مقاوم للاحتكاك مع قاعدة مقوّاة، جيب رئيسي واسع للكتب واللابتوب، جيب أمامي بسحّاب، ومقبض علوي متين.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس 17 بوصة مناسب للمدرسة والجامعة مع أحزمة مبطّنة قابلة للتعديل. يُمسح بقطعة قماش مبللة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Toile polyester 600D résistante à l’abrasion avec fond renforcé, grand compartiment A4/ordinateur, poche avant zippée et poignée supérieure.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Format 43 cm pour l’école ou le campus avec bretelles rembourrées réglables. Nettoyer avec un chiffon humide.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Abriebfestes 600D-Polyester-Canvas mit verstärktem Boden, geräumigem A4-/Laptop-Hauptfach, Front-Reißverschlusstasche und Tragegriff.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "17-Zoll-Schul- und Campus-Format mit gepolsterten verstellbaren Gurten. Feucht abwischen.",
+      },
+    ],
+  },
+  "cat-charcoal-backpack": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Heavy-duty 600D polyester shell, full-width zippered front organizer pocket, reinforced stitching, padded back panel, and internal 15-inch laptop/notebook divider.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "17-inch everyday school & commute capacity with ergonomic shoulder straps. Wipe clean with a damp cloth.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة بوليستر 600D ثقيلة، جيب أمامي أفقي بسحّاب بعرض الشنطة، خياطة مقوّاة، ظهر مبطّن، وفواصل داخلية للكتب أو لابتوب 15 بوصة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس 17 بوصة للاستخدام اليومي والمدرسة مع أحزمة مريحة. يُمسح بقطعة قماش مبللة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Polyester 600D robuste, poche frontale zippée pleine largeur, coutures renforcées, dos matelassé et séparateur interne pour ordinateur 15 pouces.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Format 43 cm pour l’école et les trajets quotidiens avec bretelles ergonomiques. Nettoyer avec un chiffon humide.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Robustes 600D-Polyester, durchgehende Front-Reißverschlusstasche, verstärkte Nähte, gepolsterter Rücken und 15-Zoll-Laptopfach.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "17-Zoll-Format für Schule und Alltag mit ergonomischen Schultergurten. Feucht abwischen.",
+      },
+    ],
+  },
+  "golden-star-backpack": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Water-resistant black and silver-camo polyester body, spacious dual main compartments, front zip flap pocket, detachable side pencil case, and padded back.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "17-inch school & sport capacity with adjustable padded straps. Spot clean with a damp cloth.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "بوليستر مقاوم للماء باللون الأسود والفضي المموّه، جيبان رئيسيان واسعان، جيب أمامي بغطاء، مقلمة جانبية قابلة للفصل، وظهر مبطّن.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس 17 بوصة مناسب للمدرسة والرياضة مع أحزمة مبطّنة قابلة للتعديل. يُنظّف بقطعة قماش مبللة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Polyester déperlant noir et camo argenté, deux grands compartiments, poche avant zippée, trousse latérale amovible et dos matelassé.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Format 43 cm école et sport avec bretelles réglables matelassées. Nettoyer à l’éponge humide.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Wasserabweisendes Polyester in Schwarz/Silber-Camo, zwei geräumige Hauptfächer, Fronttasche, abnehmbares Seiten-Mäppchen und gepolsterter Rücken.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "17-Zoll-Schul- und Sportformat mit verstellbaren gepolsterten Gurten. Mit feuchtem Tuch reinigen.",
       },
     ],
   },

@@ -1652,6 +1652,212 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+  {
+    slug: "forest-green-backpack",
+    name: "Forest Green Multi-Pocket Backpack — Teddy Charm",
+    category: "bags",
+    categoryLabel: "School Bags",
+    subcategory: "Backpacks",
+    price: 34,
+    subtitle: "Water-repellent nylon · Multi-zip organizer",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.8,
+    reviewCount: 118,
+    description:
+      "Lightweight forest-green school backpack finished with contrast cream zippers, diagonal quick-access front pocket, lower organizer pouch, cute embroidered patch, and detachable plush teddy keychain.",
+    highlights: [
+      "Water-repellent lightweight nylon",
+      "Diagonal + lower front zip pockets",
+      "Detachable plush teddy bear keychain",
+    ],
+    options: [
+      { label: "Color", values: ["Forest Green / Cream"] },
+      { label: "Size", values: ["One Size (17\")"] },
+    ],
+    images: [
+      {
+        src: "/images/products/forest-green-backpack-1.webp",
+        alt: "Forest green multi-pocket school backpack with cream zippers and teddy charm flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/forest-green-backpack-2.webp",
+        alt: "Boy wearing forest green multi-pocket school backpack with teddy bear keychain",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Durable water-repellent nylon shell with contrast cream zip tracks, padded inner book sleeve, two front organizer pockets, side bottle holders, and removable plush charm.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "17-inch everyday school capacity with adjustable padded straps. Spot clean with mild soap and damp cloth.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "cat-dusty-rose-backpack",
+    name: "CAT Classic School Backpack — Dusty Rose",
+    category: "bags",
+    categoryLabel: "School Bags",
+    subcategory: "Backpacks",
+    price: 38,
+    subtitle: "Heavy-duty canvas · Classic round badge",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 152,
+    description:
+      "Rugged dusty-rose CAT everyday school backpack crafted from abrasion-resistant woven canvas with bold circular CAT crest, spacious main compartment, front zip pocket, and headphone port.",
+    highlights: [
+      "Abrasion-resistant heavy-duty woven canvas",
+      "Signature circular CAT front logo",
+      "Front zip pocket & padded shoulder straps",
+    ],
+    options: [
+      { label: "Color", values: ["Dusty Rose / Black"] },
+      { label: "Size", values: ["One Size (17\")"] },
+    ],
+    images: [
+      {
+        src: "/images/products/cat-dusty-rose-backpack-1.webp",
+        alt: "CAT classic dusty rose school backpack with black circular logo flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/cat-dusty-rose-backpack-2.webp",
+        alt: "Boy wearing CAT dusty rose school backpack in studio",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "600D abrasion-resistant polyester canvas with reinforced bottom panel, roomy A4/laptop main compartment, zippered front utility pocket, and top grab handle.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "17-inch standard school & campus capacity with cushioned adjustable straps. Wipe clean with a damp cloth.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "cat-charcoal-backpack",
+    name: "CAT Utility School Backpack — Charcoal & Yellow",
+    category: "bags",
+    categoryLabel: "School Bags",
+    subcategory: "Backpacks",
+    price: 38,
+    subtitle: "600D ripstop · Slim utility silhouette",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 179,
+    description:
+      "Sleek charcoal-grey CAT Caterpillar backpack featuring high-contrast yellow embroidered branding, full-width horizontal zip pocket, and structured 600D utility fabric built for heavy textbooks.",
+    highlights: [
+      "Heavyweight 600D charcoal utility fabric",
+      "Iconic yellow CAT & Caterpillar branding",
+      "Structured slim profile for books & laptop",
+    ],
+    options: [
+      { label: "Color", values: ["Charcoal / Yellow"] },
+      { label: "Size", values: ["One Size (17\")"] },
+    ],
+    images: [
+      {
+        src: "/images/products/cat-charcoal-backpack-1.webp",
+        alt: "CAT Caterpillar charcoal grey and yellow school backpack flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/cat-charcoal-backpack-2.webp",
+        alt: "Boy wearing CAT Caterpillar charcoal grey and yellow backpack",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Heavy-duty 600D polyester shell, full-width zippered front organizer pocket, reinforced stitching, padded back panel, and internal 15-inch laptop/notebook divider.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "17-inch everyday school & commute capacity with ergonomic shoulder straps. Wipe clean with a damp cloth.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "golden-star-backpack",
+    name: "Golden Star Sport Backpack + Pouch — Black & Silver",
+    category: "bags",
+    categoryLabel: "School Bags",
+    subcategory: "Backpacks",
+    price: 36,
+    subtitle: "Reflective camo · Includes detachable pencil pouch",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.8,
+    reviewCount: 134,
+    description:
+      "Sporty black-and-silver camo Golden Star school backpack with diagonal graphic stripe, oversized front pocket, side mesh pockets, and a matching clip-on silver zippered pencil pouch.",
+    highlights: [
+      "Includes matching clip-on pencil pouch",
+      "Silver camo & diagonal Golden Star graphic",
+      "Water-resistant athletic polyester shell",
+    ],
+    options: [
+      { label: "Color", values: ["Black / Silver Camo"] },
+      { label: "Size", values: ["One Size (17\")"] },
+    ],
+    images: [
+      {
+        src: "/images/products/golden-star-backpack-1.webp",
+        alt: "Golden Star black and silver camo school backpack with clip-on pencil pouch flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/golden-star-backpack-2.webp",
+        alt: "Boy wearing Golden Star black and silver camo school backpack",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Water-resistant black and silver-camo polyester body, spacious dual main compartments, front zip flap pocket, detachable side pencil case, and padded back.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "17-inch school & sport capacity with adjustable padded straps. Spot clean with a damp cloth.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {

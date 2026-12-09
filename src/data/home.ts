@@ -187,7 +187,7 @@ export const CATEGORY_CARDS: CategoryCardData[] = [
     slug: "bags",
     title: "SCHOOL BAGS",
     description: "3-piece 3D hardshell kids school sets with matching lunch bag and pencil case.",
-    count: 6,
+    count: 10,
     primaryImage: "/images/categories/bags-primary.webp",
     hoverImage: "/images/categories/bags-hover.webp",
     alt: "Kids 3-piece 3D hardshell school backpack sets with lunch bag and pencil case",

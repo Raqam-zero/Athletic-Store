@@ -2623,6 +2623,222 @@ export const PRODUCT_TRANSLATIONS: Record<
       ],
     },
   },
+  "forest-green-backpack": {
+    en: {
+      name: "Forest Green Multi-Pocket Backpack — Teddy Charm",
+      subtitle: "Water-repellent nylon · Multi-zip organizer",
+      category_label: "School Bags",
+      subcategory: "Backpacks",
+      description:
+        "Lightweight forest-green school backpack finished with contrast cream zippers, diagonal quick-access front pocket, lower organizer pouch, cute embroidered patch, and detachable plush teddy keychain.",
+      highlights: [
+        "Water-repellent lightweight nylon",
+        "Diagonal + lower front zip pockets",
+        "Detachable plush teddy bear keychain",
+      ],
+    },
+    ar: {
+      name: "شنطة ظهر مدرسية متعددة الجيوب — أخضر زيتي",
+      subtitle: "نايلون مقاوم للماء · مع ميدالية دبدوب",
+      category_label: "شنط مدارس",
+      subcategory: "شنط ظهر",
+      description:
+        "شنطة ظهر مدرسية خفيفة باللون الأخضر الزيتي مع سحّابات كريمي متباينة وجيب أمامي مائل لسهولة الوصول وجيب سفلي منظم مع ميدالية دبدوب قابلة للفصل.",
+      highlights: [
+        "خامة نايلون خفيفة مقاومة للماء",
+        "جيوب أمامية متعددة بسحّاب",
+        "ميدالية دبدوب لطيفة قابلة للفصل",
+      ],
+    },
+    fr: {
+      name: "Sac à Dos Multi-Poches Vert Forêt — Porte-Clés Ourson",
+      subtitle: "Nylon déperlant · Multi-poches zippées",
+      category_label: "Sacs d’École",
+      subcategory: "Sacs à Dos",
+      description:
+        "Sac à dos scolaire léger vert forêt à fermetures crème contrastées, poche frontale diagonale, organisateur inférieur et porte-clés ourson amovible.",
+      highlights: [
+        "Nylon léger déperlant",
+        "Poches zippées diagonale et inférieure",
+        "Porte-clés ourson en peluche amovible",
+      ],
+    },
+    de: {
+      name: "Waldgrüner Multi-Pocket-Rucksack — Teddy-Anhänger",
+      subtitle: "Wasserabweisendes Nylon · Multi-Zip",
+      category_label: "Schulrucksäcke",
+      subcategory: "Rucksäcke",
+      description:
+        "Leichter waldgrüner Schulrucksack mit cremefarbenen Kontrast-Reißverschlüssen, diagonaler Fronttasche, Organizer-Fach und abnehmbarem Plüsch-Teddy.",
+      highlights: [
+        "Leichtes wasserabweisendes Nylon",
+        "Diagonale + untere Front-Reißverschlusstaschen",
+        "Abnehmbarer Plüsch-Teddy-Anhänger",
+      ],
+    },
+  },
+  "cat-dusty-rose-backpack": {
+    en: {
+      name: "CAT Classic School Backpack — Dusty Rose",
+      subtitle: "Heavy-duty canvas · Classic round badge",
+      category_label: "School Bags",
+      subcategory: "Backpacks",
+      description:
+        "Rugged dusty-rose CAT everyday school backpack crafted from abrasion-resistant woven canvas with bold circular CAT crest, spacious main compartment, front zip pocket, and headphone port.",
+      highlights: [
+        "Abrasion-resistant heavy-duty woven canvas",
+        "Signature circular CAT front logo",
+        "Front zip pocket & padded shoulder straps",
+      ],
+    },
+    ar: {
+      name: "شنطة ظهر CAT كلاسيك — كشمير وردي",
+      subtitle: "كانفاس متين · شعار CAT الدائري",
+      category_label: "شنط مدارس",
+      subcategory: "شنط ظهر",
+      description:
+        "شنطة ظهر مدرسية CAT باللون الكشمير مصنوعة من خامة كانفاس متينة مقاومة للاحتكاك مع شعار CAT الدائري وجيب أمامي واسع وأحزمة مبطّنة.",
+      highlights: [
+        "خامة كانفاس ثقيلة مقاومة للاحتكاك",
+        "شعار CAT الدائري المميز في الأمام",
+        "جيب أمامي بسحّاب وأحزمة كتف مبطّنة",
+      ],
+    },
+    fr: {
+      name: "Sac à Dos Classique CAT — Rose Poudré",
+      subtitle: "Toile robuste · Écusson rond classique",
+      category_label: "Sacs d’École",
+      subcategory: "Sacs à Dos",
+      description:
+        "Sac à dos scolaire CAT rose poudré en toile tissée résistante à l’abrasion avec logo circulaire CAT, grand compartiment principal et poche frontale zippée.",
+      highlights: [
+        "Toile robuste résistante à l’abrasion",
+        "Logo circulaire CAT signature",
+        "Poche frontale zippée et bretelles rembourrées",
+      ],
+    },
+    de: {
+      name: "CAT Classic Schulrucksack — Altrosa",
+      subtitle: "Robustes Canvas · Klassisches Rundlogo",
+      category_label: "Schulrucksäcke",
+      subcategory: "Rucksäcke",
+      description:
+        "Robuster altrosafarbener CAT-Schulrucksack aus abriebfestem Canvas mit rundem CAT-Logo, geräumigem Hauptfach und Reißverschluss-Fronttasche.",
+      highlights: [
+        "Abriebfestes Heavy-Duty-Canvas",
+        "Markantes rundes CAT-Frontlogo",
+        "Front-Reißverschlusstasche & gepolsterte Gurte",
+      ],
+    },
+  },
+  "cat-charcoal-backpack": {
+    en: {
+      name: "CAT Utility School Backpack — Charcoal & Yellow",
+      subtitle: "600D ripstop · Slim utility silhouette",
+      category_label: "School Bags",
+      subcategory: "Backpacks",
+      description:
+        "Sleek charcoal-grey CAT Caterpillar backpack featuring high-contrast yellow embroidered branding, full-width horizontal zip pocket, and structured 600D utility fabric built for heavy textbooks.",
+      highlights: [
+        "Heavyweight 600D charcoal utility fabric",
+        "Iconic yellow CAT & Caterpillar branding",
+        "Structured slim profile for books & laptop",
+      ],
+    },
+    ar: {
+      name: "شنطة ظهر CAT كاتربيلر — رمادي فحمي × أصفر",
+      subtitle: "خامة 600D متينة · تصميم عملي أنيق",
+      category_label: "شنط مدارس",
+      subcategory: "شنط ظهر",
+      description:
+        "شنطة ظهر CAT كاتربيلر باللون الرمادي الفحمي مع شعار أصفر بارز وجيب أمامي أفقي بعرض الشنطة وخامة 600D متينة تتحمل الكتب واللابتوب.",
+      highlights: [
+        "خامة 600D ثقيلة وعملية للاستخدام اليومي",
+        "شعار CAT وCaterpillar الأصفر المميز",
+        "تصميم متماسك مناسب للكتب واللابتوب",
+      ],
+    },
+    fr: {
+      name: "Sac à Dos Utilitaire CAT — Anthracite & Jaune",
+      subtitle: "Tissu 600D · Silhouette utilitaire",
+      category_label: "Sacs d’École",
+      subcategory: "Sacs à Dos",
+      description:
+        "Sac à dos CAT Caterpillar gris anthracite rehaussé du logo jaune brodé, poche zippée horizontale pleine largeur et toile 600D conçue pour les livres lourds.",
+      highlights: [
+        "Toile utilitaire anthracite 600D épaisse",
+        "Logo jaune CAT & Caterpillar emblématique",
+        "Format structuré pour livres et ordinateur",
+      ],
+    },
+    de: {
+      name: "CAT Utility Schulrucksack — Anthrazit & Gelb",
+      subtitle: "600D Ripstop · Schlanke Utility-Form",
+      category_label: "Schulrucksäcke",
+      subcategory: "Rucksäcke",
+      description:
+        "Schlanker anthrazitgrauer CAT-Caterpillar-Rucksack mit gelbem Logo, durchgehender Front-Reißverschlusstasche und robustem 600D-Gewebe.",
+      highlights: [
+        "Schweres 600D-Utility-Gewebe in Anthrazit",
+        "Ikonisches gelbes CAT & Caterpillar Logo",
+        "Strukturiertes Profil für Bücher & Laptop",
+      ],
+    },
+  },
+  "golden-star-backpack": {
+    en: {
+      name: "Golden Star Sport Backpack + Pouch — Black & Silver",
+      subtitle: "Reflective camo · Includes detachable pencil pouch",
+      category_label: "School Bags",
+      subcategory: "Backpacks",
+      description:
+        "Sporty black-and-silver camo Golden Star school backpack with diagonal graphic stripe, oversized front pocket, side mesh pockets, and a matching clip-on silver zippered pencil pouch.",
+      highlights: [
+        "Includes matching clip-on pencil pouch",
+        "Silver camo & diagonal Golden Star graphic",
+        "Water-resistant athletic polyester shell",
+      ],
+    },
+    ar: {
+      name: "شنطة ظهر رياضية جولدن ستار + مقلمة — أسود × فضي",
+      subtitle: "نقشة فضي عاكسة · تشمل مقلمة جانبية متناسقة",
+      category_label: "شنط مدارس",
+      subcategory: "شنط ظهر",
+      description:
+        "شنطة ظهر مدرسية رياضية Golden Star باللون الأسود والفضي المموّه مع شريط جرافيك مائل وجيب أمامي كبير ومقلمة فضية جانبية قابلة للفصل.",
+      highlights: [
+        "تشمل مقلمة جانبية متناسقة قابلة للفصل",
+        "تصميم مموّه فضي مع طباعة Golden Star",
+        "خامة بوليستر رياضية مقاومة للماء",
+      ],
+    },
+    fr: {
+      name: "Sac à Dos Sport Golden Star + Trousse — Noir & Argent",
+      subtitle: "Camo argenté · Trousse amovible incluse",
+      category_label: "Sacs d’École",
+      subcategory: "Sacs à Dos",
+      description:
+        "Sac à dos scolaire sportif Golden Star noir et camo argenté avec bande diagonale, grande poche avant et trousse zippée argentée amovible assortie.",
+      highlights: [
+        "Trousse zippée amovible assortie incluse",
+        "Motif camo argenté et bande Golden Star",
+        "Polyester sportif résistant à l’eau",
+      ],
+    },
+    de: {
+      name: "Golden Star Sport-Rucksack + Mäppchen — Schwarz & Silber",
+      subtitle: "Silber-Camo · Inkl. abnehmbarem Mäppchen",
+      category_label: "Schulrucksäcke",
+      subcategory: "Rucksäcke",
+      description:
+        "Sportlicher schwarz-silberner Camo-Schulrucksack Golden Star mit diagonalem Schriftzug, großer Fronttasche und passendem abnehmbarem Mäppchen.",
+      highlights: [
+        "Inklusive passendem Clip-on-Mäppchen",
+        "Silber-Camo & diagonaler Golden-Star-Print",
+        "Wasserabweisendes Sport-Polyester",
+      ],
+    },
+  },
 };
 
 export const REVIEW_TRANSLATIONS: Record<
