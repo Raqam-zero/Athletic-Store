@@ -121,6 +121,36 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
     fr: "Gris Argent / Noir",
     de: "Silbergrau / Schwarz",
   },
+  "Petrol Blue": {
+    en: "Petrol Blue",
+    ar: "أزرق بترولي",
+    fr: "Bleu Pétrole",
+    de: "Petrolblau",
+  },
+  "Midnight Navy": {
+    en: "Midnight Navy",
+    ar: "كحلي داكن",
+    fr: "Bleu Nuit",
+    de: "Mitternachtsblau",
+  },
+  "Jet Black": {
+    en: "Jet Black",
+    ar: "أسود فاحم",
+    fr: "Noir Intense",
+    de: "Tiefschwarz",
+  },
+  "Olive Green / White": {
+    en: "Olive Green / White",
+    ar: "زيتوني / أبيض",
+    fr: "Vert Olive / Blanc",
+    de: "Olivgrün / Weiß",
+  },
+  "Glacier White / Black": {
+    en: "Glacier White / Black",
+    ar: "أبيض ثلجي / أسود",
+    fr: "Blanc Glacier / Noir",
+    de: "Gletscherweiß / Schwarz",
+  },
 };
 
 export function localizeProductOptions(
@@ -1216,6 +1246,256 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       },
     ],
   },
+  "petrol-thermal-puffer-jacket": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Matte water-repellent ripstop outer shell packed with lightweight synthetic down insulation, sealed vertical chest zip pocket, insulated hood and dual side handwarmer pockets.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Regular winter fit with room for a hoodie underneath. Machine wash cold gentle cycle; tumble dry low with tennis balls to restore loft.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة خارجية مطفية مقاومة للماء مع حشو حراري خفيف الوزن، جيب صدر رأسي محكم بسوستة، كابتشو مبطن وجيوب جانبية دافئة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة شتوية مريحة تسمح بارتداء هودي أسفلها. يُغسل بماء بارد بدورة لطيفة ويُجفّف بالهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Toile ripstop mate déperlante avec garnissage isolant synthétique, poche poitrine zippée, capuche doublée et poches latérales.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe hivernale standard adaptée aux couches épaisses. Lavage délicat à froid.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Matte wasserabweisende Ripstop-Shell mit leichter Kunstdaunen-Isolierung, Brust-Reißverschlusstasche und gefütterter Kapuze.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Reguläre Winter-Passform mit Platz für einen Hoodie darunter. Kalt im Schonwaschgang waschen.",
+      },
+    ],
+  },
+  "midnight-navy-puffer-jacket": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Weather-resistant woven nylon shell with high-density synthetic fill, full-length storm zipper, secure chest zip pocket, and elasticated cuffs to lock out cold wind.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True-to-size athletic winter silhouette. Machine wash cold on delicate cycle and dry flat.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة نايلون منسوجة مقاومة للطقس البارد مع حشو كثيف عالي العزل وسوستة كاملة وجيب صدر آمن وأساور محكمة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية شتوية مضبوطة المقاس. يُغسل بماء بارد بدورة لطيفة ويُجفّف مفروداً.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Nylon résistant aux intempéries avec garnissage haute densité, zip complet, poche poitrine sécurisée et poignets élastiqués.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Silhouette hivernale athlétique fidèle à la taille. Lavage délicat à froid et séchage à plat.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Wetterfestes Nylon mit dichter Kunstfaserfüllung, Sturmreißverschluss, Brusttasche und elastischen Ärmelabschlüssen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Größengerechte Winter-Silhouette. Kalt im Schonwaschgang waschen und liegend trocknen.",
+      },
+    ],
+  },
+  "jet-black-puffer-jacket": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Durable matte black windproof shell with recycled thermal insulation, high-zip chin guard, vertical zippered chest pocket and deep fleece-lined side pockets.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Modern regular fit designed for effortless daily layering. Machine wash cold gentle cycle.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة سوداء مطفية مانعة للرياح مع عزل حراري معاد تدويره، ياقة عالية بسوستة واقية للذقن وجيب صدر وجيوب جانبية مبطنة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة عصرية مريحة للارتداء اليومي في الشتاء. غسيل بارد بدورة لطيفة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Toile noire mate coupe-vent avec isolation recyclée, protège-menton zippé, poche poitrine et poches doublées polaire.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe moderne polyvalente pour le quotidien. Lavage délicat à froid.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Winddichte mattschwarze Shell mit recycelter Thermoisolierung, Kinnschutz, Brusttasche und Fleece-Seitentaschen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Moderne reguläre Passform für müheloses Layering. Kalt im Schonwaschgang waschen.",
+      },
+    ],
+  },
+  "olive-3stripe-puffer-jacket": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Heavyweight water-repellent olive shell with thick baffled insulation, warm brown micro-fleece hood lining, white 3-stripe sleeve detailing and Velcro-adjustable cuffs.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed winter fit with toggle-adjustable hood and hem. Machine wash cold gentle cycle; hang dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة زيتونية ثقيلة مقاومة للماء مع حشو شتوي سميك، بطانة كابتشو من الفليس البني الدافئ، 3 خطوط بيضاء على الأكمام وأساور فيلكرو.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة شتوية مريحة مع أربطة تضييق للكابتشو والحافة السفلية. غسيل بارد لطيف وتجفيف بالهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Toile olive épaisse déperlante, doublure de capuche en micropolaire brune, 3 bandes blanches et poignets velcro ajustables.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe hivernale ample avec capuche et ourlet réglables. Lavage délicat à froid.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Schwere wasserabweisende Shell in Oliv mit warmer brauner Microfleece-Kapuze, weißen 3-Streifen und Klett-Ärmelbündchen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Entspannte Winter-Passform mit verstellbarer Kapuze und Saum. Kalt im Schonwaschgang waschen.",
+      },
+    ],
+  },
+  "glacier-white-puffer-jacket": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Stain- and water-resistant glacier-white shell with high-loft winter insulation, concealed storm-flap front closure, bungee-toggle hood and hem, and black 3-stripe sleeves.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic winter fit. Spot clean or machine wash cold separately on delicate cycle.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة بيضاء ثلجية مقاومة للماء والبقع مع حشو شتوي عالي التدفئة، غطاء أمامي مانع للرياح، أربطة تضييق و3 خطوط سوداء على الأكمام.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية شتوية مريحة. يُغسل منفرداً بماء بارد بدورة لطيفة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Toile blanc glacier déperlante et anti-taches, rabat coupe-vent dissimulé, cordons réglables et 3 bandes noires.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe hivernale décontractée. Laver séparément à froid sur cycle délicat.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Schmutz- und wasserabweisende weiße Shell mit hoher Isolierung, verdeckter Windschutzleiste und schwarzen 3-Streifen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Entspannte sportliche Winter-Passform. Separat kalt im Schonwaschgang waschen.",
+      },
+    ],
+  },
 };
 
 export function localizeProductAccordions(
@@ -1860,6 +2140,12 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     ar: "ترنجات وتربروف بكابتشو و3 خطوط باللون الرمادي الفحمي والأحمر",
     fr: "Survêtements coupe-vent 3 bandes anthracite et rouge",
     de: "3-Streifen Windbreaker-Trainingsanzüge in Anthrazit und Rot",
+  },
+  "cat-jackets": {
+    en: "Insulated hooded winter puffer jackets in olive green and glacier white",
+    ar: "جاكيتات بافر شتوية مبطّنة بكابتشو باللون الزيتوني والأبيض الثلجي",
+    fr: "Doudounes d'hiver à capuche vert olive et blanc glacier",
+    de: "Isolierte Winter-Pufferjacken in Olivgrün und Gletscherweiß",
   },
   "std-01": {
     en: "Athlete training with battle ropes",

@@ -88,6 +88,11 @@ export async function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/shop/jackets" className={FOOTER_LINK_CLASS}>
+                  {t("jackets")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/shop/best-sellers" className={FOOTER_LINK_CLASS}>
                   {t("bestSellers")}
                 </Link>

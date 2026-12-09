@@ -1,4 +1,4 @@
-export type ProductCategory = "fuel" | "train" | "lift" | "tracksuits";
+export type ProductCategory = "fuel" | "train" | "lift" | "tracksuits" | "jackets";
 
 export interface ProductImage {
   src: string;
@@ -823,6 +823,196 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+
+  // ===================== WINTER JACKETS (5) =====================
+  {
+    slug: "petrol-thermal-puffer-jacket",
+    name: "Petrol Blue Thermal Puffer Jacket",
+    category: "jackets",
+    categoryLabel: "Jackets",
+    subcategory: "Puffer Jackets",
+    price: 96,
+    subtitle: "Insulated quilted fill · Hooded",
+    badge: "BEST SELLER",
+    isBestSeller: true,
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 318,
+    description:
+      "Deep petrol-blue insulated puffer jacket with high-loft baffled warmth, storm-ready hood, vertical zippered chest pocket and fleece-lined hand pockets for freezing commutes.",
+    highlights: ["High-loft thermal fill", "Zippered chest pocket", "Water-repellent shell"],
+    options: [
+      { label: "Color", values: ["Petrol Blue"] },
+      { label: "Size", values: ["M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/petrol-thermal-puffer-jacket-1.webp", alt: "Petrol Blue Thermal Puffer Jacket flat-lay studio view", width: 1000, height: 1000 },
+      { src: "/images/products/petrol-thermal-puffer-jacket-2.webp", alt: "Petrol Blue Thermal Puffer Jacket worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Matte water-repellent ripstop outer shell packed with lightweight synthetic down insulation, sealed vertical chest zip pocket, insulated hood and dual side handwarmer pockets.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Regular winter fit with room for a hoodie underneath. Machine wash cold gentle cycle; tumble dry low with tennis balls to restore loft.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "midnight-navy-puffer-jacket",
+    name: "Midnight Navy Insulated Puffer Jacket",
+    category: "jackets",
+    categoryLabel: "Jackets",
+    subcategory: "Puffer Jackets",
+    price: 96,
+    subtitle: "Insulated quilted fill · Hooded",
+    badge: "BEST SELLER",
+    isBestSeller: true,
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 384,
+    description:
+      "Midnight navy quilted puffer jacket combining lightweight synthetic down warmth with a sleek matte finish, insulated storm hood and vertical zippered chest pocket.",
+    highlights: ["Lightweight winter warmth", "Vertical chest zip pocket", "Windproof matte shell"],
+    options: [
+      { label: "Color", values: ["Midnight Navy"] },
+      { label: "Size", values: ["M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/midnight-navy-puffer-jacket-1.webp", alt: "Midnight Navy Insulated Puffer Jacket flat-lay studio view", width: 1000, height: 1000 },
+      { src: "/images/products/midnight-navy-puffer-jacket-2.webp", alt: "Midnight Navy Insulated Puffer Jacket worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Weather-resistant woven nylon shell with high-density synthetic fill, full-length storm zipper, secure chest zip pocket, and elasticated cuffs to lock out cold wind.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True-to-size athletic winter silhouette. Machine wash cold on delicate cycle and dry flat.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "jet-black-puffer-jacket",
+    name: "Jet Black Thermal Puffer Jacket",
+    category: "jackets",
+    categoryLabel: "Jackets",
+    subcategory: "Puffer Jackets",
+    price: 98,
+    subtitle: "Insulated quilted fill · Hooded",
+    badge: "BEST SELLER",
+    isBestSeller: true,
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 452,
+    description:
+      "Essential matte jet-black winter puffer jacket engineered for cold-weather protection with quilted thermal baffles, structured hood and zippered chest storage.",
+    highlights: ["Matte jet-black finish", "Quilted thermal baffles", "Secure chest & side pockets"],
+    options: [
+      { label: "Color", values: ["Jet Black"] },
+      { label: "Size", values: ["M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/jet-black-puffer-jacket-1.webp", alt: "Jet Black Thermal Puffer Jacket flat-lay studio view", width: 1000, height: 1000 },
+      { src: "/images/products/jet-black-puffer-jacket-2.webp", alt: "Jet Black Thermal Puffer Jacket worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Durable matte black windproof shell with recycled thermal insulation, high-zip chin guard, vertical zippered chest pocket and deep fleece-lined side pockets.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Modern regular fit designed for effortless daily layering. Machine wash cold gentle cycle.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "olive-3stripe-puffer-jacket",
+    name: "Olive 3-Stripe Fleece-Lined Puffer Jacket",
+    category: "jackets",
+    categoryLabel: "Jackets",
+    subcategory: "3-Stripe Puffers",
+    price: 104,
+    subtitle: "Fleece-lined hood · Heavyweight",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 246,
+    description:
+      "Heavyweight olive-green puffer jacket featuring crisp white 3-stripe sleeves, a plush brown fleece-lined adjustable hood and hook-and-loop storm cuffs for serious winter warmth.",
+    highlights: ["Plush fleece-lined hood", "White 3-stripe sleeves", "Adjustable storm cuffs"],
+    options: [
+      { label: "Color", values: ["Olive Green / White"] },
+      { label: "Size", values: ["M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/olive-3stripe-puffer-jacket-1.webp", alt: "Olive 3-Stripe Fleece-Lined Puffer Jacket flat-lay studio view", width: 1000, height: 1000 },
+      { src: "/images/products/olive-3stripe-puffer-jacket-2.webp", alt: "Olive 3-Stripe Fleece-Lined Puffer Jacket worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Heavyweight water-repellent olive shell with thick baffled insulation, warm brown micro-fleece hood lining, white 3-stripe sleeve detailing and Velcro-adjustable cuffs.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed winter fit with toggle-adjustable hood and hem. Machine wash cold gentle cycle; hang dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "glacier-white-puffer-jacket",
+    name: "Glacier White 3-Stripe Down Puffer Jacket",
+    category: "jackets",
+    categoryLabel: "Jackets",
+    subcategory: "3-Stripe Puffers",
+    price: 106,
+    subtitle: "Storm-flap shell · Heavyweight",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.8,
+    reviewCount: 208,
+    description:
+      "Crisp glacier-white hooded puffer jacket accented with bold black 3-stripes along the sleeves, a full wind-blocking front storm placket and adjustable hem toggles.",
+    highlights: ["Wind-blocking storm placket", "Black contrast 3-stripes", "Adjustable cuffs & hem"],
+    options: [
+      { label: "Color", values: ["Glacier White / Black"] },
+      { label: "Size", values: ["M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/glacier-white-puffer-jacket-1.webp", alt: "Glacier White 3-Stripe Down Puffer Jacket flat-lay studio view", width: 1000, height: 1000 },
+      { src: "/images/products/glacier-white-puffer-jacket-2.webp", alt: "Glacier White 3-Stripe Down Puffer Jacket worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Stain- and water-resistant glacier-white shell with high-loft winter insulation, concealed storm-flap front closure, bungee-toggle hood and hem, and black 3-stripe sleeves.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic winter fit. Spot clean or machine wash cold separately on delicate cycle.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
@@ -836,7 +1026,8 @@ export function getProductsByCategory(category: string): Product[] {
     category === "fuel" ||
     category === "train" ||
     category === "lift" ||
-    category === "tracksuits"
+    category === "tracksuits" ||
+    category === "jackets"
   ) {
     return PRODUCTS.filter((p) => p.category === category);
   }
@@ -850,5 +1041,6 @@ export function getCategoryCounts() {
     train: PRODUCTS.filter((p) => p.category === "train").length,
     lift: PRODUCTS.filter((p) => p.category === "lift").length,
     tracksuits: PRODUCTS.filter((p) => p.category === "tracksuits").length,
+    jackets: PRODUCTS.filter((p) => p.category === "jackets").length,
   };
 }

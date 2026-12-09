@@ -13,7 +13,7 @@ export interface HeroSlide {
 }
 
 export interface CategoryCardData {
-  slug: "fuel" | "train" | "lift" | "tracksuits";
+  slug: "fuel" | "train" | "lift" | "tracksuits" | "jackets";
   title: string;
   description: string;
   count: number;
@@ -150,6 +150,17 @@ export const CATEGORY_CARDS: CategoryCardData[] = [
     primaryImage: "/images/categories/tracksuits-primary.webp",
     hoverImage: "/images/categories/tracksuits-hover.webp",
     alt: "Hooded 3-stripe windbreaker tracksuits in charcoal grey and crimson red",
+    width: 1161,
+    height: 1354,
+  },
+  {
+    slug: "jackets",
+    title: "JACKETS",
+    description: "Insulated winter puffer jackets built for cold commutes and outdoor sessions.",
+    count: 5,
+    primaryImage: "/images/categories/jackets-primary.webp",
+    hoverImage: "/images/categories/jackets-hover.webp",
+    alt: "Insulated hooded winter puffer jackets in olive green and glacier white",
     width: 1161,
     height: 1354,
   },

@@ -110,11 +110,12 @@ export function MobileNavDrawer({
                 <span>{tNav("lift")}</span>
                 <ReturnArrow size={13} />
               </Link>
-              <Link
-                href="/shop/tracksuits"
-                className={`${MOBILE_CAT_CHIP_CLASS} col-span-2`}
-              >
+              <Link href="/shop/tracksuits" className={MOBILE_CAT_CHIP_CLASS}>
                 <span>{tNav("tracksuits")}</span>
+                <ReturnArrow size={13} />
+              </Link>
+              <Link href="/shop/jackets" className={MOBILE_CAT_CHIP_CLASS}>
+                <span>{tNav("jackets")}</span>
                 <ReturnArrow size={13} />
               </Link>
               <Link href="/shop/new-arrivals" className={MOBILE_CAT_CHIP_CLASS}>

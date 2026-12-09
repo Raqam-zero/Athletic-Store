@@ -21,12 +21,13 @@
     "cartAria": "فتح السلة، {count} عناصر",
     "accountAria": "تسجيل الدخول أو إنشاء حساب",
     "menuAria": "فتح قائمة التنقل",
-    "tracksuits": "ترنجات رياضية"
+    "tracksuits": "ترنجات رياضية",
+    "jackets": "جاكيتات شتوي"
   },
   "Home": {
     "manifesto": "تحولت اللياقة إلى رف من العبوات المبالغ فيها ومعدات تدوم لموسم واحد. ATHLETIC هو البديل الصادق. متجر واحد لكل ما تحتاجه في التمرين: ما تشربه، ما ترتديه، وما ترفعه.",
     "shopByCategory": "تسوّق حسب الفئة",
-    "productsRanges": "{count} منتجاً، 4 فئات",
+    "productsRanges": "{count} منتجاً، 5 فئات",
     "bestSellers": "الأكثر مبيعاً",
     "updatedMonday": "يتجدد كل يوم إثنين",
     "dropBadge": "إصدار 01",
@@ -81,7 +82,7 @@
     "resetFilters": "إعادة ضبط الفلاتر",
     "aboutChalk": "عن ATHLETIC",
     "allTitle": "جميع المنتجات",
-    "allSubtitle": "واحد وعشرون منتجاً من المكملات والملابس والأوزان والترنجات الرياضية.",
+    "allSubtitle": "ستة وعشرون منتجاً من المكملات والملابس والأوزان والترنجات والجاكيتات الشتوية.",
     "allCrumb": "تسوق الكل",
     "fuelTitle": "المكملات",
     "fuelSubtitle": "بروتين وترطيب وطاقة بملصقات واضحة يمكنك قراءتها.",
@@ -107,7 +108,11 @@
     "tracksuits": "ترنجات رياضية",
     "tracksuitsTitle": "ترنجات رياضية",
     "tracksuitsSubtitle": "ترنجات وتربروف بكابتشو و3 خطوط رياضية خفيفة ومقاومة للهواء للتمرين والخروج.",
-    "tracksuitsCrumb": "ترنجات رياضية"
+    "tracksuitsCrumb": "ترنجات رياضية",
+    "jackets": "جاكيتات شتوي",
+    "jacketsTitle": "جاكيتات شتوي",
+    "jacketsSubtitle": "جاكيتات بافر شتوية مبطّنة ومقاومة للبرد والهواء للتمارين والخروج اليومي.",
+    "jacketsCrumb": "جاكيتات شتوي"
   },
   "Search": {
     "title": "البحث",
@@ -226,7 +231,8 @@
     "paymentVodafoneCash": "فودافون كاش",
     "paymentInstapay": "إنستا باي",
     "paymentBankCard": "كارت بنكي",
-    "tracksuits": "ترنجات رياضية"
+    "tracksuits": "ترنجات رياضية",
+    "jackets": "جاكيتات شتوي"
   },
   "MegaMenu": {
     "fuelTitle": "المكملات",
@@ -244,7 +250,8 @@
     "recovery": "الاستشفاء",
     "bestSellers": "الأكثر مبيعاً",
     "newArrivals": "وصل حديثاً",
-    "tracksuits": "ترنجات رياضية"
+    "tracksuits": "ترنجات رياضية",
+    "jackets": "جاكيتات شتوي"
   },
   "Product": {
     "reviewsCount": "{count} تقييم",

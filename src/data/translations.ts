@@ -273,6 +273,28 @@ export const CATEGORY_CARD_TRANSLATIONS: Record<
         "Windbreaker-Trainingsanzüge mit Kapuze und 3 Streifen für Outdoor-Training und Alltag.",
     },
   },
+  jackets: {
+    en: {
+      title: "JACKETS",
+      description:
+        "Insulated winter puffer jackets built for cold commutes and outdoor sessions.",
+    },
+    ar: {
+      title: "جاكيتات شتوي",
+      description:
+        "جاكيتات بافر شتوية مبطّنة ومقاومة للبرد والهواء للتمارين والخروج اليومي.",
+    },
+    fr: {
+      title: "VESTES D'HIVER",
+      description:
+        "Doudounes d'hiver isolantes conçues pour affronter le froid au quotidien.",
+    },
+    de: {
+      title: "WINTERJACKEN",
+      description:
+        "Isolierte Winter-Pufferjacken für kalte Tage, Arbeitsweg und Outdoor-Training.",
+    },
+  },
 };
 
 export const STANDARD_CARD_TRANSLATIONS: Record<
@@ -1560,6 +1582,276 @@ export const PRODUCT_TRANSLATIONS: Record<
         "Klares Silbergrau-Finish",
         "Schwarze Kontrast-3-Streifen",
         "Atmungsaktive Ganztags-Shell",
+      ],
+    },
+  },
+  "petrol-thermal-puffer-jacket": {
+    en: {
+      name: "Petrol Blue Thermal Puffer Jacket",
+      subtitle: "Insulated quilted fill · Hooded",
+      category_label: "Jackets",
+      subcategory: "Puffer Jackets",
+      description:
+        "Deep petrol-blue insulated puffer jacket with high-loft baffled warmth, storm-ready hood, vertical zippered chest pocket and fleece-lined hand pockets for freezing commutes.",
+      highlights: [
+        "High-loft thermal fill",
+        "Zippered chest pocket",
+        "Water-repellent shell",
+      ],
+    },
+    ar: {
+      name: "جاكيت بافر شتوي حراري — أزرق بترولي",
+      subtitle: "حشو حراري دافئ · بكابتشو",
+      category_label: "جاكيتات شتوي",
+      subcategory: "جاكيتات بافر",
+      description:
+        "جاكيت بافر شتوي بلون أزرق بترولي عميق بحشو حراري عالي العزل وكابتشو واقٍ من الرياح وجيب صدر رأسي بسوستة لأقسى أيام البرد.",
+      highlights: [
+        "حشو حراري عالي التدفئة",
+        "جيب صدر رأسي بسوستة",
+        "خامة خارجية مقاومة للماء",
+      ],
+    },
+    fr: {
+      name: "Doudoune Thermique Bleu Pétrole",
+      subtitle: "Isolation matelassée · À capuche",
+      category_label: "Vestes d'Hiver",
+      subcategory: "Doudounes",
+      description:
+        "Doudoune bleu pétrole isolante avec capuche protectrice, poche poitrine zippée verticale et poches chaudes pour affronter l'hiver.",
+      highlights: [
+        "Garnissage thermique gonflant",
+        "Poche poitrine zippée",
+        "Tissu extérieur déperlant",
+      ],
+    },
+    de: {
+      name: "Thermo-Pufferjacke — Petrolblau",
+      subtitle: "Gesteppte Isolierung · Mit Kapuze",
+      category_label: "Winterjacken",
+      subcategory: "Pufferjacken",
+      description:
+        "Petrolblaue isolierte Pufferjacke mit wärmender Steppfüllung, schützender Kapuze und vertikaler Brusttasche mit Reißverschluss.",
+      highlights: [
+        "Wärmende Thermo-Füllung",
+        "Brusttasche mit Reißverschluss",
+        "Wasserabweisendes Obermaterial",
+      ],
+    },
+  },
+  "midnight-navy-puffer-jacket": {
+    en: {
+      name: "Midnight Navy Insulated Puffer Jacket",
+      subtitle: "Insulated quilted fill · Hooded",
+      category_label: "Jackets",
+      subcategory: "Puffer Jackets",
+      description:
+        "Midnight navy quilted puffer jacket combining lightweight synthetic down warmth with a sleek matte finish, insulated storm hood and vertical zippered chest pocket.",
+      highlights: [
+        "Lightweight winter warmth",
+        "Vertical chest zip pocket",
+        "Windproof matte shell",
+      ],
+    },
+    ar: {
+      name: "جاكيت بافر شتوي مبطّن — كحلي داكن",
+      subtitle: "حشو حراري دافئ · بكابتشو",
+      category_label: "جاكيتات شتوي",
+      subcategory: "جاكيتات بافر",
+      description:
+        "جاكيت بافر شتوي كحلي داكن يجمع بين الدفء العالي وخفة الوزن بلمسة خارجية مطفية وكابتشو مبطن وجيب صدر بسوستة.",
+      highlights: [
+        "دفء شتوي عالٍ بوزن خفيف",
+        "جيب صدر عملي بسوستة",
+        "خامة مطفية مانعة للهواء",
+      ],
+    },
+    fr: {
+      name: "Doudoune Isolante Bleu Nuit",
+      subtitle: "Isolation matelassée · À capuche",
+      category_label: "Vestes d'Hiver",
+      subcategory: "Doudounes",
+      description:
+        "Doudoune matelassée bleu nuit alliant chaleur légère, finition mate sobre, capuche doublée et poche poitrine zippée.",
+      highlights: [
+        "Chaleur hivernale légère",
+        "Poche poitrine zippée verticale",
+        "Toile mate coupe-vent",
+      ],
+    },
+    de: {
+      name: "Isolierte Pufferjacke — Mitternachtsblau",
+      subtitle: "Gesteppte Isolierung · Mit Kapuze",
+      category_label: "Winterjacken",
+      subcategory: "Pufferjacken",
+      description:
+        "Mitternachtsblaue gesteppte Pufferjacke mit leichter Kunstdaunen-Wärme, mattem Finish, Kapuze und Brust-Reißverschlusstasche.",
+      highlights: [
+        "Leichte Winterwärme",
+        "Vertikale Brusttasche mit Zip",
+        "Winddichte matte Shell",
+      ],
+    },
+  },
+  "jet-black-puffer-jacket": {
+    en: {
+      name: "Jet Black Thermal Puffer Jacket",
+      subtitle: "Insulated quilted fill · Hooded",
+      category_label: "Jackets",
+      subcategory: "Puffer Jackets",
+      description:
+        "Essential matte jet-black winter puffer jacket engineered for cold-weather protection with quilted thermal baffles, structured hood and zippered chest storage.",
+      highlights: [
+        "Matte jet-black finish",
+        "Quilted thermal baffles",
+        "Secure chest & side pockets",
+      ],
+    },
+    ar: {
+      name: "جاكيت بافر شتوي حراري — أسود فاحم",
+      subtitle: "حشو حراري دافئ · بكابتشو",
+      category_label: "جاكيتات شتوي",
+      subcategory: "جاكيتات بافر",
+      description:
+        "جاكيت بافر شتوي أسود فاحم أساسي للحماية من البرد القارس مع تقسيمات حرارية مبطنة وكابتشو متماسك وجيوب آمنة.",
+      highlights: [
+        "لون أسود مطفي أنيق",
+        "تقسيمات مبطنة لحفظ الحرارة",
+        "جيب صدر وجيوب جانبية آمنة",
+      ],
+    },
+    fr: {
+      name: "Doudoune Thermique Noir Intense",
+      subtitle: "Isolation matelassée · À capuche",
+      category_label: "Vestes d'Hiver",
+      subcategory: "Doudounes",
+      description:
+        "Doudoune d'hiver noir mat essentielle conçue contre le froid avec compartiments thermiques, capuche structurée et poche poitrine zippée.",
+      highlights: [
+        "Finition noir intense mat",
+        "Compartiments thermiques isolants",
+        "Poches poitrine et latérales",
+      ],
+    },
+    de: {
+      name: "Thermo-Pufferjacke — Tiefschwarz",
+      subtitle: "Gesteppte Isolierung · Mit Kapuze",
+      category_label: "Winterjacken",
+      subcategory: "Pufferjacken",
+      description:
+        "Essenzielle tiefschwarze Winter-Pufferjacke mit wärmenden Steppkammern, strukturierter Kapuze und sicherer Brusttasche.",
+      highlights: [
+        "Mattes Tiefschwarz-Finish",
+        "Wärmende Steppkammern",
+        "Sichere Brust- & Seitentaschen",
+      ],
+    },
+  },
+  "olive-3stripe-puffer-jacket": {
+    en: {
+      name: "Olive 3-Stripe Fleece-Lined Puffer Jacket",
+      subtitle: "Fleece-lined hood · Heavyweight",
+      category_label: "Jackets",
+      subcategory: "3-Stripe Puffers",
+      description:
+        "Heavyweight olive-green puffer jacket featuring crisp white 3-stripe sleeves, a plush brown fleece-lined adjustable hood and hook-and-loop storm cuffs for serious winter warmth.",
+      highlights: [
+        "Plush fleece-lined hood",
+        "White 3-stripe sleeves",
+        "Adjustable storm cuffs",
+      ],
+    },
+    ar: {
+      name: "جاكيت بافر 3 خطوط ببطانة فليس — زيتوني",
+      subtitle: "كابتشو مبطّن فليس · ثقيل للشتاء",
+      category_label: "جاكيتات شتوي",
+      subcategory: "جاكيتات 3 خطوط",
+      description:
+        "جاكيت بافر شتوي ثقيل بلون زيتوني مع 3 خطوط بيضاء على الأكمام وكابتشو مبطن بفليس ناعم دافئ وأساور قابلة للتضييق ضد الهواء.",
+      highlights: [
+        "كابتشو مبطّن بفليس دافئ",
+        "3 خطوط بيضاء على الأكمام",
+        "أساور عاصفة قابلة للتعديل",
+      ],
+    },
+    fr: {
+      name: "Doudoune 3 Bandes Doublée Polaire — Olive",
+      subtitle: "Capuche doublée polaire · Épaisse",
+      category_label: "Vestes d'Hiver",
+      subcategory: "Doudounes 3 Bandes",
+      description:
+        "Doudoune épaisse vert olive avec 3 bandes blanches sur les manches, capuche doublée en polaire douce et poignets réglables contre le vent.",
+      highlights: [
+        "Capuche doublée en polaire",
+        "3 bandes blanches sur les manches",
+        "Poignets réglables coupe-vent",
+      ],
+    },
+    de: {
+      name: "3-Streifen Pufferjacke mit Fleece-Kapuze — Oliv",
+      subtitle: "Fleece-gefütterte Kapuze · Schwer",
+      category_label: "Winterjacken",
+      subcategory: "3-Streifen-Puffer",
+      description:
+        "Schwere olivgrüne Pufferjacke mit weißen 3-Streifen an den Ärmeln, weich gefütterter Fleece-Kapuze und verstellbaren Ärmelbündchen.",
+      highlights: [
+        "Weiche Fleece-Kapuze",
+        "Weiße 3-Streifen-Ärmel",
+        "Verstellbare Sturmbündchen",
+      ],
+    },
+  },
+  "glacier-white-puffer-jacket": {
+    en: {
+      name: "Glacier White 3-Stripe Down Puffer Jacket",
+      subtitle: "Storm-flap shell · Heavyweight",
+      category_label: "Jackets",
+      subcategory: "3-Stripe Puffers",
+      description:
+        "Crisp glacier-white hooded puffer jacket accented with bold black 3-stripes along the sleeves, a full wind-blocking front storm placket and adjustable hem toggles.",
+      highlights: [
+        "Wind-blocking storm placket",
+        "Black contrast 3-stripes",
+        "Adjustable cuffs & hem",
+      ],
+    },
+    ar: {
+      name: "جاكيت بافر 3 خطوط شتوي — أبيض ثلجي",
+      subtitle: "حماية كاملة من الرياح · ثقيل للشتاء",
+      category_label: "جاكيتات شتوي",
+      subcategory: "جاكيتات 3 خطوط",
+      description:
+        "جاكيت بافر شتوي بلون أبيض ثلجي نقي مع 3 خطوط سوداء جريئة على الأكمام وغطاء أمامي مانع لتسرب الهواء وأربطة تضييق سفلية.",
+      highlights: [
+        "غطاء أمامي مانع للرياح",
+        "3 خطوط سوداء متباينة",
+        "أساور وحافة سفلية قابلة للتعديل",
+      ],
+    },
+    fr: {
+      name: "Doudoune 3 Bandes — Blanc Glacier",
+      subtitle: "Rabat coupe-vent · Épaisse",
+      category_label: "Vestes d'Hiver",
+      subcategory: "Doudounes 3 Bandes",
+      description:
+        "Doudoune blanc glacier à capuche soulignée de 3 bandes noires sur les manches, rabat frontal coupe-vent et ourlet réglable.",
+      highlights: [
+        "Rabat frontal anti-vent",
+        "3 bandes noires contrastées",
+        "Poignets et bas ajustables",
+      ],
+    },
+    de: {
+      name: "3-Streifen Daunen-Pufferjacke — Gletscherweiß",
+      subtitle: "Windschutzleiste · Schwer",
+      category_label: "Winterjacken",
+      subcategory: "3-Streifen-Puffer",
+      description:
+        "Strahlend weiße Winter-Pufferjacke mit schwarzen 3-Streifen an den Ärmeln, winddichter Frontleiste und verstellbarem Saum.",
+      highlights: [
+        "Winddichte Front-Sturmleiste",
+        "Schwarze Kontrast-3-Streifen",
+        "Verstellbare Bündchen & Saum",
       ],
     },
   },

@@ -207,6 +207,7 @@ export async function getCategoryCounts() {
     train: all.filter((p) => p.category === "train").length,
     lift: all.filter((p) => p.category === "lift").length,
     tracksuits: all.filter((p) => p.category === "tracksuits").length,
+    jackets: all.filter((p) => p.category === "jackets").length,
     "best-sellers": all.filter((p) => p.isBestSeller).length,
     "new-arrivals": all.filter((p) => p.isNewArrival).length,
   };

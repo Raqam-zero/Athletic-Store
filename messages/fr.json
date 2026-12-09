@@ -21,12 +21,13 @@
     "cartAria": "Ouvrir le panier, {count} articles",
     "accountAria": "Connexion ou création de compte",
     "menuAria": "Ouvrir le menu de navigation",
-    "tracksuits": "Survêtements"
+    "tracksuits": "Survêtements",
+    "jackets": "Vestes d’Hiver"
   },
   "Home": {
     "manifesto": "Le fitness est devenu un rayon de pots fluo et de vêtements jetables. ATHLETIC est l’alternative sobre. Une seule boutique pour toute la séance : ce que vous buvez, ce que vous portez et ce que vous soulevez.",
     "shopByCategory": "PAR CATÉGORIE",
-    "productsRanges": "{count} PRODUITS, 4 GAMMES",
+    "productsRanges": "{count} PRODUITS, 5 GAMMES",
     "bestSellers": "BEST-SELLERS",
     "updatedMonday": "MIS À JOUR CHAQUE LUNDI",
     "dropBadge": "DROP 01",
@@ -81,7 +82,7 @@
     "resetFilters": "RÉINITIALISER",
     "aboutChalk": "À PROPOS DE ATHLETIC",
     "allTitle": "TOUTE LA BOUTIQUE",
-    "allSubtitle": "Vingt et un produits de nutrition, textile, force et survêtements.",
+    "allSubtitle": "Vingt-six produits de nutrition, textile, force, survêtements et vestes d’hiver.",
     "allCrumb": "Tout voir",
     "fuelTitle": "NUTRITION",
     "fuelSubtitle": "Protéines, hydratation et énergie aux étiquettes lisibles.",
@@ -107,7 +108,11 @@
     "tracksuits": "SURVÊTEMENTS",
     "tracksuitsTitle": "SURVÊTEMENTS",
     "tracksuitsSubtitle": "Survêtements coupe-vent à capuche et 3 bandes conçus pour le sport et la ville.",
-    "tracksuitsCrumb": "Survêtements"
+    "tracksuitsCrumb": "Survêtements",
+    "jackets": "VESTES D’HIVER",
+    "jacketsTitle": "VESTES D’HIVER",
+    "jacketsSubtitle": "Doudounes d’hiver isolantes conçues pour affronter le froid au quotidien.",
+    "jacketsCrumb": "Vestes d’Hiver"
   },
   "Search": {
     "title": "Recherche",
@@ -226,7 +231,8 @@
     "paymentVodafoneCash": "Vodafone Cash",
     "paymentInstapay": "InstaPay",
     "paymentBankCard": "Carte Bancaire",
-    "tracksuits": "Survêtements"
+    "tracksuits": "Survêtements",
+    "jackets": "Vestes d’Hiver"
   },
   "MegaMenu": {
     "fuelTitle": "Nutrition",
@@ -244,7 +250,8 @@
     "recovery": "Récupération",
     "bestSellers": "Meilleures ventes",
     "newArrivals": "Nouveautés",
-    "tracksuits": "Survêtements"
+    "tracksuits": "Survêtements",
+    "jackets": "Vestes d’Hiver"
   },
   "Product": {
     "reviewsCount": "{count} avis",
