@@ -23,12 +23,13 @@
     "menuAria": "Ouvrir le menu de navigation",
     "tracksuits": "Survêtements",
     "jackets": "Vestes d’Hiver",
-    "jerseys": "Maillots"
+    "jerseys": "Maillots",
+    "bags": "Sacs d’École"
   },
   "Home": {
     "manifesto": "Le fitness est devenu un rayon de pots fluo et de vêtements jetables. ATHLETIC est l’alternative sobre. Une seule boutique pour toute la séance : ce que vous buvez, ce que vous portez et ce que vous soulevez.",
     "shopByCategory": "PAR CATÉGORIE",
-    "productsRanges": "{count} PRODUITS, 6 GAMMES",
+    "productsRanges": "{count} PRODUITS, 7 GAMMES",
     "bestSellers": "BEST-SELLERS",
     "updatedMonday": "MIS À JOUR CHAQUE LUNDI",
     "dropBadge": "DROP 01",
@@ -83,7 +84,7 @@
     "resetFilters": "RÉINITIALISER",
     "aboutChalk": "À PROPOS DE ATHLETIC",
     "allTitle": "TOUTE LA BOUTIQUE",
-    "allSubtitle": "Vingt-neuf produits de nutrition, textile, force, survêtements, vestes d’hiver et maillots.",
+    "allSubtitle": "Trente-trois produits de nutrition, textile, force, survêtements, vestes, maillots et sacs d’école.",
     "allCrumb": "Tout voir",
     "fuelTitle": "NUTRITION",
     "fuelSubtitle": "Protéines, hydratation et énergie aux étiquettes lisibles.",
@@ -117,7 +118,11 @@
     "jerseys": "MAILLOTS",
     "jerseysTitle": "MAILLOTS",
     "jerseysSubtitle": "Maillots de match Al Ahly SC 2025/26 domicile, extérieur et third en maille respirante.",
-    "jerseysCrumb": "Maillots"
+    "jerseysCrumb": "Maillots",
+    "bags": "SACS D’ÉCOLE",
+    "bagsTitle": "SACS D’ÉCOLE",
+    "bagsSubtitle": "Ensembles scolaires 3 pièces rigides 3D avec sac à dos, sac goûter et trousse assortis.",
+    "bagsCrumb": "Sacs d’École"
   },
   "Search": {
     "title": "Recherche",
@@ -238,7 +243,8 @@
     "paymentBankCard": "Carte Bancaire",
     "tracksuits": "Survêtements",
     "jackets": "Vestes d’Hiver",
-    "jerseys": "Maillots"
+    "jerseys": "Maillots",
+    "bags": "Sacs d’École"
   },
   "MegaMenu": {
     "fuelTitle": "Nutrition",
@@ -258,7 +264,8 @@
     "newArrivals": "Nouveautés",
     "tracksuits": "Survêtements",
     "jackets": "Vestes d’Hiver",
-    "jerseys": "Maillots"
+    "jerseys": "Maillots",
+    "bags": "Sacs d’École"
   },
   "Product": {
     "reviewsCount": "{count} avis",

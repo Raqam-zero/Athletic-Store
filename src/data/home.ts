@@ -13,7 +13,7 @@ export interface HeroSlide {
 }
 
 export interface CategoryCardData {
-  slug: "fuel" | "train" | "lift" | "tracksuits" | "jackets" | "jerseys";
+  slug: "fuel" | "train" | "lift" | "tracksuits" | "jackets" | "jerseys" | "bags";
   title: string;
   description: string;
   count: number;
@@ -172,6 +172,17 @@ export const CATEGORY_CARDS: CategoryCardData[] = [
     primaryImage: "/images/categories/jerseys-primary.webp",
     hoverImage: "/images/categories/jerseys-hover.webp",
     alt: "Al Ahly Home red and Away black matchday football jerseys",
+    width: 1161,
+    height: 1354,
+  },
+  {
+    slug: "bags",
+    title: "SCHOOL BAGS",
+    description: "3-piece 3D hardshell kids school sets with matching lunch bag and pencil case.",
+    count: 4,
+    primaryImage: "/images/categories/bags-primary.webp",
+    hoverImage: "/images/categories/bags-hover.webp",
+    alt: "Kids 3-piece 3D hardshell school backpack sets with lunch bag and pencil case",
     width: 1161,
     height: 1354,
   },

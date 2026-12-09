@@ -317,6 +317,28 @@ export const CATEGORY_CARD_TRANSLATIONS: Record<
         "Atmungsaktive Fußballtrikots mit schweißableitender AEROREADY-Technologie.",
     },
   },
+  bags: {
+    en: {
+      title: "SCHOOL BAGS",
+      description:
+        "3-piece 3D hardshell kids school sets with matching lunch bag and pencil case.",
+    },
+    ar: {
+      title: "شنط مدارس",
+      description:
+        "أطقم شنط مدرسية 3 قطع بتصميم 3D متين تشمل شنطة الظهر ولانش باج ومقلمة متناسقة.",
+    },
+    fr: {
+      title: "SACS D’ÉCOLE",
+      description:
+        "Ensembles scolaires 3 pièces rigides 3D avec sac à dos, sac goûter et trousse assortis.",
+    },
+    de: {
+      title: "SCHULRUCKSÄCKE",
+      description:
+        "3-teilige 3D-Hartschalen-Schulsets mit Rucksack, Lunchbag und passendem Mäppchen.",
+    },
+  },
 };
 
 export const STANDARD_CARD_TRANSLATIONS: Record<
@@ -2036,6 +2058,222 @@ export const PRODUCT_TRANSLATIONS: Record<
         "Goldene Akzente an Schultern & Ärmeln",
         "Tonales marineblaues Diagonalmuster",
         "Atmungsaktives, schnelltrocknendes Mesh",
+      ],
+    },
+  },
+  "spiderman-school-bag-set": {
+    en: {
+      name: "Spider-Man 3-Piece School Bag Set — Red & Navy",
+      subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+      category_label: "School Bags",
+      subcategory: "3-Piece Sets",
+      description:
+        "Complete 3-piece kids school set featuring a 3D molded Spider-Man hardshell backpack with embossed gamepad front pocket, matching insulated lunch bag, and zippered hard pencil case.",
+      highlights: [
+        "3-piece set: backpack, lunch bag & pencil case",
+        "Water-resistant 3D EVA hardshell front",
+        "Padded ergonomic shoulder straps & mesh bottle pockets",
+      ],
+    },
+    ar: {
+      name: "طقم شنطة مدرسة سبايدرمان 3 قطع — أحمر × كحلي",
+      subtitle: "تصميم 3D متين · شنطة ظهر ولانش باج ومقلمة",
+      category_label: "شنط مدارس",
+      subcategory: "أطقم 3 قطع",
+      description:
+        "طقم شنطة مدرسية 3 قطع بتصميم سبايدرمان بارز 3D مضاد للماء مع جيب أمامي بشكل دراع ألعاب، ولانش باج حراري ومقلمة متناسقة.",
+      highlights: [
+        "طقم 3 قطع: شنطة ظهر + لانش باج + مقلمة",
+        "واجهة 3D متينة ومقاومة للماء",
+        "أحزمة كتف مبطّنة وجيوب جانبية للزمزمية",
+      ],
+    },
+    fr: {
+      name: "Set Scolaire 3 Pièces Spider-Man — Rouge & Marine",
+      subtitle: "Coque 3D · Sac à dos, sac goûter & trousse",
+      category_label: "Sacs d’École",
+      subcategory: "Sets 3 Pièces",
+      description:
+        "Ensemble scolaire complet 3 pièces comprenant un sac à dos Spider-Man à coque rigide 3D, un sac goûter isotherme et une trousse assortie.",
+      highlights: [
+        "Set 3 pièces : sac à dos, sac goûter et trousse",
+        "Façade rigide 3D EVA résistante à l’eau",
+        "Bretelles matelassées et poches latérales filet",
+      ],
+    },
+    de: {
+      name: "Spider-Man 3-tlg. Schulrucksack-Set — Rot & Marine",
+      subtitle: "3D-Hartschale · Rucksack, Lunchbag & Mäppchen",
+      category_label: "Schulrucksäcke",
+      subcategory: "3-teilige Sets",
+      description:
+        "Komplettes 3-teiliges Schulset mit 3D-Spider-Man-Hartschalenrucksack, isolierter Lunchbag und passendem Federmäppchen.",
+      highlights: [
+        "3-teiliges Set: Rucksack, Lunchbag & Mäppchen",
+        "Wasserabweisende 3D-EVA-Hartschale",
+        "Gepolsterte Schultergurte & Netz-Seitentaschen",
+      ],
+    },
+  },
+  "captain-america-school-bag-set": {
+    en: {
+      name: "Captain America 3-Piece School Bag Set — Royal Blue",
+      subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+      category_label: "School Bags",
+      subcategory: "3-Piece Sets",
+      description:
+        "Action-packed royal-blue Captain America 3-piece school set with a glossy 3D hardshell backpack, shield-controller front pocket, insulated lunch tote, and matching pencil case.",
+      highlights: [
+        "3-piece set: backpack, lunch bag & pencil case",
+        "Impact-resistant 3D molded front panel",
+        "Breathable padded back & dual side bottle pockets",
+      ],
+    },
+    ar: {
+      name: "طقم شنطة مدرسة كابتن أمريكا 3 قطع — أزرق ملكي",
+      subtitle: "تصميم 3D متين · شنطة ظهر ولانش باج ومقلمة",
+      category_label: "شنط مدارس",
+      subcategory: "أطقم 3 قطع",
+      description:
+        "طقم شنطة مدرسية كابتن أمريكا باللون الأزرق الملكي 3 قطع مع واجهة 3D لامعة ومقاومة للصدمات، لانش باج حافظ للحرارة ومقلمة متناسقة.",
+      highlights: [
+        "طقم 3 قطع: شنطة ظهر + لانش باج + مقلمة",
+        "واجهة 3D مقاومة للصدمات والماء",
+        "ظهر مبطّن مريح وجيبان جانبيان للزمزمية",
+      ],
+    },
+    fr: {
+      name: "Set Scolaire 3 Pièces Captain America — Bleu Roi",
+      subtitle: "Coque 3D · Sac à dos, sac goûter & trousse",
+      category_label: "Sacs d’École",
+      subcategory: "Sets 3 Pièces",
+      description:
+        "Ensemble scolaire bleu roi Captain America 3 pièces avec sac à dos rigide 3D, sac goûter isotherme et trousse assortie.",
+      highlights: [
+        "Set 3 pièces : sac à dos, sac goûter et trousse",
+        "Façade rigide 3D résistante aux chocs",
+        "Dos rembourré respirant et poches gourde",
+      ],
+    },
+    de: {
+      name: "Captain America 3-tlg. Schulrucksack-Set — Königsblau",
+      subtitle: "3D-Hartschale · Rucksack, Lunchbag & Mäppchen",
+      category_label: "Schulrucksäcke",
+      subcategory: "3-teilige Sets",
+      description:
+        "Königsblaues Captain America 3-teiliges Schulset mit glänzendem 3D-Hartschalenrucksack, isolierter Lunchbag und passendem Mäppchen.",
+      highlights: [
+        "3-teiliges Set: Rucksack, Lunchbag & Mäppchen",
+        "Stoßfeste 3D-Hartschalen-Front",
+        "Atmungsaktives Rückenpolster & Flaschentaschen",
+      ],
+    },
+  },
+  "unicorn-school-bag-set": {
+    en: {
+      name: "Unicorn 3-Piece School Bag Set — Mint & Magenta",
+      subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+      category_label: "School Bags",
+      subcategory: "3-Piece Sets",
+      description:
+        "Vibrant mint-and-magenta winged unicorn 3-piece school set including a lightweight 3D hardshell backpack with playful front pocket, matching insulated lunch bag, and zippered pencil case.",
+      highlights: [
+        "3-piece set: backpack, lunch bag & pencil case",
+        "Lightweight 3D EVA hardshell graphic panel",
+        "Padded shoulder straps & easy-glide double zips",
+      ],
+    },
+    ar: {
+      name: "طقم شنطة مدرسة يونيكورن 3 قطع — مينت × فوشيا",
+      subtitle: "تصميم 3D متين · شنطة ظهر ولانش باج ومقلمة",
+      category_label: "شنط مدارس",
+      subcategory: "أطقم 3 قطع",
+      description:
+        "طقم شنطة مدرسية يونيكورن للبنات 3 قطع بألوان المينت والفوشيا الجذابة مع واجهة 3D خفيفة ومقاومة للماء، لانش باج حراري ومقلمة متناسقة.",
+      highlights: [
+        "طقم 3 قطع: شنطة ظهر + لانش باج + مقلمة",
+        "واجهة يونيكورن 3D خفيفة ومقاومة للماء",
+        "أحزمة كتف مبطّنة وسحّابات سلسة مزدوجة",
+      ],
+    },
+    fr: {
+      name: "Set Scolaire 3 Pièces Licorne — Menthe & Magenta",
+      subtitle: "Coque 3D · Sac à dos, sac goûter & trousse",
+      category_label: "Sacs d’École",
+      subcategory: "Sets 3 Pièces",
+      description:
+        "Ensemble scolaire Licorne menthe et magenta 3 pièces comprenant un sac à dos léger à coque 3D, un sac goûter isotherme et une trousse assortie.",
+      highlights: [
+        "Set 3 pièces : sac à dos, sac goûter et trousse",
+        "Coque frontale 3D EVA légère",
+        "Bretelles rembourrées et doubles zips fluides",
+      ],
+    },
+    de: {
+      name: "Einhorn 3-tlg. Schulrucksack-Set — Mint & Magenta",
+      subtitle: "3D-Hartschale · Rucksack, Lunchbag & Mäppchen",
+      category_label: "Schulrucksäcke",
+      subcategory: "3-teilige Sets",
+      description:
+        "Farbenfrohes Einhorn 3-teiliges Schulset in Mint und Magenta mit leichtem 3D-Hartschalenrucksack, isolierter Lunchbag und passendem Mäppchen.",
+      highlights: [
+        "3-teiliges Set: Rucksack, Lunchbag & Mäppchen",
+        "Leichte 3D-EVA-Hartschalen-Front",
+        "Gepolsterte Gurte & leichtgängige Reißverschlüsse",
+      ],
+    },
+  },
+  "kuromi-school-bag-set": {
+    en: {
+      name: "Kuromi 3-Piece School Bag Set — Lavender & Pink",
+      subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+      category_label: "School Bags",
+      subcategory: "3-Piece Sets",
+      description:
+        "Pastel lavender-and-pink Kuromi 3-piece school set with iridescent trim, 3D hardshell backpack, matching insulated lunch bag, and coordinated hard-shell pencil case.",
+      highlights: [
+        "3-piece set: backpack, lunch bag & pencil case",
+        "Iridescent pastel trim & 3D EVA hardshell",
+        "Side mesh bottle holders & cushioned back panel",
+      ],
+    },
+    ar: {
+      name: "طقم شنطة مدرسة كورومي 3 قطع — لافندر × وردي",
+      subtitle: "تصميم 3D متين · شنطة ظهر ولانش باج ومقلمة",
+      category_label: "شنط مدارس",
+      subcategory: "أطقم 3 قطع",
+      description:
+        "طقم شنطة مدرسية كورومي 3 قطع بألوان اللافندر والوردي الباستيل مع لمسات لامعة، شنطة ظهر 3D متينة، لانش باج حراري ومقلمة متناسقة.",
+      highlights: [
+        "طقم 3 قطع: شنطة ظهر + لانش باج + مقلمة",
+        "تصميم باستيل 3D بلمسات لامعة ومقاومة للماء",
+        "حاملات جانبية للزمزمية وظهر مبطّن مريح",
+      ],
+    },
+    fr: {
+      name: "Set Scolaire 3 Pièces Kuromi — Lavande & Rose",
+      subtitle: "Coque 3D · Sac à dos, sac goûter & trousse",
+      category_label: "Sacs d’École",
+      subcategory: "Sets 3 Pièces",
+      description:
+        "Ensemble scolaire pastel lavande et rose Kuromi 3 pièces avec finitions irisées, sac à dos 3D, sac goûter isotherme et trousse rigide assortie.",
+      highlights: [
+        "Set 3 pièces : sac à dos, sac goûter et trousse",
+        "Finitions pastel irisées et coque 3D EVA",
+        "Poches latérales filet et dos matelassé",
+      ],
+    },
+    de: {
+      name: "Kuromi 3-tlg. Schulrucksack-Set — Lavendel & Rosa",
+      subtitle: "3D-Hartschale · Rucksack, Lunchbag & Mäppchen",
+      category_label: "Schulrucksäcke",
+      subcategory: "3-teilige Sets",
+      description:
+        "Pastellfarbenes Kuromi 3-teiliges Schulset in Lavendel und Rosa mit schimmerndem Rand, 3D-Hartschalenrucksack, isolierter Lunchbag und Mäppchen.",
+      highlights: [
+        "3-teiliges Set: Rucksack, Lunchbag & Mäppchen",
+        "Schimmernde Pastell-Details & 3D-EVA-Front",
+        "Netz-Flaschenhalter & gepolsterter Rücken",
       ],
     },
   },

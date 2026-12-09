@@ -169,6 +169,36 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
     fr: "Marine / Or",
     de: "Marine / Gold",
   },
+  "Red / Navy": {
+    en: "Red / Navy",
+    ar: "أحمر / كحلي",
+    fr: "Rouge / Marine",
+    de: "Rot / Marine",
+  },
+  "Royal Blue": {
+    en: "Royal Blue",
+    ar: "أزرق ملكي",
+    fr: "Bleu Roi",
+    de: "Königsblau",
+  },
+  "Mint / Magenta": {
+    en: "Mint / Magenta",
+    ar: "مينت / فوشيا",
+    fr: "Menthe / Magenta",
+    de: "Mint / Magenta",
+  },
+  "Lavender / Pink": {
+    en: "Lavender / Pink",
+    ar: "لافندر / وردي",
+    fr: "Lavande / Rose",
+    de: "Lavendel / Rosa",
+  },
+  "Standard (16\")": {
+    en: "Standard (16\")",
+    ar: "مقاس قياسي (16 بوصة)",
+    fr: "Standard (40 cm)",
+    de: "Standard (16 Zoll)",
+  },
 };
 
 export function localizeProductOptions(
@@ -1664,6 +1694,206 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       },
     ],
   },
+  "spiderman-school-bag-set": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Durable water-resistant 3D EVA molded front shell with high-density polyester body, dual main compartments, insulated foil-lined lunch bag, and matching hard-shell pencil pouch.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with adjustable padded straps. Wipe clean with a damp cloth.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "واجهة 3D من خامة EVA المقاومة للماء مع جسم بوليستر عالي الكثافة، جيبان رئيسيان واسعان، لانش باج مبطّن حرارياً، ومقلمة صلبة متناسقة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس مثالي لطلاب المرحلة الابتدائية (16 بوصة) مع أحزمة كتف مبطّنة قابلة للتعديل. يُنظّف بمسحة قماش مبلل.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Coque avant 3D en EVA déperlante avec corps en polyester haute densité, deux compartiments principaux, sac goûter isotherme et trousse rigide assortie.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Format idéal pour l’école primaire (40 cm) avec bretelles réglables matelassées. Nettoyer avec un chiffon humide.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Robuste, wasserabweisende 3D-EVA-Frontschale mit hochdichtem Polyester, zwei Hauptfächern, isolierter Lunchbag und passendem Hartschalen-Mäppchen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Ideal für Grundschulkinder (16 Zoll Höhe) mit verstellbaren gepolsterten Gurten. Mit einem feuchten Tuch abwischen.",
+      },
+    ],
+  },
+  "captain-america-school-bag-set": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Glossy 3D EVA hardshell superhero front with reinforced zippers, spacious book compartment, thermal-insulated lunch bag, and matching structured pencil case.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with cushioned adjustable straps. Wipe clean with a damp cloth.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "واجهة 3D لامعة ومقاومة للصدمات مع سحّابات مقوّاة، مساحة واسعة للكتب والدفاتر، لانش باج حراري، ومقلمة متناسقة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس مثالي لطلاب المرحلة الابتدائية (16 بوصة) مع أحزمة مبطّنة قابلة للتعديل. يُنظّف بمسحة قماش مبلل.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Façade rigide 3D brillante avec fermetures renforcées, grand compartiment cahiers, sac goûter isotherme et trousse assortie.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Format idéal pour l’école primaire (40 cm) avec bretelles réglables rembourrées. Nettoyer avec un chiffon humide.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Glänzende 3D-EVA-Hartschalenfront mit verstärkten Reißverschlüssen, geräumigem Bücherfach, isolierter Lunchbag und passendem Mäppchen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Ideal für Grundschulkinder (16 Zoll Höhe) mit gepolsterten verstellbaren Gurten. Mit einem feuchten Tuch abwischen.",
+      },
+    ],
+  },
+  "unicorn-school-bag-set": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Water-resistant 3D EVA molded unicorn panel, roomy main sleeve for notebooks and folders, insulated wipe-clean lunch bag, and structured matching pencil case.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with ergonomic padded straps. Wipe clean with a damp cloth.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "واجهة يونيكورن 3D مقاومة للماء مع مساحة داخلية واسعة للكتب والملفات، لانش باج حراري سهل التنظيف، ومقلمة متناسقة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس مثالي لطلاب المرحلة الابتدائية (16 بوصة) مع أحزمة مريحة مبطّنة. يُنظّف بمسحة قماش مبلل.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Panneau Licorne 3D EVA déperlant, grand compartiment pour cahiers et classeurs, sac goûter isotherme facile à nettoyer et trousse assortie.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Format idéal pour l’école primaire (40 cm) avec bretelles ergonomiques matelassées. Nettoyer avec un chiffon humide.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Wasserabweisende 3D-EVA-Einhorn-Front, geräumiges Hauptfach für Hefte und Mappen, abwischbare isolierte Lunchbag und passendes Mäppchen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Ideal für Grundschulkinder (16 Zoll Höhe) mit ergonomisch gepolsterten Gurten. Mit einem feuchten Tuch abwischen.",
+      },
+    ],
+  },
+  "kuromi-school-bag-set": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Pastel water-resistant 3D EVA molded shell with iridescent piping, dual-compartment main body, insulated foil-lined lunch bag, and matching zippered pencil pouch.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with adjustable padded shoulder straps. Wipe clean with a damp cloth.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "هيكل 3D باستيل مقاوم للماء مع حواف لامعة، جيبان رئيسيان واسعان، لانش باج مبطّن حرارياً، ومقلمة بسحّاب متناسقة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس مثالي لطلاب المرحلة الابتدائية (16 بوصة) مع أحزمة كتف مبطّنة قابلة للتعديل. يُنظّف بمسحة قماش مبلل.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Coque 3D pastel déperlante à passepoil irisé, double compartiment principal, sac goûter isotherme et trousse zippée assortie.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Format idéal pour l’école primaire (40 cm) avec bretelles réglables matelassées. Nettoyer avec un chiffon humide.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Wasserabweisende Pastell-3D-EVA-Schale mit schimmernder Paspelierung, zwei Hauptfächern, isolierter Lunchbag und passendem Mäppchen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Ideal für Grundschulkinder (16 Zoll Höhe) mit verstellbaren gepolsterten Schultergurten. Mit einem feuchten Tuch abwischen.",
+      },
+    ],
+  },
 };
 
 export function localizeProductAccordions(
@@ -2320,6 +2550,12 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     ar: "تيشيرتات النادي الأهلي الأساسية والاحتياطية والثالثة لموسم 2025/26",
     fr: "Maillots de match domicile, extérieur et third Al Ahly SC 2025/26",
     de: "Al Ahly SC 2025/26 Heim-, Auswärts- und Ausweichtrikots",
+  },
+  "cat-bags": {
+    en: "Kids 3-piece 3D hardshell school backpack sets with lunch bag and pencil case",
+    ar: "أطقم شنط مدرسية 3 قطع بتصميم 3D للأطفال مع لانش باج ومقلمة",
+    fr: "Ensembles scolaires 3 pièces rigides 3D pour enfants avec sac goûter et trousse",
+    de: "3-teilige 3D-Hartschalen-Schulrucksack-Sets für Kinder mit Lunchbag und Mäppchen",
   },
   "std-01": {
     en: "Athlete training with battle ropes",

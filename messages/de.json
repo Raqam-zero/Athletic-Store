@@ -23,12 +23,13 @@
     "menuAria": "Navigationsmenü öffnen",
     "tracksuits": "Trainingsanzüge",
     "jackets": "Winterjacken",
-    "jerseys": "Trikots"
+    "jerseys": "Trikots",
+    "bags": "Schulrucksäcke"
   },
   "Home": {
     "manifesto": "Fitness wurde zu einem Regal voller Neon-Dosen und Kleidung für eine Saison. ATHLETIC ist die klare Alternative. Ein Store für die ganze Session: was du trinkst, was du trägst und was du hebst.",
     "shopByCategory": "NACH KATEGORIE",
-    "productsRanges": "{count} PRODUKTE, 6 LINIEN",
+    "productsRanges": "{count} PRODUKTE, 7 LINIEN",
     "bestSellers": "BESTSELLER",
     "updatedMonday": "JEDEN MONTAG AKTUALISIERT",
     "dropBadge": "DROP 01",
@@ -83,7 +84,7 @@
     "resetFilters": "FILTER ZURÜCKSETZEN",
     "aboutChalk": "ÜBER ATHLETIC",
     "allTitle": "ALLE PRODUKTE",
-    "allSubtitle": "Neunundzwanzig Produkte für Fuel, Training, Kraft, Trainingsanzüge, Winterjacken und Trikots.",
+    "allSubtitle": "Dreiunddreißig Produkte für Fuel, Training, Kraft, Trainingsanzüge, Winterjacken, Trikots und Schulrucksäcke.",
     "allCrumb": "Alle Produkte",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, Hydration und Energie mit lesbaren Etiketten.",
@@ -117,7 +118,11 @@
     "jerseys": "TRIKOTS",
     "jerseysTitle": "TRIKOTS",
     "jerseysSubtitle": "Al Ahly SC 2025/26 Heim-, Auswärts- und Ausweichtrikots aus atmungsaktivem Funktionsstoff.",
-    "jerseysCrumb": "Trikots"
+    "jerseysCrumb": "Trikots",
+    "bags": "SCHULRUCKSÄCKE",
+    "bagsTitle": "SCHULRUCKSÄCKE",
+    "bagsSubtitle": "3-teilige 3D-Hartschalen-Schulsets mit Rucksack, Lunchbag und passendem Mäppchen.",
+    "bagsCrumb": "Schulrucksäcke"
   },
   "Search": {
     "title": "Suche",
@@ -238,7 +243,8 @@
     "paymentBankCard": "Bankkarte",
     "tracksuits": "Trainingsanzüge",
     "jackets": "Winterjacken",
-    "jerseys": "Trikots"
+    "jerseys": "Trikots",
+    "bags": "Schulrucksäcke"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -258,7 +264,8 @@
     "newArrivals": "Neuheiten",
     "tracksuits": "Trainingsanzüge",
     "jackets": "Winterjacken",
-    "jerseys": "Trikots"
+    "jerseys": "Trikots",
+    "bags": "Schulrucksäcke"
   },
   "Product": {
     "reviewsCount": "{count} Bewertungen",

@@ -4,7 +4,8 @@ export type ProductCategory =
   | "lift"
   | "tracksuits"
   | "jackets"
-  | "jerseys";
+  | "jerseys"
+  | "bags";
 
 export interface ProductImage {
   src: string;
@@ -1135,6 +1136,212 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+  {
+    slug: "spiderman-school-bag-set",
+    name: "Spider-Man 3-Piece School Bag Set — Red & Navy",
+    category: "bags",
+    categoryLabel: "School Bags",
+    subcategory: "3-Piece Sets",
+    price: 42,
+    subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 214,
+    description:
+      "Complete 3-piece kids school set featuring a 3D molded Spider-Man hardshell backpack with embossed gamepad front pocket, matching insulated lunch bag, and zippered hard pencil case.",
+    highlights: [
+      "3-piece set: backpack, lunch bag & pencil case",
+      "Water-resistant 3D EVA hardshell front",
+      "Padded ergonomic shoulder straps & mesh bottle pockets",
+    ],
+    options: [
+      { label: "Color", values: ["Red / Navy"] },
+      { label: "Size", values: ["Standard (16\")"] },
+    ],
+    images: [
+      {
+        src: "/images/products/spiderman-school-bag-set-1.webp",
+        alt: "Spider-Man 3-piece school backpack, lunch bag and pencil case flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/spiderman-school-bag-set-2.webp",
+        alt: "Child wearing Spider-Man red and navy 3-piece school backpack and lunch bag",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Durable water-resistant 3D EVA molded front shell with high-density polyester body, dual main compartments, insulated foil-lined lunch bag, and matching hard-shell pencil pouch.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with adjustable padded straps. Wipe clean with a damp cloth.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "captain-america-school-bag-set",
+    name: "Captain America 3-Piece School Bag Set — Royal Blue",
+    category: "bags",
+    categoryLabel: "School Bags",
+    subcategory: "3-Piece Sets",
+    price: 42,
+    subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 186,
+    description:
+      "Action-packed royal-blue Captain America 3-piece school set with a glossy 3D hardshell backpack, shield-controller front pocket, insulated lunch tote, and matching pencil case.",
+    highlights: [
+      "3-piece set: backpack, lunch bag & pencil case",
+      "Impact-resistant 3D molded front panel",
+      "Breathable padded back & dual side bottle pockets",
+    ],
+    options: [
+      { label: "Color", values: ["Royal Blue"] },
+      { label: "Size", values: ["Standard (16\")"] },
+    ],
+    images: [
+      {
+        src: "/images/products/captain-america-school-bag-set-1.webp",
+        alt: "Captain America 3-piece royal blue school backpack, lunch bag and pencil case flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/captain-america-school-bag-set-2.webp",
+        alt: "Child wearing Captain America royal blue school backpack and carrying matching lunch bag",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Glossy 3D EVA hardshell superhero front with reinforced zippers, spacious book compartment, thermal-insulated lunch bag, and matching structured pencil case.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with cushioned adjustable straps. Wipe clean with a damp cloth.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "unicorn-school-bag-set",
+    name: "Unicorn 3-Piece School Bag Set — Mint & Magenta",
+    category: "bags",
+    categoryLabel: "School Bags",
+    subcategory: "3-Piece Sets",
+    price: 40,
+    subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 238,
+    description:
+      "Vibrant mint-and-magenta winged unicorn 3-piece school set including a lightweight 3D hardshell backpack with playful front pocket, matching insulated lunch bag, and zippered pencil case.",
+    highlights: [
+      "3-piece set: backpack, lunch bag & pencil case",
+      "Lightweight 3D EVA hardshell graphic panel",
+      "Padded shoulder straps & easy-glide double zips",
+    ],
+    options: [
+      { label: "Color", values: ["Mint / Magenta"] },
+      { label: "Size", values: ["Standard (16\")"] },
+    ],
+    images: [
+      {
+        src: "/images/products/unicorn-school-bag-set-1.webp",
+        alt: "Unicorn mint and magenta 3-piece school backpack, lunch bag and pencil case flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/unicorn-school-bag-set-2.webp",
+        alt: "Girl wearing Unicorn mint and magenta school backpack and holding matching lunch bag",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Water-resistant 3D EVA molded unicorn panel, roomy main sleeve for notebooks and folders, insulated wipe-clean lunch bag, and structured matching pencil case.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with ergonomic padded straps. Wipe clean with a damp cloth.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "kuromi-school-bag-set",
+    name: "Kuromi 3-Piece School Bag Set — Lavender & Pink",
+    category: "bags",
+    categoryLabel: "School Bags",
+    subcategory: "3-Piece Sets",
+    price: 40,
+    subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 205,
+    description:
+      "Pastel lavender-and-pink Kuromi 3-piece school set with iridescent trim, 3D hardshell backpack, matching insulated lunch bag, and coordinated hard-shell pencil case.",
+    highlights: [
+      "3-piece set: backpack, lunch bag & pencil case",
+      "Iridescent pastel trim & 3D EVA hardshell",
+      "Side mesh bottle holders & cushioned back panel",
+    ],
+    options: [
+      { label: "Color", values: ["Lavender / Pink"] },
+      { label: "Size", values: ["Standard (16\")"] },
+    ],
+    images: [
+      {
+        src: "/images/products/kuromi-school-bag-set-1.webp",
+        alt: "Kuromi lavender and pink 3-piece school backpack, lunch bag and pencil case flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/kuromi-school-bag-set-2.webp",
+        alt: "Girl wearing Kuromi lavender and pink school backpack and holding matching lunch bag",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Pastel water-resistant 3D EVA molded shell with iridescent piping, dual-compartment main body, insulated foil-lined lunch bag, and matching zippered pencil pouch.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with adjustable padded shoulder straps. Wipe clean with a damp cloth.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
@@ -1150,7 +1357,8 @@ export function getProductsByCategory(category: string): Product[] {
     category === "lift" ||
     category === "tracksuits" ||
     category === "jackets" ||
-    category === "jerseys"
+    category === "jerseys" ||
+    category === "bags"
   ) {
     return PRODUCTS.filter((p) => p.category === category);
   }
@@ -1166,5 +1374,6 @@ export function getCategoryCounts() {
     tracksuits: PRODUCTS.filter((p) => p.category === "tracksuits").length,
     jackets: PRODUCTS.filter((p) => p.category === "jackets").length,
     jerseys: PRODUCTS.filter((p) => p.category === "jerseys").length,
+    bags: PRODUCTS.filter((p) => p.category === "bags").length,
   };
 }

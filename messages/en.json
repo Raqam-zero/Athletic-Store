@@ -23,12 +23,13 @@
     "menuAria": "Open navigation menu",
     "tracksuits": "Tracksuits",
     "jackets": "Jackets",
-    "jerseys": "Jerseys"
+    "jerseys": "Jerseys",
+    "bags": "School Bags"
   },
   "Home": {
     "manifesto": "Fitness turned into a shelf of neon tubs and gear built for one season. ATHLETIC is the plain alternative. One store for the whole session: what you drink, what you wear and what you lift.",
     "shopByCategory": "SHOP BY CATEGORY",
-    "productsRanges": "{count} PRODUCTS, 6 RANGES",
+    "productsRanges": "{count} PRODUCTS, 7 RANGES",
     "bestSellers": "BEST SELLERS",
     "updatedMonday": "UPDATED EVERY MONDAY",
     "dropBadge": "DROP 01",
@@ -83,7 +84,7 @@
     "resetFilters": "RESET FILTERS",
     "aboutChalk": "ABOUT ATHLETIC",
     "allTitle": "SHOP ALL",
-    "allSubtitle": "Twenty-nine products across fuel, training, iron, tracksuits, jackets and jerseys.",
+    "allSubtitle": "Thirty-three products across fuel, training, iron, tracksuits, jackets, jerseys and school bags.",
     "allCrumb": "Shop all",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, hydration and energy with labels you can read.",
@@ -117,7 +118,11 @@
     "jerseys": "JERSEYS",
     "jerseysTitle": "JERSEYS",
     "jerseysSubtitle": "Al Ahly SC 2025/26 home, away and third match jerseys in breathable performance knit.",
-    "jerseysCrumb": "Jerseys"
+    "jerseysCrumb": "Jerseys",
+    "bags": "SCHOOL BAGS",
+    "bagsTitle": "SCHOOL BAGS",
+    "bagsSubtitle": "3-piece 3D hardshell kids school backpack sets with matching lunch bag and pencil case.",
+    "bagsCrumb": "School Bags"
   },
   "Search": {
     "title": "Search",
@@ -238,7 +243,8 @@
     "paymentBankCard": "Bank Card",
     "tracksuits": "Tracksuits",
     "jackets": "Jackets",
-    "jerseys": "Jerseys"
+    "jerseys": "Jerseys",
+    "bags": "School Bags"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -258,7 +264,8 @@
     "newArrivals": "New arrivals",
     "tracksuits": "Tracksuits",
     "jackets": "Jackets",
-    "jerseys": "Jerseys"
+    "jerseys": "Jerseys",
+    "bags": "School Bags"
   },
   "Product": {
     "reviewsCount": "{count} reviews",
