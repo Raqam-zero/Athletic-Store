@@ -20,7 +20,8 @@ export interface CategoryCardData {
     | "bags"
     | "fleece"
     | "pants"
-    | "sneakers";
+    | "sneakers"
+    | "skates";
   title: string;
   description: string;
   count: number;
@@ -190,6 +191,17 @@ export const CATEGORY_CARDS: CategoryCardData[] = [
     primaryImage: "/images/categories/sneakers-primary.webp",
     hoverImage: "/images/categories/sneakers-hover.webp",
     alt: "Air Max Plus III sneakers in crimson red and midnight navy",
+    width: 1161,
+    height: 1354,
+  },
+  {
+    slug: "skates",
+    title: "SKATES",
+    description: "Cougar hard-boot inline skates with CNC alloy frames and high-rebound PU wheels.",
+    count: 3,
+    primaryImage: "/images/categories/skates-primary.webp",
+    hoverImage: "/images/categories/skates-hover.webp",
+    alt: "Cougar inline roller skates in black mint and cyan blue",
     width: 1161,
     height: 1354,
   },

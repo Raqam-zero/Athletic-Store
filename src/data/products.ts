@@ -5,7 +5,8 @@ export type ProductCategory =
   | "bags"
   | "fleece"
   | "pants"
-  | "sneakers";
+  | "sneakers"
+  | "skates";
 
 export const ACTIVE_PRODUCT_CATEGORIES = new Set<string>([
   "tracksuits",
@@ -15,6 +16,7 @@ export const ACTIVE_PRODUCT_CATEGORIES = new Set<string>([
   "fleece",
   "pants",
   "sneakers",
+  "skates",
 ]);
 
 export interface ProductImage {
@@ -1871,6 +1873,143 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+  {
+    slug: "cougar-active-skates-black-mint",
+    name: "Cougar Active Inline Skates — Black, White & Mint",
+    category: "skates",
+    categoryLabel: "Skates",
+    subcategory: "Inline Skates",
+    price: 96,
+    subtitle: "Aluminum frame · Dual micro-buckles & PU wheels",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 174,
+    description:
+      "Hard-boot Cougar Active urban inline skates in matte black with crisp white dual ratchet buckles, CNC aluminum frame, mint-hub high-rebound PU wheels, and ABEC-7 speed bearings.",
+    highlights: [
+      "Hard-shell vented boot with dual micro-buckles",
+      "CNC white aluminum frame & ABEC-7 bearings",
+      "High-rebound 80mm PU wheels with mint hubs",
+    ],
+    options: [
+      { label: "Color", values: ["Black / White / Mint"] },
+      { label: "Size", values: ["38–41", "42–45"] },
+    ],
+    images: [
+      {
+        src: "/images/products/cougar-active-skates-black-mint-1.webp",
+        alt: "Cougar Active black white and mint inline roller skates pair",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Impact-resistant molded PP shell, removable breathable mesh liner, lace + dual white ratchet buckle closure, CNC aluminum frame, and 80mm 85A PU wheels.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Snug supportive ankle fit. Wipe shell clean after outdoor sessions and rotate wheels periodically for even wear.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "cougar-future-skates-cyan",
+    name: "Cougar Future Inline Skates — Cyan & Yellow",
+    category: "skates",
+    categoryLabel: "Skates",
+    subcategory: "Inline Skates",
+    price: 88,
+    subtitle: "Adjustable fit · Rear heel brake & ABEC-7",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 148,
+    description:
+      "Vibrant cyan-blue Cougar Future inline skates with neon yellow laces, comic-graphic padded inner cuff, locking memory buckles, matching cyan frame, and detachable rear heel brake.",
+    highlights: [
+      "Vibrant cyan hard-shell boot & yellow laces",
+      "Dual locking buckles + detachable heel brake",
+      "Smooth-rolling translucent cyan PU wheels",
+    ],
+    options: [
+      { label: "Color", values: ["Cyan / Yellow"] },
+      { label: "Size", values: ["34–37", "38–41"] },
+    ],
+    images: [
+      {
+        src: "/images/products/cougar-future-skates-cyan-1.webp",
+        alt: "Cougar Future cyan blue and yellow inline roller skate side profile",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Vented cyan molded shell, plush graphic comfort liner, triple closure (laces, 45° power strap, cuff buckle), reinforced frame, ABEC-7 bearings, and rear brake.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Push-button size-adjustable range for growing skaters. Clean with damp cloth; avoid wet puddles to protect bearings.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "cougar-sgs-pro-skates-black",
+    name: "Cougar SGS Pro Inline Skates — Stealth Black & Mint",
+    category: "skates",
+    categoryLabel: "Skates",
+    subcategory: "Freeskate",
+    price: 108,
+    subtitle: "87.5mm speed wheels · CNC black alloy frame",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 161,
+    description:
+      "Pro-grade Cougar SGS freeskates in stealth matte black with mint graphic accents, oversized 87.5mm high-speed PU wheels, rigid CNC black aluminum frame, and shock-absorbing heel pad.",
+    highlights: [
+      "Pro CNC black aluminum frame (87.5mm setup)",
+      "Shock-absorbing heel & replaceable side slider",
+      "Triple-lock cuff buckle, 45° ratchet & laces",
+    ],
+    options: [
+      { label: "Color", values: ["Black / Mint"] },
+      { label: "Size", values: ["40", "41", "42", "43", "44", "45"] },
+    ],
+    images: [
+      {
+        src: "/images/products/cougar-sgs-pro-skates-black-1.webp",
+        alt: "Cougar SGS Pro stealth black and mint freeskate inline roller skate",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "High-density vented freeskate shell with replaceable lateral sliders, CNC extruded black alloy frame, 87.5mm high-rebound PU wheels, and precision ABEC-9 bearings.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing with heat-moldable comfort liner. Check axle bolts before riding and keep bearings dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
@@ -1887,7 +2026,8 @@ export function getProductsByCategory(category: string): Product[] {
     category === "bags" ||
     category === "fleece" ||
     category === "pants" ||
-    category === "sneakers"
+    category === "sneakers" ||
+    category === "skates"
   ) {
     return PRODUCTS.filter((p) => p.category === category);
   }
@@ -1904,5 +2044,6 @@ export function getCategoryCounts() {
     fleece: PRODUCTS.filter((p) => p.category === "fleece").length,
     pants: PRODUCTS.filter((p) => p.category === "pants").length,
     sneakers: PRODUCTS.filter((p) => p.category === "sneakers").length,
+    skates: PRODUCTS.filter((p) => p.category === "skates").length,
   };
 }

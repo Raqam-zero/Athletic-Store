@@ -405,6 +405,28 @@ export const CATEGORY_CARD_TRANSLATIONS: Record<
         "Air Max Plus III Performance-Sneaker mit sichtbarer Tuned-Air-Dämpfung.",
     },
   },
+  skates: {
+    en: {
+      title: "SKATES",
+      description:
+        "Cougar hard-boot inline skates with CNC alloy frames and high-rebound PU wheels.",
+    },
+    ar: {
+      title: "اسكيت",
+      description:
+        "أحذية اسكيت Cougar احترافية بهيكل صلب وشاسيه ألمنيوم CNC وعجلات PU عالية الثبات.",
+    },
+    fr: {
+      title: "ROLLERS",
+      description:
+        "Rollers Cougar à coque rigide, platine aluminium CNC et roues PU haut rebond.",
+    },
+    de: {
+      title: "INLINESKATES",
+      description:
+        "Cougar Hartschalen-Inlineskates mit CNC-Aluminiumschiene und PU-Rollen.",
+    },
+  },
 };
 
 export const STANDARD_CARD_TRANSLATIONS: Record<
@@ -3528,6 +3550,168 @@ export const PRODUCT_TRANSLATIONS: Record<
         "700 ml / 24 oz geprägte Messskala",
         "Auslaufsicherer Verschluss & Trageschlaufe",
         "BPA-frei, geruchsresistent & spülmaschinenfest",
+      ],
+    },
+  },
+  "cougar-active-skates-black-mint": {
+    en: {
+      name: "Cougar Active Inline Skates — Black, White & Mint",
+      subtitle: "Aluminum frame · Dual micro-buckles & PU wheels",
+      category_label: "Skates",
+      subcategory: "Inline Skates",
+      description:
+        "Hard-boot Cougar Active urban inline skates in matte black with crisp white dual ratchet buckles, CNC aluminum frame, mint-hub high-rebound PU wheels, and ABEC-7 speed bearings.",
+      highlights: [
+        "Hard-shell vented boot with dual micro-buckles",
+        "CNC white aluminum frame & ABEC-7 bearings",
+        "High-rebound 80mm PU wheels with mint hubs",
+      ],
+    },
+    ar: {
+      name: "اسكيت كوجر أكتيف احترافي — أسود × أبيض × مينت",
+      subtitle: "شاسيه ألمنيوم CNC · إبزيمان محكمان وعجلات PU",
+      category_label: "اسكيت",
+      subcategory: "اسكيت احترافي",
+      description:
+        "حذاء اسكيت Cougar Active بهيكل صلب متين باللون الأسود مع إبزيمين أبيضين وشاسيه ألمنيوم CNC وعجلات PU مرنة ورمان بلي ABEC-7 سلس وسريع.",
+      highlights: [
+        "هيكل صلب بفتحات تهوية وإبزيمين محكمين",
+        "شاسيه ألمنيوم CNC أبيض ورمان بلي ABEC-7",
+        "عجلات PU عالية الثبات مقاس 80 مم",
+      ],
+    },
+    fr: {
+      name: "Rollers Cougar Active — Noir, Blanc & Menthe",
+      subtitle: "Platine aluminium · Doubles boucles & roues PU",
+      category_label: "Rollers",
+      subcategory: "Rollers Inline",
+      description:
+        "Rollers urbains Cougar Active à coque rigide noire, doubles boucles micrométriques blanches, platine aluminium CNC et roulements ABEC-7.",
+      highlights: [
+        "Coque rigide ventilée et doubles boucles",
+        "Platine aluminium CNC blanche et ABEC-7",
+        "Roues PU 80 mm haut rebond à noyau menthe",
+      ],
+    },
+    de: {
+      name: "Cougar Active Inlineskates — Schwarz, Weiß & Mint",
+      subtitle: "Aluminiumschiene · Doppel-Schnallen & PU-Rollen",
+      category_label: "Inlineskates",
+      subcategory: "Inlineskates",
+      description:
+        "Urbane Cougar Active Hartschalen-Inlineskates in Schwarz mit weißen Ratschenschnallen, CNC-Aluminiumschiene und ABEC-7-Kugellagern.",
+      highlights: [
+        "Belüftete Hartschale mit Doppel-Mikroschnallen",
+        "Weiße CNC-Aluminiumschiene & ABEC-7-Lager",
+        "80-mm-PU-Rollen mit Mint-Felge",
+      ],
+    },
+  },
+  "cougar-future-skates-cyan": {
+    en: {
+      name: "Cougar Future Inline Skates — Cyan & Yellow",
+      subtitle: "Adjustable fit · Rear heel brake & ABEC-7",
+      category_label: "Skates",
+      subcategory: "Inline Skates",
+      description:
+        "Vibrant cyan-blue Cougar Future inline skates with neon yellow laces, comic-graphic padded inner cuff, locking memory buckles, matching cyan frame, and detachable rear heel brake.",
+      highlights: [
+        "Vibrant cyan hard-shell boot & yellow laces",
+        "Dual locking buckles + detachable heel brake",
+        "Smooth-rolling translucent cyan PU wheels",
+      ],
+    },
+    ar: {
+      name: "اسكيت كوجر فيوتشر — سماوي × أصفر",
+      subtitle: "مقاس قابل للتعديل · فرامل خلفية وABEC-7",
+      category_label: "اسكيت",
+      subcategory: "اسكيت احترافي",
+      description:
+        "حذاء اسكيت Cougar Future باللون السماوي الجذاب مع أربطة صفراء وبطانة داخلية مريحة وإبزيمين أمان وفرامل خلفية قابلة للفك.",
+      highlights: [
+        "هيكل صلب سماوي جذاب مع أربطة صفراء",
+        "إبزيما أمان مزدوجان + فرامل خلفية",
+        "عجلات PU سماوي شفافة سلسة الحركة",
+      ],
+    },
+    fr: {
+      name: "Rollers Cougar Future — Cyan & Jaune",
+      subtitle: "Taille réglable · Frein arrière & ABEC-7",
+      category_label: "Rollers",
+      subcategory: "Rollers Inline",
+      description:
+        "Rollers Cougar Future bleu cyan à lacets jaunes, chausson rembourré confortable, doubles boucles de serrage et frein talon amovible.",
+      highlights: [
+        "Coque rigide cyan vif et lacets jaunes",
+        "Doubles boucles verrouillables + frein arrière",
+        "Roues PU cyan translucides fluides",
+      ],
+    },
+    de: {
+      name: "Cougar Future Inlineskates — Cyan & Gelb",
+      subtitle: "Größenverstellbar · Fersenbremse & ABEC-7",
+      category_label: "Inlineskates",
+      subcategory: "Inlineskates",
+      description:
+        "Leuchtend cyanblaue Cougar Future Inlineskates mit gelben Schnürsenkeln, gepolstertem Innenschuh, Doppelschnallen und abnehmbarer Fersenbremse.",
+      highlights: [
+        "Robuste Cyan-Hartschale & gelbe Schnürsenkel",
+        "Doppel-Sicherheitsschnallen + Fersenbremse",
+        "Leichtlaufende transparente Cyan-PU-Rollen",
+      ],
+    },
+  },
+  "cougar-sgs-pro-skates-black": {
+    en: {
+      name: "Cougar SGS Pro Inline Skates — Stealth Black & Mint",
+      subtitle: "87.5mm speed wheels · CNC black alloy frame",
+      category_label: "Skates",
+      subcategory: "Freeskate",
+      description:
+        "Pro-grade Cougar SGS freeskates in stealth matte black with mint graphic accents, oversized 87.5mm high-speed PU wheels, rigid CNC black aluminum frame, and shock-absorbing heel pad.",
+      highlights: [
+        "Pro CNC black aluminum frame (87.5mm setup)",
+        "Shock-absorbing heel & replaceable side slider",
+        "Triple-lock cuff buckle, 45° ratchet & laces",
+      ],
+    },
+    ar: {
+      name: "اسكيت كوجر SGS برو احترافي — أسود × مينت",
+      subtitle: "عجلات سرعة 87.5 مم · شاسيه ألمنيوم أسود CNC",
+      category_label: "اسكيت",
+      subcategory: "فري اسكيت",
+      description:
+        "اسكيت فري ستايل احترافي Cougar SGS باللون الأسود المطفي مع تفاصيل مينت، مزوّد بشاسيه ألمنيوم CNC أسود وعجلات سرعة 87.5 مم ورمان بلي ABEC-9.",
+      highlights: [
+        "شاسيه ألمنيوم CNC أسود احترافي لعجلات 87.5 مم",
+        "كعب ممتص للصدمات وواقي جانبي قابل للتبديل",
+        "إغلاق ثلاثي محكم للثبات والأمان",
+      ],
+    },
+    fr: {
+      name: "Rollers Freeskate Cougar SGS Pro — Noir & Menthe",
+      subtitle: "Roues 87,5 mm · Platine alliage CNC noire",
+      category_label: "Rollers",
+      subcategory: "Freeskate",
+      description:
+        "Rollers freeskate Cougar SGS Pro noir mat à détails menthe, platine aluminium CNC noire rigide, roues rapides 87,5 mm et amortisseur de talon.",
+      highlights: [
+        "Platine aluminium CNC noire pro (87,5 mm)",
+        "Amortisseur talon et slider latéral remplaçable",
+        "Triple serrage boucle, sangle 45° et lacets",
+      ],
+    },
+    de: {
+      name: "Cougar SGS Pro Inlineskates — Schwarz & Mint",
+      subtitle: "87,5-mm-Speedrollen · Schwarze CNC-Aluschiene",
+      category_label: "Inlineskates",
+      subcategory: "Freeskate",
+      description:
+        "Profi-Freeskates Cougar SGS in Mattschwarz mit Mint-Akzenten, steifer schwarzer CNC-Aluminiumschiene, 87,5-mm-PU-Rollen und Fersendämpfung.",
+      highlights: [
+        "Profi CNC-Aluminiumschiene (87,5-mm-Setup)",
+        "Stoßdämpfende Ferse & austauschbarer Slider",
+        "Dreifach-Verschluss: Schnalle, 45°-Ratsche & Schnürung",
       ],
     },
   },

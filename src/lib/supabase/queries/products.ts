@@ -213,6 +213,7 @@ export async function getCategoryCounts() {
     fleece: all.filter((p) => p.category === "fleece").length,
     pants: all.filter((p) => p.category === "pants").length,
     sneakers: all.filter((p) => p.category === "sneakers").length,
+    skates: all.filter((p) => p.category === "skates").length,
     "best-sellers": all.filter((p) => p.isBestSeller).length,
     "new-arrivals": all.filter((p) => p.isNewArrival).length,
   };

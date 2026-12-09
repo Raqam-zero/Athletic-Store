@@ -27,12 +27,13 @@
     "bags": "Schulrucksäcke",
     "fleece": "Fleece-Sets",
     "pants": "Cargo-Hosen",
-    "sneakers": "Sneaker"
+    "sneakers": "Sneaker",
+    "skates": "Inlineskates"
   },
   "Home": {
     "manifesto": "Fitness wurde zu einem Regal voller Neon-Dosen und Kleidung für eine Saison. ATHLETIC ist die klare Alternative. Ein Store für die ganze Session: was du trinkst, was du trägst und was du hebst.",
     "shopByCategory": "NACH KATEGORIE",
-    "productsRanges": "{count} PRODUKTE, 7 LINIEN",
+    "productsRanges": "{count} PRODUKTE, 8 LINIEN",
     "bestSellers": "BESTSELLER",
     "updatedMonday": "JEDEN MONTAG AKTUALISIERT",
     "dropBadge": "DROP 01",
@@ -87,7 +88,7 @@
     "resetFilters": "FILTER ZURÜCKSETZEN",
     "aboutChalk": "ÜBER ATHLETIC",
     "allTitle": "ALLE PRODUKTE",
-    "allSubtitle": "Neununddreißig Produkte: Trainingsanzüge, Fleece-Sets, Cargo-Hosen, Sneaker, Jacken, Trikots und Schulrucksäcke.",
+    "allSubtitle": "Zweiundvierzig Produkte: Trainingsanzüge, Fleece-Sets, Cargo-Hosen, Sneaker, Inlineskates, Jacken, Trikots und Schulrucksäcke.",
     "allCrumb": "Alle Produkte",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, Hydration und Energie mit lesbaren Etiketten.",
@@ -137,7 +138,11 @@
     "sneakers": "SNEAKER",
     "sneakersTitle": "SNEAKER",
     "sneakersSubtitle": "Air Max Plus III Performance-Sneaker mit sichtbarer Tuned-Air-Dämpfung und TPU-Cage.",
-    "sneakersCrumb": "Sneaker"
+    "sneakersCrumb": "Sneaker",
+    "skates": "INLINESKATES",
+    "skatesTitle": "INLINESKATES",
+    "skatesSubtitle": "Cougar Hartschalen-Inlineskates mit CNC-Aluminiumschiene, ABEC-Lagern und PU-Rollen.",
+    "skatesCrumb": "Inlineskates"
   },
   "Search": {
     "title": "Suche",
@@ -262,7 +267,8 @@
     "bags": "Schulrucksäcke",
     "fleece": "Fleece-Sets",
     "pants": "Cargo-Hosen",
-    "sneakers": "Sneaker"
+    "sneakers": "Sneaker",
+    "skates": "Inlineskates"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -286,7 +292,8 @@
     "bags": "Schulrucksäcke",
     "fleece": "Fleece-Sets",
     "pants": "Cargo-Hosen",
-    "sneakers": "Sneaker"
+    "sneakers": "Sneaker",
+    "skates": "Inlineskates"
   },
   "Product": {
     "reviewsCount": "{count} Bewertungen",

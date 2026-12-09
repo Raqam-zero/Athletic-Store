@@ -27,12 +27,13 @@
     "bags": "Sacs d’École",
     "fleece": "Ensembles Molleton",
     "pants": "Pantalons Cargo",
-    "sneakers": "Baskets"
+    "sneakers": "Baskets",
+    "skates": "Rollers"
   },
   "Home": {
     "manifesto": "Le fitness est devenu un rayon de pots fluo et de vêtements jetables. ATHLETIC est l’alternative sobre. Une seule boutique pour toute la séance : ce que vous buvez, ce que vous portez et ce que vous soulevez.",
     "shopByCategory": "PAR CATÉGORIE",
-    "productsRanges": "{count} PRODUITS, 7 GAMMES",
+    "productsRanges": "{count} PRODUITS, 8 GAMMES",
     "bestSellers": "BEST-SELLERS",
     "updatedMonday": "MIS À JOUR CHAQUE LUNDI",
     "dropBadge": "DROP 01",
@@ -87,7 +88,7 @@
     "resetFilters": "RÉINITIALISER",
     "aboutChalk": "À PROPOS DE ATHLETIC",
     "allTitle": "TOUTE LA BOUTIQUE",
-    "allSubtitle": "Trente-neuf produits : survêtements, molleton, pantalons cargo, baskets, vestes, maillots et sacs d’école.",
+    "allSubtitle": "Quarante-deux produits : survêtements, molleton, cargo, baskets, rollers, vestes, maillots et sacs d’école.",
     "allCrumb": "Tout voir",
     "fuelTitle": "NUTRITION",
     "fuelSubtitle": "Protéines, hydratation et énergie aux étiquettes lisibles.",
@@ -137,7 +138,11 @@
     "sneakers": "BASKETS",
     "sneakersTitle": "BASKETS",
     "sneakersSubtitle": "Baskets Air Max Plus III dotées d’un amorti Tuned Air visible et d’une cage TPU sculptée.",
-    "sneakersCrumb": "Baskets"
+    "sneakersCrumb": "Baskets",
+    "skates": "ROLLERS",
+    "skatesTitle": "ROLLERS",
+    "skatesSubtitle": "Rollers Cougar à coque rigide, platine aluminium CNC et roues PU haut rebond.",
+    "skatesCrumb": "Rollers"
   },
   "Search": {
     "title": "Recherche",
@@ -262,7 +267,8 @@
     "bags": "Sacs d’École",
     "fleece": "Ensembles Molleton",
     "pants": "Pantalons Cargo",
-    "sneakers": "Baskets"
+    "sneakers": "Baskets",
+    "skates": "Rollers"
   },
   "MegaMenu": {
     "fuelTitle": "Nutrition",
@@ -286,7 +292,8 @@
     "bags": "Sacs d’École",
     "fleece": "Ensembles Molleton",
     "pants": "Pantalons Cargo",
-    "sneakers": "Baskets"
+    "sneakers": "Baskets",
+    "skates": "Rollers"
   },
   "Product": {
     "reviewsCount": "{count} avis",

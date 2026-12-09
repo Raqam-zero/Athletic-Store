@@ -27,12 +27,13 @@
     "bags": "School Bags",
     "fleece": "Fleece Sets",
     "pants": "Cargo Pants",
-    "sneakers": "Sneakers"
+    "sneakers": "Sneakers",
+    "skates": "Skates"
   },
   "Home": {
     "manifesto": "Fitness turned into a shelf of neon tubs and gear built for one season. ATHLETIC is the plain alternative. One store for the whole session: what you drink, what you wear and what you lift.",
     "shopByCategory": "SHOP BY CATEGORY",
-    "productsRanges": "{count} PRODUCTS, 7 RANGES",
+    "productsRanges": "{count} PRODUCTS, 8 RANGES",
     "bestSellers": "BEST SELLERS",
     "updatedMonday": "UPDATED EVERY MONDAY",
     "dropBadge": "DROP 01",
@@ -87,7 +88,7 @@
     "resetFilters": "RESET FILTERS",
     "aboutChalk": "ABOUT ATHLETIC",
     "allTitle": "SHOP ALL",
-    "allSubtitle": "Thirty-nine products across tracksuits, fleece sets, cargo pants, sneakers, jackets, jerseys and school bags.",
+    "allSubtitle": "Forty-two products across tracksuits, fleece sets, cargo pants, sneakers, skates, jackets, jerseys and school bags.",
     "allCrumb": "Shop all",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, hydration and energy with labels you can read.",
@@ -137,7 +138,11 @@
     "sneakers": "SNEAKERS",
     "sneakersTitle": "SNEAKERS",
     "sneakersSubtitle": "Air Max Plus III performance sneakers with visible Tuned Air cushioning and sculpted TPU cages.",
-    "sneakersCrumb": "Sneakers"
+    "sneakersCrumb": "Sneakers",
+    "skates": "SKATES",
+    "skatesTitle": "SKATES",
+    "skatesSubtitle": "Cougar hard-boot inline skates with CNC alloy frames, ABEC bearings and high-rebound PU wheels.",
+    "skatesCrumb": "Skates"
   },
   "Search": {
     "title": "Search",
@@ -262,7 +267,8 @@
     "bags": "School Bags",
     "fleece": "Fleece Sets",
     "pants": "Cargo Pants",
-    "sneakers": "Sneakers"
+    "sneakers": "Sneakers",
+    "skates": "Skates"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -286,7 +292,8 @@
     "bags": "School Bags",
     "fleece": "Fleece Sets",
     "pants": "Cargo Pants",
-    "sneakers": "Sneakers"
+    "sneakers": "Sneakers",
+    "skates": "Skates"
   },
   "Product": {
     "reviewsCount": "{count} reviews",

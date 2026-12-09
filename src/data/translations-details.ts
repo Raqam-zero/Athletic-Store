@@ -349,6 +349,24 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
     fr: "700 ml",
     de: "700 ml",
   },
+  "Black / White / Mint": {
+    en: "Black / White / Mint",
+    ar: "أسود / أبيض / مينت",
+    fr: "Noir / Blanc / Menthe",
+    de: "Schwarz / Weiß / Mint",
+  },
+  "Cyan / Yellow": {
+    en: "Cyan / Yellow",
+    ar: "سماوي / أصفر",
+    fr: "Cyan / Jaune",
+    de: "Cyan / Gelb",
+  },
+  "Black / Mint": {
+    en: "Black / Mint",
+    ar: "أسود / مينت",
+    fr: "Noir / Menthe",
+    de: "Schwarz / Mint",
+  },
 };
 
 export function localizeProductOptions(
@@ -3144,6 +3162,156 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       },
     ],
   },
+  "cougar-active-skates-black-mint": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Impact-resistant molded PP shell, removable breathable mesh liner, lace + dual white ratchet buckle closure, CNC aluminum frame, and 80mm 85A PU wheels.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Snug supportive ankle fit. Wipe shell clean after outdoor sessions and rotate wheels periodically for even wear.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "هيكل PP مقولب مقاوم للصدمات، بطانة شبكية قابلة للفك والغسل، إغلاق بأربطة وإبزيمين، شاسيه ألمنيوم CNC، وعجلات PU مقاس 80 مم.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "ثبات عالٍ ودعم محكم للكاحل. يُمسح الهيكل بعد التمرين وتُبدّل مواقع العجلات دورياً.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Coque PP moulée résistante aux chocs, chausson amovible respirant, platine aluminium CNC et roues PU 80 mm 85A.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Maintien ajusté de la cheville. Essuyer la coque après sortie et permuter les roues régulièrement.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Stoßfeste PP-Hartschale, herausnehmbarer atmungsaktiver Innenschuh, CNC-Aluminiumschiene und 80-mm-85A-PU-Rollen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Fester Halt am Knöchel. Schale nach dem Fahren abwischen und Rollen regelmäßig rotieren.",
+      },
+    ],
+  },
+  "cougar-future-skates-cyan": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Vented cyan molded shell, plush graphic comfort liner, triple closure (laces, 45° power strap, cuff buckle), reinforced frame, ABEC-7 bearings, and rear brake.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Push-button size-adjustable range for growing skaters. Clean with damp cloth; avoid wet puddles to protect bearings.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "هيكل سماوي بفتحات تهوية، بطانة مريحة، إغلاق ثلاثي (أربطة + حزام 45° + إبزيم علوي)، رمان بلي ABEC-7 وفرامل خلفية.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس قابل للتعديل بضغطة زر. يُنظّف بقطعة قماش مبللة ويُتجنّب الماء لحماية رمان البلي.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Coque cyan ventilée, chausson confort, triple serrage, platine renforcée, roulements ABEC-7 et frein arrière.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Taille ajustable par bouton-poussoir. Éviter les flaques d’eau pour préserver les roulements.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Belüftete Cyan-Schale, weicher Komfort-Innenschuh, Dreifach-Verschluss, ABEC-7-Lager und Fersenbremse.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Per Knopfdruck größenverstellbar. Pfützen meiden, um die Kugellager zu schonen.",
+      },
+    ],
+  },
+  "cougar-sgs-pro-skates-black": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "High-density vented freeskate shell with replaceable lateral sliders, CNC extruded black alloy frame, 87.5mm high-rebound PU wheels, and precision ABEC-9 bearings.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing with heat-moldable comfort liner. Check axle bolts before riding and keep bearings dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "هيكل فري اسكيت عالي الكثافة بواقي جانبي قابل للتبديل، شاسيه ألمنيوم CNC أسود، عجلات PU مقاس 87.5 مم، ورمان بلي ABEC-9.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاسات أوروبية قياسية ببطانة داخلية مريحة. يُنصح بفحص مسامير العجلات قبل اللعب وإبقاء الرمان جافاً.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Coque freeskate haute densité à sliders remplaçables, platine CNC noire, roues PU 87,5 mm et roulements ABEC-9.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Taille EU standard avec chausson confort. Vérifier le serrage des axes avant chaque session.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Hochdichte Freeskate-Schale mit austauschbaren Slidern, schwarze CNC-Schiene, 87,5-mm-PU-Rollen und ABEC-9-Lager.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Fällt größengetreu in EU-Größen aus. Achsschrauben vor jeder Fahrt prüfen und Lager trocken halten.",
+      },
+    ],
+  },
 };
 
 export function localizeProductAccordions(
@@ -3824,6 +3992,12 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     ar: "كوتشيات Air Max Plus III باللون الأحمر القرمزي والكحلي الداكن",
     fr: "Baskets Air Max Plus III rouge carmin et bleu marine",
     de: "Air Max Plus III Sneaker in Karmesinrot und Mitternachtsblau",
+  },
+  "cat-skates": {
+    en: "Cougar inline roller skates in black mint and cyan blue",
+    ar: "أحذية اسكيت Cougar باللون الأسود والمينت والسماوي",
+    fr: "Rollers Cougar noir menthe et bleu cyan",
+    de: "Cougar Inlineskates in Schwarz-Mint und Cyanblau",
   },
   "std-01": {
     en: "Athlete training with battle ropes",
