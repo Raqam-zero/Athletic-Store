@@ -22,7 +22,8 @@ export interface CategoryCardData {
     | "jerseys"
     | "bags"
     | "fleece"
-    | "pants";
+    | "pants"
+    | "sneakers";
   title: string;
   description: string;
   count: number;
@@ -214,6 +215,17 @@ export const CATEGORY_CARDS: CategoryCardData[] = [
     primaryImage: "/images/categories/pants-primary.webp",
     hoverImage: "/images/categories/pants-hover.webp",
     alt: "Men's and women's woven olive parachute cargo track pants",
+    width: 1161,
+    height: 1354,
+  },
+  {
+    slug: "sneakers",
+    title: "SNEAKERS",
+    description: "Air Max Plus III performance sneakers with visible Tuned Air cushioning.",
+    count: 4,
+    primaryImage: "/images/categories/sneakers-primary.webp",
+    hoverImage: "/images/categories/sneakers-hover.webp",
+    alt: "Air Max Plus III sneakers in crimson red and midnight navy",
     width: 1161,
     height: 1354,
   },

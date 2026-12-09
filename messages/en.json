@@ -26,12 +26,13 @@
     "jerseys": "Jerseys",
     "bags": "School Bags",
     "fleece": "Fleece Sets",
-    "pants": "Cargo Pants"
+    "pants": "Cargo Pants",
+    "sneakers": "Sneakers"
   },
   "Home": {
     "manifesto": "Fitness turned into a shelf of neon tubs and gear built for one season. ATHLETIC is the plain alternative. One store for the whole session: what you drink, what you wear and what you lift.",
     "shopByCategory": "SHOP BY CATEGORY",
-    "productsRanges": "{count} PRODUCTS, 9 RANGES",
+    "productsRanges": "{count} PRODUCTS, 10 RANGES",
     "bestSellers": "BEST SELLERS",
     "updatedMonday": "UPDATED EVERY MONDAY",
     "dropBadge": "DROP 01",
@@ -86,7 +87,7 @@
     "resetFilters": "RESET FILTERS",
     "aboutChalk": "ABOUT ATHLETIC",
     "allTitle": "SHOP ALL",
-    "allSubtitle": "Forty-five products across fuel, training, iron, tracksuits, fleece sets, cargo pants, jackets, jerseys and school bags.",
+    "allSubtitle": "Forty-nine products across fuel, training, iron, tracksuits, fleece sets, cargo pants, sneakers, jackets, jerseys and school bags.",
     "allCrumb": "Shop all",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, hydration and energy with labels you can read.",
@@ -132,7 +133,11 @@
     "pants": "CARGO PANTS",
     "pantsTitle": "CARGO PANTS",
     "pantsSubtitle": "Lightweight woven parachute cargo track pants with adjustable bungee cuffs for men and women.",
-    "pantsCrumb": "Cargo Pants"
+    "pantsCrumb": "Cargo Pants",
+    "sneakers": "SNEAKERS",
+    "sneakersTitle": "SNEAKERS",
+    "sneakersSubtitle": "Air Max Plus III performance sneakers with visible Tuned Air cushioning and sculpted TPU cages.",
+    "sneakersCrumb": "Sneakers"
   },
   "Search": {
     "title": "Search",
@@ -256,7 +261,8 @@
     "jerseys": "Jerseys",
     "bags": "School Bags",
     "fleece": "Fleece Sets",
-    "pants": "Cargo Pants"
+    "pants": "Cargo Pants",
+    "sneakers": "Sneakers"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -279,7 +285,8 @@
     "jerseys": "Jerseys",
     "bags": "School Bags",
     "fleece": "Fleece Sets",
-    "pants": "Cargo Pants"
+    "pants": "Cargo Pants",
+    "sneakers": "Sneakers"
   },
   "Product": {
     "reviewsCount": "{count} reviews",

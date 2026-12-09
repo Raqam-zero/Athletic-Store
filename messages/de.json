@@ -26,12 +26,13 @@
     "jerseys": "Trikots",
     "bags": "Schulrucksäcke",
     "fleece": "Fleece-Sets",
-    "pants": "Cargo-Hosen"
+    "pants": "Cargo-Hosen",
+    "sneakers": "Sneaker"
   },
   "Home": {
     "manifesto": "Fitness wurde zu einem Regal voller Neon-Dosen und Kleidung für eine Saison. ATHLETIC ist die klare Alternative. Ein Store für die ganze Session: was du trinkst, was du trägst und was du hebst.",
     "shopByCategory": "NACH KATEGORIE",
-    "productsRanges": "{count} PRODUKTE, 9 LINIEN",
+    "productsRanges": "{count} PRODUKTE, 10 LINIEN",
     "bestSellers": "BESTSELLER",
     "updatedMonday": "JEDEN MONTAG AKTUALISIERT",
     "dropBadge": "DROP 01",
@@ -86,7 +87,7 @@
     "resetFilters": "FILTER ZURÜCKSETZEN",
     "aboutChalk": "ÜBER ATHLETIC",
     "allTitle": "ALLE PRODUKTE",
-    "allSubtitle": "Fünfundvierzig Produkte für Fuel, Training, Kraft, Trainingsanzüge, Fleece-Sets, Cargo-Hosen, Jacken, Trikots und Schulrucksäcke.",
+    "allSubtitle": "Neunundvierzig Produkte für Fuel, Training, Kraft, Trainingsanzüge, Fleece-Sets, Cargo-Hosen, Sneaker, Jacken, Trikots und Schulrucksäcke.",
     "allCrumb": "Alle Produkte",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, Hydration und Energie mit lesbaren Etiketten.",
@@ -132,7 +133,11 @@
     "pants": "CARGO-HOSEN",
     "pantsTitle": "CARGO-HOSEN",
     "pantsSubtitle": "Leichte gewebte Parachute-Cargo-Hosen mit verstellbaren Bündchen für Damen und Herren.",
-    "pantsCrumb": "Cargo-Hosen"
+    "pantsCrumb": "Cargo-Hosen",
+    "sneakers": "SNEAKER",
+    "sneakersTitle": "SNEAKER",
+    "sneakersSubtitle": "Air Max Plus III Performance-Sneaker mit sichtbarer Tuned-Air-Dämpfung und TPU-Cage.",
+    "sneakersCrumb": "Sneaker"
   },
   "Search": {
     "title": "Suche",
@@ -256,7 +261,8 @@
     "jerseys": "Trikots",
     "bags": "Schulrucksäcke",
     "fleece": "Fleece-Sets",
-    "pants": "Cargo-Hosen"
+    "pants": "Cargo-Hosen",
+    "sneakers": "Sneaker"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -279,7 +285,8 @@
     "jerseys": "Trikots",
     "bags": "Schulrucksäcke",
     "fleece": "Fleece-Sets",
-    "pants": "Cargo-Hosen"
+    "pants": "Cargo-Hosen",
+    "sneakers": "Sneaker"
   },
   "Product": {
     "reviewsCount": "{count} Bewertungen",

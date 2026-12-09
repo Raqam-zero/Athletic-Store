@@ -7,7 +7,8 @@ export type ProductCategory =
   | "jerseys"
   | "bags"
   | "fleece"
-  | "pants";
+  | "pants"
+  | "sneakers";
 
 export interface ProductImage {
   src: string;
@@ -1963,6 +1964,213 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+  {
+    slug: "air-max-plus-3-navy",
+    name: "Air Max Plus III — Midnight Navy & Silver",
+    category: "sneakers",
+    categoryLabel: "Sneakers",
+    subcategory: "Tuned Air",
+    price: 118,
+    subtitle: "Tuned Air cushioning · Grid mesh & TPU cage",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 234,
+    description:
+      "Futuristic Air Max Plus III in midnight navy with metallic silver TPU speed lines, breathable grid-pattern mesh upper, aerodynamic heel clip, and visible Tuned Air heel and forefoot units.",
+    highlights: [
+      "Visible heel & forefoot Tuned Air units",
+      "Metallic silver aerodynamic TPU cage",
+      "Breathable navy grid mesh & crisp white midsole",
+    ],
+    options: [
+      { label: "Color", values: ["Navy / Silver"] },
+      { label: "Size", values: ["40", "41", "42", "43", "44", "45"] },
+    ],
+    images: [
+      {
+        src: "/images/products/air-max-plus-3-navy-1.webp",
+        alt: "Air Max Plus III Midnight Navy and Silver side profile view",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/air-max-plus-3-navy-2.webp",
+        alt: "Air Max Plus III Midnight Navy and Silver pair three-quarter studio view",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Breathable engineered mesh upper reinforced with molded TPU heel and midfoot overlays, dual-chamber Tuned Air midsole cushioning, and high-traction rubber outsole.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing with snug athletic collar support. Wipe clean with a soft brush and mild sneaker cleaner.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "air-max-plus-3-volt",
+    name: "Air Max Plus III — Black & Volt Neon",
+    category: "sneakers",
+    categoryLabel: "Sneakers",
+    subcategory: "Tuned Air",
+    price: 118,
+    subtitle: "Tuned Air cushioning · Stealth volt accents",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 198,
+    description:
+      "Stealth black Air Max Plus III energized with electric volt-green gradient mesh, volt heel cage accents, blacked-out Tuned Air midsole, and reflective grid detailing.",
+    highlights: [
+      "Electric volt gradient & heel cage accents",
+      "Full blacked-out Tuned Air sole unit",
+      "Structured TPU heel stabilizer",
+    ],
+    options: [
+      { label: "Color", values: ["Black / Volt"] },
+      { label: "Size", values: ["40", "41", "42", "43", "44", "45"] },
+    ],
+    images: [
+      {
+        src: "/images/products/air-max-plus-3-volt-1.webp",
+        alt: "Air Max Plus III Black and Volt Neon side profile view",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/air-max-plus-3-volt-2.webp",
+        alt: "Air Max Plus III Black and Volt Neon pair three-quarter studio view",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Grid-mesh and synthetic leather upper with neon volt gradient midfoot, molded TPU heel clip, Tuned Air cushioning pods, and durable waffle-lug rubber outsole.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing with supportive padded ankle collar. Spot clean with a damp cloth and soft brush.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "air-max-plus-3-black-white",
+    name: "Air Max Plus III — Triple Black & White",
+    category: "sneakers",
+    categoryLabel: "Sneakers",
+    subcategory: "Tuned Air",
+    price: 118,
+    subtitle: "Tuned Air cushioning · Monochrome essential",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 267,
+    description:
+      "Clean monochrome Air Max Plus III pairing an all-black leather and mesh upper with glossy tonal TPU ribs, mini white swoosh, and contrast white Tuned Air midsole.",
+    highlights: [
+      "Monochrome black upper & white Tuned Air midsole",
+      "Glossy tonal TPU ribs & heel armor",
+      "All-day responsive heel & forefoot cushioning",
+    ],
+    options: [
+      { label: "Color", values: ["Black / White"] },
+      { label: "Size", values: ["40", "41", "42", "43", "44", "45"] },
+    ],
+    images: [
+      {
+        src: "/images/products/air-max-plus-3-black-white-1.webp",
+        alt: "Air Max Plus III Black and White side profile view",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/air-max-plus-3-black-white-2.webp",
+        alt: "Air Max Plus III Black and White pair three-quarter studio view",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Breathable black mesh and synthetic leather overlays, sculpted glossy TPU heel clip, visible Tuned Air units in a crisp white midsole, and black rubber outsole.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing. Wipe clean with a damp cloth and mild soap; air dry away from direct heat.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "air-max-plus-3-crimson",
+    name: "Air Max Plus III — Black, Crimson & White",
+    category: "sneakers",
+    categoryLabel: "Sneakers",
+    subcategory: "Tuned Air",
+    price: 118,
+    subtitle: "Tuned Air cushioning · Bred motorsport edition",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 245,
+    description:
+      "High-impact black, white, and crimson-red Air Max Plus III featuring a bold red tongue, red-tinted visible Air chambers, white speed-line TPU cage, and crimson outsole tread.",
+    highlights: [
+      "Crimson-red tongue & tinted Tuned Air chambers",
+      "Contrast white aerodynamic TPU ribs",
+      "High-grip crimson & black rubber outsole",
+    ],
+    options: [
+      { label: "Color", values: ["Black / Crimson"] },
+      { label: "Size", values: ["40", "41", "42", "43", "44", "45"] },
+    ],
+    images: [
+      {
+        src: "/images/products/air-max-plus-3-crimson-1.webp",
+        alt: "Air Max Plus III Black Crimson and White side profile view",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/air-max-plus-3-crimson-2.webp",
+        alt: "Air Max Plus III Black Crimson and White pair three-quarter studio view",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Layered black mesh and synthetic leather upper, crimson tongue and lace loops, white TPU side and heel speed lines, and visible crimson-tinted Tuned Air midsole.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing. Clean gently with a soft brush and sneaker soap; air dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
@@ -1981,7 +2189,8 @@ export function getProductsByCategory(category: string): Product[] {
     category === "jerseys" ||
     category === "bags" ||
     category === "fleece" ||
-    category === "pants"
+    category === "pants" ||
+    category === "sneakers"
   ) {
     return PRODUCTS.filter((p) => p.category === category);
   }
@@ -2000,5 +2209,6 @@ export function getCategoryCounts() {
     bags: PRODUCTS.filter((p) => p.category === "bags").length,
     fleece: PRODUCTS.filter((p) => p.category === "fleece").length,
     pants: PRODUCTS.filter((p) => p.category === "pants").length,
+    sneakers: PRODUCTS.filter((p) => p.category === "sneakers").length,
   };
 }

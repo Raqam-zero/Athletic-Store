@@ -26,12 +26,13 @@
     "jerseys": "Maillots",
     "bags": "Sacs d’École",
     "fleece": "Ensembles Molleton",
-    "pants": "Pantalons Cargo"
+    "pants": "Pantalons Cargo",
+    "sneakers": "Baskets"
   },
   "Home": {
     "manifesto": "Le fitness est devenu un rayon de pots fluo et de vêtements jetables. ATHLETIC est l’alternative sobre. Une seule boutique pour toute la séance : ce que vous buvez, ce que vous portez et ce que vous soulevez.",
     "shopByCategory": "PAR CATÉGORIE",
-    "productsRanges": "{count} PRODUITS, 9 GAMMES",
+    "productsRanges": "{count} PRODUITS, 10 GAMMES",
     "bestSellers": "BEST-SELLERS",
     "updatedMonday": "MIS À JOUR CHAQUE LUNDI",
     "dropBadge": "DROP 01",
@@ -86,7 +87,7 @@
     "resetFilters": "RÉINITIALISER",
     "aboutChalk": "À PROPOS DE ATHLETIC",
     "allTitle": "TOUTE LA BOUTIQUE",
-    "allSubtitle": "Quarante-cinq produits de nutrition, textile, force, survêtements, molleton, pantalons cargo, vestes, maillots et sacs d’école.",
+    "allSubtitle": "Quarante-neuf produits de nutrition, textile, force, survêtements, molleton, cargo, baskets, vestes, maillots et sacs d’école.",
     "allCrumb": "Tout voir",
     "fuelTitle": "NUTRITION",
     "fuelSubtitle": "Protéines, hydratation et énergie aux étiquettes lisibles.",
@@ -132,7 +133,11 @@
     "pants": "CARGO",
     "pantsTitle": "PANTALONS CARGO",
     "pantsSubtitle": "Pantalons parachute cargo légers à chevilles réglables pour homme et femme.",
-    "pantsCrumb": "Pantalons Cargo"
+    "pantsCrumb": "Pantalons Cargo",
+    "sneakers": "BASKETS",
+    "sneakersTitle": "BASKETS",
+    "sneakersSubtitle": "Baskets Air Max Plus III dotées d’un amorti Tuned Air visible et d’une cage TPU sculptée.",
+    "sneakersCrumb": "Baskets"
   },
   "Search": {
     "title": "Recherche",
@@ -256,7 +261,8 @@
     "jerseys": "Maillots",
     "bags": "Sacs d’École",
     "fleece": "Ensembles Molleton",
-    "pants": "Pantalons Cargo"
+    "pants": "Pantalons Cargo",
+    "sneakers": "Baskets"
   },
   "MegaMenu": {
     "fuelTitle": "Nutrition",
@@ -279,7 +285,8 @@
     "jerseys": "Maillots",
     "bags": "Sacs d’École",
     "fleece": "Ensembles Molleton",
-    "pants": "Pantalons Cargo"
+    "pants": "Pantalons Cargo",
+    "sneakers": "Baskets"
   },
   "Product": {
     "reviewsCount": "{count} avis",

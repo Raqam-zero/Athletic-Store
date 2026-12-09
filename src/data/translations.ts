@@ -383,6 +383,28 @@ export const CATEGORY_CARD_TRANSLATIONS: Record<
         "Leichte gewebte Parachute-Cargo-Hosen mit verstellbaren Bündchen für Damen und Herren.",
     },
   },
+  sneakers: {
+    en: {
+      title: "SNEAKERS",
+      description:
+        "Air Max Plus III performance sneakers with visible Tuned Air cushioning.",
+    },
+    ar: {
+      title: "كوتشيات",
+      description:
+        "كوتشيات Air Max Plus III الرياضية بتوسيد هوائي Tuned Air وتصميم عصري مريح.",
+    },
+    fr: {
+      title: "BASKETS",
+      description:
+        "Baskets Air Max Plus III dotées d’un amorti Tuned Air visible et d’une cage TPU.",
+    },
+    de: {
+      title: "SNEAKER",
+      description:
+        "Air Max Plus III Performance-Sneaker mit sichtbarer Tuned-Air-Dämpfung.",
+    },
+  },
 };
 
 export const STANDARD_CARD_TRANSLATIONS: Record<
@@ -2966,6 +2988,222 @@ export const PRODUCT_TRANSLATIONS: Record<
         "4 Farben: Olivgrün, Anthrazit, Rosa & Schwarz",
         "High-Waist-Bund & Schnallen-Cargogurte",
         "Verstellbare Kordelzug-Knöchelbündchen",
+      ],
+    },
+  },
+  "air-max-plus-3-navy": {
+    en: {
+      name: "Air Max Plus III — Midnight Navy & Silver",
+      subtitle: "Tuned Air cushioning · Grid mesh & TPU cage",
+      category_label: "Sneakers",
+      subcategory: "Tuned Air",
+      description:
+        "Futuristic Air Max Plus III in midnight navy with metallic silver TPU speed lines, breathable grid-pattern mesh upper, aerodynamic heel clip, and visible Tuned Air heel and forefoot units.",
+      highlights: [
+        "Visible heel & forefoot Tuned Air units",
+        "Metallic silver aerodynamic TPU cage",
+        "Breathable navy grid mesh & crisp white midsole",
+      ],
+    },
+    ar: {
+      name: "كوتشي Air Max Plus III — كحلي × فضي",
+      subtitle: "توسيد Tuned Air · شبكة مسامية وهيكل TPU",
+      category_label: "كوتشيات",
+      subcategory: "Tuned Air",
+      description:
+        "كوتشي Air Max Plus III بتصميم مستقبلي باللون الكحلي الداكن مع خطوط TPU فضية لامعة وشبكة مسامية وتوسيد هوائي Tuned Air ظاهر في الكعب والمقدمة.",
+      highlights: [
+        "وسائد هوائية Tuned Air ظاهرة للكعب والمقدمة",
+        "هيكل TPU فضي انسيابي داعم للكعب",
+        "شبكة كحلي مسامية ونعل أبيض متباين",
+      ],
+    },
+    fr: {
+      name: "Air Max Plus III — Marine & Argent",
+      subtitle: "Amorti Tuned Air · Mesh quadrillé & cage TPU",
+      category_label: "Baskets",
+      subcategory: "Tuned Air",
+      description:
+        "Air Max Plus III bleu marine à lignes aérodynamiques TPU argentées, empeigne en mesh respirant et unités Tuned Air visibles au talon et à l’avant-pied.",
+      highlights: [
+        "Unités Tuned Air visibles talon et avant-pied",
+        "Cage TPU aérodynamique argent métallisé",
+        "Mesh marine respirant et semelle blanche",
+      ],
+    },
+    de: {
+      name: "Air Max Plus III — Mitternachtsblau & Silber",
+      subtitle: "Tuned-Air-Dämpfung · Grid-Mesh & TPU-Cage",
+      category_label: "Sneaker",
+      subcategory: "Tuned Air",
+      description:
+        "Futuristischer Air Max Plus III in Mitternachtsblau mit silbernen TPU-Linien, atmungsaktivem Grid-Mesh und sichtbaren Tuned-Air-Elementen.",
+      highlights: [
+        "Sichtbare Tuned-Air-Elemente vorne & hinten",
+        "Aerodynamischer silberner TPU-Cage",
+        "Atmungsaktives Navy-Mesh & weiße Mittelsohle",
+      ],
+    },
+  },
+  "air-max-plus-3-volt": {
+    en: {
+      name: "Air Max Plus III — Black & Volt Neon",
+      subtitle: "Tuned Air cushioning · Stealth volt accents",
+      category_label: "Sneakers",
+      subcategory: "Tuned Air",
+      description:
+        "Stealth black Air Max Plus III energized with electric volt-green gradient mesh, volt heel cage accents, blacked-out Tuned Air midsole, and reflective grid detailing.",
+      highlights: [
+        "Electric volt gradient & heel cage accents",
+        "Full blacked-out Tuned Air sole unit",
+        "Structured TPU heel stabilizer",
+      ],
+    },
+    ar: {
+      name: "كوتشي Air Max Plus III — أسود × أخضر فسفوري",
+      subtitle: "توسيد Tuned Air · تفاصيل فسفورية جريئة",
+      category_label: "كوتشيات",
+      subcategory: "Tuned Air",
+      description:
+        "كوتشي Air Max Plus III باللون الأسود مع تدرج أخضر فسفوري جريء وتفاصيل TPU مضيئة على الكعب ونعل أسود كامل بتوسيد Tuned Air.",
+      highlights: [
+        "تدرج أخضر فسفوري وتفاصيل كعب مميزة",
+        "نعل أسود كامل بوسائد هوائية Tuned Air",
+        "دعامة كعب TPU متينة وثابتة",
+      ],
+    },
+    fr: {
+      name: "Air Max Plus III — Noir & Volt",
+      subtitle: "Amorti Tuned Air · Accents vert volt",
+      category_label: "Baskets",
+      subcategory: "Tuned Air",
+      description:
+        "Air Max Plus III noir dynamisé par un dégradé mesh vert volt, des touches fluo au talon et une semelle Tuned Air entièrement noire.",
+      highlights: [
+        "Dégradé vert volt et cage talon contrastée",
+        "Semelle Tuned Air entièrement noire",
+        "Renfort de talon TPU structuré",
+      ],
+    },
+    de: {
+      name: "Air Max Plus III — Schwarz & Volt-Neon",
+      subtitle: "Tuned-Air-Dämpfung · Stealth-Volt-Akzente",
+      category_label: "Sneaker",
+      subcategory: "Tuned Air",
+      description:
+        "Tiefschwarzer Air Max Plus III mit neon-grünem Farbverlauf, Volt-Akzenten am Fersen-Cage und komplett schwarzer Tuned-Air-Sohle.",
+      highlights: [
+        "Neon-Volt-Farbverlauf & Fersen-Akzente",
+        "Komplett schwarze Tuned-Air-Sohleneinheit",
+        "Strukturierter TPU-Fersenstabilisator",
+      ],
+    },
+  },
+  "air-max-plus-3-black-white": {
+    en: {
+      name: "Air Max Plus III — Triple Black & White",
+      subtitle: "Tuned Air cushioning · Monochrome essential",
+      category_label: "Sneakers",
+      subcategory: "Tuned Air",
+      description:
+        "Clean monochrome Air Max Plus III pairing an all-black leather and mesh upper with glossy tonal TPU ribs, mini white swoosh, and contrast white Tuned Air midsole.",
+      highlights: [
+        "Monochrome black upper & white Tuned Air midsole",
+        "Glossy tonal TPU ribs & heel armor",
+        "All-day responsive heel & forefoot cushioning",
+      ],
+    },
+    ar: {
+      name: "كوتشي Air Max Plus III — أسود × أبيض",
+      subtitle: "توسيد Tuned Air · تصميم مونوكروم كلاسيكي",
+      category_label: "كوتشيات",
+      subcategory: "Tuned Air",
+      description:
+        "كوتشي Air Max Plus III أنيق بلون أسود كامل للجزء العلوي مع خطوط TPU لامعة ونعل أبيض متباين مزوّد بتوسيد Tuned Air للراحة طوال اليوم.",
+      highlights: [
+        "جزء علوي أسود أنيق مع نعل أبيض متباين",
+        "خطوط TPU لامعة وحماية خلفية للكعب",
+        "توسيد هوائي مريح للمشي والاستخدام اليومي",
+      ],
+    },
+    fr: {
+      name: "Air Max Plus III — Noir & Blanc",
+      subtitle: "Amorti Tuned Air · Essentiel monochrome",
+      category_label: "Baskets",
+      subcategory: "Tuned Air",
+      description:
+        "Air Max Plus III monochrome associant une tige noire en cuir et mesh à des nervures TPU brillantes et une semelle intermédiaire blanche Tuned Air.",
+      highlights: [
+        "Tige noire épurée et semelle blanche Tuned Air",
+        "Nervures TPU brillantes et renfort talon",
+        "Amorti réactif tout au long de la journée",
+      ],
+    },
+    de: {
+      name: "Air Max Plus III — Schwarz & Weiß",
+      subtitle: "Tuned-Air-Dämpfung · Monochromer Klassiker",
+      category_label: "Sneaker",
+      subcategory: "Tuned Air",
+      description:
+        "Klarer monochromer Air Max Plus III mit schwarzem Leder- und Mesh-Obermaterial, glänzenden TPU-Rippen und weißer Tuned-Air-Mittelsohle.",
+      highlights: [
+        "Schwarzes Obermaterial & weiße Tuned-Air-Sohle",
+        "Glänzende TPU-Rippen & Fersen-Schutz",
+        "Reaktionsfreudige Dämpfung für den ganzen Tag",
+      ],
+    },
+  },
+  "air-max-plus-3-crimson": {
+    en: {
+      name: "Air Max Plus III — Black, Crimson & White",
+      subtitle: "Tuned Air cushioning · Bred motorsport edition",
+      category_label: "Sneakers",
+      subcategory: "Tuned Air",
+      description:
+        "High-impact black, white, and crimson-red Air Max Plus III featuring a bold red tongue, red-tinted visible Air chambers, white speed-line TPU cage, and crimson outsole tread.",
+      highlights: [
+        "Crimson-red tongue & tinted Tuned Air chambers",
+        "Contrast white aerodynamic TPU ribs",
+        "High-grip crimson & black rubber outsole",
+      ],
+    },
+    ar: {
+      name: "كوتشي Air Max Plus III — أسود × أحمر × أبيض",
+      subtitle: "توسيد Tuned Air · إصدار رياضي جريء",
+      category_label: "كوتشيات",
+      subcategory: "Tuned Air",
+      description:
+        "كوتشي Air Max Plus III بألوان الأسود والأحمر القرمزي والأبيض مع لسان أحمر بارز ووسائد هوائية Tuned Air حمراء ظاهرة وخطوط TPU بيضاء.",
+      highlights: [
+        "لسان أحمر قرمزي ووسائد هوائية Tuned Air ملونة",
+        "خطوط TPU بيضاء متباينة وانسيابية",
+        "نعل مطاطي عالي الثبات باللون الأحمر والأسود",
+      ],
+    },
+    fr: {
+      name: "Air Max Plus III — Noir, Rouge & Blanc",
+      subtitle: "Amorti Tuned Air · Édition Bred",
+      category_label: "Baskets",
+      subcategory: "Tuned Air",
+      description:
+        "Air Max Plus III noir, blanc et rouge carmin dotée d’une languette rouge vive, de bulles Tuned Air teintées rouges et d’une cage TPU blanche.",
+      highlights: [
+        "Languette rouge et unités Tuned Air teintées",
+        "Nervures TPU blanches aérodynamiques",
+        "Semelle extérieure adhérente rouge et noire",
+      ],
+    },
+    de: {
+      name: "Air Max Plus III — Schwarz, Karmesinrot & Weiß",
+      subtitle: "Tuned-Air-Dämpfung · Bred Edition",
+      category_label: "Sneaker",
+      subcategory: "Tuned Air",
+      description:
+        "Markanter Air Max Plus III in Schwarz, Weiß und Karmesinrot mit roter Zunge, rot getönten Tuned-Air-Kammern und weißem TPU-Cage.",
+      highlights: [
+        "Rote Zunge & rot getönte Tuned-Air-Kammern",
+        "Kontrastreiche weiße TPU-Speedlines",
+        "Griffige Gummi-Außensohle in Rot & Schwarz",
       ],
     },
   },

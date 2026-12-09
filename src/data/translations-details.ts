@@ -289,6 +289,30 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
     fr: "Rose Poudré",
     de: "Zartrosa",
   },
+  "Navy / Silver": {
+    en: "Navy / Silver",
+    ar: "كحلي / فضي",
+    fr: "Marine / Argent",
+    de: "Marine / Silber",
+  },
+  "Black / Volt": {
+    en: "Black / Volt",
+    ar: "أسود / فسفوري",
+    fr: "Noir / Volt",
+    de: "Schwarz / Volt",
+  },
+  "Black / White": {
+    en: "Black / White",
+    ar: "أسود / أبيض",
+    fr: "Noir / Blanc",
+    de: "Schwarz / Weiß",
+  },
+  "Black / Crimson": {
+    en: "Black / Crimson",
+    ar: "أسود / أحمر قرمزي",
+    fr: "Noir / Rouge Carmin",
+    de: "Schwarz / Karmesinrot",
+  },
 };
 
 export function localizeProductOptions(
@@ -2584,6 +2608,206 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       },
     ],
   },
+  "air-max-plus-3-navy": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Breathable engineered mesh upper reinforced with molded TPU heel and midfoot overlays, dual-chamber Tuned Air midsole cushioning, and high-traction rubber outsole.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing with snug athletic collar support. Wipe clean with a soft brush and mild sneaker cleaner.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "جزء علوي من الشبكة المسامية مدعّم بطبقات TPU على الكعب والجانبين، توسيد Tuned Air ثنائي الغرف، ونعل مطاطي عالي الثبات.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاسات أوروبية قياسية مع دعم مريح للكاحل. يُنظّف بفرشاة ناعمة ومنظف أحذية لطيف.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Tige en mesh respirant renforcée par des empiècements TPU moulés, amorti Tuned Air double chambre et semelle extérieure en caoutchouc adhérente.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Taille EU standard avec maintien confortable de la cheville. Nettoyer avec une brosse douce.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Atmungsaktives Mesh-Obermaterial mit geformten TPU-Overlays, Doppelkammer-Tuned-Air-Dämpfung und griffiger Gummi-Außensohle.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Fällt größengetreu in EU-Größen aus. Mit weicher Bürste und mildem Sneaker-Reiniger pflegen.",
+      },
+    ],
+  },
+  "air-max-plus-3-volt": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Grid-mesh and synthetic leather upper with neon volt gradient midfoot, molded TPU heel clip, Tuned Air cushioning pods, and durable waffle-lug rubber outsole.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing with supportive padded ankle collar. Spot clean with a damp cloth and soft brush.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "شبكة وجلد صناعي بتدرج أخضر فسفوري، مشبك كعب TPU متين، وسائد هوائية Tuned Air، ونعل مطاطي مقاوم للتآكل.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاسات أوروبية قياسية مع بطانة كاحل مريحة. يُنظّف بقطعة قماش مبللة وفرشاة ناعمة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Tige en mesh quadrillé et cuir synthétique à dégradé volt, clip talon TPU moulé, unités Tuned Air et semelle caoutchouc robuste.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Taille EU standard avec col rembourré. Nettoyer à l’aide d’un chiffon humide et d’une brosse douce.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Grid-Mesh und Kunstleder mit Neon-Volt-Verlauf, geformter TPU-Fersenclip, Tuned-Air-Dämpfung und langlebige Gummi-Außensohle.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Fällt größengetreu in EU-Größen aus. Mit feuchtem Tuch und weicher Bürste reinigen.",
+      },
+    ],
+  },
+  "air-max-plus-3-black-white": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Breathable black mesh and synthetic leather overlays, sculpted glossy TPU heel clip, visible Tuned Air units in a crisp white midsole, and black rubber outsole.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing. Wipe clean with a damp cloth and mild soap; air dry away from direct heat.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "شبكة سوداء مسامية وطبقات جلد صناعي، هيكل كعب TPU لامع، وسائد Tuned Air ظاهرة في نعل أبيض متباين، ونعل سفلي مطاطي أسود.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاسات أوروبية قياسية. يُمسح بقطعة قماش مبللة وصابون لطيف ويُجفف بعيداً عن الحرارة المباشرة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Mesh noir respirant et renforts synthétiques, clip talon TPU brillant, unités Tuned Air dans une semelle blanche et semelle extérieure noire.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Taille EU standard. Nettoyer au chiffon humide avec du savon doux et laisser sécher à l’air libre.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Atmungsaktives schwarzes Mesh mit Kunstleder-Overlays, glänzender TPU-Fersenclip, sichtbare Tuned-Air-Elemente in weißer Mittelsohle.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Fällt größengetreu in EU-Größen aus. Mit feuchtem Tuch und milder Seife reinigen und lufttrocknen.",
+      },
+    ],
+  },
+  "air-max-plus-3-crimson": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Layered black mesh and synthetic leather upper, crimson tongue and lace loops, white TPU side and heel speed lines, and visible crimson-tinted Tuned Air midsole.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True to EU sizing. Clean gently with a soft brush and sneaker soap; air dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "شبكة سوداء وجلد صناعي مع لسان وحلقات أربطة حمراء، خطوط TPU بيضاء على الجانبين والكعب، وتوسيد Tuned Air أحمر ظاهر.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاسات أوروبية قياسية. يُنظّف بلطف بفرشاة ناعمة ومنظف أحذية ويُجفف في الهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Tige superposée en mesh noir et cuir synthétique, languette rouge carmin, lignes TPU blanches et semelle Tuned Air teintée rouge.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Taille EU standard. Nettoyer délicatement avec une brosse douce et laisser sécher à l’air.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Schwarzes Mesh und Kunstleder, karmesinrote Zunge und Schnürschlaufen, weiße TPU-Linien und rot getönte Tuned-Air-Mittelsohle.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Fällt größengetreu in EU-Größen aus. Sanft mit weicher Bürste reinigen und lufttrocknen.",
+      },
+    ],
+  },
 };
 
 export function localizeProductAccordions(
@@ -3258,6 +3482,12 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     ar: "بناطيل باراشوت كارجو زيتوني للرجال والنساء",
     fr: "Pantalons parachute cargo olive pour homme et femme",
     de: "Gewebte olivgrüne Parachute-Cargo-Hosen für Damen und Herren",
+  },
+  "cat-sneakers": {
+    en: "Air Max Plus III sneakers in crimson red and midnight navy",
+    ar: "كوتشيات Air Max Plus III باللون الأحمر القرمزي والكحلي الداكن",
+    fr: "Baskets Air Max Plus III rouge carmin et bleu marine",
+    de: "Air Max Plus III Sneaker in Karmesinrot und Mitternachtsblau",
   },
   "std-01": {
     en: "Athlete training with battle ropes",
