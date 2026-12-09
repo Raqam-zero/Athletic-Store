@@ -41,10 +41,10 @@ const NewsletterSection = dynamic(() =>
 );
 
 const DROP_SLUGS = [
-  "jet-black-hooded-tracksuit",
-  "sand-fleece-tracksuit",
-  "air-max-plus-3-crimson",
-  "mens-parachute-cargo-pants",
+  "adidas-trefoil-fleece-tracksuit",
+  "white-mesh-running-sneakers",
+  "matte-white-shaker-bottle",
+  "camo-sport-clogs",
 ];
 
 const NEW_ARRIVAL_SLUGS = [

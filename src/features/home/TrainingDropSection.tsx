@@ -10,10 +10,10 @@ import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
 
 const DROP_SLUGS = [
-  "jet-black-hooded-tracksuit",
-  "sand-fleece-tracksuit",
-  "air-max-plus-3-crimson",
-  "mens-parachute-cargo-pants",
+  "adidas-trefoil-fleece-tracksuit",
+  "white-mesh-running-sneakers",
+  "matte-white-shaker-bottle",
+  "camo-sport-clogs",
 ];
 
 interface TrainingDropSectionProps {
@@ -40,7 +40,7 @@ export function TrainingDropSection({ products }: TrainingDropSectionProps) {
         >
           <Image
             src="/images/editorial/training-drop.webp"
-            alt="Athlete drinking water in the blue training hoodie"
+            alt="Athlete resting on a gym bench in the black Adidas Trefoil fleece tracksuit"
             width={1122}
             height={1402}
             sizes="(max-width: 1023px) 94vw, 48vw"

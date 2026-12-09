@@ -76,9 +76,9 @@ function JustLandedDesktopStage({
         >
           <Image
             src="/images/editorial/just-landed.webp"
-            alt="Model holding a gym bag packed with ATHLETIC gear"
-            width={2000}
-            height={1125}
+            alt="Athlete on a blue padel court wearing new arrivals athletic outerwear"
+            width={1600}
+            height={1200}
             loading="lazy"
             sizes="1392px"
             className="absolute inset-0 w-full h-full object-cover object-top chalk-rtl-flip"
