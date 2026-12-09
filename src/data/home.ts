@@ -21,7 +21,8 @@ export interface CategoryCardData {
     | "jackets"
     | "jerseys"
     | "bags"
-    | "fleece";
+    | "fleece"
+    | "pants";
   title: string;
   description: string;
   count: number;
@@ -202,6 +203,17 @@ export const CATEGORY_CARDS: CategoryCardData[] = [
     primaryImage: "/images/categories/fleece-primary.webp",
     hoverImage: "/images/categories/fleece-hover.webp",
     alt: "Men's heavyweight fleece hoodie and jogger tracksuit sets in sand beige and cobalt blue",
+    width: 1161,
+    height: 1354,
+  },
+  {
+    slug: "pants",
+    title: "CARGO PANTS",
+    description: "Lightweight woven parachute cargo track pants with bungee cuffs for men and women.",
+    count: 2,
+    primaryImage: "/images/categories/pants-primary.webp",
+    hoverImage: "/images/categories/pants-hover.webp",
+    alt: "Men's and women's woven olive parachute cargo track pants",
     width: 1161,
     height: 1354,
   },

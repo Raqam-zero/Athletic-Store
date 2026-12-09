@@ -25,12 +25,13 @@
     "jackets": "Vestes d’Hiver",
     "jerseys": "Maillots",
     "bags": "Sacs d’École",
-    "fleece": "Ensembles Molleton"
+    "fleece": "Ensembles Molleton",
+    "pants": "Pantalons Cargo"
   },
   "Home": {
     "manifesto": "Le fitness est devenu un rayon de pots fluo et de vêtements jetables. ATHLETIC est l’alternative sobre. Une seule boutique pour toute la séance : ce que vous buvez, ce que vous portez et ce que vous soulevez.",
     "shopByCategory": "PAR CATÉGORIE",
-    "productsRanges": "{count} PRODUITS, 8 GAMMES",
+    "productsRanges": "{count} PRODUITS, 9 GAMMES",
     "bestSellers": "BEST-SELLERS",
     "updatedMonday": "MIS À JOUR CHAQUE LUNDI",
     "dropBadge": "DROP 01",
@@ -85,7 +86,7 @@
     "resetFilters": "RÉINITIALISER",
     "aboutChalk": "À PROPOS DE ATHLETIC",
     "allTitle": "TOUTE LA BOUTIQUE",
-    "allSubtitle": "Quarante-trois produits de nutrition, textile, force, survêtements, molleton, vestes, maillots et sacs d’école.",
+    "allSubtitle": "Quarante-cinq produits de nutrition, textile, force, survêtements, molleton, pantalons cargo, vestes, maillots et sacs d’école.",
     "allCrumb": "Tout voir",
     "fuelTitle": "NUTRITION",
     "fuelSubtitle": "Protéines, hydratation et énergie aux étiquettes lisibles.",
@@ -127,7 +128,11 @@
     "fleece": "MOLLETON",
     "fleeceTitle": "ENSEMBLES MOLLETON",
     "fleeceSubtitle": "Ensembles sweat à capuche et jogging en molleton épais 380 g/m² pour l’hiver.",
-    "fleeceCrumb": "Ensembles Molleton"
+    "fleeceCrumb": "Ensembles Molleton",
+    "pants": "CARGO",
+    "pantsTitle": "PANTALONS CARGO",
+    "pantsSubtitle": "Pantalons parachute cargo légers à chevilles réglables pour homme et femme.",
+    "pantsCrumb": "Pantalons Cargo"
   },
   "Search": {
     "title": "Recherche",
@@ -250,7 +255,8 @@
     "jackets": "Vestes d’Hiver",
     "jerseys": "Maillots",
     "bags": "Sacs d’École",
-    "fleece": "Ensembles Molleton"
+    "fleece": "Ensembles Molleton",
+    "pants": "Pantalons Cargo"
   },
   "MegaMenu": {
     "fuelTitle": "Nutrition",
@@ -272,7 +278,8 @@
     "jackets": "Vestes d’Hiver",
     "jerseys": "Maillots",
     "bags": "Sacs d’École",
-    "fleece": "Ensembles Molleton"
+    "fleece": "Ensembles Molleton",
+    "pants": "Pantalons Cargo"
   },
   "Product": {
     "reviewsCount": "{count} avis",

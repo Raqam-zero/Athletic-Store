@@ -265,6 +265,30 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
     fr: "Taille unique (43 cm)",
     de: "Einheitsgröße (17 Zoll)",
   },
+  "Olive Green": {
+    en: "Olive Green",
+    ar: "زيتوني",
+    fr: "Vert Olive",
+    de: "Olivgrün",
+  },
+  "Burgundy": {
+    en: "Burgundy",
+    ar: "نبيتي",
+    fr: "Bordeaux",
+    de: "Burgunderrot",
+  },
+  "Charcoal Grey": {
+    en: "Charcoal Grey",
+    ar: "رمادي فحمي",
+    fr: "Gris Anthracite",
+    de: "Anthrazitgrau",
+  },
+  "Blush Pink": {
+    en: "Blush Pink",
+    ar: "وردي فاتح",
+    fr: "Rose Poudré",
+    de: "Zartrosa",
+  },
 };
 
 export function localizeProductOptions(
@@ -2460,6 +2484,106 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       },
     ],
   },
+  "mens-parachute-cargo-pants": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Lightweight water-repellent 100% nylon crinkle ripstop with articulated knee pleats, flap cargo pockets, side hand pockets, and bungee-toggle waist and cuffs.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed straight parachute fit; cinch cuffs for a tapered jogger silhouette. Machine wash cold gentle cycle; hang dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "نايلون ريبستوب خفيف 100% مقاوم للماء مع كسرات مريحة عند الركبة، جيوب كارجو بغطاء، جيوب جانبية، وأربطة مطاطية للخصر والكاحل.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة باراشوت مريحة ويمكن تضييق الكاحل بسهولة. يُغسل بماء بارد بدورة لطيفة ويُجفف في الهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Nylon ripstop froissé 100 % déperlant avec plis aux genoux, poches cargo à rabat, poches latérales et cordons de serrage taille et chevilles.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe parachute décontractée ajustable aux chevilles. Lavage à froid cycle délicat ; séchage sur cintre.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Leichtes wasserabweisendes 100 %-Nylon-Ripstop mit Kniefalten, Klappen-Cargotaschen, Seitentaschen und Kordelzug an Bund und Saum.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Entspannte Parachute-Passform, am Knöchel verstellbar. Kalt im Schonwaschgang waschen, lufttrocknen.",
+      },
+    ],
+  },
+  "womens-parachute-cargo-pants": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Breathable water-repellent crinkle nylon with high-rise smocked drawstring waist, utility buckle-strap cargo pockets, and adjustable toggle hems.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed high-waist parachute fit. Machine wash cold gentle cycle inside out; hang dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "نايلون خفيف مسامي مقاوم للماء بخصر مرتفع مطاطي مع أربطة، جيوب كارجو بأحزمة وإبزيم معدني، وحواف سفلية قابلة للتضييق.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة باراشوت مريحة بخصر مرتفع. يُغسل بماء بارد مقلوباً بدورة لطيفة ويُجفف في الهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Nylon froissé respirant déperlant, taille haute smockée à cordon, poches cargo à sangles et boucles, chevilles réglables.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe parachute taille haute décontractée. Lavage à froid sur l’envers ; séchage à l’air libre.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Atmungsaktives wasserabweisendes Crinkle-Nylon mit High-Waist-Kordelzugbund, Schnallen-Cargotaschen und verstellbaren Säumen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Entspannte High-Waist-Parachute-Passform. Auf links kalt im Schonwaschgang waschen, lufttrocknen.",
+      },
+    ],
+  },
 };
 
 export function localizeProductAccordions(
@@ -3128,6 +3252,12 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     ar: "ترنجات شتوي ميلتون ثقيلة للرجال باللون البيج الرملي والأزرق الكوبالت",
     fr: "Ensembles sweat à capuche et jogging en molleton épais beige sable et bleu cobalt",
     de: "Schwere Herren-Fleece-Hoodie-Sets in Sandbeige und Kobaltblau",
+  },
+  "cat-pants": {
+    en: "Men's and women's woven olive parachute cargo track pants",
+    ar: "بناطيل باراشوت كارجو زيتوني للرجال والنساء",
+    fr: "Pantalons parachute cargo olive pour homme et femme",
+    de: "Gewebte olivgrüne Parachute-Cargo-Hosen für Damen und Herren",
   },
   "std-01": {
     en: "Athlete training with battle ropes",

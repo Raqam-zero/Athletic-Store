@@ -25,12 +25,13 @@
     "jackets": "Winterjacken",
     "jerseys": "Trikots",
     "bags": "Schulrucksäcke",
-    "fleece": "Fleece-Sets"
+    "fleece": "Fleece-Sets",
+    "pants": "Cargo-Hosen"
   },
   "Home": {
     "manifesto": "Fitness wurde zu einem Regal voller Neon-Dosen und Kleidung für eine Saison. ATHLETIC ist die klare Alternative. Ein Store für die ganze Session: was du trinkst, was du trägst und was du hebst.",
     "shopByCategory": "NACH KATEGORIE",
-    "productsRanges": "{count} PRODUKTE, 8 LINIEN",
+    "productsRanges": "{count} PRODUKTE, 9 LINIEN",
     "bestSellers": "BESTSELLER",
     "updatedMonday": "JEDEN MONTAG AKTUALISIERT",
     "dropBadge": "DROP 01",
@@ -85,7 +86,7 @@
     "resetFilters": "FILTER ZURÜCKSETZEN",
     "aboutChalk": "ÜBER ATHLETIC",
     "allTitle": "ALLE PRODUKTE",
-    "allSubtitle": "Dreiundvierzig Produkte für Fuel, Training, Kraft, Trainingsanzüge, Fleece-Sets, Jacken, Trikots und Schulrucksäcke.",
+    "allSubtitle": "Fünfundvierzig Produkte für Fuel, Training, Kraft, Trainingsanzüge, Fleece-Sets, Cargo-Hosen, Jacken, Trikots und Schulrucksäcke.",
     "allCrumb": "Alle Produkte",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, Hydration und Energie mit lesbaren Etiketten.",
@@ -127,7 +128,11 @@
     "fleece": "FLEECE-SETS",
     "fleeceTitle": "FLEECE-SETS",
     "fleeceSubtitle": "Schwere 380-gsm-Fleece-Sets aus Hoodie und Jogger für maximale Winterwärme.",
-    "fleeceCrumb": "Fleece-Sets"
+    "fleeceCrumb": "Fleece-Sets",
+    "pants": "CARGO-HOSEN",
+    "pantsTitle": "CARGO-HOSEN",
+    "pantsSubtitle": "Leichte gewebte Parachute-Cargo-Hosen mit verstellbaren Bündchen für Damen und Herren.",
+    "pantsCrumb": "Cargo-Hosen"
   },
   "Search": {
     "title": "Suche",
@@ -250,7 +255,8 @@
     "jackets": "Winterjacken",
     "jerseys": "Trikots",
     "bags": "Schulrucksäcke",
-    "fleece": "Fleece-Sets"
+    "fleece": "Fleece-Sets",
+    "pants": "Cargo-Hosen"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -272,7 +278,8 @@
     "jackets": "Winterjacken",
     "jerseys": "Trikots",
     "bags": "Schulrucksäcke",
-    "fleece": "Fleece-Sets"
+    "fleece": "Fleece-Sets",
+    "pants": "Cargo-Hosen"
   },
   "Product": {
     "reviewsCount": "{count} Bewertungen",

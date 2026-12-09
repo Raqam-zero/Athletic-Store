@@ -361,6 +361,28 @@ export const CATEGORY_CARD_TRANSLATIONS: Record<
         "Schwere 380-gsm-Fleece-Sets aus Hoodie und Jogger für maximale Winterwärme.",
     },
   },
+  pants: {
+    en: {
+      title: "CARGO PANTS",
+      description:
+        "Lightweight woven parachute cargo track pants with bungee cuffs for men and women.",
+    },
+    ar: {
+      title: "بناطيل ترنج",
+      description:
+        "بناطيل باراشوت كارجو خفيفة مقاومة للماء بأربطة سفلية قابلة للتعديل للرجال والنساء.",
+    },
+    fr: {
+      title: "PANTALONS CARGO",
+      description:
+        "Pantalons parachute cargo légers à chevilles réglables pour homme et femme.",
+    },
+    de: {
+      title: "CARGO-HOSEN",
+      description:
+        "Leichte gewebte Parachute-Cargo-Hosen mit verstellbaren Bündchen für Damen und Herren.",
+    },
+  },
 };
 
 export const STANDARD_CARD_TRANSLATIONS: Record<
@@ -2836,6 +2858,114 @@ export const PRODUCT_TRANSLATIONS: Record<
         "Inklusive passendem Clip-on-Mäppchen",
         "Silber-Camo & diagonaler Golden-Star-Print",
         "Wasserabweisendes Sport-Polyester",
+      ],
+    },
+  },
+  "mens-parachute-cargo-pants": {
+    en: {
+      name: "Men's Woven Parachute Cargo Pants",
+      subtitle: "Ripstop woven nylon · Bungee ankle cuffs",
+      category_label: "Cargo Pants",
+      subcategory: "Parachute Cargo",
+      description:
+        "Lightweight woven ripstop parachute cargo pants with articulated knee darts, bellows side cargo pockets with toggle closures, elastic bungee-cord waist, and cinchable ankle toggles.",
+      highlights: [
+        "3 colorways: Olive, Burgundy & Charcoal",
+        "Articulated knees & bellows cargo pockets",
+        "Adjustable bungee waist & ankle toggles",
+      ],
+    },
+    ar: {
+      name: "بنطلون باراشوت كارجو رجالي — ألوان متعددة",
+      subtitle: "نايلون ريبستوب خفيف · أربطة سفلية",
+      category_label: "بناطيل ترنج",
+      subcategory: "بناطيل كارجو",
+      description:
+        "بنطلون باراشوت كارجو رجالي خفيف من خامة ريبستوب المقاومة للماء مع جيوب جانبية بغطاء وأربطة مطاطية قابلة للتعديل عند الخصر والكاحل.",
+      highlights: [
+        "متوفر بـ 3 ألوان: زيتوني، نبيتي، ورمادي فحمي",
+        "جيوب كارجو جانبية وتفصيل مريح عند الركبة",
+        "أربطة مطاطية قابلة للتعديل للخصر والكاحل",
+      ],
+    },
+    fr: {
+      name: "Pantalon Cargo Parachute Homme",
+      subtitle: "Nylon ripstop léger · Chevilles réglables",
+      category_label: "Pantalons Cargo",
+      subcategory: "Cargo Parachute",
+      description:
+        "Pantalon cargo parachute léger en nylon ripstop avec genoux préformés, poches cargo latérales et cordons de serrage à la taille et aux chevilles.",
+      highlights: [
+        "3 coloris : Olive, Bordeaux & Anthracite",
+        "Genoux articulés et poches cargo à soufflet",
+        "Taille et chevilles ajustables par cordon",
+      ],
+    },
+    de: {
+      name: "Herren Parachute-Cargo-Hose",
+      subtitle: "Leichtes Ripstop-Nylon · Kordelzug-Bündchen",
+      category_label: "Cargo-Hosen",
+      subcategory: "Parachute-Cargo",
+      description:
+        "Leichte gewebte Parachute-Cargo-Hose aus Ripstop-Nylon mit vorgeformten Knien, seitlichen Cargotaschen und verstellbarem Kordelzug an Bund und Saum.",
+      highlights: [
+        "3 Farben: Olivgrün, Burgunderrot & Anthrazit",
+        "Vorgeformte Knie & große Cargotaschen",
+        "Verstellbarer Kordelzug an Bund & Knöcheln",
+      ],
+    },
+  },
+  "womens-parachute-cargo-pants": {
+    en: {
+      name: "Women's Strap Parachute Cargo Pants",
+      subtitle: "High-waist ripstop · Buckle cargo straps",
+      category_label: "Cargo Pants",
+      subcategory: "Parachute Cargo",
+      description:
+        "High-waisted women's woven parachute cargo pants accented with utilitarian buckle-strap thigh pockets, drawstring elastic waistband, and adjustable bungee ankle cuffs.",
+      highlights: [
+        "4 colorways: Olive, Charcoal, Blush & Black",
+        "High-waist drawstring & buckle cargo straps",
+        "Cinchable bungee ankle toggles",
+      ],
+    },
+    ar: {
+      name: "بنطلون باراشوت كارجو حريمي بأحزمة — ألوان متعددة",
+      subtitle: "خصر مرتفع · جيوب كارجو بأحزمة",
+      category_label: "بناطيل ترنج",
+      subcategory: "بناطيل كارجو",
+      description:
+        "بنطلون باراشوت كارجو حريمي بخصر مرتفع مطاطي مع أحزمة كارجو جانبية أنيقة وأربطة سفلية قابلة للتعديل للتحكم في وسع الرجل.",
+      highlights: [
+        "متوفر بـ 4 ألوان: زيتوني، رمادي، وردي، وأسود",
+        "خصر مرتفع بأربطة مع أحزمة كارجو جانبية",
+        "أربطة سفلية قابلة للتضييق والتوسيع",
+      ],
+    },
+    fr: {
+      name: "Pantalon Cargo Parachute Femme à Sangles",
+      subtitle: "Taille haute ripstop · Sangles à boucle",
+      category_label: "Pantalons Cargo",
+      subcategory: "Cargo Parachute",
+      description:
+        "Pantalon cargo parachute taille haute pour femme doté de poches cuisse à sangles et boucles, taille élastique à cordon et chevilles ajustables.",
+      highlights: [
+        "4 coloris : Olive, Anthracite, Rose & Noir",
+        "Taille haute à cordon et sangles à boucle",
+        "Chevilles resserrables par cordon",
+      ],
+    },
+    de: {
+      name: "Damen Parachute-Cargo-Hose mit Gurten",
+      subtitle: "High-Waist Ripstop · Schnallen-Cargogurte",
+      category_label: "Cargo-Hosen",
+      subcategory: "Parachute-Cargo",
+      description:
+        "High-Waist-Parachute-Cargo-Hose für Damen mit Schnallen-Gurten an den Cargotaschen, elastischem Kordelzugbund und verstellbaren Beinabschlüssen.",
+      highlights: [
+        "4 Farben: Olivgrün, Anthrazit, Rosa & Schwarz",
+        "High-Waist-Bund & Schnallen-Cargogurte",
+        "Verstellbare Kordelzug-Knöchelbündchen",
       ],
     },
   },

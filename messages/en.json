@@ -25,12 +25,13 @@
     "jackets": "Jackets",
     "jerseys": "Jerseys",
     "bags": "School Bags",
-    "fleece": "Fleece Sets"
+    "fleece": "Fleece Sets",
+    "pants": "Cargo Pants"
   },
   "Home": {
     "manifesto": "Fitness turned into a shelf of neon tubs and gear built for one season. ATHLETIC is the plain alternative. One store for the whole session: what you drink, what you wear and what you lift.",
     "shopByCategory": "SHOP BY CATEGORY",
-    "productsRanges": "{count} PRODUCTS, 8 RANGES",
+    "productsRanges": "{count} PRODUCTS, 9 RANGES",
     "bestSellers": "BEST SELLERS",
     "updatedMonday": "UPDATED EVERY MONDAY",
     "dropBadge": "DROP 01",
@@ -85,7 +86,7 @@
     "resetFilters": "RESET FILTERS",
     "aboutChalk": "ABOUT ATHLETIC",
     "allTitle": "SHOP ALL",
-    "allSubtitle": "Forty-three products across fuel, training, iron, tracksuits, fleece sets, jackets, jerseys and school bags.",
+    "allSubtitle": "Forty-five products across fuel, training, iron, tracksuits, fleece sets, cargo pants, jackets, jerseys and school bags.",
     "allCrumb": "Shop all",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, hydration and energy with labels you can read.",
@@ -127,7 +128,11 @@
     "fleece": "FLEECE SETS",
     "fleeceTitle": "FLEECE SETS",
     "fleeceSubtitle": "Heavyweight 380gsm brushed cotton hoodie and jogger sets built for winter warmth.",
-    "fleeceCrumb": "Fleece Sets"
+    "fleeceCrumb": "Fleece Sets",
+    "pants": "CARGO PANTS",
+    "pantsTitle": "CARGO PANTS",
+    "pantsSubtitle": "Lightweight woven parachute cargo track pants with adjustable bungee cuffs for men and women.",
+    "pantsCrumb": "Cargo Pants"
   },
   "Search": {
     "title": "Search",
@@ -250,7 +255,8 @@
     "jackets": "Jackets",
     "jerseys": "Jerseys",
     "bags": "School Bags",
-    "fleece": "Fleece Sets"
+    "fleece": "Fleece Sets",
+    "pants": "Cargo Pants"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -272,7 +278,8 @@
     "jackets": "Jackets",
     "jerseys": "Jerseys",
     "bags": "School Bags",
-    "fleece": "Fleece Sets"
+    "fleece": "Fleece Sets",
+    "pants": "Cargo Pants"
   },
   "Product": {
     "reviewsCount": "{count} reviews",

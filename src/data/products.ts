@@ -6,7 +6,8 @@ export type ProductCategory =
   | "jackets"
   | "jerseys"
   | "bags"
-  | "fleece";
+  | "fleece"
+  | "pants";
 
 export interface ProductImage {
   src: string;
@@ -1858,6 +1859,110 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+  {
+    slug: "mens-parachute-cargo-pants",
+    name: "Men's Woven Parachute Cargo Pants",
+    category: "pants",
+    categoryLabel: "Cargo Pants",
+    subcategory: "Parachute Cargo",
+    price: 46,
+    subtitle: "Ripstop woven nylon · Bungee ankle cuffs",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 147,
+    description:
+      "Lightweight woven ripstop parachute cargo pants with articulated knee darts, bellows side cargo pockets with toggle closures, elastic bungee-cord waist, and cinchable ankle toggles.",
+    highlights: [
+      "3 colorways: Olive, Burgundy & Charcoal",
+      "Articulated knees & bellows cargo pockets",
+      "Adjustable bungee waist & ankle toggles",
+    ],
+    options: [
+      { label: "Color", values: ["Olive Green", "Burgundy", "Charcoal Grey"] },
+      { label: "Size", values: ["S", "M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      {
+        src: "/images/products/mens-parachute-cargo-pants-1.webp",
+        alt: "Men's woven parachute cargo pants in olive green, burgundy and charcoal grey flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/mens-parachute-cargo-pants-2.webp",
+        alt: "Male model wearing olive green woven parachute cargo pants",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Lightweight water-repellent 100% nylon crinkle ripstop with articulated knee pleats, flap cargo pockets, side hand pockets, and bungee-toggle waist and cuffs.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed straight parachute fit; cinch cuffs for a tapered jogger silhouette. Machine wash cold gentle cycle; hang dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "womens-parachute-cargo-pants",
+    name: "Women's Strap Parachute Cargo Pants",
+    category: "pants",
+    categoryLabel: "Cargo Pants",
+    subcategory: "Parachute Cargo",
+    price: 46,
+    subtitle: "High-waist ripstop · Buckle cargo straps",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 163,
+    description:
+      "High-waisted women's woven parachute cargo pants accented with utilitarian buckle-strap thigh pockets, drawstring elastic waistband, and adjustable bungee ankle cuffs.",
+    highlights: [
+      "4 colorways: Olive, Charcoal, Blush & Black",
+      "High-waist drawstring & buckle cargo straps",
+      "Cinchable bungee ankle toggles",
+    ],
+    options: [
+      { label: "Color", values: ["Olive Green", "Charcoal Grey", "Blush Pink", "Jet Black"] },
+      { label: "Size", values: ["S", "M", "L", "XL"] },
+    ],
+    images: [
+      {
+        src: "/images/products/womens-parachute-cargo-pants-1.webp",
+        alt: "Women's buckle-strap parachute cargo pants in charcoal, olive, blush pink and black flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/womens-parachute-cargo-pants-2.webp",
+        alt: "Female model wearing olive green buckle-strap parachute cargo pants",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Breathable water-repellent crinkle nylon with high-rise smocked drawstring waist, utility buckle-strap cargo pockets, and adjustable toggle hems.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed high-waist parachute fit. Machine wash cold gentle cycle inside out; hang dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
@@ -1875,7 +1980,8 @@ export function getProductsByCategory(category: string): Product[] {
     category === "jackets" ||
     category === "jerseys" ||
     category === "bags" ||
-    category === "fleece"
+    category === "fleece" ||
+    category === "pants"
   ) {
     return PRODUCTS.filter((p) => p.category === category);
   }
@@ -1893,5 +1999,6 @@ export function getCategoryCounts() {
     jerseys: PRODUCTS.filter((p) => p.category === "jerseys").length,
     bags: PRODUCTS.filter((p) => p.category === "bags").length,
     fleece: PRODUCTS.filter((p) => p.category === "fleece").length,
+    pants: PRODUCTS.filter((p) => p.category === "pants").length,
   };
 }
