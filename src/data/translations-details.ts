@@ -199,6 +199,18 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
     fr: "Standard (40 cm)",
     de: "Standard (16 Zoll)",
   },
+  "Aqua / Purple": {
+    en: "Aqua / Purple",
+    ar: "تركواز / موف",
+    fr: "Aqua / Violet",
+    de: "Aqua / Lila",
+  },
+  "Purple / Pink": {
+    en: "Purple / Pink",
+    ar: "موف / وردي",
+    fr: "Violet / Rose",
+    de: "Lila / Rosa",
+  },
 };
 
 export function localizeProductOptions(
@@ -1886,6 +1898,106 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
         title: "Details",
         content:
           "Wasserabweisende Pastell-3D-EVA-Schale mit schimmernder Paspelierung, zwei Hauptfächern, isolierter Lunchbag und passendem Mäppchen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Ideal für Grundschulkinder (16 Zoll Höhe) mit verstellbaren gepolsterten Schultergurten. Mit einem feuchten Tuch abwischen.",
+      },
+    ],
+  },
+  "frozen-school-bag-set": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Water-resistant 3D EVA molded Frozen front panel with durable aqua-and-purple polyester body, spacious dual compartments, insulated lunch bag, and matching pencil case.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with adjustable padded straps. Wipe clean with a damp cloth.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "واجهة فروزن 3D من خامة EVA المقاومة للماء مع جسم بوليستر متين باللون التركواز والموف، جيبان واسعان، لانش باج حراري، ومقلمة متناسقة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس مثالي لطلاب المرحلة الابتدائية (16 بوصة) مع أحزمة مبطّنة قابلة للتعديل. يُنظّف بمسحة قماش مبلل.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Façade 3D EVA La Reine des Neiges déperlante, corps en polyester aqua et violet résistant, deux compartiments spacieux, sac goûter isotherme et trousse assortie.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Format idéal pour l’école primaire (40 cm) avec bretelles réglables matelassées. Nettoyer avec un chiffon humide.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Wasserabweisende 3D-EVA-Frozen-Front mit robustem Polyester in Aqua und Lila, zwei geräumigen Fächern, isolierter Lunchbag und passendem Mäppchen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Ideal für Grundschulkinder (16 Zoll Höhe) mit verstellbaren gepolsterten Gurten. Mit einem feuchten Tuch abwischen.",
+      },
+    ],
+  },
+  "sofia-school-bag-set": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Glossy 3D EVA molded Sofia the First panel, roomy book and folder compartment, thermal foil-lined lunch bag, and coordinated structured pencil case.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with adjustable padded shoulder straps. Wipe clean with a damp cloth.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "واجهة الأميرة صوفيا 3D اللامعة، مساحة واسعة للكتب والملفات، لانش باج مبطّن حرارياً، ومقلمة صلبة متناسقة.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس مثالي لطلاب المرحلة الابتدائية (16 بوصة) مع أحزمة كتف مبطّنة قابلة للتعديل. يُنظّف بمسحة قماش مبلل.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Panneau 3D EVA brillant Princesse Sofia, grand compartiment cahiers et classeurs, sac goûter isotherme doublé et trousse rigide assortie.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Format idéal pour l’école primaire (40 cm) avec bretelles réglables matelassées. Nettoyer avec un chiffon humide.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Glänzende 3D-EVA-Front mit Sofia der Ersten, geräumiges Bücher- und Mappenfach, thermoisolierte Lunchbag und passendes Mäppchen.",
       },
       {
         title: "Passform und Pflege",

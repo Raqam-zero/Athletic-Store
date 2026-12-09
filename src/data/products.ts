@@ -1342,6 +1342,109 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+  {
+    slug: "frozen-school-bag-set",
+    name: "Frozen 3-Piece School Bag Set — Aqua & Purple",
+    category: "bags",
+    categoryLabel: "School Bags",
+    subcategory: "3-Piece Sets",
+    price: 42,
+    subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 249,
+    description:
+      "Icy aqua-and-purple Frozen (Elsa, Anna & Olaf) 3-piece school set featuring a glossy 3D hardshell backpack, matching thermal-insulated lunch bag, and structured zippered pencil case.",
+    highlights: [
+      "3-piece set: backpack, lunch bag & pencil case",
+      "Glossy 3D EVA hardshell Elsa & Anna front",
+      "Padded ergonomic straps & side mesh bottle pockets",
+    ],
+    options: [
+      { label: "Color", values: ["Aqua / Purple"] },
+      { label: "Size", values: ["Standard (16\")"] },
+    ],
+    images: [
+      {
+        src: "/images/products/frozen-school-bag-set-1.webp",
+        alt: "Frozen Elsa and Anna aqua and purple 3-piece school backpack, lunch bag and pencil case",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/frozen-school-bag-set-2.webp",
+        alt: "Girl wearing Frozen aqua and purple school backpack and holding matching lunch bag",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Water-resistant 3D EVA molded Frozen front panel with durable aqua-and-purple polyester body, spacious dual compartments, insulated lunch bag, and matching pencil case.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with adjustable padded straps. Wipe clean with a damp cloth.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "sofia-school-bag-set",
+    name: "Sofia the First 3-Piece School Bag Set — Purple & Pink",
+    category: "bags",
+    categoryLabel: "School Bags",
+    subcategory: "3-Piece Sets",
+    price: 40,
+    subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 192,
+    description:
+      "Royal purple-and-pink Sofia the First 3-piece school set with a 3D molded hardshell backpack, matching insulated lunch bag, and hard-shell zippered pencil case.",
+    highlights: [
+      "3-piece set: backpack, lunch bag & pencil case",
+      "Water-resistant 3D EVA hardshell princess front",
+      "Cushioned shoulder straps & side mesh bottle pockets",
+    ],
+    options: [
+      { label: "Color", values: ["Purple / Pink"] },
+      { label: "Size", values: ["Standard (16\")"] },
+    ],
+    images: [
+      {
+        src: "/images/products/sofia-school-bag-set-1.webp",
+        alt: "Sofia the First purple and pink 3-piece school backpack, lunch bag and pencil case flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/sofia-school-bag-set-2.webp",
+        alt: "Girl in purple princess dress standing beside Sofia the First 3-piece school bag set",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Glossy 3D EVA molded Sofia the First panel, roomy book and folder compartment, thermal foil-lined lunch bag, and coordinated structured pencil case.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Sized for elementary & primary school students (16-inch height) with adjustable padded shoulder straps. Wipe clean with a damp cloth.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {

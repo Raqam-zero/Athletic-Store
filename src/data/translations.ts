@@ -2277,6 +2277,114 @@ export const PRODUCT_TRANSLATIONS: Record<
       ],
     },
   },
+  "frozen-school-bag-set": {
+    en: {
+      name: "Frozen 3-Piece School Bag Set — Aqua & Purple",
+      subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+      category_label: "School Bags",
+      subcategory: "3-Piece Sets",
+      description:
+        "Icy aqua-and-purple Frozen (Elsa, Anna & Olaf) 3-piece school set featuring a glossy 3D hardshell backpack, matching thermal-insulated lunch bag, and structured zippered pencil case.",
+      highlights: [
+        "3-piece set: backpack, lunch bag & pencil case",
+        "Glossy 3D EVA hardshell Elsa & Anna front",
+        "Padded ergonomic straps & side mesh bottle pockets",
+      ],
+    },
+    ar: {
+      name: "طقم شنطة مدرسة فروزن 3 قطع — تركواز × موف",
+      subtitle: "تصميم 3D متين · شنطة ظهر ولانش باج ومقلمة",
+      category_label: "شنط مدارس",
+      subcategory: "أطقم 3 قطع",
+      description:
+        "طقم شنطة مدرسية فروزن (إلسا وآنا وأولاف) 3 قطع بألوان التركواز والموف مع واجهة 3D لامعة ومقاومة للماء، لانش باج حراري ومقلمة متناسقة.",
+      highlights: [
+        "طقم 3 قطع: شنطة ظهر + لانش باج + مقلمة",
+        "واجهة فروزن 3D لامعة ومقاومة للماء",
+        "أحزمة كتف مبطّنة وجيوب جانبية للزمزمية",
+      ],
+    },
+    fr: {
+      name: "Set Scolaire 3 Pièces La Reine des Neiges — Aqua & Violet",
+      subtitle: "Coque 3D · Sac à dos, sac goûter & trousse",
+      category_label: "Sacs d’École",
+      subcategory: "Sets 3 Pièces",
+      description:
+        "Ensemble scolaire La Reine des Neiges (Elsa & Anna) 3 pièces aqua et violet comprenant un sac à dos rigide 3D, un sac goûter isotherme et une trousse assortie.",
+      highlights: [
+        "Set 3 pièces : sac à dos, sac goûter et trousse",
+        "Façade 3D EVA brillante Elsa & Anna",
+        "Bretelles ergonomiques et poches gourde",
+      ],
+    },
+    de: {
+      name: "Frozen 3-tlg. Schulrucksack-Set — Aqua & Lila",
+      subtitle: "3D-Hartschale · Rucksack, Lunchbag & Mäppchen",
+      category_label: "Schulrucksäcke",
+      subcategory: "3-teilige Sets",
+      description:
+        "Eisblaues und lilafarbenes Frozen (Elsa & Anna) 3-teiliges Schulset mit glänzendem 3D-Hartschalenrucksack, isolierter Lunchbag und passendem Mäppchen.",
+      highlights: [
+        "3-teiliges Set: Rucksack, Lunchbag & Mäppchen",
+        "Glänzende 3D-EVA-Front mit Elsa & Anna",
+        "Ergonomische Gurte & Netz-Flaschentaschen",
+      ],
+    },
+  },
+  "sofia-school-bag-set": {
+    en: {
+      name: "Sofia the First 3-Piece School Bag Set — Purple & Pink",
+      subtitle: "3D hardshell · Backpack, lunch bag & pencil case",
+      category_label: "School Bags",
+      subcategory: "3-Piece Sets",
+      description:
+        "Royal purple-and-pink Sofia the First 3-piece school set with a 3D molded hardshell backpack, matching insulated lunch bag, and hard-shell zippered pencil case.",
+      highlights: [
+        "3-piece set: backpack, lunch bag & pencil case",
+        "Water-resistant 3D EVA hardshell princess front",
+        "Cushioned shoulder straps & side mesh bottle pockets",
+      ],
+    },
+    ar: {
+      name: "طقم شنطة مدرسة صوفيا الأولى 3 قطع — موف × وردي",
+      subtitle: "تصميم 3D متين · شنطة ظهر ولانش باج ومقلمة",
+      category_label: "شنط مدارس",
+      subcategory: "أطقم 3 قطع",
+      description:
+        "طقم شنطة مدرسية الأميرة صوفيا 3 قطع باللون الموف والوردي الملكي مع واجهة 3D متينة ومقاومة للماء، لانش باج حراري ومقلمة متناسقة.",
+      highlights: [
+        "طقم 3 قطع: شنطة ظهر + لانش باج + مقلمة",
+        "واجهة الأميرة صوفيا 3D مقاومة للماء",
+        "أحزمة كتف مبطّنة وجيوب جانبية للزمزمية",
+      ],
+    },
+    fr: {
+      name: "Set Scolaire 3 Pièces Princesse Sofia — Violet & Rose",
+      subtitle: "Coque 3D · Sac à dos, sac goûter & trousse",
+      category_label: "Sacs d’École",
+      subcategory: "Sets 3 Pièces",
+      description:
+        "Ensemble scolaire Princesse Sofia violet et rose 3 pièces avec sac à dos à coque 3D, sac goûter isotherme et trousse rigide assortie.",
+      highlights: [
+        "Set 3 pièces : sac à dos, sac goûter et trousse",
+        "Façade 3D EVA Princesse déperlante",
+        "Bretelles matelassées et poches latérales filet",
+      ],
+    },
+    de: {
+      name: "Sofia die Erste 3-tlg. Schulrucksack-Set — Lila & Rosa",
+      subtitle: "3D-Hartschale · Rucksack, Lunchbag & Mäppchen",
+      category_label: "Schulrucksäcke",
+      subcategory: "3-teilige Sets",
+      description:
+        "Lila-rosafarbenes Sofia-die-Erste 3-teiliges Schulset mit 3D-Hartschalenrucksack, isolierter Lunchbag und passendem Federmäppchen.",
+      highlights: [
+        "3-teiliges Set: Rucksack, Lunchbag & Mäppchen",
+        "Wasserabweisende 3D-EVA-Prinzessinnen-Front",
+        "Gepolsterte Schultergurte & Netz-Seitentaschen",
+      ],
+    },
+  },
 };
 
 export const REVIEW_TRANSLATIONS: Record<
