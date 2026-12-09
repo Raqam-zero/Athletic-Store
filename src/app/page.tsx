@@ -41,19 +41,19 @@ const NewsletterSection = dynamic(() =>
 );
 
 const DROP_SLUGS = [
-  "training-shorts",
-  "training-cap",
-  "heavyweight-hoodie",
-  "sleeveless-tee",
+  "jet-black-hooded-tracksuit",
+  "sand-fleece-tracksuit",
+  "air-max-plus-3-crimson",
+  "mens-parachute-cargo-pants",
 ];
 
 const NEW_ARRIVAL_SLUGS = [
-  "protein-shake-12-pack",
-  "energy-drink-12-pack",
-  "insulated-bottle",
-  "cast-kettlebell",
-  "resistance-bands",
-  "training-gloves",
+  "air-max-plus-3-navy",
+  "al-ahly-home-jersey",
+  "olive-green-puffer-jacket",
+  "spiderman-school-bag-set",
+  "womens-parachute-cargo-pants",
+  "sky-black-fleece-tracksuit",
 ];
 
 export default async function HomePage() {

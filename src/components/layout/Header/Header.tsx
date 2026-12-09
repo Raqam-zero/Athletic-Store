@@ -28,7 +28,11 @@ const MobileNavDrawer = dynamic(
   { ssr: false }
 );
 
-const FEATURED_SLUGS = ["whey-isolate", "training-tee", "cast-kettlebell"];
+const FEATURED_SLUGS = [
+  "jet-black-hooded-tracksuit",
+  "air-max-plus-3-crimson",
+  "al-ahly-home-jersey",
+];
 
 const NAV_KEY_BY_HREF: Record<string, "home" | "shop" | "about" | "contact"> = {
   "/": "home",

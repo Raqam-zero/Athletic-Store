@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default async function FaqPage() {
   const [faqs, askedProducts] = await Promise.all([
     getFaqItems(),
-    getProductsBySlugs(["whey-isolate", "training-tee"]),
+    getProductsBySlugs(["jet-black-hooded-tracksuit", "air-max-plus-3-navy"]),
   ]);
 
   return <FaqAccordion faqs={faqs} askedProducts={askedProducts} />;

@@ -10,12 +10,12 @@ import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
 
 const NEW_ARRIVAL_SLUGS = [
-  "protein-shake-12-pack",
-  "energy-drink-12-pack",
-  "insulated-bottle",
-  "cast-kettlebell",
-  "resistance-bands",
-  "training-gloves",
+  "air-max-plus-3-navy",
+  "al-ahly-home-jersey",
+  "olive-green-puffer-jacket",
+  "spiderman-school-bag-set",
+  "womens-parachute-cargo-pants",
+  "sky-black-fleece-tracksuit",
 ];
 
 function subscribeCompact(callback: () => void) {

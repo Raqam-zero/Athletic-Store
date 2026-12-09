@@ -14,9 +14,6 @@ export interface HeroSlide {
 
 export interface CategoryCardData {
   slug:
-    | "fuel"
-    | "train"
-    | "lift"
     | "tracksuits"
     | "jackets"
     | "jerseys"
@@ -68,7 +65,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     height: 866,
     headline: "Built for the whole session",
     subtitle:
-      "Protein, training apparel and cast iron with plain labels and tested batches — everyday gear for people who train.",
+      "Tracksuits, winter outerwear, match jerseys and performance sneakers built for everyday training and street style.",
     ctaLabel: "Shop all",
     ctaHref: "/shop",
     secondaryCtaLabel: "Shop new arrivals",
@@ -82,9 +79,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     height: 869,
     headline: "The training drop",
     subtitle:
-      "Heavyweight cotton hoodies, breathable tees and movement-ready shorts built to hold up through every session.",
-    ctaLabel: "Shop apparel",
-    ctaHref: "/shop/train",
+      "Hooded 3-stripe tracksuits, heavyweight winter fleece sets and woven cargo pants built to move.",
+    ctaLabel: "Shop tracksuits",
+    ctaHref: "/shop/tracksuits",
     secondaryCtaLabel: "Shop best sellers",
     secondaryCtaHref: "/shop/best-sellers",
   },
@@ -94,11 +91,11 @@ export const HERO_SLIDES: HeroSlide[] = [
     alt: "Athlete standing on a stadium running track",
     width: 2880,
     height: 1386,
-    headline: "Clean fuel, plain labels",
+    headline: "Matchday & street essentials",
     subtitle:
-      "Grass-fed whey isolate, zero-sugar electrolytes and ready-to-drink shakes with every batch tested.",
-    ctaLabel: "Shop fuel",
-    ctaHref: "/shop/fuel",
+      "Breathable match jerseys and Tuned Air sneakers engineered for comfort from stadium stands to city streets.",
+    ctaLabel: "Shop sneakers",
+    ctaHref: "/shop/sneakers",
     secondaryCtaLabel: "Shop all",
     secondaryCtaHref: "/shop",
   },
@@ -108,50 +105,17 @@ export const HERO_SLIDES: HeroSlide[] = [
     alt: "Athlete with a shaker resting on stadium steps",
     width: 2880,
     height: 1386,
-    headline: "Home-gym iron that lasts",
+    headline: "Cold-weather gear that lasts",
     subtitle:
-      "Single-piece cast kettlebells, knurled hex dumbbells and everyday recovery gear engineered for years of work.",
-    ctaLabel: "Shop lift",
-    ctaHref: "/shop/lift",
+      "Insulated puffer jackets, heavyweight 380gsm fleece sets and durable school backpacks built for daily wear.",
+    ctaLabel: "Shop jackets",
+    ctaHref: "/shop/jackets",
     secondaryCtaLabel: "Shop new arrivals",
     secondaryCtaHref: "/shop/new-arrivals",
   },
 ];
 
 export const CATEGORY_CARDS: CategoryCardData[] = [
-  {
-    slug: "fuel",
-    title: "FUEL",
-    description: "Protein, hydration and energy with labels you can read.",
-    count: 5,
-    primaryImage: "/images/categories/fuel-primary.webp",
-    hoverImage: "/images/categories/fuel-hover.webp",
-    alt: "Whey protein, creatine, protein bars and electrolytes on a table",
-    width: 1161,
-    height: 1354,
-  },
-  {
-    slug: "train",
-    title: "TRAIN",
-    description: "Tees, shorts, shakers and bags for daily sessions.",
-    count: 6,
-    primaryImage: "/images/categories/train-primary.webp",
-    hoverImage: "/images/categories/train-hover.webp",
-    alt: "Gym bag, tee, socks, hoodie and bottle",
-    width: 1161,
-    height: 1354,
-  },
-  {
-    slug: "lift",
-    title: "LIFT",
-    description: "Iron, mats and recovery tools for the home gym.",
-    count: 5,
-    primaryImage: "/images/categories/lift-primary.webp",
-    hoverImage: "/images/categories/lift-hover.webp",
-    alt: "Kettlebell, dumbbells, mat, foam roller and band",
-    width: 1161,
-    height: 1354,
-  },
   {
     slug: "tracksuits",
     title: "TRACKSUITS",

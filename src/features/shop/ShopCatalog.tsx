@@ -29,9 +29,6 @@ const HEADING_KEYS: Record<
   {
     title:
       | "allTitle"
-      | "fuelTitle"
-      | "trainTitle"
-      | "liftTitle"
       | "tracksuitsTitle"
       | "jacketsTitle"
       | "jerseysTitle"
@@ -43,9 +40,6 @@ const HEADING_KEYS: Record<
       | "newArrivalsTitle";
     subtitle:
       | "allSubtitle"
-      | "fuelSubtitle"
-      | "trainSubtitle"
-      | "liftSubtitle"
       | "tracksuitsSubtitle"
       | "jacketsSubtitle"
       | "jerseysSubtitle"
@@ -57,9 +51,6 @@ const HEADING_KEYS: Record<
       | "newArrivalsSubtitle";
     crumb:
       | "allCrumb"
-      | "fuelCrumb"
-      | "trainCrumb"
-      | "liftCrumb"
       | "tracksuitsCrumb"
       | "jacketsCrumb"
       | "jerseysCrumb"
@@ -72,9 +63,6 @@ const HEADING_KEYS: Record<
   }
 > = {
   all: { title: "allTitle", subtitle: "allSubtitle", crumb: "allCrumb" },
-  fuel: { title: "fuelTitle", subtitle: "fuelSubtitle", crumb: "fuelCrumb" },
-  train: { title: "trainTitle", subtitle: "trainSubtitle", crumb: "trainCrumb" },
-  lift: { title: "liftTitle", subtitle: "liftSubtitle", crumb: "liftCrumb" },
   tracksuits: {
     title: "tracksuitsTitle",
     subtitle: "tracksuitsSubtitle",
@@ -158,9 +146,6 @@ export function ShopCatalog({
       return products.filter((p) => p.isNewArrival);
     }
     if (
-      initialCategory === "fuel" ||
-      initialCategory === "train" ||
-      initialCategory === "lift" ||
       initialCategory === "tracksuits" ||
       initialCategory === "jackets" ||
       initialCategory === "jerseys" ||
@@ -254,33 +239,6 @@ export function ShopCatalog({
         >
           <span>{t("all")}</span>
           <span className="opacity-80 font-medium">{counts.all}</span>
-        </Link>
-        <Link
-          href="/shop/fuel"
-          className={`${CAT_PILL_BASE} ${
-            initialCategory === "fuel" ? CAT_PILL_ACTIVE : CAT_PILL_INACTIVE
-          }`}
-        >
-          <span>{t("fuel")}</span>
-          <span className="opacity-80 font-medium">{counts.fuel}</span>
-        </Link>
-        <Link
-          href="/shop/train"
-          className={`${CAT_PILL_BASE} ${
-            initialCategory === "train" ? CAT_PILL_ACTIVE : CAT_PILL_INACTIVE
-          }`}
-        >
-          <span>{t("train")}</span>
-          <span className="opacity-80 font-medium">{counts.train}</span>
-        </Link>
-        <Link
-          href="/shop/lift"
-          className={`${CAT_PILL_BASE} ${
-            initialCategory === "lift" ? CAT_PILL_ACTIVE : CAT_PILL_INACTIVE
-          }`}
-        >
-          <span>{t("lift")}</span>
-          <span className="opacity-80 font-medium">{counts.lift}</span>
         </Link>
         <Link
           href="/shop/tracksuits"

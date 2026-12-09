@@ -4,9 +4,6 @@ import { ShopCatalog } from "@/features/shop/ShopCatalog";
 import { getCategoryCounts, getProducts } from "@/lib/supabase/queries/products";
 
 const VALID_CATEGORIES = [
-  "fuel",
-  "train",
-  "lift",
   "tracksuits",
   "jackets",
   "jerseys",
@@ -19,9 +16,6 @@ const VALID_CATEGORIES = [
 ] as const;
 
 const TITLES: Record<string, string> = {
-  fuel: "Fuel",
-  train: "Train",
-  lift: "Lift",
   tracksuits: "Tracksuits",
   jackets: "Jackets",
   jerseys: "Jerseys",

@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 };
 
 const PAIRS_SLUGS = [
-  "whey-isolate",
-  "training-tee",
-  "hex-dumbbell-pair",
-  "electrolyte-mix",
+  "al-ahly-home-jersey",
+  "air-max-plus-3-black-white",
+  "sand-fleece-tracksuit",
+  "cat-charcoal-backpack",
 ];
 
 export default async function CartPage() {

@@ -9,6 +9,7 @@ import {
   type PhotoBlockFrame,
   type StandardCardData,
 } from "@/data/home";
+import { ACTIVE_PRODUCT_CATEGORIES } from "@/data/products";
 import {
   CATEGORY_CARD_TRANSLATIONS,
   HERO_SLIDE_TRANSLATIONS,
@@ -188,23 +189,25 @@ const getCategoryCardsByLocale = cache(
       );
     }
 
-    const remoteCards = data.map((row) =>
-      localizeCategoryCard(
-        {
-          slug: row.slug,
-          title: row.title,
-          count: row.count,
-          description: row.description,
-          primaryImage: row.primary_image,
-          hoverImage: row.hover_image,
-          alt: row.alt,
-          width: row.width,
-          height: row.height,
-        },
-        row.translations ?? CATEGORY_CARD_TRANSLATIONS[row.slug],
-        locale
-      )
-    );
+    const remoteCards = data
+      .filter((row) => ACTIVE_PRODUCT_CATEGORIES.has(row.slug))
+      .map((row) =>
+        localizeCategoryCard(
+          {
+            slug: row.slug,
+            title: row.title,
+            count: row.count,
+            description: row.description,
+            primaryImage: row.primary_image,
+            hoverImage: row.hover_image,
+            alt: row.alt,
+            width: row.width,
+            height: row.height,
+          },
+          row.translations ?? CATEGORY_CARD_TRANSLATIONS[row.slug],
+          locale
+        )
+      );
     const remoteSlugs = new Set(remoteCards.map((c) => c.slug));
     const missingLocal = CATEGORY_CARDS.filter(
       (c) => !remoteSlugs.has(c.slug)

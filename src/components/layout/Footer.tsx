@@ -68,21 +68,6 @@ export async function Footer() {
             <p className={COL_HEADING_CLASS}>{t("shopHeading")}</p>
             <ul className="list-none flex flex-col gap-[11px]">
               <li>
-                <Link href="/shop/fuel" className={FOOTER_LINK_CLASS}>
-                  {t("fuel")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop/train" className={FOOTER_LINK_CLASS}>
-                  {t("train")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop/lift" className={FOOTER_LINK_CLASS}>
-                  {t("lift")}
-                </Link>
-              </li>
-              <li>
                 <Link href="/shop/tracksuits" className={FOOTER_LINK_CLASS}>
                   {t("tracksuits")}
                 </Link>

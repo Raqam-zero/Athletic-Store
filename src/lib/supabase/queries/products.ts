@@ -1,5 +1,6 @@
 import { cache } from "react";
 import {
+  ACTIVE_PRODUCT_CATEGORIES,
   PRODUCTS,
   type Product,
   type ProductAccordion,
@@ -129,7 +130,9 @@ const getProductsByLocale = cache(async (locale: Locale): Promise<Product[]> => 
     );
   }
 
-  const remoteProducts = data.map((row) => mapProductRow(row, locale));
+  const remoteProducts = data
+    .filter((row) => ACTIVE_PRODUCT_CATEGORIES.has(row.category))
+    .map((row) => mapProductRow(row, locale));
   const remoteSlugs = new Set(remoteProducts.map((p) => p.slug));
   const missingLocal = PRODUCTS.filter((p) => !remoteSlugs.has(p.slug)).map(
     (p) => localizeProduct(p, PRODUCT_TRANSLATIONS[p.slug], locale)
@@ -158,7 +161,7 @@ const getProductBySlugAndLocale = cache(
       .eq("slug", slug)
       .maybeSingle();
 
-    if (error || !data) {
+    if (error || !data || !ACTIVE_PRODUCT_CATEGORIES.has(data.category)) {
       const local = PRODUCTS.find((p) => p.slug === slug);
       return local
         ? localizeProduct(local, PRODUCT_TRANSLATIONS[local.slug], locale)
@@ -203,9 +206,6 @@ export async function getCategoryCounts() {
   const all = await getProducts();
   return {
     all: all.length,
-    fuel: all.filter((p) => p.category === "fuel").length,
-    train: all.filter((p) => p.category === "train").length,
-    lift: all.filter((p) => p.category === "lift").length,
     tracksuits: all.filter((p) => p.category === "tracksuits").length,
     jackets: all.filter((p) => p.category === "jackets").length,
     jerseys: all.filter((p) => p.category === "jerseys").length,

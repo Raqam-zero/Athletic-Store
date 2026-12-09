@@ -10,10 +10,10 @@ import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
 
 const DROP_SLUGS = [
-  "training-shorts",
-  "training-cap",
-  "heavyweight-hoodie",
-  "sleeveless-tee",
+  "jet-black-hooded-tracksuit",
+  "sand-fleece-tracksuit",
+  "air-max-plus-3-crimson",
+  "mens-parachute-cargo-pants",
 ];
 
 interface TrainingDropSectionProps {
@@ -57,7 +57,7 @@ export function TrainingDropSection({ products }: TrainingDropSectionProps) {
               {t("dropEyebrow")}
             </span>
             <h2 className="type-hero text-white">{t("dropTitle")}</h2>
-            <Link href="/shop/train" className="btn-pill-light">
+            <Link href="/shop/tracksuits" className="btn-pill-light">
               <span>{t("shopApparel")}</span>
               <ReturnArrow />
             </Link>

@@ -16,38 +16,28 @@ interface MegaMenuProps {
 
 const COLUMNS = [
   {
-    titleKey: "fuelTitle",
-    href: "/shop/fuel",
-    links: [
-      { key: "protein", href: "/shop/fuel" },
-      { key: "hydration", href: "/shop/fuel" },
-      { key: "energy", href: "/shop/fuel" },
-      { key: "snacks", href: "/shop/fuel" },
-    ],
-  },
-  {
-    titleKey: "trainTitle",
-    href: "/shop/train",
+    titleKey: "tracksuits",
+    href: "/shop/tracksuits",
     links: [
       { key: "tracksuits", href: "/shop/tracksuits" },
       { key: "fleece", href: "/shop/fleece" },
-      { key: "pants", href: "/shop/pants" },
-      { key: "sneakers", href: "/shop/sneakers" },
       { key: "jackets", href: "/shop/jackets" },
-      { key: "jerseys", href: "/shop/jerseys" },
-      { key: "bags", href: "/shop/bags" },
-      { key: "apparel", href: "/shop/train" },
-      { key: "hoodiesTees", href: "/shop/train" },
-      { key: "shortsCaps", href: "/shop/train" },
-      { key: "bottlesGear", href: "/shop/train" },
+      { key: "pants", href: "/shop/pants" },
     ],
   },
   {
-    titleKey: "liftTitle",
-    href: "/shop/lift",
+    titleKey: "sneakers",
+    href: "/shop/sneakers",
     links: [
-      { key: "equipment", href: "/shop/lift" },
-      { key: "recovery", href: "/shop/lift" },
+      { key: "sneakers", href: "/shop/sneakers" },
+      { key: "jerseys", href: "/shop/jerseys" },
+      { key: "bags", href: "/shop/bags" },
+    ],
+  },
+  {
+    titleKey: "bestSellers",
+    href: "/shop/best-sellers",
+    links: [
       { key: "bestSellers", href: "/shop/best-sellers" },
       { key: "newArrivals", href: "/shop/new-arrivals" },
     ],

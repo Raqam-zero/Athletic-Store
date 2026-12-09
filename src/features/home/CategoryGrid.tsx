@@ -36,7 +36,7 @@ export function CategoryGrid({
         </Link>
       </div>
 
-      <div className="grid grid-cols-5 gap-[var(--grid-gap)] max-[1279px]:grid-cols-3 max-[1023px]:grid-cols-2 max-[809px]:grid-cols-1 max-[809px]:gap-6">
+      <div className="grid grid-cols-4 gap-[var(--grid-gap)] max-[1199px]:grid-cols-3 max-[1023px]:grid-cols-2 max-[809px]:grid-cols-1 max-[809px]:gap-6">
         {categories.map((cat) => (
           <div key={cat.slug}>
             <Link

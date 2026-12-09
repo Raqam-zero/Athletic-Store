@@ -98,18 +98,6 @@ export function MobileNavDrawer({
             </div>
 
             <div className="py-5 grid grid-cols-2 gap-3">
-              <Link href="/shop/fuel" className={MOBILE_CAT_CHIP_CLASS}>
-                <span>{tNav("fuel")}</span>
-                <ReturnArrow size={13} />
-              </Link>
-              <Link href="/shop/train" className={MOBILE_CAT_CHIP_CLASS}>
-                <span>{tNav("train")}</span>
-                <ReturnArrow size={13} />
-              </Link>
-              <Link href="/shop/lift" className={MOBILE_CAT_CHIP_CLASS}>
-                <span>{tNav("lift")}</span>
-                <ReturnArrow size={13} />
-              </Link>
               <Link href="/shop/tracksuits" className={MOBILE_CAT_CHIP_CLASS}>
                 <span>{tNav("tracksuits")}</span>
                 <ReturnArrow size={13} />

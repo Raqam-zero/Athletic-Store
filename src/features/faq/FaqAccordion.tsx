@@ -40,7 +40,7 @@ export function FaqAccordion({
 
   const askedProducts =
     initialAskedProducts ??
-    ["whey-isolate", "training-tee"]
+    ["jet-black-hooded-tracksuit", "air-max-plus-3-navy"]
       .map((s) => getProductBySlug(s))
       .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
