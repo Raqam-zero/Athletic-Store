@@ -9,6 +9,7 @@ const VALID_CATEGORIES = [
   "lift",
   "tracksuits",
   "jackets",
+  "jerseys",
   "best-sellers",
   "new-arrivals",
 ] as const;
@@ -19,6 +20,7 @@ const TITLES: Record<string, string> = {
   lift: "Lift",
   tracksuits: "Tracksuits",
   jackets: "Jackets",
+  jerseys: "Jerseys",
   "best-sellers": "Best sellers",
   "new-arrivals": "New arrivals",
 };

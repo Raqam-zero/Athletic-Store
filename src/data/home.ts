@@ -13,7 +13,7 @@ export interface HeroSlide {
 }
 
 export interface CategoryCardData {
-  slug: "fuel" | "train" | "lift" | "tracksuits" | "jackets";
+  slug: "fuel" | "train" | "lift" | "tracksuits" | "jackets" | "jerseys";
   title: string;
   description: string;
   count: number;
@@ -161,6 +161,17 @@ export const CATEGORY_CARDS: CategoryCardData[] = [
     primaryImage: "/images/categories/jackets-primary.webp",
     hoverImage: "/images/categories/jackets-hover.webp",
     alt: "Insulated hooded winter puffer jackets in olive green and glacier white",
+    width: 1161,
+    height: 1354,
+  },
+  {
+    slug: "jerseys",
+    title: "JERSEYS",
+    description: "Matchday football kits engineered with sweat-wicking AEROREADY fabric.",
+    count: 3,
+    primaryImage: "/images/categories/jerseys-primary.webp",
+    hoverImage: "/images/categories/jerseys-hover.webp",
+    alt: "Al Ahly Home red and Away black matchday football jerseys",
     width: 1161,
     height: 1354,
   },

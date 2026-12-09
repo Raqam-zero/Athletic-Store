@@ -295,6 +295,28 @@ export const CATEGORY_CARD_TRANSLATIONS: Record<
         "Isolierte Winter-Pufferjacken für kalte Tage, Arbeitsweg und Outdoor-Training.",
     },
   },
+  jerseys: {
+    en: {
+      title: "JERSEYS",
+      description:
+        "Matchday football kits engineered with sweat-wicking AEROREADY fabric.",
+    },
+    ar: {
+      title: "تيشيرتات كورة",
+      description:
+        "تيشيرتات كرة قدم رسمية بخامات مسامية طاردة للعرق للمباريات والتشجيع اليومي.",
+    },
+    fr: {
+      title: "MAILLOTS",
+      description:
+        "Maillots de football respirants dotés de la technologie AEROREADY.",
+    },
+    de: {
+      title: "TRIKOTS",
+      description:
+        "Atmungsaktive Fußballtrikots mit schweißableitender AEROREADY-Technologie.",
+    },
+  },
 };
 
 export const STANDARD_CARD_TRANSLATIONS: Record<
@@ -1852,6 +1874,168 @@ export const PRODUCT_TRANSLATIONS: Record<
         "Winddichte Front-Sturmleiste",
         "Schwarze Kontrast-3-Streifen",
         "Verstellbare Bündchen & Saum",
+      ],
+    },
+  },
+  "al-ahly-home-jersey": {
+    en: {
+      name: "Al Ahly Home Match Jersey — Red & Gold",
+      subtitle: "2025/26 Home · Breathable mesh",
+      category_label: "Jerseys",
+      subcategory: "Match Jerseys",
+      description:
+        "Iconic crimson-red Al Ahly SC home match jersey finished with gold 3-stripe shoulders, dark-red ribbed collar trim, embossed geometric knit, and moisture-wicking athletic fabric.",
+      highlights: [
+        "Gold 3-stripe shoulder trim",
+        "Breathable moisture-wicking mesh",
+        "Woven crest & sponsor detailing",
+      ],
+    },
+    ar: {
+      name: "تيشيرت الأهلي الأساسي — أحمر × ذهبي",
+      subtitle: "موسم 2025/26 · خامة مسامية",
+      category_label: "تيشيرتات كورة",
+      subcategory: "تيشيرتات مباريات",
+      description:
+        "تيشيرت النادي الأهلي الأساسي باللون الأحمر الكلاسيكي مع 3 خطوط ذهبية على الأكتاف وياقة دائرية مطاطية وخامة رياضية خفيفة طاردة للعرق.",
+      highlights: [
+        "3 خطوط ذهبية على الأكتاف",
+        "خامة رياضية خفيفة ومسامية",
+        "شعار النادي والتفاصيل الرسمية",
+      ],
+    },
+    fr: {
+      name: "Maillot Domicile Al Ahly — Rouge & Or",
+      subtitle: "Domicile 2025/26 · Maille respirante",
+      category_label: "Maillots",
+      subcategory: "Maillots de Match",
+      description:
+        "Maillot domicile rouge Al Ahly SC orné de 3 bandes dorées aux épaules, d’un col côtelé contrasté et d’un tissu technique respirant.",
+      highlights: [
+        "3 bandes dorées sur les épaules",
+        "Tissu respirant anti-transpiration",
+        "Écusson tissé et finitions officielles",
+      ],
+    },
+    de: {
+      name: "Al Ahly Heimtrikot — Rot & Gold",
+      subtitle: "Heim 2025/26 · Atmungsaktives Mesh",
+      category_label: "Trikots",
+      subcategory: "Match-Trikots",
+      description:
+        "Klassisches rotes Al Ahly SC Heimtrikot mit goldenen 3-Streifen an den Schultern, geripptem Kragen und schweißableitendem Funktionsmaterial.",
+      highlights: [
+        "Goldene 3-Streifen an den Schultern",
+        "Atmungsaktives Funktions-Mesh",
+        "Gewebtes Vereinswappen & Details",
+      ],
+    },
+  },
+  "al-ahly-away-jersey": {
+    en: {
+      name: "Al Ahly Away Match Jersey — Black & Silver",
+      subtitle: "2025/26 Away · Jacquard stripes",
+      category_label: "Jerseys",
+      subcategory: "Match Jerseys",
+      description:
+        "Stealth black Al Ahly SC away match jersey featuring tonal vertical jacquard striping, white 3-stripe shoulders, and lightweight breathable match knit.",
+      highlights: [
+        "Tonal vertical jacquard knit",
+        "Crisp white shoulder 3-stripes",
+        "Lightweight quick-dry match fabric",
+      ],
+    },
+    ar: {
+      name: "تيشيرت الأهلي الاحتياطي — أسود × فضي",
+      subtitle: "موسم 2025/26 · مقلم جاكار",
+      category_label: "تيشيرتات كورة",
+      subcategory: "تيشيرتات مباريات",
+      description:
+        "تيشيرت النادي الأهلي الاحتياطي باللون الأسود مع خطوط طولية خفيفة بنقشة الجاكار و3 خطوط بيضاء على الأكتاف وخامة خفيفة سريعة الجفاف.",
+      highlights: [
+        "نقشة جاكار طولية أنيقة",
+        "3 خطوط بيضاء على الأكتاف",
+        "خامة خفيفة سريعة الجفاف",
+      ],
+    },
+    fr: {
+      name: "Maillot Extérieur Al Ahly — Noir & Argent",
+      subtitle: "Extérieur 2025/26 · Rayures jacquard",
+      category_label: "Maillots",
+      subcategory: "Maillots de Match",
+      description:
+        "Maillot extérieur noir Al Ahly SC à rayures verticales jacquard ton sur ton, 3 bandes blanches aux épaules et maille légère respirante.",
+      highlights: [
+        "Rayures jacquard ton sur ton",
+        "3 bandes blanches aux épaules",
+        "Maille légère à séchage rapide",
+      ],
+    },
+    de: {
+      name: "Al Ahly Auswärtstrikot — Schwarz & Silber",
+      subtitle: "Auswärts 2025/26 · Jacquard-Streifen",
+      category_label: "Trikots",
+      subcategory: "Match-Trikots",
+      description:
+        "Schwarzes Al Ahly SC Auswärtstrikot mit tonalen vertikalen Jacquard-Streifen, weißen 3-Streifen an den Schultern und leichtem Funktionsstoff.",
+      highlights: [
+        "Tonale vertikale Jacquard-Streifen",
+        "Weiße 3-Streifen an den Schultern",
+        "Leichtes, schnelltrocknendes Material",
+      ],
+    },
+  },
+  "al-ahly-third-jersey": {
+    en: {
+      name: "Al Ahly Third Match Jersey — Navy & Gold",
+      subtitle: "2025/26 Third · Limited edition",
+      category_label: "Jerseys",
+      subcategory: "Match Jerseys",
+      description:
+        "Deep navy-blue Al Ahly SC third match jersey accented with gold 3-stripe shoulders, gold cuff trim, tonal diagonal mesh striping, and breathable athletic construction.",
+      highlights: [
+        "Gold shoulder & cuff accents",
+        "Tonal navy diagonal knit pattern",
+        "Breathable quick-dry performance mesh",
+      ],
+    },
+    ar: {
+      name: "تيشيرت الأهلي الثالث — كحلي × ذهبي",
+      subtitle: "موسم 2025/26 · إصدار خاص",
+      category_label: "تيشيرتات كورة",
+      subcategory: "تيشيرتات مباريات",
+      description:
+        "تيشيرت النادي الأهلي الثالث باللون الكحلي الداكن مع 3 خطوط ذهبية على الأكتاف والأكمام ونقشة قطرية خفيفة وخامة رياضية مسامية.",
+      highlights: [
+        "تفاصيل ذهبية على الأكتاف والأكمام",
+        "نقشة قطرية أنيقة بنفس اللون",
+        "خامة مسامية سريعة الجفاف",
+      ],
+    },
+    fr: {
+      name: "Maillot Third Al Ahly — Marine & Or",
+      subtitle: "Third 2025/26 · Édition limitée",
+      category_label: "Maillots",
+      subcategory: "Maillots de Match",
+      description:
+        "Maillot third bleu marine Al Ahly SC rehaussé de 3 bandes dorées aux épaules et aux poignets, motif diagonal ton sur ton et maille respirante.",
+      highlights: [
+        "Finitions dorées épaules et poignets",
+        "Motif diagonal marine ton sur ton",
+        "Maille technique respirante",
+      ],
+    },
+    de: {
+      name: "Al Ahly Ausweichtrikot — Marineblau & Gold",
+      subtitle: "Third 2025/26 · Limitierte Edition",
+      category_label: "Trikots",
+      subcategory: "Match-Trikots",
+      description:
+        "Tiefblaues Al Ahly SC Ausweichtrikot mit goldenen 3-Streifen an Schultern und Ärmelbündchen, tonalem Diagonalmuster und atmungsaktivem Mesh.",
+      highlights: [
+        "Goldene Akzente an Schultern & Ärmeln",
+        "Tonales marineblaues Diagonalmuster",
+        "Atmungsaktives, schnelltrocknendes Mesh",
       ],
     },
   },

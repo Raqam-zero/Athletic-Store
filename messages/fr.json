@@ -22,12 +22,13 @@
     "accountAria": "Connexion ou création de compte",
     "menuAria": "Ouvrir le menu de navigation",
     "tracksuits": "Survêtements",
-    "jackets": "Vestes d’Hiver"
+    "jackets": "Vestes d’Hiver",
+    "jerseys": "Maillots"
   },
   "Home": {
     "manifesto": "Le fitness est devenu un rayon de pots fluo et de vêtements jetables. ATHLETIC est l’alternative sobre. Une seule boutique pour toute la séance : ce que vous buvez, ce que vous portez et ce que vous soulevez.",
     "shopByCategory": "PAR CATÉGORIE",
-    "productsRanges": "{count} PRODUITS, 5 GAMMES",
+    "productsRanges": "{count} PRODUITS, 6 GAMMES",
     "bestSellers": "BEST-SELLERS",
     "updatedMonday": "MIS À JOUR CHAQUE LUNDI",
     "dropBadge": "DROP 01",
@@ -82,7 +83,7 @@
     "resetFilters": "RÉINITIALISER",
     "aboutChalk": "À PROPOS DE ATHLETIC",
     "allTitle": "TOUTE LA BOUTIQUE",
-    "allSubtitle": "Vingt-six produits de nutrition, textile, force, survêtements et vestes d’hiver.",
+    "allSubtitle": "Vingt-neuf produits de nutrition, textile, force, survêtements, vestes d’hiver et maillots.",
     "allCrumb": "Tout voir",
     "fuelTitle": "NUTRITION",
     "fuelSubtitle": "Protéines, hydratation et énergie aux étiquettes lisibles.",
@@ -112,7 +113,11 @@
     "jackets": "VESTES D’HIVER",
     "jacketsTitle": "VESTES D’HIVER",
     "jacketsSubtitle": "Doudounes d’hiver isolantes conçues pour affronter le froid au quotidien.",
-    "jacketsCrumb": "Vestes d’Hiver"
+    "jacketsCrumb": "Vestes d’Hiver",
+    "jerseys": "MAILLOTS",
+    "jerseysTitle": "MAILLOTS",
+    "jerseysSubtitle": "Maillots de match Al Ahly SC 2025/26 domicile, extérieur et third en maille respirante.",
+    "jerseysCrumb": "Maillots"
   },
   "Search": {
     "title": "Recherche",
@@ -232,7 +237,8 @@
     "paymentInstapay": "InstaPay",
     "paymentBankCard": "Carte Bancaire",
     "tracksuits": "Survêtements",
-    "jackets": "Vestes d’Hiver"
+    "jackets": "Vestes d’Hiver",
+    "jerseys": "Maillots"
   },
   "MegaMenu": {
     "fuelTitle": "Nutrition",
@@ -251,7 +257,8 @@
     "bestSellers": "Meilleures ventes",
     "newArrivals": "Nouveautés",
     "tracksuits": "Survêtements",
-    "jackets": "Vestes d’Hiver"
+    "jackets": "Vestes d’Hiver",
+    "jerseys": "Maillots"
   },
   "Product": {
     "reviewsCount": "{count} avis",

@@ -1,4 +1,10 @@
-export type ProductCategory = "fuel" | "train" | "lift" | "tracksuits" | "jackets";
+export type ProductCategory =
+  | "fuel"
+  | "train"
+  | "lift"
+  | "tracksuits"
+  | "jackets"
+  | "jerseys";
 
 export interface ProductImage {
   src: string;
@@ -1013,6 +1019,122 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+
+  // ===================== FOOTBALL JERSEYS (3) =====================
+  {
+    slug: "al-ahly-home-jersey",
+    name: "Al Ahly Home Match Jersey — Red & Gold",
+    category: "jerseys",
+    categoryLabel: "Jerseys",
+    subcategory: "Match Kits",
+    price: 54,
+    subtitle: "Breathable AEROREADY · Official crest",
+    badge: "BEST SELLER",
+    isBestSeller: true,
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 640,
+    description:
+      "Iconic Al Ahly crimson-red home jersey accented with metallic gold 3-stripes, geometric honeycomb tonal pattern and woven 4-star club crest for matchday and everyday pride.",
+    highlights: ["Sweat-wicking AEROREADY", "Woven club crest & stars", "Breathable mesh side panels"],
+    options: [
+      { label: "Color", values: ["Red / Gold"] },
+      { label: "Size", values: ["S", "M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/al-ahly-home-jersey-1.webp", alt: "Al Ahly Home Match Jersey Red and Gold flat-lay view", width: 1000, height: 1000 },
+      { src: "/images/products/al-ahly-home-jersey-2.webp", alt: "Al Ahly Home Match Jersey Red and Gold worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "100% recycled lightweight polyester interlock with moisture-absorbing AEROREADY technology, ribbed crewneck, ventilated mesh side inserts, gold 3-stripe shoulders and woven Al Ahly crest.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Athletic fan-version regular fit. Machine wash cold inside out; do not iron over sponsors or crest.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "al-ahly-away-jersey",
+    name: "Al Ahly Away Match Jersey — Black & Silver",
+    category: "jerseys",
+    categoryLabel: "Jerseys",
+    subcategory: "Match Kits",
+    price: 54,
+    subtitle: "Breathable AEROREADY · Official crest",
+    badge: "BEST SELLER",
+    isBestSeller: true,
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 512,
+    description:
+      "Stealth black Al Ahly away football jersey featuring slate-grey shoulder 3-stripes, sculpted silver-and-white side panels and the signature red-and-gold club crest.",
+    highlights: ["Sweat-wicking AEROREADY", "Sculpted silver side panels", "Lightweight match knit"],
+    options: [
+      { label: "Color", values: ["Black / Silver"] },
+      { label: "Size", values: ["S", "M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/al-ahly-away-jersey-1.webp", alt: "Al Ahly Away Match Jersey Black and Silver flat-lay view", width: 1000, height: 1000 },
+      { src: "/images/products/al-ahly-away-jersey-2.webp", alt: "Al Ahly Away Match Jersey Black and Silver worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Featherweight recycled polyester match jersey with AEROREADY moisture control, grey shoulder trim, breathable side mesh panels and embroidered Al Ahly crest.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True-to-size athletic cut engineered for pitch or street. Machine wash cold inside out and hang dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "al-ahly-third-jersey",
+    name: "Al Ahly Third Match Jersey — Navy & Gold",
+    category: "jerseys",
+    categoryLabel: "Jerseys",
+    subcategory: "Match Kits",
+    price: 56,
+    subtitle: "Breathable AEROREADY · Special wave kit",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 428,
+    description:
+      "Special-edition Al Ahly navy third jersey showcasing a tonal horizontal wave jacquard pattern, bright gold shoulder 3-stripes, gold side trim and monochrome navy-and-silver crest.",
+    highlights: ["Tonal wave jacquard", "Gold 3-stripes & side trim", "Sweat-wicking AEROREADY"],
+    options: [
+      { label: "Color", values: ["Navy / Gold"] },
+      { label: "Size", values: ["S", "M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/al-ahly-third-jersey-1.webp", alt: "Al Ahly Third Match Jersey Navy and Gold flat-lay view", width: 1000, height: 1000 },
+      { src: "/images/products/al-ahly-third-jersey-2.webp", alt: "Al Ahly Third Match Jersey Navy and Gold worn by model front", width: 1000, height: 1000 },
+      { src: "/images/products/al-ahly-third-jersey-3.webp", alt: "Al Ahly Third Match Jersey Navy and Gold with sleeve badge", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Recycled polyester engineered wave-knit fabric with AEROREADY breathability, metallic gold accents, ribbed crewneck collar and high-density woven club crest.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Regular athletic fit. Machine wash cold gentle cycle inside out; hang dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
@@ -1027,7 +1149,8 @@ export function getProductsByCategory(category: string): Product[] {
     category === "train" ||
     category === "lift" ||
     category === "tracksuits" ||
-    category === "jackets"
+    category === "jackets" ||
+    category === "jerseys"
   ) {
     return PRODUCTS.filter((p) => p.category === category);
   }
@@ -1042,5 +1165,6 @@ export function getCategoryCounts() {
     lift: PRODUCTS.filter((p) => p.category === "lift").length,
     tracksuits: PRODUCTS.filter((p) => p.category === "tracksuits").length,
     jackets: PRODUCTS.filter((p) => p.category === "jackets").length,
+    jerseys: PRODUCTS.filter((p) => p.category === "jerseys").length,
   };
 }

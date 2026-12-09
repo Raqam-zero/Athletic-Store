@@ -22,12 +22,13 @@
     "accountAria": "Log in or create account",
     "menuAria": "Open navigation menu",
     "tracksuits": "Tracksuits",
-    "jackets": "Jackets"
+    "jackets": "Jackets",
+    "jerseys": "Jerseys"
   },
   "Home": {
     "manifesto": "Fitness turned into a shelf of neon tubs and gear built for one season. ATHLETIC is the plain alternative. One store for the whole session: what you drink, what you wear and what you lift.",
     "shopByCategory": "SHOP BY CATEGORY",
-    "productsRanges": "{count} PRODUCTS, 5 RANGES",
+    "productsRanges": "{count} PRODUCTS, 6 RANGES",
     "bestSellers": "BEST SELLERS",
     "updatedMonday": "UPDATED EVERY MONDAY",
     "dropBadge": "DROP 01",
@@ -82,7 +83,7 @@
     "resetFilters": "RESET FILTERS",
     "aboutChalk": "ABOUT ATHLETIC",
     "allTitle": "SHOP ALL",
-    "allSubtitle": "Twenty-six products across fuel, training, iron, tracksuits and jackets.",
+    "allSubtitle": "Twenty-nine products across fuel, training, iron, tracksuits, jackets and jerseys.",
     "allCrumb": "Shop all",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, hydration and energy with labels you can read.",
@@ -112,7 +113,11 @@
     "jackets": "JACKETS",
     "jacketsTitle": "JACKETS",
     "jacketsSubtitle": "Insulated winter puffer jackets built for cold commutes and outdoor sessions.",
-    "jacketsCrumb": "Jackets"
+    "jacketsCrumb": "Jackets",
+    "jerseys": "JERSEYS",
+    "jerseysTitle": "JERSEYS",
+    "jerseysSubtitle": "Al Ahly SC 2025/26 home, away and third match jerseys in breathable performance knit.",
+    "jerseysCrumb": "Jerseys"
   },
   "Search": {
     "title": "Search",
@@ -232,7 +237,8 @@
     "paymentInstapay": "InstaPay",
     "paymentBankCard": "Bank Card",
     "tracksuits": "Tracksuits",
-    "jackets": "Jackets"
+    "jackets": "Jackets",
+    "jerseys": "Jerseys"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -251,7 +257,8 @@
     "bestSellers": "Best sellers",
     "newArrivals": "New arrivals",
     "tracksuits": "Tracksuits",
-    "jackets": "Jackets"
+    "jackets": "Jackets",
+    "jerseys": "Jerseys"
   },
   "Product": {
     "reviewsCount": "{count} reviews",

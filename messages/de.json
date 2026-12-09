@@ -22,12 +22,13 @@
     "accountAria": "Anmelden oder Konto erstellen",
     "menuAria": "Navigationsmenü öffnen",
     "tracksuits": "Trainingsanzüge",
-    "jackets": "Winterjacken"
+    "jackets": "Winterjacken",
+    "jerseys": "Trikots"
   },
   "Home": {
     "manifesto": "Fitness wurde zu einem Regal voller Neon-Dosen und Kleidung für eine Saison. ATHLETIC ist die klare Alternative. Ein Store für die ganze Session: was du trinkst, was du trägst und was du hebst.",
     "shopByCategory": "NACH KATEGORIE",
-    "productsRanges": "{count} PRODUKTE, 5 LINIEN",
+    "productsRanges": "{count} PRODUKTE, 6 LINIEN",
     "bestSellers": "BESTSELLER",
     "updatedMonday": "JEDEN MONTAG AKTUALISIERT",
     "dropBadge": "DROP 01",
@@ -82,7 +83,7 @@
     "resetFilters": "FILTER ZURÜCKSETZEN",
     "aboutChalk": "ÜBER ATHLETIC",
     "allTitle": "ALLE PRODUKTE",
-    "allSubtitle": "Sechsundzwanzig Produkte für Fuel, Training, Kraft, Trainingsanzüge und Winterjacken.",
+    "allSubtitle": "Neunundzwanzig Produkte für Fuel, Training, Kraft, Trainingsanzüge, Winterjacken und Trikots.",
     "allCrumb": "Alle Produkte",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, Hydration und Energie mit lesbaren Etiketten.",
@@ -112,7 +113,11 @@
     "jackets": "WINTERJACKEN",
     "jacketsTitle": "WINTERJACKEN",
     "jacketsSubtitle": "Isolierte Winter-Pufferjacken für kalte Tage, Arbeitsweg und Outdoor-Training.",
-    "jacketsCrumb": "Winterjacken"
+    "jacketsCrumb": "Winterjacken",
+    "jerseys": "TRIKOTS",
+    "jerseysTitle": "TRIKOTS",
+    "jerseysSubtitle": "Al Ahly SC 2025/26 Heim-, Auswärts- und Ausweichtrikots aus atmungsaktivem Funktionsstoff.",
+    "jerseysCrumb": "Trikots"
   },
   "Search": {
     "title": "Suche",
@@ -232,7 +237,8 @@
     "paymentInstapay": "InstaPay",
     "paymentBankCard": "Bankkarte",
     "tracksuits": "Trainingsanzüge",
-    "jackets": "Winterjacken"
+    "jackets": "Winterjacken",
+    "jerseys": "Trikots"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -251,7 +257,8 @@
     "bestSellers": "Bestseller",
     "newArrivals": "Neuheiten",
     "tracksuits": "Trainingsanzüge",
-    "jackets": "Winterjacken"
+    "jackets": "Winterjacken",
+    "jerseys": "Trikots"
   },
   "Product": {
     "reviewsCount": "{count} Bewertungen",

@@ -118,6 +118,10 @@ export function MobileNavDrawer({
                 <span>{tNav("jackets")}</span>
                 <ReturnArrow size={13} />
               </Link>
+              <Link href="/shop/jerseys" className={MOBILE_CAT_CHIP_CLASS}>
+                <span>{tNav("jerseys")}</span>
+                <ReturnArrow size={13} />
+              </Link>
               <Link href="/shop/new-arrivals" className={MOBILE_CAT_CHIP_CLASS}>
                 <span>{tNav("new")}</span>
                 <ReturnArrow size={13} />

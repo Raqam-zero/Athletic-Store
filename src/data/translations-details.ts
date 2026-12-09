@@ -151,6 +151,24 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
     fr: "Blanc Glacier / Noir",
     de: "Gletscherweiß / Schwarz",
   },
+  "Red / Gold": {
+    en: "Red / Gold",
+    ar: "أحمر / ذهبي",
+    fr: "Rouge / Or",
+    de: "Rot / Gold",
+  },
+  "Black / Silver": {
+    en: "Black / Silver",
+    ar: "أسود / فضي",
+    fr: "Noir / Argent",
+    de: "Schwarz / Silber",
+  },
+  "Navy / Gold": {
+    en: "Navy / Gold",
+    ar: "كحلي / ذهبي",
+    fr: "Marine / Or",
+    de: "Marine / Gold",
+  },
 };
 
 export function localizeProductOptions(
@@ -1496,6 +1514,156 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       },
     ],
   },
+  "al-ahly-home-jersey": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "100% recycled polyester athletic interlock with moisture-wicking finish, gold 3-stripe shoulder trim, ribbed crew neck, and ventilated side mesh panels.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Athletic regular match fit. Machine wash cold inside out, do not iron prints, hang dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "بوليستر رياضي خفيف 100% بتقنية طرد العرق، 3 خطوط ذهبية على الأكتاف، ياقة دائرية مطاطية، وجوانب مسامية للتهوية.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية قياسية. يُغسل بماء بارد مقلوباً دون كي الطباعة ويُجفف في الهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Interlock 100 % polyester respirant anti-transpiration, 3 bandes dorées aux épaules, col rond côtelé et empiècements latéraux ventilés.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique standard. Laver à froid sur l’envers, ne pas repasser les flocages, sécher à l’air libre.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "100 % atmungsaktiver Polyester-Interlock mit Feuchtigkeitsmanagement, goldenen 3-Streifen an den Schultern und belüfteten Seiteneinsätzen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Sportliche Regular-Fit-Passform. Auf links kalt waschen, Drucke nicht bügeln, lufttrocknen.",
+      },
+    ],
+  },
+  "al-ahly-away-jersey": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Lightweight black jacquard-striped polyester with moisture-wicking finish, contrast white 3-stripe shoulders, ribbed crew collar, and breathable mesh back.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Athletic regular match fit. Machine wash cold inside out, do not iron prints, hang dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة بوليستر سوداء مقلمة بنقشة الجاكار طاردة للعرق مع 3 خطوط بيضاء على الأكتاف وياقة مطاطية وظهر مسامي للتهوية.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية قياسية. يُغسل بماء بارد مقلوباً دون كي الطباعة ويُجفف في الهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Polyester jacquard noir léger à rayures verticales, 3 bandes blanches aux épaules, col côtelé et dos en maille respirante.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique standard. Laver à froid sur l’envers, ne pas repasser les flocages, sécher à l’air libre.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Leichtes schwarzes Jacquard-Polyester mit Feuchtigkeitsmanagement, weißen 3-Streifen an den Schultern und atmungsaktivem Mesh-Rücken.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Sportliche Regular-Fit-Passform. Auf links kalt waschen, Drucke nicht bügeln, lufttrocknen.",
+      },
+    ],
+  },
+  "al-ahly-third-jersey": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Deep navy athletic knit with tonal diagonal stripe texture, gold 3-stripe shoulder and sleeve-cuff detailing, moisture-wicking finish, and ribbed crew collar.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Athletic regular match fit. Machine wash cold inside out, do not iron prints, hang dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "نسيج رياضي كحلي داكن بنقشة قطرية خفيفة مع 3 خطوط ذهبية على الأكتاف وحواف الأكمام وخامة طاردة للعرق وياقة مطاطية.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية قياسية. يُغسل بماء بارد مقلوباً دون كي الطباعة ويُجفف في الهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Maille marine à motif diagonal ton sur ton, 3 bandes et bordures dorées aux épaules et poignets, finition anti-transpiration.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique standard. Laver à froid sur l’envers, ne pas repasser les flocages, sécher à l’air libre.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Tiefblauer Funktionsstrick mit tonalem Diagonalmuster, goldenen 3-Streifen an Schultern und Ärmelbündchen sowie Feuchtigkeitsmanagement.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Sportliche Regular-Fit-Passform. Auf links kalt waschen, Drucke nicht bügeln, lufttrocknen.",
+      },
+    ],
+  },
 };
 
 export function localizeProductAccordions(
@@ -2146,6 +2314,12 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     ar: "جاكيتات بافر شتوية مبطّنة بكابتشو باللون الزيتوني والأبيض الثلجي",
     fr: "Doudounes d'hiver à capuche vert olive et blanc glacier",
     de: "Isolierte Winter-Pufferjacken in Olivgrün und Gletscherweiß",
+  },
+  "cat-jerseys": {
+    en: "Al Ahly SC 2025/26 home, away and third match jerseys",
+    ar: "تيشيرتات النادي الأهلي الأساسية والاحتياطية والثالثة لموسم 2025/26",
+    fr: "Maillots de match domicile, extérieur et third Al Ahly SC 2025/26",
+    de: "Al Ahly SC 2025/26 Heim-, Auswärts- und Ausweichtrikots",
   },
   "std-01": {
     en: "Athlete training with battle ropes",
