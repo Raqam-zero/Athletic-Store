@@ -24,12 +24,13 @@
     "tracksuits": "Tracksuits",
     "jackets": "Jackets",
     "jerseys": "Jerseys",
-    "bags": "School Bags"
+    "bags": "School Bags",
+    "fleece": "Fleece Sets"
   },
   "Home": {
     "manifesto": "Fitness turned into a shelf of neon tubs and gear built for one season. ATHLETIC is the plain alternative. One store for the whole session: what you drink, what you wear and what you lift.",
     "shopByCategory": "SHOP BY CATEGORY",
-    "productsRanges": "{count} PRODUCTS, 7 RANGES",
+    "productsRanges": "{count} PRODUCTS, 8 RANGES",
     "bestSellers": "BEST SELLERS",
     "updatedMonday": "UPDATED EVERY MONDAY",
     "dropBadge": "DROP 01",
@@ -84,7 +85,7 @@
     "resetFilters": "RESET FILTERS",
     "aboutChalk": "ABOUT ATHLETIC",
     "allTitle": "SHOP ALL",
-    "allSubtitle": "Thirty-five products across fuel, training, iron, tracksuits, jackets, jerseys and school bags.",
+    "allSubtitle": "Thirty-nine products across fuel, training, iron, tracksuits, fleece sets, jackets, jerseys and school bags.",
     "allCrumb": "Shop all",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, hydration and energy with labels you can read.",
@@ -122,7 +123,11 @@
     "bags": "SCHOOL BAGS",
     "bagsTitle": "SCHOOL BAGS",
     "bagsSubtitle": "3-piece 3D hardshell kids school backpack sets with matching lunch bag and pencil case.",
-    "bagsCrumb": "School Bags"
+    "bagsCrumb": "School Bags",
+    "fleece": "FLEECE SETS",
+    "fleeceTitle": "FLEECE SETS",
+    "fleeceSubtitle": "Heavyweight 380gsm brushed cotton hoodie and jogger sets built for winter warmth.",
+    "fleeceCrumb": "Fleece Sets"
   },
   "Search": {
     "title": "Search",
@@ -244,7 +249,8 @@
     "tracksuits": "Tracksuits",
     "jackets": "Jackets",
     "jerseys": "Jerseys",
-    "bags": "School Bags"
+    "bags": "School Bags",
+    "fleece": "Fleece Sets"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -265,7 +271,8 @@
     "tracksuits": "Tracksuits",
     "jackets": "Jackets",
     "jerseys": "Jerseys",
-    "bags": "School Bags"
+    "bags": "School Bags",
+    "fleece": "Fleece Sets"
   },
   "Product": {
     "reviewsCount": "{count} reviews",

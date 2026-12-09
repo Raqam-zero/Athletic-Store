@@ -24,12 +24,13 @@
     "tracksuits": "Trainingsanzüge",
     "jackets": "Winterjacken",
     "jerseys": "Trikots",
-    "bags": "Schulrucksäcke"
+    "bags": "Schulrucksäcke",
+    "fleece": "Fleece-Sets"
   },
   "Home": {
     "manifesto": "Fitness wurde zu einem Regal voller Neon-Dosen und Kleidung für eine Saison. ATHLETIC ist die klare Alternative. Ein Store für die ganze Session: was du trinkst, was du trägst und was du hebst.",
     "shopByCategory": "NACH KATEGORIE",
-    "productsRanges": "{count} PRODUKTE, 7 LINIEN",
+    "productsRanges": "{count} PRODUKTE, 8 LINIEN",
     "bestSellers": "BESTSELLER",
     "updatedMonday": "JEDEN MONTAG AKTUALISIERT",
     "dropBadge": "DROP 01",
@@ -84,7 +85,7 @@
     "resetFilters": "FILTER ZURÜCKSETZEN",
     "aboutChalk": "ÜBER ATHLETIC",
     "allTitle": "ALLE PRODUKTE",
-    "allSubtitle": "Fünfunddreißig Produkte für Fuel, Training, Kraft, Trainingsanzüge, Winterjacken, Trikots und Schulrucksäcke.",
+    "allSubtitle": "Neununddreißig Produkte für Fuel, Training, Kraft, Trainingsanzüge, Fleece-Sets, Jacken, Trikots und Schulrucksäcke.",
     "allCrumb": "Alle Produkte",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, Hydration und Energie mit lesbaren Etiketten.",
@@ -122,7 +123,11 @@
     "bags": "SCHULRUCKSÄCKE",
     "bagsTitle": "SCHULRUCKSÄCKE",
     "bagsSubtitle": "3-teilige 3D-Hartschalen-Schulsets mit Rucksack, Lunchbag und passendem Mäppchen.",
-    "bagsCrumb": "Schulrucksäcke"
+    "bagsCrumb": "Schulrucksäcke",
+    "fleece": "FLEECE-SETS",
+    "fleeceTitle": "FLEECE-SETS",
+    "fleeceSubtitle": "Schwere 380-gsm-Fleece-Sets aus Hoodie und Jogger für maximale Winterwärme.",
+    "fleeceCrumb": "Fleece-Sets"
   },
   "Search": {
     "title": "Suche",
@@ -244,7 +249,8 @@
     "tracksuits": "Trainingsanzüge",
     "jackets": "Winterjacken",
     "jerseys": "Trikots",
-    "bags": "Schulrucksäcke"
+    "bags": "Schulrucksäcke",
+    "fleece": "Fleece-Sets"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -265,7 +271,8 @@
     "tracksuits": "Trainingsanzüge",
     "jackets": "Winterjacken",
     "jerseys": "Trikots",
-    "bags": "Schulrucksäcke"
+    "bags": "Schulrucksäcke",
+    "fleece": "Fleece-Sets"
   },
   "Product": {
     "reviewsCount": "{count} Bewertungen",

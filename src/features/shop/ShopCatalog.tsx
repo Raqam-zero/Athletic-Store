@@ -36,6 +36,7 @@ const HEADING_KEYS: Record<
       | "jacketsTitle"
       | "jerseysTitle"
       | "bagsTitle"
+      | "fleeceTitle"
       | "bestSellersTitle"
       | "newArrivalsTitle";
     subtitle:
@@ -47,6 +48,7 @@ const HEADING_KEYS: Record<
       | "jacketsSubtitle"
       | "jerseysSubtitle"
       | "bagsSubtitle"
+      | "fleeceSubtitle"
       | "bestSellersSubtitle"
       | "newArrivalsSubtitle";
     crumb:
@@ -58,6 +60,7 @@ const HEADING_KEYS: Record<
       | "jacketsCrumb"
       | "jerseysCrumb"
       | "bagsCrumb"
+      | "fleeceCrumb"
       | "bestSellersCrumb"
       | "newArrivalsCrumb";
   }
@@ -85,6 +88,11 @@ const HEADING_KEYS: Record<
     title: "bagsTitle",
     subtitle: "bagsSubtitle",
     crumb: "bagsCrumb",
+  },
+  fleece: {
+    title: "fleeceTitle",
+    subtitle: "fleeceSubtitle",
+    crumb: "fleeceCrumb",
   },
   "best-sellers": {
     title: "bestSellersTitle",
@@ -140,7 +148,8 @@ export function ShopCatalog({
       initialCategory === "tracksuits" ||
       initialCategory === "jackets" ||
       initialCategory === "jerseys" ||
-      initialCategory === "bags"
+      initialCategory === "bags" ||
+      initialCategory === "fleece"
     ) {
       return products.filter((p) => p.category === initialCategory);
     }
@@ -292,6 +301,15 @@ export function ShopCatalog({
         >
           <span>{t("bags")}</span>
           <span className="opacity-80 font-medium">{counts.bags}</span>
+        </Link>
+        <Link
+          href="/shop/fleece"
+          className={`${CAT_PILL_BASE} ${
+            initialCategory === "fleece" ? CAT_PILL_ACTIVE : CAT_PILL_INACTIVE
+          }`}
+        >
+          <span>{t("fleece")}</span>
+          <span className="opacity-80 font-medium">{counts.fleece}</span>
         </Link>
       </div>
 

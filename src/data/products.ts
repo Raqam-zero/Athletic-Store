@@ -5,7 +5,8 @@ export type ProductCategory =
   | "tracksuits"
   | "jackets"
   | "jerseys"
-  | "bags";
+  | "bags"
+  | "fleece";
 
 export interface ProductImage {
   src: string;
@@ -1445,6 +1446,212 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+  {
+    slug: "sand-fleece-tracksuit",
+    name: "Heavyweight Fleece Hoodie Set — Sand Beige",
+    category: "fleece",
+    categoryLabel: "Fleece Sets",
+    subcategory: "Winter Fleece",
+    price: 74,
+    subtitle: "380gsm brushed cotton · Hoodie & jogger set",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 164,
+    description:
+      "Minimalist heavyweight winter fleece tracksuit in warm sand beige. Includes a double-lined drawstring hoodie with kangaroo pocket and matching tapered joggers with ribbed cuffs and zip side pockets.",
+    highlights: [
+      "380gsm brushed-back cotton fleece",
+      "Matching hoodie & tapered jogger set",
+      "Zippered jogger pockets & metal-tip drawstrings",
+    ],
+    options: [
+      { label: "Color", values: ["Sand Beige"] },
+      { label: "Size", values: ["S", "M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      {
+        src: "/images/products/sand-fleece-tracksuit-1.webp",
+        alt: "Sand beige heavyweight fleece hoodie and jogger tracksuit set flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/sand-fleece-tracksuit-2.webp",
+        alt: "Male model wearing sand beige heavyweight fleece hoodie and matching joggers",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "80% combed cotton / 20% recycled polyester 380gsm brushed winter fleece, double-layer hood, kangaroo front pocket, ribbed cuffs and hem, and zippered side pockets on joggers.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic fit. Machine wash cold inside out with similar colors; tumble dry low.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "cobalt-fleece-tracksuit",
+    name: "Heavyweight Fleece Hoodie Set — Cobalt Blue",
+    category: "fleece",
+    categoryLabel: "Fleece Sets",
+    subcategory: "Winter Fleece",
+    price: 74,
+    subtitle: "380gsm brushed cotton · Hoodie & jogger set",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 142,
+    description:
+      "Bold cobalt-blue heavyweight winter fleece tracksuit pairing a structured pullover hoodie with matching cuffed joggers for cold-weather warmups and everyday wear.",
+    highlights: [
+      "380gsm brushed-back cotton fleece",
+      "Matching cobalt hoodie & tapered joggers",
+      "Ribbed cuffs & reinforced seam stitching",
+    ],
+    options: [
+      { label: "Color", values: ["Cobalt Blue"] },
+      { label: "Size", values: ["S", "M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      {
+        src: "/images/products/cobalt-fleece-tracksuit-1.webp",
+        alt: "Cobalt blue heavyweight fleece hoodie and jogger tracksuit set flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/cobalt-fleece-tracksuit-2.webp",
+        alt: "Male model wearing cobalt blue heavyweight fleece hoodie and matching joggers",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "80% combed cotton / 20% recycled polyester 380gsm brushed winter fleece with tonal drawstrings, kangaroo pocket, and elastic-waist tapered joggers.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic fit. Machine wash cold inside out with similar colors; tumble dry low.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "sky-black-fleece-tracksuit",
+    name: "Heavyweight Fleece Hoodie Set — Sky Blue & Black",
+    category: "fleece",
+    categoryLabel: "Fleece Sets",
+    subcategory: "Winter Fleece",
+    price: 74,
+    subtitle: "380gsm brushed cotton · Two-tone winter set",
+    badge: "NEW",
+    isNewArrival: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviewCount: 158,
+    description:
+      "Two-tone winter fleece set combining a soft sky-blue heavyweight pullover hoodie with jet-black cuffed fleece joggers for clean contrast and all-day warmth.",
+    highlights: [
+      "Two-tone sky-blue hoodie & black joggers",
+      "380gsm soft brushed winter fleece",
+      "Zippered jogger pockets & ribbed ankle cuffs",
+    ],
+    options: [
+      { label: "Color", values: ["Sky Blue / Black"] },
+      { label: "Size", values: ["S", "M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      {
+        src: "/images/products/sky-black-fleece-tracksuit-1.webp",
+        alt: "Sky blue fleece hoodie paired with black joggers flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/sky-black-fleece-tracksuit-2.webp",
+        alt: "Male model wearing sky blue fleece hoodie and black joggers",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "380gsm cotton-blend brushed fleece sky-blue hoodie paired with matching-weight jet-black tapered joggers featuring drawstring waist and zippered pockets.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic fit. Machine wash cold inside out with similar colors; tumble dry low.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "white-black-fleece-tracksuit",
+    name: "Heavyweight Fleece Hoodie Set — White & Black",
+    category: "fleece",
+    categoryLabel: "Fleece Sets",
+    subcategory: "Winter Fleece",
+    price: 74,
+    subtitle: "380gsm brushed cotton · Monochrome winter set",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 171,
+    description:
+      "Crisp monochrome winter fleece tracksuit pairing a pure white heavyweight pullover hoodie with jet-black cuffed joggers — timeless off-duty and warmup essentials.",
+    highlights: [
+      "Monochrome white hoodie & black joggers",
+      "380gsm brushed-back winter cotton fleece",
+      "Double-lined hood & zippered jogger pockets",
+    ],
+    options: [
+      { label: "Color", values: ["White / Black"] },
+      { label: "Size", values: ["S", "M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      {
+        src: "/images/products/white-black-fleece-tracksuit-1.webp",
+        alt: "White heavyweight fleece hoodie paired with black joggers flat-lay",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/white-black-fleece-tracksuit-2.webp",
+        alt: "Male model wearing white heavyweight fleece hoodie and black joggers",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "380gsm brushed cotton-blend fleece white hoodie with metal-tip drawstrings and jet-black tapered joggers with elastic waist and ribbed cuffs.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic fit. Wash white top and black joggers separately in cold water; tumble dry low.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
@@ -1461,7 +1668,8 @@ export function getProductsByCategory(category: string): Product[] {
     category === "tracksuits" ||
     category === "jackets" ||
     category === "jerseys" ||
-    category === "bags"
+    category === "bags" ||
+    category === "fleece"
   ) {
     return PRODUCTS.filter((p) => p.category === category);
   }
@@ -1478,5 +1686,6 @@ export function getCategoryCounts() {
     jackets: PRODUCTS.filter((p) => p.category === "jackets").length,
     jerseys: PRODUCTS.filter((p) => p.category === "jerseys").length,
     bags: PRODUCTS.filter((p) => p.category === "bags").length,
+    fleece: PRODUCTS.filter((p) => p.category === "fleece").length,
   };
 }

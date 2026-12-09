@@ -13,7 +13,15 @@ export interface HeroSlide {
 }
 
 export interface CategoryCardData {
-  slug: "fuel" | "train" | "lift" | "tracksuits" | "jackets" | "jerseys" | "bags";
+  slug:
+    | "fuel"
+    | "train"
+    | "lift"
+    | "tracksuits"
+    | "jackets"
+    | "jerseys"
+    | "bags"
+    | "fleece";
   title: string;
   description: string;
   count: number;
@@ -183,6 +191,17 @@ export const CATEGORY_CARDS: CategoryCardData[] = [
     primaryImage: "/images/categories/bags-primary.webp",
     hoverImage: "/images/categories/bags-hover.webp",
     alt: "Kids 3-piece 3D hardshell school backpack sets with lunch bag and pencil case",
+    width: 1161,
+    height: 1354,
+  },
+  {
+    slug: "fleece",
+    title: "FLEECE SETS",
+    description: "Heavyweight 380gsm brushed cotton hoodie and jogger sets for winter warmth.",
+    count: 4,
+    primaryImage: "/images/categories/fleece-primary.webp",
+    hoverImage: "/images/categories/fleece-hover.webp",
+    alt: "Men's heavyweight fleece hoodie and jogger tracksuit sets in sand beige and cobalt blue",
     width: 1161,
     height: 1354,
   },

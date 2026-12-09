@@ -339,6 +339,28 @@ export const CATEGORY_CARD_TRANSLATIONS: Record<
         "3-teilige 3D-Hartschalen-Schulsets mit Rucksack, Lunchbag und passendem Mäppchen.",
     },
   },
+  fleece: {
+    en: {
+      title: "FLEECE SETS",
+      description:
+        "Heavyweight 380gsm brushed cotton hoodie and jogger sets for winter warmth.",
+    },
+    ar: {
+      title: "ترنجات شتوي",
+      description:
+        "ترنجات قطن ميلتون ثقيلة 380 جرام مبطّنة من الداخل بتصميم هودي وبنطلون جوجر.",
+    },
+    fr: {
+      title: "ENSEMBLES MOLLETON",
+      description:
+        "Ensembles sweat à capuche et jogging en molleton épais 380 g/m² pour l’hiver.",
+    },
+    de: {
+      title: "FLEECE-SETS",
+      description:
+        "Schwere 380-gsm-Fleece-Sets aus Hoodie und Jogger für maximale Winterwärme.",
+    },
+  },
 };
 
 export const STANDARD_CARD_TRANSLATIONS: Record<
@@ -2382,6 +2404,222 @@ export const PRODUCT_TRANSLATIONS: Record<
         "3-teiliges Set: Rucksack, Lunchbag & Mäppchen",
         "Wasserabweisende 3D-EVA-Prinzessinnen-Front",
         "Gepolsterte Schultergurte & Netz-Seitentaschen",
+      ],
+    },
+  },
+  "sand-fleece-tracksuit": {
+    en: {
+      name: "Heavyweight Fleece Hoodie Set — Sand Beige",
+      subtitle: "380gsm brushed cotton · Hoodie & jogger set",
+      category_label: "Fleece Sets",
+      subcategory: "Winter Fleece",
+      description:
+        "Minimalist heavyweight winter fleece tracksuit in warm sand beige. Includes a double-lined drawstring hoodie with kangaroo pocket and matching tapered joggers with ribbed cuffs and zip side pockets.",
+      highlights: [
+        "380gsm brushed-back cotton fleece",
+        "Matching hoodie & tapered jogger set",
+        "Zippered jogger pockets & metal-tip drawstrings",
+      ],
+    },
+    ar: {
+      name: "ترنج شتوي ميلتون ثقيل — بيج رملي",
+      subtitle: "قطن ميلتون 380 جرام · هودي + بنطلون جوجر",
+      category_label: "ترنجات شتوي",
+      subcategory: "ميلتون شتوي",
+      description:
+        "ترنج شتوي رجالي ثقيل باللون البيج الرملي مصنوع من قطن ميلتون مبطّن، يشمل هودي بكابتشو مزدوج وجيب أمامي مع بنطلون جوجر بجيوب بسحّاب.",
+      highlights: [
+        "قطن ميلتون شتوي ثقيل 380 جرام",
+        "طقم كامل هودي + بنطلون جوجر متناسق",
+        "جيوب جانبية بسحّاب وأساور مطاطية",
+      ],
+    },
+    fr: {
+      name: "Ensemble Molleton Épais — Beige Sable",
+      subtitle: "Molleton gratté 380 g/m² · Sweat & jogging",
+      category_label: "Ensembles Molleton",
+      subcategory: "Molleton Hiver",
+      description:
+        "Ensemble d’hiver en molleton épais beige sable composé d’un sweat à capuche doublé à poche kangourou et d’un jogging fuselé à poches zippées.",
+      highlights: [
+        "Molleton de coton gratté 380 g/m²",
+        "Sweat à capuche et jogging assortis",
+        "Poches zippées et cordons embouts métal",
+      ],
+    },
+    de: {
+      name: "Schweres Fleece-Hoodie-Set — Sandbeige",
+      subtitle: "380-gsm-Baumwollfleece · Hoodie & Jogger",
+      category_label: "Fleece-Sets",
+      subcategory: "Winter-Fleece",
+      description:
+        "Minimalistisches Winter-Fleece-Set in warmem Sandbeige aus gefüttertem Kapuzen-Hoodie mit Kängurutasche und passender Jogginghose mit Reißverschlusstaschen.",
+      highlights: [
+        "380-gsm angerautes Baumwollfleece",
+        "Hoodie & schmal zulaufende Jogginghose",
+        "Reißverschlusstaschen & Metall-Kordelenden",
+      ],
+    },
+  },
+  "cobalt-fleece-tracksuit": {
+    en: {
+      name: "Heavyweight Fleece Hoodie Set — Cobalt Blue",
+      subtitle: "380gsm brushed cotton · Hoodie & jogger set",
+      category_label: "Fleece Sets",
+      subcategory: "Winter Fleece",
+      description:
+        "Bold cobalt-blue heavyweight winter fleece tracksuit pairing a structured pullover hoodie with matching cuffed joggers for cold-weather warmups and everyday wear.",
+      highlights: [
+        "380gsm brushed-back cotton fleece",
+        "Matching cobalt hoodie & tapered joggers",
+        "Ribbed cuffs & reinforced seam stitching",
+      ],
+    },
+    ar: {
+      name: "ترنج شتوي ميلتون ثقيل — أزرق كوبالت",
+      subtitle: "قطن ميلتون 380 جرام · هودي + بنطلون جوجر",
+      category_label: "ترنجات شتوي",
+      subcategory: "ميلتون شتوي",
+      description:
+        "ترنج شتوي رجالي باللون الأزرق الكوبالت من قطن ميلتون ثقيل مبطّن يجمع بين هودي مريح وبنطلون جوجر متناسق للتدفئة اليومية والتمرين.",
+      highlights: [
+        "قطن ميلتون شتوي ثقيل 380 جرام",
+        "هودي أزرق كوبالت مع بنطلون متناسق",
+        "أساور مطاطية وخياطة مقوّاة متينة",
+      ],
+    },
+    fr: {
+      name: "Ensemble Molleton Épais — Bleu Cobalt",
+      subtitle: "Molleton gratté 380 g/m² · Sweat & jogging",
+      category_label: "Ensembles Molleton",
+      subcategory: "Molleton Hiver",
+      description:
+        "Ensemble d’hiver bleu cobalt en molleton épais associant un sweat à capuche structuré et un jogging assorti pour l’échauffement et le quotidien.",
+      highlights: [
+        "Molleton de coton gratté 380 g/m²",
+        "Sweat et jogging bleu cobalt assortis",
+        "Poignets côtelés et coutures renforcées",
+      ],
+    },
+    de: {
+      name: "Schweres Fleece-Hoodie-Set — Kobaltblau",
+      subtitle: "380-gsm-Baumwollfleece · Hoodie & Jogger",
+      category_label: "Fleece-Sets",
+      subcategory: "Winter-Fleece",
+      description:
+        "Kräftiges kobaltblaues Winter-Fleece-Set aus strukturiertem Pullover-Hoodie und passender Jogginghose für kalte Tage und Warm-ups.",
+      highlights: [
+        "380-gsm angerautes Baumwollfleece",
+        "Passender Hoodie & schmale Jogginghose",
+        "Rippbündchen & verstärkte Nähte",
+      ],
+    },
+  },
+  "sky-black-fleece-tracksuit": {
+    en: {
+      name: "Heavyweight Fleece Hoodie Set — Sky Blue & Black",
+      subtitle: "380gsm brushed cotton · Two-tone winter set",
+      category_label: "Fleece Sets",
+      subcategory: "Winter Fleece",
+      description:
+        "Two-tone winter fleece set combining a soft sky-blue heavyweight pullover hoodie with jet-black cuffed fleece joggers for clean contrast and all-day warmth.",
+      highlights: [
+        "Two-tone sky-blue hoodie & black joggers",
+        "380gsm soft brushed winter fleece",
+        "Zippered jogger pockets & ribbed ankle cuffs",
+      ],
+    },
+    ar: {
+      name: "ترنج شتوي ميلتون ثقيل — سماوي × أسود",
+      subtitle: "قطن ميلتون 380 جرام · طقم بلونين",
+      category_label: "ترنجات شتوي",
+      subcategory: "ميلتون شتوي",
+      description:
+        "ترنج شتوي بلونين يجمع بين هودي سماوي هادئ من الميلتون الثقيل مع بنطلون جوجر أسود فاحم لإطلالة متناسقة وتدفئة عالية.",
+      highlights: [
+        "هودي سماوي مع بنطلون جوجر أسود",
+        "قطن ميلتون ناعم ومبطّن 380 جرام",
+        "جيوب بسحّاب وأساور سفلية مطاطية",
+      ],
+    },
+    fr: {
+      name: "Ensemble Molleton Épais — Bleu Ciel & Noir",
+      subtitle: "Molleton gratté 380 g/m² · Bicolore",
+      category_label: "Ensembles Molleton",
+      subcategory: "Molleton Hiver",
+      description:
+        "Ensemble bicolore d’hiver associant un sweat à capuche bleu ciel en molleton épais à un jogging noir fuselé pour un contraste net et chaleureux.",
+      highlights: [
+        "Sweat bleu ciel et jogging noir",
+        "Molleton d’hiver gratté 380 g/m²",
+        "Poches zippées et chevilles côtelées",
+      ],
+    },
+    de: {
+      name: "Schweres Fleece-Hoodie-Set — Himmelblau & Schwarz",
+      subtitle: "380-gsm-Baumwollfleece · Zweifarbig",
+      category_label: "Fleece-Sets",
+      subcategory: "Winter-Fleece",
+      description:
+        "Zweifarbiges Winter-Fleece-Set aus himmelblauem schwerem Hoodie und tiefschwarzer Jogginghose für klaren Kontrast und hohe Wärme.",
+      highlights: [
+        "Himmelblauer Hoodie & schwarze Jogginghose",
+        "Weiches 380-gsm Winter-Fleece",
+        "Reißverschlusstaschen & Rippbündchen",
+      ],
+    },
+  },
+  "white-black-fleece-tracksuit": {
+    en: {
+      name: "Heavyweight Fleece Hoodie Set — White & Black",
+      subtitle: "380gsm brushed cotton · Monochrome winter set",
+      category_label: "Fleece Sets",
+      subcategory: "Winter Fleece",
+      description:
+        "Crisp monochrome winter fleece tracksuit pairing a pure white heavyweight pullover hoodie with jet-black cuffed joggers — timeless off-duty and warmup essentials.",
+      highlights: [
+        "Monochrome white hoodie & black joggers",
+        "380gsm brushed-back winter cotton fleece",
+        "Double-lined hood & zippered jogger pockets",
+      ],
+    },
+    ar: {
+      name: "ترنج شتوي ميلتون ثقيل — أبيض × أسود",
+      subtitle: "قطن ميلتون 380 جرام · طقم كلاسيكي",
+      category_label: "ترنجات شتوي",
+      subcategory: "ميلتون شتوي",
+      description:
+        "ترنج شتوي كلاسيكي يجمع بين هودي أبيض نقي ثقيل وبنطلون جوجر أسود فاحم — قطعة أساسية أنيقة ومريحة لفصل الشتاء.",
+      highlights: [
+        "هودي أبيض مع بنطلون جوجر أسود",
+        "قطن ميلتون شتوي مبطّن 380 جرام",
+        "كابتشو مزدوج وجيوب جانبية بسحّاب",
+      ],
+    },
+    fr: {
+      name: "Ensemble Molleton Épais — Blanc & Noir",
+      subtitle: "Molleton gratté 380 g/m² · Monochrome",
+      category_label: "Ensembles Molleton",
+      subcategory: "Molleton Hiver",
+      description:
+        "Ensemble d’hiver monochrome associant un sweat à capuche blanc pur en molleton épais et un jogging noir fuselé, idéal au quotidien comme à l’échauffement.",
+      highlights: [
+        "Sweat blanc et jogging noir",
+        "Molleton de coton gratté 380 g/m²",
+        "Capuche doublée et poches zippées",
+      ],
+    },
+    de: {
+      name: "Schweres Fleece-Hoodie-Set — Weiß & Schwarz",
+      subtitle: "380-gsm-Baumwollfleece · Monochrom",
+      category_label: "Fleece-Sets",
+      subcategory: "Winter-Fleece",
+      description:
+        "Zeitloses monochromes Winter-Fleece-Set aus reinweißem schwerem Hoodie und tiefschwarzer Jogginghose für Alltag und Training.",
+      highlights: [
+        "Weißer Hoodie & schwarze Jogginghose",
+        "380-gsm angerautes Winter-Fleece",
+        "Doppellagige Kapuze & Reißverschlusstaschen",
       ],
     },
   },

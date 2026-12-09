@@ -211,6 +211,30 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
     fr: "Violet / Rose",
     de: "Lila / Rosa",
   },
+  "Sand Beige": {
+    en: "Sand Beige",
+    ar: "بيج رملي",
+    fr: "Beige Sable",
+    de: "Sandbeige",
+  },
+  "Cobalt Blue": {
+    en: "Cobalt Blue",
+    ar: "أزرق كوبالت",
+    fr: "Bleu Cobalt",
+    de: "Kobaltblau",
+  },
+  "Sky Blue / Black": {
+    en: "Sky Blue / Black",
+    ar: "سماوي / أسود",
+    fr: "Bleu Ciel / Noir",
+    de: "Himmelblau / Schwarz",
+  },
+  "White / Black": {
+    en: "White / Black",
+    ar: "أبيض / أسود",
+    fr: "Blanc / Noir",
+    de: "Weiß / Schwarz",
+  },
 };
 
 export function localizeProductOptions(
@@ -2006,6 +2030,206 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       },
     ],
   },
+  "sand-fleece-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "80% combed cotton / 20% recycled polyester 380gsm brushed winter fleece, double-layer hood, kangaroo front pocket, ribbed cuffs and hem, and zippered side pockets on joggers.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic fit. Machine wash cold inside out with similar colors; tumble dry low.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "80% قطن ممشّط و20% بوليستر ميلتون شتوي 380 جرام مبطّن، كابتشو مزدوج، جيب أمامي، أساور مطاطية، وجيوب جانبية بسحّاب في البنطلون.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية مريحة. يُغسل بماء بارد مقلوباً مع ألوان مشابهة ويُجفف بدرجة منخفضة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "80 % coton peigné / 20 % polyester recyclé 380 g/m², molleton gratté, capuche doublée, poche kangourou et poches zippées sur le jogging.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique décontractée. Laver à froid sur l’envers avec des couleurs similaires.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "80 % gekämmte Baumwolle / 20 % recyceltes Polyester, 380-gsm-Winterfleece, doppellagige Kapuze, Kängurutasche und Reißverschlusstaschen an der Jogginghose.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Entspannte sportliche Passform. Auf links kalt mit ähnlichen Farben waschen.",
+      },
+    ],
+  },
+  "cobalt-fleece-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "80% combed cotton / 20% recycled polyester 380gsm brushed winter fleece with tonal drawstrings, kangaroo pocket, and elastic-waist tapered joggers.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic fit. Machine wash cold inside out with similar colors; tumble dry low.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "80% قطن ممشّط و20% بوليستر ميلتون 380 جرام مع أربطة بنفس اللون، جيب أمامي، وبنطلون جوجر بخصر مطاطي.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية مريحة. يُغسل بماء بارد مقلوباً مع ألوان مشابهة ويُجفف بدرجة منخفضة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "80 % coton peigné / 20 % polyester recyclé 380 g/m², cordons ton sur ton, poche kangourou et jogging fuselé à taille élastique.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique décontractée. Laver à froid sur l’envers avec des couleurs similaires.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "80 % gekämmte Baumwolle / 20 % recyceltes Polyester, 380-gsm-Winterfleece mit tonalen Kordeln, Kängurutasche und schmaler Jogginghose.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Entspannte sportliche Passform. Auf links kalt mit ähnlichen Farben waschen.",
+      },
+    ],
+  },
+  "sky-black-fleece-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "380gsm cotton-blend brushed fleece sky-blue hoodie paired with matching-weight jet-black tapered joggers featuring drawstring waist and zippered pockets.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic fit. Machine wash cold inside out with similar colors; tumble dry low.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "هودي سماوي من القطن الميلتون 380 جرام مع بنطلون جوجر أسود بنفس الثقل بخصر مطاطي وأربطة وجيوب بسحّاب.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية مريحة. يُغسل بماء بارد مقلوباً مع ألوان مشابهة ويُجفف بدرجة منخفضة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Sweat à capuche bleu ciel en molleton gratté 380 g/m² assorti à un jogging noir fuselé avec cordon et poches zippées.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique décontractée. Laver à froid sur l’envers avec des couleurs similaires.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Himmelblauer 380-gsm-Fleece-Hoodie kombiniert mit gleich schwerer tiefschwarzer Jogginghose mit Kordelzug und Reißverschlusstaschen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Entspannte sportliche Passform. Auf links kalt mit ähnlichen Farben waschen.",
+      },
+    ],
+  },
+  "white-black-fleece-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "380gsm brushed cotton-blend fleece white hoodie with metal-tip drawstrings and jet-black tapered joggers with elastic waist and ribbed cuffs.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic fit. Wash white top and black joggers separately in cold water; tumble dry low.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "هودي أبيض من القطن الميلتون 380 جرام بأربطة بطرف معدني مع بنطلون جوجر أسود بخصر وأساور مطاطية.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية مريحة. يُغسل الهودي الأبيض منفرداً عن البنطلون الأسود بماء بارد.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Sweat à capuche blanc en molleton 380 g/m² à embouts métal et jogging noir fuselé à taille élastique et chevilles côtelées.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique décontractée. Laver le haut blanc et le jogging noir séparément à froid.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Weißer 380-gsm-Fleece-Hoodie mit Metall-Kordelenden und tiefschwarze Jogginghose mit elastischem Bund und Rippbündchen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Entspannte sportliche Passform. Weißes Oberteil und schwarze Hose separat kalt waschen.",
+      },
+    ],
+  },
 };
 
 export function localizeProductAccordions(
@@ -2668,6 +2892,12 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     ar: "أطقم شنط مدرسية 3 قطع بتصميم 3D للأطفال مع لانش باج ومقلمة",
     fr: "Ensembles scolaires 3 pièces rigides 3D pour enfants avec sac goûter et trousse",
     de: "3-teilige 3D-Hartschalen-Schulrucksack-Sets für Kinder mit Lunchbag und Mäppchen",
+  },
+  "cat-fleece": {
+    en: "Men's heavyweight fleece hoodie and jogger tracksuit sets in sand beige and cobalt blue",
+    ar: "ترنجات شتوي ميلتون ثقيلة للرجال باللون البيج الرملي والأزرق الكوبالت",
+    fr: "Ensembles sweat à capuche et jogging en molleton épais beige sable et bleu cobalt",
+    de: "Schwere Herren-Fleece-Hoodie-Sets in Sandbeige und Kobaltblau",
   },
   "std-01": {
     en: "Athlete training with battle ropes",
