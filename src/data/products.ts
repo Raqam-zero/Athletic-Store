@@ -1,4 +1,4 @@
-export type ProductCategory = "fuel" | "train" | "lift";
+export type ProductCategory = "fuel" | "train" | "lift" | "tracksuits";
 
 export interface ProductImage {
   src: string;
@@ -634,6 +634,195 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+
+  // ===================== WINDBREAKER TRACKSUITS (5) =====================
+  {
+    slug: "jet-black-hooded-tracksuit",
+    name: "Jet Black 3-Stripe Hooded Tracksuit",
+    category: "tracksuits",
+    categoryLabel: "Tracksuits",
+    subcategory: "Windbreaker Sets",
+    price: 82,
+    subtitle: "Hooded woven shell · 2-piece set",
+    badge: "BEST SELLER",
+    isBestSeller: true,
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 418,
+    description:
+      "Lightweight water-repellent jet black hooded zip jacket with crisp white 3-stripe sleeves, paired with matching tapered track pants for outdoor warmups and daily street wear.",
+    highlights: ["Wind-resistant woven shell", "Full-zip drawstring hood", "Tapered elastic cuffs"],
+    options: [
+      { label: "Color", values: ["Jet Black / White"] },
+      { label: "Size", values: ["M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/jet-black-hooded-tracksuit-1.webp", alt: "Jet Black 3-Stripe Hooded Tracksuit flat-lay studio view", width: 1000, height: 1000 },
+      { src: "/images/products/jet-black-hooded-tracksuit-2.webp", alt: "Jet Black 3-Stripe Hooded Tracksuit worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Breathable ripstop-woven polyester shell with soft mesh interior lining, full-length contrast zipper, adjustable hood drawcords, dual side pockets, and elasticated cuffs and hem.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Athletic regular fit with tapered leg opening. Machine wash cold gentle cycle and hang dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "charcoal-hooded-tracksuit",
+    name: "Charcoal 3-Stripe Hooded Tracksuit",
+    category: "tracksuits",
+    categoryLabel: "Tracksuits",
+    subcategory: "Windbreaker Sets",
+    price: 82,
+    subtitle: "Hooded woven shell · 2-piece set",
+    badge: "BEST SELLER",
+    isBestSeller: true,
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 342,
+    description:
+      "Stealth charcoal grey hooded windbreaker tracksuit accented with matte black 3-stripes and tonal zipper. Built for crisp morning runs, travel and everyday movement.",
+    highlights: ["Matte tonal 3-stripes", "Breathable mesh lining", "Lightweight all-season set"],
+    options: [
+      { label: "Color", values: ["Charcoal / Black"] },
+      { label: "Size", values: ["M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/charcoal-hooded-tracksuit-1.webp", alt: "Charcoal 3-Stripe Hooded Tracksuit flat-lay studio view", width: 1000, height: 1000 },
+      { src: "/images/products/charcoal-hooded-tracksuit-2.webp", alt: "Charcoal 3-Stripe Hooded Tracksuit worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Lightweight crinkle-woven shell with wind-blocking finish, black full-zip closure, adjustable hood drawcords, zippered hand pockets, and matching charcoal tapered track pants.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True-to-size athletic cut with comfortable stretch waist and elastic ankle cuffs. Machine wash cold inside out.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "crimson-hooded-tracksuit",
+    name: "Crimson & Black 3-Stripe Hooded Tracksuit",
+    category: "tracksuits",
+    categoryLabel: "Tracksuits",
+    subcategory: "Windbreaker Sets",
+    price: 84,
+    subtitle: "Hooded woven shell · 2-piece set",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.9,
+    reviewCount: 276,
+    description:
+      "Bold crimson red hooded windbreaker jacket with white contrast zipper and 3-stripes, paired with tapered black track pants for standout athletic presence.",
+    highlights: ["High-contrast crimson & black", "Wind-resistant shell", "Elastic waist & cuffs"],
+    options: [
+      { label: "Color", values: ["Crimson / Black"] },
+      { label: "Size", values: ["M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/crimson-hooded-tracksuit-1.webp", alt: "Crimson & Black 3-Stripe Hooded Tracksuit flat-lay studio view", width: 1000, height: 1000 },
+      { src: "/images/products/crimson-hooded-tracksuit-2.webp", alt: "Crimson & Black 3-Stripe Hooded Tracksuit worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Featherweight woven shell jacket in crimson red with white contrast zip, drawstring hood and side pockets, paired with black 3-stripe tapered track pants.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Regular athletic fit built for layering over tees. Machine wash cold with like colors and hang dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "sage-hooded-tracksuit",
+    name: "Sage Green 3-Stripe Hooded Tracksuit",
+    category: "tracksuits",
+    categoryLabel: "Tracksuits",
+    subcategory: "Windbreaker Sets",
+    price: 84,
+    subtitle: "Hooded woven shell · 2-piece set",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.8,
+    reviewCount: 229,
+    description:
+      "Earthy sage-green hooded windbreaker tracksuit with crisp white 3-stripes and white full-length zipper, crafted for effortless transition from training to street.",
+    highlights: ["Muted sage-green tone", "Crisp white contrast zip", "Quick-dry woven fabric"],
+    options: [
+      { label: "Color", values: ["Sage Green / White"] },
+      { label: "Size", values: ["M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/sage-hooded-tracksuit-1.webp", alt: "Sage Green 3-Stripe Hooded Tracksuit flat-lay studio view", width: 1000, height: 1000 },
+      { src: "/images/products/sage-hooded-tracksuit-2.webp", alt: "Sage Green 3-Stripe Hooded Tracksuit worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Quick-drying crinkle-woven shell with breathable mesh lining, full-zip white front closure, adjustable hood drawcords, and matching sage-green tapered track pants.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic silhouette with elasticated waist and ankle cuffs. Machine wash cold gentle cycle.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
+  {
+    slug: "silver-mist-hooded-tracksuit",
+    name: "Silver Mist 3-Stripe Hooded Tracksuit",
+    category: "tracksuits",
+    categoryLabel: "Tracksuits",
+    subcategory: "Windbreaker Sets",
+    price: 84,
+    subtitle: "Hooded woven shell · 2-piece set",
+    badge: "NEW",
+    isNewArrival: true,
+    rating: 4.8,
+    reviewCount: 194,
+    description:
+      "Clean silver-mist light grey hooded tracksuit finished with sharp black 3-stripes, black drawcords and tonal elastic trim for a crisp minimalist athletic look.",
+    highlights: ["Clean silver-mist finish", "Black contrast 3-stripes", "Breathable all-day shell"],
+    options: [
+      { label: "Color", values: ["Silver Mist / Black"] },
+      { label: "Size", values: ["M", "L", "XL", "XXL"] },
+    ],
+    images: [
+      { src: "/images/products/silver-mist-hooded-tracksuit-1.webp", alt: "Silver Mist 3-Stripe Hooded Tracksuit flat-lay studio view", width: 1000, height: 1000 },
+      { src: "/images/products/silver-mist-hooded-tracksuit-2.webp", alt: "Silver Mist 3-Stripe Hooded Tracksuit worn by model", width: 1000, height: 1000 },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          "Lightweight water-repellent woven shell in silver mist grey with black 3-stripe detailing, black drawstrings, full-length zipper and matching tapered track pants.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True-to-size athletic fit. Machine wash cold with like colors and air dry.",
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
@@ -643,7 +832,12 @@ export function getProductBySlug(slug: string): Product | undefined {
 export function getProductsByCategory(category: string): Product[] {
   if (category === "best-sellers") return PRODUCTS.filter((p) => p.isBestSeller);
   if (category === "new-arrivals") return PRODUCTS.filter((p) => p.isNewArrival);
-  if (category === "fuel" || category === "train" || category === "lift") {
+  if (
+    category === "fuel" ||
+    category === "train" ||
+    category === "lift" ||
+    category === "tracksuits"
+  ) {
     return PRODUCTS.filter((p) => p.category === category);
   }
   return PRODUCTS;
@@ -655,5 +849,6 @@ export function getCategoryCounts() {
     fuel: PRODUCTS.filter((p) => p.category === "fuel").length,
     train: PRODUCTS.filter((p) => p.category === "train").length,
     lift: PRODUCTS.filter((p) => p.category === "lift").length,
+    tracksuits: PRODUCTS.filter((p) => p.category === "tracksuits").length,
   };
 }

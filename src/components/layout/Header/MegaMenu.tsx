@@ -29,6 +29,7 @@ const COLUMNS = [
     titleKey: "trainTitle",
     href: "/shop/train",
     links: [
+      { key: "tracksuits", href: "/shop/tracksuits" },
       { key: "apparel", href: "/shop/train" },
       { key: "hoodiesTees", href: "/shop/train" },
       { key: "shortsCaps", href: "/shop/train" },

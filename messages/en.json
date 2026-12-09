@@ -20,12 +20,13 @@
     "searchAria": "Search products and FAQs",
     "cartAria": "Open cart, {count} items",
     "accountAria": "Log in or create account",
-    "menuAria": "Open navigation menu"
+    "menuAria": "Open navigation menu",
+    "tracksuits": "Tracksuits"
   },
   "Home": {
     "manifesto": "Fitness turned into a shelf of neon tubs and gear built for one season. ATHLETIC is the plain alternative. One store for the whole session: what you drink, what you wear and what you lift.",
     "shopByCategory": "SHOP BY CATEGORY",
-    "productsRanges": "{count} PRODUCTS, 3 RANGES",
+    "productsRanges": "{count} PRODUCTS, 4 RANGES",
     "bestSellers": "BEST SELLERS",
     "updatedMonday": "UPDATED EVERY MONDAY",
     "dropBadge": "DROP 01",
@@ -80,7 +81,7 @@
     "resetFilters": "RESET FILTERS",
     "aboutChalk": "ABOUT ATHLETIC",
     "allTitle": "SHOP ALL",
-    "allSubtitle": "Sixteen products to fuel, train and lift.",
+    "allSubtitle": "Twenty-one products across fuel, training, iron and tracksuits.",
     "allCrumb": "Shop all",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, hydration and energy with labels you can read.",
@@ -102,7 +103,11 @@
     "closingMuted1": "in one place.",
     "closingPart2": " Clean fuel, training gear that lasts ",
     "closingMuted2": "and equipment that",
-    "closingPart3": " earns its space at home."
+    "closingPart3": " earns its space at home.",
+    "tracksuits": "TRACKSUITS",
+    "tracksuitsTitle": "TRACKSUITS",
+    "tracksuitsSubtitle": "Hooded 3-stripe windbreaker tracksuits built for outdoor training and street wear.",
+    "tracksuitsCrumb": "Tracksuits"
   },
   "Search": {
     "title": "Search",
@@ -220,7 +225,8 @@
     "deliveryBadge": "Delivery to all governorates — in-store & online",
     "paymentVodafoneCash": "Vodafone Cash",
     "paymentInstapay": "InstaPay",
-    "paymentBankCard": "Bank Card"
+    "paymentBankCard": "Bank Card",
+    "tracksuits": "Tracksuits"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -237,7 +243,8 @@
     "equipment": "Equipment",
     "recovery": "Recovery",
     "bestSellers": "Best sellers",
-    "newArrivals": "New arrivals"
+    "newArrivals": "New arrivals",
+    "tracksuits": "Tracksuits"
   },
   "Product": {
     "reviewsCount": "{count} reviews",

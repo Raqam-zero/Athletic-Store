@@ -251,6 +251,28 @@ export const CATEGORY_CARD_TRANSLATIONS: Record<
       description: "Eisen, Matten und Recovery-Tools fürs Home-Gym.",
     },
   },
+  tracksuits: {
+    en: {
+      title: "TRACKSUITS",
+      description:
+        "Hooded 3-stripe windbreaker tracksuits built for outdoor training and street wear.",
+    },
+    ar: {
+      title: "ترنجات رياضية",
+      description:
+        "ترنجات وتربروف بكابتشو و3 خطوط رياضية خفيفة ومقاومة للهواء للتمرين والخروج.",
+    },
+    fr: {
+      title: "SURVÊTEMENTS",
+      description:
+        "Survêtements coupe-vent à capuche et 3 bandes conçus pour l'entraînement et la ville.",
+    },
+    de: {
+      title: "TRAININGSANZÜGE",
+      description:
+        "Windbreaker-Trainingsanzüge mit Kapuze und 3 Streifen für Outdoor-Training und Alltag.",
+    },
+  },
 };
 
 export const STANDARD_CARD_TRANSLATIONS: Record<
@@ -1268,6 +1290,276 @@ export const PRODUCT_TRANSLATIONS: Record<
         "Perforierte Wildleder-Innenhand",
         "Ausziehhilfen an den Fingern",
         "Atmungsaktiver Stretch-Mesh-Rücken",
+      ],
+    },
+  },
+  "jet-black-hooded-tracksuit": {
+    en: {
+      name: "Jet Black 3-Stripe Hooded Tracksuit",
+      subtitle: "Hooded woven shell · 2-piece set",
+      category_label: "Tracksuits",
+      subcategory: "Windbreaker Sets",
+      description:
+        "Lightweight water-repellent jet black hooded zip jacket with crisp white 3-stripe sleeves, paired with matching tapered track pants for outdoor warmups and daily street wear.",
+      highlights: [
+        "Wind-resistant woven shell",
+        "Full-zip drawstring hood",
+        "Tapered elastic cuffs",
+      ],
+    },
+    ar: {
+      name: "ترنج وتربروف بكابتشو — أسود",
+      subtitle: "خامة وتربروف خفيفة · طقم قطعتين",
+      category_label: "ترنجات رياضية",
+      subcategory: "ترنجات وتربروف",
+      description:
+        "جاكيت وتربروف أسود بكابتشو وسوستة كاملة مع 3 خطوط بيضاء على الأكمام، مصحوب ببنطلون رياضي مطابق بقصّة مريحة للتمارين الخارجية والخروج اليومي.",
+      highlights: [
+        "خامة مقاومة للهواء والرذاذ",
+        "كابتشو برباط وسوستة كاملة",
+        "أساور ووسط مطاطي محكم",
+      ],
+    },
+    fr: {
+      name: "Survêtement Coupe-Vent 3 Bandes — Noir",
+      subtitle: "Toile coupe-vent à capuche · 2 pièces",
+      category_label: "Survêtements",
+      subcategory: "Ensembles Coupe-Vent",
+      description:
+        "Veste zippée noire déperlante à capuche et 3 bandes blanches sur les manches, assortie d'un pantalon fuselé pour l'entraînement et la ville.",
+      highlights: [
+        "Toile légère coupe-vent",
+        "Capuche à cordon et zip intégral",
+        "Chevilles et poignets élastiqués",
+      ],
+    },
+    de: {
+      name: "3-Streifen Windbreaker-Trainingsanzug — Schwarz",
+      subtitle: "Gewebte Kapuzen-Shell · 2-teiliges Set",
+      category_label: "Trainingsanzüge",
+      subcategory: "Windbreaker-Sets",
+      description:
+        "Leichte wasserabweisende Kapuzenjacke in Tiefschwarz mit weißen 3-Streifen, kombiniert mit passender Trainingshose für Warm-ups und Alltag.",
+      highlights: [
+        "Windabweisendes Gewebe",
+        "Kapuze mit Kordelzug & Vollzip",
+        "Elastische Bündchen",
+      ],
+    },
+  },
+  "charcoal-hooded-tracksuit": {
+    en: {
+      name: "Charcoal 3-Stripe Hooded Tracksuit",
+      subtitle: "Hooded woven shell · 2-piece set",
+      category_label: "Tracksuits",
+      subcategory: "Windbreaker Sets",
+      description:
+        "Stealth charcoal grey hooded windbreaker tracksuit accented with matte black 3-stripes and tonal zipper. Built for crisp morning runs, travel and everyday movement.",
+      highlights: [
+        "Matte tonal 3-stripes",
+        "Breathable mesh lining",
+        "Lightweight all-season set",
+      ],
+    },
+    ar: {
+      name: "ترنج وتربروف بكابتشو — رمادي فحمي",
+      subtitle: "خامة وتربروف خفيفة · طقم قطعتين",
+      category_label: "ترنجات رياضية",
+      subcategory: "ترنجات وتربروف",
+      description:
+        "ترنج وتربروف رمادي فحمي أنيق بـ 3 خطوط سوداء مطفية وسوستة متناسقة، مثالي للجري الصباحي والسفر والحركة اليومية طوال العام.",
+      highlights: [
+        "3 خطوط سوداء مطفية أنيقة",
+        "بطانة شبكية للتهوية",
+        "طقم خفيف مناسب لكل الفصول",
+      ],
+    },
+    fr: {
+      name: "Survêtement Coupe-Vent 3 Bandes — Anthracite",
+      subtitle: "Toile coupe-vent à capuche · 2 pièces",
+      category_label: "Survêtements",
+      subcategory: "Ensembles Coupe-Vent",
+      description:
+        "Survêtement coupe-vent gris anthracite rehaussé de 3 bandes noires mates et zip ton sur ton pour la course matinale et le quotidien.",
+      highlights: [
+        "3 bandes noires mates",
+        "Doublure en mesh respirant",
+        "Ensemble léger toutes saisons",
+      ],
+    },
+    de: {
+      name: "3-Streifen Windbreaker-Trainingsanzug — Anthrazit",
+      subtitle: "Gewebte Kapuzen-Shell · 2-teiliges Set",
+      category_label: "Trainingsanzüge",
+      subcategory: "Windbreaker-Sets",
+      description:
+        "Schlichter Windbreaker-Trainingsanzug in Anthrazit mit matten schwarzen 3-Streifen für Morgenläufe, Reisen und tägliches Training.",
+      highlights: [
+        "Matte schwarze 3-Streifen",
+        "Atmungsaktives Mesh-Futter",
+        "Leichtes Ganzjahres-Set",
+      ],
+    },
+  },
+  "crimson-hooded-tracksuit": {
+    en: {
+      name: "Crimson & Black 3-Stripe Hooded Tracksuit",
+      subtitle: "Hooded woven shell · 2-piece set",
+      category_label: "Tracksuits",
+      subcategory: "Windbreaker Sets",
+      description:
+        "Bold crimson red hooded windbreaker jacket with white contrast zipper and 3-stripes, paired with tapered black track pants for standout athletic presence.",
+      highlights: [
+        "High-contrast crimson & black",
+        "Wind-resistant shell",
+        "Elastic waist & cuffs",
+      ],
+    },
+    ar: {
+      name: "ترنج وتربروف بكابتشو — أحمر × أسود",
+      subtitle: "خامة وتربروف خفيفة · طقم قطعتين",
+      category_label: "ترنجات رياضية",
+      subcategory: "ترنجات وتربروف",
+      description:
+        "جاكيت وتربروف أحمر جريء بسوستة بيضاء و3 خطوط رياضية مع بنطلون أسود متناسق لإطلالة رياضية قوية وحضور لافت.",
+      highlights: [
+        "تباين قوي بين الأحمر والأسود",
+        "خامة مقاومة للرياح",
+        "وسط وأساور مطاطية مريحة",
+      ],
+    },
+    fr: {
+      name: "Survêtement Coupe-Vent 3 Bandes — Rouge & Noir",
+      subtitle: "Toile coupe-vent à capuche · 2 pièces",
+      category_label: "Survêtements",
+      subcategory: "Ensembles Coupe-Vent",
+      description:
+        "Veste coupe-vent rouge vif à capuche, zip blanc contrasté et 3 bandes, associée à un pantalon noir fuselé au style affirmé.",
+      highlights: [
+        "Contraste rouge et noir marqué",
+        "Toile coupe-vent légère",
+        "Taille et poignets élastiqués",
+      ],
+    },
+    de: {
+      name: "3-Streifen Windbreaker-Trainingsanzug — Rot & Schwarz",
+      subtitle: "Gewebte Kapuzen-Shell · 2-teiliges Set",
+      category_label: "Trainingsanzüge",
+      subcategory: "Windbreaker-Sets",
+      description:
+        "Markante rote Windbreaker-Kapuzenjacke mit weißem Reißverschluss und 3-Streifen, kombiniert mit schmaler schwarzer Trainingshose.",
+      highlights: [
+        "Kontraststarkes Rot & Schwarz",
+        "Windabweisende Shell",
+        "Elastischer Bund & Bündchen",
+      ],
+    },
+  },
+  "sage-hooded-tracksuit": {
+    en: {
+      name: "Sage Green 3-Stripe Hooded Tracksuit",
+      subtitle: "Hooded woven shell · 2-piece set",
+      category_label: "Tracksuits",
+      subcategory: "Windbreaker Sets",
+      description:
+        "Earthy sage-green hooded windbreaker tracksuit with crisp white 3-stripes and white full-length zipper, crafted for effortless transition from training to street.",
+      highlights: [
+        "Muted sage-green tone",
+        "Crisp white contrast zip",
+        "Quick-dry woven fabric",
+      ],
+    },
+    ar: {
+      name: "ترنج وتربروف بكابتشو — أخضر ميرمية",
+      subtitle: "خامة وتربروف خفيفة · طقم قطعتين",
+      category_label: "ترنجات رياضية",
+      subcategory: "ترنجات وتربروف",
+      description:
+        "ترنج وتربروف بلون أخضر ميرمية هادئ مع 3 خطوط بيضاء وسوستة أمامية بيضاء، خفيف وسريع الجفاف يناسب التمرين والشارع.",
+      highlights: [
+        "لون أخضر ميرمية عصري",
+        "سوستة وخطوط بيضاء واضحة",
+        "قماش سريع الجفاف ومسامي",
+      ],
+    },
+    fr: {
+      name: "Survêtement Coupe-Vent 3 Bandes — Vert Sauge",
+      subtitle: "Toile coupe-vent à capuche · 2 pièces",
+      category_label: "Survêtements",
+      subcategory: "Ensembles Coupe-Vent",
+      description:
+        "Survêtement coupe-vent vert sauge à capuche, 3 bandes blanches et zip blanc, pensé pour passer sans effort du sport à la rue.",
+      highlights: [
+        "Teinte vert sauge moderne",
+        "Zip blanc contrasté",
+        "Tissu léger à séchage rapide",
+      ],
+    },
+    de: {
+      name: "3-Streifen Windbreaker-Trainingsanzug — Salbeigrün",
+      subtitle: "Gewebte Kapuzen-Shell · 2-teiliges Set",
+      category_label: "Trainingsanzüge",
+      subcategory: "Windbreaker-Sets",
+      description:
+        "Windbreaker-Trainingsanzug in ruhigem Salbeigrün mit weißen 3-Streifen und weißem Reißverschluss für Training und Streetstyle.",
+      highlights: [
+        "Moderner Salbeigrün-Ton",
+        "Weißer Kontrast-Reißverschluss",
+        "Schnelltrocknendes Gewebe",
+      ],
+    },
+  },
+  "silver-mist-hooded-tracksuit": {
+    en: {
+      name: "Silver Mist 3-Stripe Hooded Tracksuit",
+      subtitle: "Hooded woven shell · 2-piece set",
+      category_label: "Tracksuits",
+      subcategory: "Windbreaker Sets",
+      description:
+        "Clean silver-mist light grey hooded tracksuit finished with sharp black 3-stripes, black drawcords and tonal elastic trim for a crisp minimalist athletic look.",
+      highlights: [
+        "Clean silver-mist finish",
+        "Black contrast 3-stripes",
+        "Breathable all-day shell",
+      ],
+    },
+    ar: {
+      name: "ترنج وتربروف بكابتشو — فضي فاتح",
+      subtitle: "خامة وتربروف خفيفة · طقم قطعتين",
+      category_label: "ترنجات رياضية",
+      subcategory: "ترنجات وتربروف",
+      description:
+        "ترنج وتربروف فضي فاتح أنيق بتفاصيل 3 خطوط سوداء وأربطة سوداء لإطلالة رياضية نظيفة وعصرية طوال اليوم.",
+      highlights: [
+        "لون فضي فاتح عصري",
+        "3 خطوط سوداء متباينة",
+        "خامة خفيفة ومريحة طوال اليوم",
+      ],
+    },
+    fr: {
+      name: "Survêtement Coupe-Vent 3 Bandes — Gris Argent",
+      subtitle: "Toile coupe-vent à capuche · 2 pièces",
+      category_label: "Survêtements",
+      subcategory: "Ensembles Coupe-Vent",
+      description:
+        "Survêtement coupe-vent gris argent clair à capuche, 3 bandes noires nettes et cordons noirs pour un style sportif minimaliste.",
+      highlights: [
+        "Teinte gris argent épurée",
+        "3 bandes noires contrastées",
+        "Toile respirante toute la journée",
+      ],
+    },
+    de: {
+      name: "3-Streifen Windbreaker-Trainingsanzug — Silbergrau",
+      subtitle: "Gewebte Kapuzen-Shell · 2-teiliges Set",
+      category_label: "Trainingsanzüge",
+      subcategory: "Windbreaker-Sets",
+      description:
+        "Klarer silbergrauer Windbreaker-Trainingsanzug mit schwarzen 3-Streifen und schwarzen Kordeln für einen minimalistischen sportlichen Look.",
+      highlights: [
+        "Klares Silbergrau-Finish",
+        "Schwarze Kontrast-3-Streifen",
+        "Atmungsaktive Ganztags-Shell",
       ],
     },
   },

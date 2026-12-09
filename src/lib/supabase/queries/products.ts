@@ -129,7 +129,12 @@ const getProductsByLocale = cache(async (locale: Locale): Promise<Product[]> => 
     );
   }
 
-  return data.map((row) => mapProductRow(row, locale));
+  const remoteProducts = data.map((row) => mapProductRow(row, locale));
+  const remoteSlugs = new Set(remoteProducts.map((p) => p.slug));
+  const missingLocal = PRODUCTS.filter((p) => !remoteSlugs.has(p.slug)).map(
+    (p) => localizeProduct(p, PRODUCT_TRANSLATIONS[p.slug], locale)
+  );
+  return [...remoteProducts, ...missingLocal];
 });
 
 export async function getProducts(locale?: Locale): Promise<Product[]> {
@@ -201,6 +206,7 @@ export async function getCategoryCounts() {
     fuel: all.filter((p) => p.category === "fuel").length,
     train: all.filter((p) => p.category === "train").length,
     lift: all.filter((p) => p.category === "lift").length,
+    tracksuits: all.filter((p) => p.category === "tracksuits").length,
     "best-sellers": all.filter((p) => p.isBestSeller).length,
     "new-arrivals": all.filter((p) => p.isNewArrival).length,
   };

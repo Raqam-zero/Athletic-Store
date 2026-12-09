@@ -20,12 +20,13 @@
     "searchAria": "Rechercher des produits et FAQ",
     "cartAria": "Ouvrir le panier, {count} articles",
     "accountAria": "Connexion ou création de compte",
-    "menuAria": "Ouvrir le menu de navigation"
+    "menuAria": "Ouvrir le menu de navigation",
+    "tracksuits": "Survêtements"
   },
   "Home": {
     "manifesto": "Le fitness est devenu un rayon de pots fluo et de vêtements jetables. ATHLETIC est l’alternative sobre. Une seule boutique pour toute la séance : ce que vous buvez, ce que vous portez et ce que vous soulevez.",
     "shopByCategory": "PAR CATÉGORIE",
-    "productsRanges": "{count} PRODUITS, 3 GAMMES",
+    "productsRanges": "{count} PRODUITS, 4 GAMMES",
     "bestSellers": "BEST-SELLERS",
     "updatedMonday": "MIS À JOUR CHAQUE LUNDI",
     "dropBadge": "DROP 01",
@@ -80,7 +81,7 @@
     "resetFilters": "RÉINITIALISER",
     "aboutChalk": "À PROPOS DE ATHLETIC",
     "allTitle": "TOUTE LA BOUTIQUE",
-    "allSubtitle": "Seize produits pour vous nourrir, vous entraîner et soulever.",
+    "allSubtitle": "Vingt et un produits de nutrition, textile, force et survêtements.",
     "allCrumb": "Tout voir",
     "fuelTitle": "NUTRITION",
     "fuelSubtitle": "Protéines, hydratation et énergie aux étiquettes lisibles.",
@@ -102,7 +103,11 @@
     "closingMuted1": "au même endroit.",
     "closingPart2": " Une nutrition pure, des vêtements durables ",
     "closingMuted2": "et de l’équipement qui",
-    "closingPart3": " mérite sa place chez vous."
+    "closingPart3": " mérite sa place chez vous.",
+    "tracksuits": "SURVÊTEMENTS",
+    "tracksuitsTitle": "SURVÊTEMENTS",
+    "tracksuitsSubtitle": "Survêtements coupe-vent à capuche et 3 bandes conçus pour le sport et la ville.",
+    "tracksuitsCrumb": "Survêtements"
   },
   "Search": {
     "title": "Recherche",
@@ -220,7 +225,8 @@
     "deliveryBadge": "Livraison dans tous les gouvernorats — en boutique et en ligne",
     "paymentVodafoneCash": "Vodafone Cash",
     "paymentInstapay": "InstaPay",
-    "paymentBankCard": "Carte Bancaire"
+    "paymentBankCard": "Carte Bancaire",
+    "tracksuits": "Survêtements"
   },
   "MegaMenu": {
     "fuelTitle": "Nutrition",
@@ -237,7 +243,8 @@
     "equipment": "Équipement",
     "recovery": "Récupération",
     "bestSellers": "Meilleures ventes",
-    "newArrivals": "Nouveautés"
+    "newArrivals": "Nouveautés",
+    "tracksuits": "Survêtements"
   },
   "Product": {
     "reviewsCount": "{count} avis",

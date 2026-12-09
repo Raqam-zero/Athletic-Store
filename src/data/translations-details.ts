@@ -90,6 +90,37 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
   Light: { en: "Light", ar: "خفيفة", fr: "Légère", de: "Leicht" },
   Medium: { en: "Medium", ar: "متوسطة", fr: "Moyenne", de: "Mittel" },
   Heavy: { en: "Heavy", ar: "قوية", fr: "Forte", de: "Stark" },
+  XXL: { en: "XXL", ar: "XXL", fr: "XXL", de: "XXL" },
+  "Jet Black / White": {
+    en: "Jet Black / White",
+    ar: "أسود / أبيض",
+    fr: "Noir / Blanc",
+    de: "Schwarz / Weiß",
+  },
+  "Charcoal / Black": {
+    en: "Charcoal / Black",
+    ar: "رمادي فحمي / أسود",
+    fr: "Anthracite / Noir",
+    de: "Anthrazit / Schwarz",
+  },
+  "Crimson / Black": {
+    en: "Crimson / Black",
+    ar: "أحمر / أسود",
+    fr: "Rouge / Noir",
+    de: "Rot / Schwarz",
+  },
+  "Sage Green / White": {
+    en: "Sage Green / White",
+    ar: "أخضر ميرمية / أبيض",
+    fr: "Vert Sauge / Blanc",
+    de: "Salbeigrün / Weiß",
+  },
+  "Silver Mist / Black": {
+    en: "Silver Mist / Black",
+    ar: "فضي فاتح / أسود",
+    fr: "Gris Argent / Noir",
+    de: "Silbergrau / Schwarz",
+  },
 };
 
 export function localizeProductOptions(
@@ -935,6 +966,256 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       },
     ],
   },
+  "jet-black-hooded-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Breathable ripstop-woven polyester shell with soft mesh interior lining, full-length contrast zipper, adjustable hood drawcords, dual side pockets, and elasticated cuffs and hem.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Athletic regular fit with tapered leg opening. Machine wash cold gentle cycle and hang dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة وتربروف بوليستر مسامية ببطانة شبكية ناعمة، سوستة أمامية كاملة، كابتشو برباط قابل للتعديل، جيوب جانبية، وأساور مطاطية.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية مضبوطة مع أساور متماسكة عند الكاحل. يُغسل بماء بارد بدورة لطيفة ويُجفّف بالهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Toile polyester ripstop respirante avec doublure mesh, zip intégral contrasté, capuche réglable, poches latérales et bords élastiqués.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique fuselée. Lavage délicat à froid et séchage sur cintre.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Atmungsaktive Ripstop-Polyester-Shell mit weichem Mesh-Futter, durchgehendem Kontrast-Reißverschluss, verstellbarer Kapuze und Seitentaschen.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Athletische reguläre Passform mit schmalem Beinabschluss. Kalt im Schonwaschgang waschen.",
+      },
+    ],
+  },
+  "charcoal-hooded-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Lightweight crinkle-woven shell with wind-blocking finish, black full-zip closure, adjustable hood drawcords, zippered hand pockets, and matching charcoal tapered track pants.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True-to-size athletic cut with comfortable stretch waist and elastic ankle cuffs. Machine wash cold inside out.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة وتربروف خفيفة مقاومة للهواء بسوستة سوداء كاملة، كابتشو برباط، جيوب جانبية، وبنطلون رمادي فحمي متناسق.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس مضبوط بخصر مطاطي مريح وأساور كاحل متماسكة. يُغسل بماء بارد مقلوباً.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Toile légère coupe-vent, zip noir intégral, capuche à cordon, poches zippées et pantalon fuselé anthracite assorti.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique fidèle à la taille avec taille élastiquée. Lavage à froid sur l'envers.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Leichte windabweisende Crinkle-Shell mit schwarzem Vollzip, verstellbarer Kapuze, Reißverschlusstaschen und passender Hose.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Größengerechter athletischer Schnitt mit bequemem Stretchbund. Auf links kalt waschen.",
+      },
+    ],
+  },
+  "crimson-hooded-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Featherweight woven shell jacket in crimson red with white contrast zip, drawstring hood and side pockets, paired with black 3-stripe tapered track pants.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Regular athletic fit built for layering over tees. Machine wash cold with like colors and hang dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "جاكيت وتربروف خفيف الوزن باللون الأحمر مع سوستة بيضاء وكابتشو برباط وجيوب جانبية، مع بنطلون أسود بـ 3 خطوط بيضاء.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية مريحة مناسبة للارتداء فوق التيشيرتات. يُغسل بماء بارد مع ألوان مشابهة ويُجفّف بالهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Veste légère rouge vif à zip blanc contrasté, capuche à cordon et poches latérales, associée à un pantalon noir 3 bandes.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique standard idéale en superposition. Lavage à froid avec des couleurs similaires.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Federleichte rote Shell-Jacke mit weißem Kontrast-Reißverschluss, Kapuze und Seitentaschen, kombiniert mit schwarzer 3-Streifen-Hose.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Reguläre athletische Passform zum Layern. Kalt mit ähnlichen Farben waschen.",
+      },
+    ],
+  },
+  "sage-hooded-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Quick-drying crinkle-woven shell with breathable mesh lining, full-zip white front closure, adjustable hood drawcords, and matching sage-green tapered track pants.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "Relaxed athletic silhouette with elasticated waist and ankle cuffs. Machine wash cold gentle cycle.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة وتربروف سريعة الجفاف ببطانة شبكية للتهوية، سوستة بيضاء كاملة، كابتشو برباط، وبنطلون أخضر ميرمية متناسق.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "قصّة رياضية مريحة بخصر وأساور مطاطية. يُغسل بماء بارد بدورة لطيفة.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Toile légère à séchage rapide avec doublure mesh, zip frontal blanc, capuche réglable et pantalon fuselé vert sauge assorti.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Silhouette athlétique décontractée à taille et chevilles élastiquées. Lavage délicat à froid.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Schnelltrocknende Shell mit atmungsaktivem Mesh-Futter, weißem Frontzip, verstellbarer Kapuze und passender salbeigrüner Hose.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Entspannte athletische Silhouette mit elastischem Bund. Kalt im Schonwaschgang waschen.",
+      },
+    ],
+  },
+  "silver-mist-hooded-tracksuit": {
+    en: [
+      {
+        title: "Details",
+        content:
+          "Lightweight water-repellent woven shell in silver mist grey with black 3-stripe detailing, black drawstrings, full-length zipper and matching tapered track pants.",
+      },
+      {
+        title: "Fit and care",
+        content:
+          "True-to-size athletic fit. Machine wash cold with like colors and air dry.",
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "خامة وتربروف خفيفة مقاومة للرذاذ بلون فضي فاتح مع 3 خطوط سوداء وأربطة سوداء وسوستة كاملة وبنطلون متناسق.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس مضبوط بقصّة رياضية أنيقة. يُغسل بماء بارد مع ألوان مشابهة ويُجفّف بالهواء.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "Toile légère déperlante gris argent avec 3 bandes noires, cordons noirs, zip intégral et pantalon fuselé assorti.",
+      },
+      {
+        title: "Coupe et entretien",
+        content:
+          "Coupe athlétique fidèle à la taille. Lavage à froid avec des couleurs similaires et séchage à l'air.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "Leichte wasserabweisende Shell in Silbergrau mit schwarzen 3-Streifen, schwarzen Kordeln, Vollzip und passender Hose.",
+      },
+      {
+        title: "Passform und Pflege",
+        content:
+          "Größengerechte athletische Passform. Kalt mit ähnlichen Farben waschen und an der Luft trocknen.",
+      },
+    ],
+  },
 };
 
 export function localizeProductAccordions(
@@ -1573,6 +1854,12 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     ar: "كيتل بيل ودمبل وسجادة وفوم رولر وحزام مقاومة",
     fr: "Kettlebell, haltères, tapis, rouleau de massage et bande",
     de: "Kettlebell, Kurzhanteln, Matte, Faszienrolle und Band",
+  },
+  "cat-tracksuits": {
+    en: "Hooded 3-stripe windbreaker tracksuits in charcoal grey and crimson red",
+    ar: "ترنجات وتربروف بكابتشو و3 خطوط باللون الرمادي الفحمي والأحمر",
+    fr: "Survêtements coupe-vent 3 bandes anthracite et rouge",
+    de: "3-Streifen Windbreaker-Trainingsanzüge in Anthrazit und Rot",
   },
   "std-01": {
     en: "Athlete training with battle ropes",

@@ -188,7 +188,7 @@ const getCategoryCardsByLocale = cache(
       );
     }
 
-    return data.map((row) =>
+    const remoteCards = data.map((row) =>
       localizeCategoryCard(
         {
           slug: row.slug,
@@ -205,6 +205,13 @@ const getCategoryCardsByLocale = cache(
         locale
       )
     );
+    const remoteSlugs = new Set(remoteCards.map((c) => c.slug));
+    const missingLocal = CATEGORY_CARDS.filter(
+      (c) => !remoteSlugs.has(c.slug)
+    ).map((c) =>
+      localizeCategoryCard(c, CATEGORY_CARD_TRANSLATIONS[c.slug], locale)
+    );
+    return [...remoteCards, ...missingLocal];
   }
 );
 

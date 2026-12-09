@@ -13,7 +13,7 @@ export interface HeroSlide {
 }
 
 export interface CategoryCardData {
-  slug: "fuel" | "train" | "lift";
+  slug: "fuel" | "train" | "lift" | "tracksuits";
   title: string;
   description: string;
   count: number;
@@ -139,6 +139,17 @@ export const CATEGORY_CARDS: CategoryCardData[] = [
     primaryImage: "/images/categories/lift-primary.webp",
     hoverImage: "/images/categories/lift-hover.webp",
     alt: "Kettlebell, dumbbells, mat, foam roller and band",
+    width: 1161,
+    height: 1354,
+  },
+  {
+    slug: "tracksuits",
+    title: "TRACKSUITS",
+    description: "Hooded 3-stripe windbreaker tracksuits built for outdoor training and street wear.",
+    count: 5,
+    primaryImage: "/images/categories/tracksuits-primary.webp",
+    hoverImage: "/images/categories/tracksuits-hover.webp",
+    alt: "Hooded 3-stripe windbreaker tracksuits in charcoal grey and crimson red",
     width: 1161,
     height: 1354,
   },

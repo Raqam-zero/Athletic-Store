@@ -20,12 +20,13 @@
     "searchAria": "ابحث عن المنتجات والأسئلة الشائعة",
     "cartAria": "فتح السلة، {count} عناصر",
     "accountAria": "تسجيل الدخول أو إنشاء حساب",
-    "menuAria": "فتح قائمة التنقل"
+    "menuAria": "فتح قائمة التنقل",
+    "tracksuits": "ترنجات رياضية"
   },
   "Home": {
     "manifesto": "تحولت اللياقة إلى رف من العبوات المبالغ فيها ومعدات تدوم لموسم واحد. ATHLETIC هو البديل الصادق. متجر واحد لكل ما تحتاجه في التمرين: ما تشربه، ما ترتديه، وما ترفعه.",
     "shopByCategory": "تسوّق حسب الفئة",
-    "productsRanges": "{count} منتجاً، 3 فئات",
+    "productsRanges": "{count} منتجاً، 4 فئات",
     "bestSellers": "الأكثر مبيعاً",
     "updatedMonday": "يتجدد كل يوم إثنين",
     "dropBadge": "إصدار 01",
@@ -80,7 +81,7 @@
     "resetFilters": "إعادة ضبط الفلاتر",
     "aboutChalk": "عن ATHLETIC",
     "allTitle": "جميع المنتجات",
-    "allSubtitle": "ستة عشر منتجاً للتغذية والتدريب ورفع الأوزان.",
+    "allSubtitle": "واحد وعشرون منتجاً من المكملات والملابس والأوزان والترنجات الرياضية.",
     "allCrumb": "تسوق الكل",
     "fuelTitle": "المكملات",
     "fuelSubtitle": "بروتين وترطيب وطاقة بملصقات واضحة يمكنك قراءتها.",
@@ -102,7 +103,11 @@
     "closingMuted1": "في مكان واحد.",
     "closingPart2": " تغذية نظيفة، ملابس تدوم طويلاً ",
     "closingMuted2": "ومعدات تستحق",
-    "closingPart3": " مكانها في منزلك."
+    "closingPart3": " مكانها في منزلك.",
+    "tracksuits": "ترنجات رياضية",
+    "tracksuitsTitle": "ترنجات رياضية",
+    "tracksuitsSubtitle": "ترنجات وتربروف بكابتشو و3 خطوط رياضية خفيفة ومقاومة للهواء للتمرين والخروج.",
+    "tracksuitsCrumb": "ترنجات رياضية"
   },
   "Search": {
     "title": "البحث",
@@ -220,7 +225,8 @@
     "deliveryBadge": "التوصيل لكل المحافظات — في الفروع وأونلاين",
     "paymentVodafoneCash": "فودافون كاش",
     "paymentInstapay": "إنستا باي",
-    "paymentBankCard": "كارت بنكي"
+    "paymentBankCard": "كارت بنكي",
+    "tracksuits": "ترنجات رياضية"
   },
   "MegaMenu": {
     "fuelTitle": "المكملات",
@@ -237,7 +243,8 @@
     "equipment": "معدات الرفع",
     "recovery": "الاستشفاء",
     "bestSellers": "الأكثر مبيعاً",
-    "newArrivals": "وصل حديثاً"
+    "newArrivals": "وصل حديثاً",
+    "tracksuits": "ترنجات رياضية"
   },
   "Product": {
     "reviewsCount": "{count} تقييم",
