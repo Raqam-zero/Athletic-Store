@@ -18,6 +18,7 @@ export function CategoryGrid({
   totalProducts = PRODUCTS.length,
 }: CategoryGridProps) {
   const t = useTranslations("Home");
+  const featuredCategories = categories.slice(0, 4);
 
   return (
     <section
@@ -36,8 +37,8 @@ export function CategoryGrid({
         </Link>
       </div>
 
-      <div className="grid grid-cols-3 gap-[var(--grid-gap)] max-[1023px]:grid-cols-2 max-[809px]:grid-cols-1 max-[809px]:gap-6">
-        {categories.map((cat) => (
+      <div className="grid grid-cols-4 gap-[var(--grid-gap)] max-[1023px]:grid-cols-2 max-[809px]:grid-cols-1 max-[809px]:gap-6">
+        {featuredCategories.map((cat) => (
           <div key={cat.slug}>
             <Link
               href={`/shop/${cat.slug}`}
@@ -60,7 +61,7 @@ export function CategoryGrid({
                   alt={cat.alt}
                   width={cat.width}
                   height={cat.height}
-                  sizes="(max-width: 809px) 94vw, 32vw"
+                  sizes="(max-width: 809px) 94vw, (max-width: 1023px) 48vw, 24vw"
                   className="absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-[450ms,800ms] ease-[var(--ease-expo)] group-hover:scale-[1.04]"
                 />
                 <Image
@@ -70,7 +71,7 @@ export function CategoryGrid({
                   height={cat.height}
                   loading="lazy"
                   fetchPriority="low"
-                  sizes="(max-width: 809px) 94vw, 32vw"
+                  sizes="(max-width: 809px) 94vw, (max-width: 1023px) 48vw, 24vw"
                   className="absolute inset-0 w-full h-full object-cover opacity-0 transition-[opacity,transform] duration-[450ms,800ms] ease-[var(--ease-expo)] group-hover:opacity-100 group-hover:scale-[1.04]"
                 />
               </div>
