@@ -6,7 +6,8 @@ export type ProductCategory =
   | "fleece"
   | "pants"
   | "sneakers"
-  | "skates";
+  | "skates"
+  | "bikes";
 
 export const ACTIVE_PRODUCT_CATEGORIES = new Set<string>([
   "tracksuits",
@@ -17,6 +18,7 @@ export const ACTIVE_PRODUCT_CATEGORIES = new Set<string>([
   "pants",
   "sneakers",
   "skates",
+  "bikes",
 ]);
 
 export interface ProductImage {
@@ -2010,6 +2012,63 @@ export const PRODUCTS: Product[] = [
       SHIPPING_ACCORDION,
     ],
   },
+  {
+    slug: "mountain-bike-26-black-lime",
+    name: '26" 21-Speed Mountain Bike — Matte Black & Lime',
+    subtitle: "21-speed SunRun drivetrain · Front suspension · Dual disc brakes",
+    category: "bikes",
+    categoryLabel: "Bikes",
+    subcategory: "Mountain Bikes",
+    price: 219,
+    rating: 4.9,
+    reviewCount: 27,
+    isBestSeller: false,
+    isNewArrival: true,
+    description:
+      'Built for trails, city streets, and weekend climbs, this 26" mountain bike pairs a matte black steel frame with neon lime accents, a front suspension fork, front and rear mechanical disc brakes, and a crisp 21-speed SunRun drivetrain.',
+    highlights: [
+      "21-speed SunRun Scarus 3x7 drivetrain",
+      "Front suspension fork & mechanical disc brakes",
+      '26" all-terrain knobby tires with front mudguard',
+    ],
+    options: [
+      { label: "Color", values: ["Matte Black / Lime"] },
+      { label: "Size", values: ['26"'] },
+    ],
+    images: [
+      {
+        src: "/images/products/mountain-bike-26-black-lime-1.webp",
+        alt: '26" 21-speed mountain bike in matte black and lime green',
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/mountain-bike-26-black-lime-2.webp",
+        alt: "Close-up of SunRun Scarus 3-speed front derailleur and triple crankset",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        src: "/images/products/mountain-bike-26-black-lime-3.webp",
+        alt: "Close-up of SunRun 7-speed rear derailleur and freewheel cassette",
+        width: 1000,
+        height: 1000,
+      },
+    ],
+    accordions: [
+      {
+        title: "Details",
+        content:
+          '26-inch all-terrain mountain bike with reinforced matte black and lime frame, telescopic front suspension fork, front and rear mechanical disc brakes, SunRun 3x7 (21-speed) geared drivetrain, alloy rims, and splash guard.',
+      },
+      {
+        title: "Fit and care",
+        content:
+          '26" wheel size suits riders approximately 155–185 cm tall with an adjustable quick-release saddle. Keep the chain lightly lubricated and check brake cable tension and tire pressure regularly.',
+      },
+      SHIPPING_ACCORDION,
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
@@ -2027,7 +2086,8 @@ export function getProductsByCategory(category: string): Product[] {
     category === "fleece" ||
     category === "pants" ||
     category === "sneakers" ||
-    category === "skates"
+    category === "skates" ||
+    category === "bikes"
   ) {
     return PRODUCTS.filter((p) => p.category === category);
   }
@@ -2045,5 +2105,6 @@ export function getCategoryCounts() {
     pants: PRODUCTS.filter((p) => p.category === "pants").length,
     sneakers: PRODUCTS.filter((p) => p.category === "sneakers").length,
     skates: PRODUCTS.filter((p) => p.category === "skates").length,
+    bikes: PRODUCTS.filter((p) => p.category === "bikes").length,
   };
 }

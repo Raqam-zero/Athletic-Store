@@ -427,6 +427,28 @@ export const CATEGORY_CARD_TRANSLATIONS: Record<
         "Cougar Hartschalen-Inlineskates mit CNC-Aluminiumschiene und PU-Rollen.",
     },
   },
+  bikes: {
+    en: {
+      title: "BIKES",
+      description:
+        '26" 21-speed mountain bikes with front suspension and dual mechanical disc brakes.',
+    },
+    ar: {
+      title: "دراجات",
+      description:
+        'دراجات جبلية مقاس 26 بوصة بـ 21 سرعة ومساعد أمامي وفرامل ديسك أمامية وخلفية.',
+    },
+    fr: {
+      title: "VÉLOS",
+      description:
+        'VTT 26" à 21 vitesses avec suspension avant et freins à disque mécaniques.',
+    },
+    de: {
+      title: "FAHRRÄDER",
+      description:
+        '26"-Mountainbikes mit 21 Gängen, Federgabel und mechanischen Scheibenbremsen.',
+    },
+  },
 };
 
 export const STANDARD_CARD_TRANSLATIONS: Record<
@@ -3712,6 +3734,60 @@ export const PRODUCT_TRANSLATIONS: Record<
         "Profi CNC-Aluminiumschiene (87,5-mm-Setup)",
         "Stoßdämpfende Ferse & austauschbarer Slider",
         "Dreifach-Verschluss: Schnalle, 45°-Ratsche & Schnürung",
+      ],
+    },
+  },
+  "mountain-bike-26-black-lime": {
+    en: {
+      name: '26" 21-Speed Mountain Bike — Matte Black & Lime',
+      subtitle: "21-speed SunRun drivetrain · Front suspension · Dual disc brakes",
+      category_label: "Bikes",
+      subcategory: "Mountain Bikes",
+      description:
+        'Built for trails, city streets, and weekend climbs, this 26" mountain bike pairs a matte black steel frame with neon lime accents, a front suspension fork, front and rear mechanical disc brakes, and a crisp 21-speed SunRun drivetrain.',
+      highlights: [
+        "21-speed SunRun Scarus 3x7 drivetrain",
+        "Front suspension fork & mechanical disc brakes",
+        '26" all-terrain knobby tires with front mudguard',
+      ],
+    },
+    ar: {
+      name: "دراجة جبلية مقاس 26 بوصة 21 سرعة — أسود مطفي وليموني",
+      subtitle: "21 سرعة SunRun · مساعد أمامي · فرامل ديسك أمامية وخلفية",
+      category_label: "دراجات",
+      subcategory: "دراجات جبلية",
+      description:
+        "مصممة للطرق الوعرة وشوارع المدينة والرحلات، تجمع هذه الدراجة الجبلية مقاس 26 بوصة بين هيكل متين باللون الأسود المطفي مع لمسات ليموني نيون، مساعد أمامي لامتصاص الصدمات، فرامل ديسك أمامية وخلفية، ونظام تروس SunRun بـ 21 سرعة.",
+      highlights: [
+        "نظام تروس SunRun Scarus بـ 21 سرعة (3×7)",
+        "مساعد أمامي قوي وفرامل ديسك ميكانيكية أمامية وخلفية",
+        "إطارات جبلية عريضة مقاس 26 بوصة مع رفرف أمامي",
+      ],
+    },
+    fr: {
+      name: 'VTT 26" 21 Vitesses — Noir Mat & Citron Vert',
+      subtitle: "Transmission SunRun 21 vitesses · Suspension avant · Freins à disque",
+      category_label: "Vélos",
+      subcategory: "VTT",
+      description:
+        'Conçu pour les sentiers, la ville et les sorties du week-end, ce VTT 26" associe un cadre noir mat aux accents citron vert, une fourche suspendue, des freins à disque mécaniques avant/arrière et une transmission SunRun 21 vitesses.',
+      highlights: [
+        "Transmission SunRun Scarus 21 vitesses (3x7)",
+        "Fourche suspendue et freins à disque mécaniques",
+        'Pneus tout-terrain 26" avec garde-boue avant',
+      ],
+    },
+    de: {
+      name: '26" 21-Gang Mountainbike — Mattschwarz & Limette',
+      subtitle: "21-Gang SunRun Schaltung · Federgabel · Scheibenbremsen",
+      category_label: "Fahrräder",
+      subcategory: "Mountainbikes",
+      description:
+        'Gebaut für Trails, Stadtstraßen und Wochenendtouren: Dieses 26"-Mountainbike kombiniert einen mattschwarzen Rahmen mit Limetten-Akzenten, Federgabel, mechanischen Scheibenbremsen vorne und hinten sowie einer 21-Gang SunRun Schaltung.',
+      highlights: [
+        "21-Gang SunRun Scarus 3x7 Schaltung",
+        "Federgabel vorne & mechanische Scheibenbremsen",
+        '26"-Geländereifen mit Front-Schutzblech',
       ],
     },
   },

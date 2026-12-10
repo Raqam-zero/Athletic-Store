@@ -31,6 +31,7 @@ const COLUMNS = [
     links: [
       { key: "sneakers", href: "/shop/sneakers" },
       { key: "skates", href: "/shop/skates" },
+      { key: "bikes", href: "/shop/bikes" },
       { key: "jerseys", href: "/shop/jerseys" },
       { key: "bags", href: "/shop/bags" },
     ],

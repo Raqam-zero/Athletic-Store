@@ -21,7 +21,8 @@ export interface CategoryCardData {
     | "fleece"
     | "pants"
     | "sneakers"
-    | "skates";
+    | "skates"
+    | "bikes";
   title: string;
   description: string;
   count: number;
@@ -202,6 +203,17 @@ export const CATEGORY_CARDS: CategoryCardData[] = [
     primaryImage: "/images/categories/skates-primary.webp",
     hoverImage: "/images/categories/skates-hover.webp",
     alt: "Cougar inline roller skates in black mint and cyan blue",
+    width: 1161,
+    height: 1354,
+  },
+  {
+    slug: "bikes",
+    title: "BIKES",
+    description: '26" 21-speed mountain bikes with front suspension and dual mechanical disc brakes.',
+    count: 1,
+    primaryImage: "/images/categories/bikes-primary.webp",
+    hoverImage: "/images/categories/bikes-hover.webp",
+    alt: '26" 21-speed mountain bike in matte black and lime green',
     width: 1161,
     height: 1354,
   },

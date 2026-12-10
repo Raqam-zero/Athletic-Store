@@ -28,12 +28,13 @@
     "fleece": "Fleece Sets",
     "pants": "Cargo Pants",
     "sneakers": "Sneakers",
-    "skates": "Skates"
+    "skates": "Skates",
+    "bikes": "Bikes"
   },
   "Home": {
     "manifesto": "Fitness turned into a shelf of neon tubs and gear built for one season. ATHLETIC is the plain alternative. One store for the whole session: what you drink, what you wear and what you lift.",
     "shopByCategory": "SHOP BY CATEGORY",
-    "productsRanges": "{count} PRODUCTS, 8 RANGES",
+    "productsRanges": "{count} PRODUCTS, 9 RANGES",
     "bestSellers": "BEST SELLERS",
     "updatedMonday": "UPDATED EVERY MONDAY",
     "dropBadge": "DROP 01",
@@ -88,7 +89,7 @@
     "resetFilters": "RESET FILTERS",
     "aboutChalk": "ABOUT ATHLETIC",
     "allTitle": "SHOP ALL",
-    "allSubtitle": "Forty-two products across tracksuits, fleece sets, cargo pants, sneakers, skates, jackets, jerseys and school bags.",
+    "allSubtitle": "Forty-three products across tracksuits, fleece sets, cargo pants, sneakers, skates, bikes, jackets, jerseys and school bags.",
     "allCrumb": "Shop all",
     "fuelTitle": "FUEL",
     "fuelSubtitle": "Protein, hydration and energy with labels you can read.",
@@ -142,7 +143,11 @@
     "skates": "SKATES",
     "skatesTitle": "SKATES",
     "skatesSubtitle": "Cougar hard-boot inline skates with CNC alloy frames, ABEC bearings and high-rebound PU wheels.",
-    "skatesCrumb": "Skates"
+    "skatesCrumb": "Skates",
+    "bikes": "BIKES",
+    "bikesTitle": "BIKES",
+    "bikesSubtitle": "26\" 21-speed mountain bikes with front suspension forks and dual mechanical disc brakes.",
+    "bikesCrumb": "Bikes"
   },
   "Search": {
     "title": "Search",
@@ -268,7 +273,8 @@
     "fleece": "Fleece Sets",
     "pants": "Cargo Pants",
     "sneakers": "Sneakers",
-    "skates": "Skates"
+    "skates": "Skates",
+    "bikes": "Bikes"
   },
   "MegaMenu": {
     "fuelTitle": "Fuel",
@@ -293,7 +299,8 @@
     "fleece": "Fleece Sets",
     "pants": "Cargo Pants",
     "sneakers": "Sneakers",
-    "skates": "Skates"
+    "skates": "Skates",
+    "bikes": "Bikes"
   },
   "Product": {
     "reviewsCount": "{count} reviews",

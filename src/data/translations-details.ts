@@ -367,6 +367,18 @@ export const OPTION_VALUE_TRANSLATIONS: Record<string, LocalizedRecord<string>> 
     fr: "Noir / Menthe",
     de: "Schwarz / Mint",
   },
+  "Matte Black / Lime": {
+    en: "Matte Black / Lime",
+    ar: "أسود مطفي / ليموني",
+    fr: "Noir mat / Citron vert",
+    de: "Mattschwarz / Limette",
+  },
+  '26"': {
+    en: '26"',
+    ar: '26 بوصة',
+    fr: '26"',
+    de: '26"',
+  },
 };
 
 export function localizeProductOptions(
@@ -3312,6 +3324,56 @@ export const PRODUCT_ACCORDION_TRANSLATIONS: Record<
       },
     ],
   },
+  "mountain-bike-26-black-lime": {
+    en: [
+      {
+        title: "Details",
+        content:
+          '26-inch all-terrain mountain bike with reinforced matte black and lime frame, telescopic front suspension fork, front and rear mechanical disc brakes, SunRun 3x7 (21-speed) geared drivetrain, alloy rims, and splash guard.',
+      },
+      {
+        title: "Fit and care",
+        content:
+          '26" wheel size suits riders approximately 155–185 cm tall with an adjustable quick-release saddle. Keep the chain lightly lubricated and check brake cable tension and tire pressure regularly.',
+      },
+    ],
+    ar: [
+      {
+        title: "التفاصيل",
+        content:
+          "دراجة جبلية مقاس 26 بوصة بهيكل معزّز باللون الأسود المطفي والليموني، مساعد أمامي تلسكوبي، فرامل ديسك ميكانيكية أمامية وخلفية، نظام سرعات SunRun بـ 21 سرعة (3×7)، جنوط ألمنيوم ورفرف أمامي.",
+      },
+      {
+        title: "المقاس والعناية",
+        content:
+          "مقاس 26 بوصة مناسب للركاب بطول تقريبي 155–185 سم مع مقعد قابل للتعديل السريع. حافظ على تشحيم الجنزير وفحص شد أسلاك الفرامل وضغط الإطارات بانتظام.",
+      },
+    ],
+    fr: [
+      {
+        title: "Détails",
+        content:
+          "VTT tout-terrain 26 pouces avec cadre renforcé noir mat et citron vert, fourche télescopique, freins à disque mécaniques avant/arrière, transmission SunRun 3x7 (21 vitesses), jantes alliage et garde-boue.",
+      },
+      {
+        title: "Taille et entretien",
+        content:
+          "Les roues 26 pouces conviennent aux cyclistes d’environ 155 à 185 cm grâce à la selle à serrage rapide. Lubrifiez légèrement la chaîne et vérifiez régulièrement freins et pression des pneus.",
+      },
+    ],
+    de: [
+      {
+        title: "Details",
+        content:
+          "26-Zoll-Gelände-Mountainbike mit verstärktem Rahmen in Mattschwarz und Limette, Teleskop-Federgabel, mechanischen Scheibenbremsen vorne/hinten, SunRun 3x7 (21-Gang) Schaltung, Alufelgen und Schutzblech.",
+      },
+      {
+        title: "Größe und Pflege",
+        content:
+          "26-Zoll-Laufräder eignen sich für Fahrer von ca. 155–185 cm mit schnell verstellbarem Sattel. Kette leicht ölen sowie Bremszüge und Reifendruck regelmäßig prüfen.",
+      },
+    ],
+  },
 };
 
 export function localizeProductAccordions(
@@ -3998,6 +4060,12 @@ export const HOME_ALT_TRANSLATIONS: Record<string, LocalizedRecord<string>> = {
     ar: "أحذية اسكيت Cougar باللون الأسود والمينت والسماوي",
     fr: "Rollers Cougar noir menthe et bleu cyan",
     de: "Cougar Inlineskates in Schwarz-Mint und Cyanblau",
+  },
+  "cat-bikes": {
+    en: '26" 21-speed mountain bike in matte black and lime green',
+    ar: "دراجة جبلية مقاس 26 بوصة بـ 21 سرعة باللون الأسود المطفي والليموني",
+    fr: 'VTT 26" 21 vitesses noir mat et citron vert',
+    de: '26"-Mountainbike mit 21 Gängen in Mattschwarz und Limette',
   },
   "std-01": {
     en: "Athlete training with battle ropes",

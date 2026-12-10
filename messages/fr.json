@@ -28,12 +28,13 @@
     "fleece": "Ensembles Molleton",
     "pants": "Pantalons Cargo",
     "sneakers": "Baskets",
-    "skates": "Rollers"
+    "skates": "Rollers",
+    "bikes": "Vélos"
   },
   "Home": {
     "manifesto": "Le fitness est devenu un rayon de pots fluo et de vêtements jetables. ATHLETIC est l’alternative sobre. Une seule boutique pour toute la séance : ce que vous buvez, ce que vous portez et ce que vous soulevez.",
     "shopByCategory": "PAR CATÉGORIE",
-    "productsRanges": "{count} PRODUITS, 8 GAMMES",
+    "productsRanges": "{count} PRODUITS, 9 GAMMES",
     "bestSellers": "BEST-SELLERS",
     "updatedMonday": "MIS À JOUR CHAQUE LUNDI",
     "dropBadge": "DROP 01",
@@ -88,7 +89,7 @@
     "resetFilters": "RÉINITIALISER",
     "aboutChalk": "À PROPOS DE ATHLETIC",
     "allTitle": "TOUTE LA BOUTIQUE",
-    "allSubtitle": "Quarante-deux produits : survêtements, molleton, cargo, baskets, rollers, vestes, maillots et sacs d’école.",
+    "allSubtitle": "Quarante-trois produits : survêtements, molleton, cargo, baskets, rollers, vélos, vestes, maillots et sacs d’école.",
     "allCrumb": "Tout voir",
     "fuelTitle": "NUTRITION",
     "fuelSubtitle": "Protéines, hydratation et énergie aux étiquettes lisibles.",
@@ -142,7 +143,11 @@
     "skates": "ROLLERS",
     "skatesTitle": "ROLLERS",
     "skatesSubtitle": "Rollers Cougar à coque rigide, platine aluminium CNC et roues PU haut rebond.",
-    "skatesCrumb": "Rollers"
+    "skatesCrumb": "Rollers",
+    "bikes": "VÉLOS",
+    "bikesTitle": "VÉLOS",
+    "bikesSubtitle": "VTT 26\" à 21 vitesses avec fourche suspendue et freins à disque mécaniques avant et arrière.",
+    "bikesCrumb": "Vélos"
   },
   "Search": {
     "title": "Recherche",
@@ -268,7 +273,8 @@
     "fleece": "Ensembles Molleton",
     "pants": "Pantalons Cargo",
     "sneakers": "Baskets",
-    "skates": "Rollers"
+    "skates": "Rollers",
+    "bikes": "Vélos"
   },
   "MegaMenu": {
     "fuelTitle": "Nutrition",
@@ -293,7 +299,8 @@
     "fleece": "Ensembles Molleton",
     "pants": "Pantalons Cargo",
     "sneakers": "Baskets",
-    "skates": "Rollers"
+    "skates": "Rollers",
+    "bikes": "Vélos"
   },
   "Product": {
     "reviewsCount": "{count} avis",
