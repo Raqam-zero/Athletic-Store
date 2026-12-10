@@ -12,6 +12,7 @@ import { AccordionItem, AccordionList } from "@/components/ui/Accordion";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { RefreshIcon, ShieldIcon, TruckIcon } from "@/components/ui/Icons";
 import { ProductLightbox } from "./ProductLightbox";
+import { ProductReviewsDrawer } from "./ProductReviewsDrawer";
 
 interface ProductDetailProps {
   product: Product;
@@ -36,6 +37,7 @@ export function ProductDetail({
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [reviewsOpen, setReviewsOpen] = useState(false);
 
   const variantLabel = product.options
     .map((opt, idx) => {
@@ -68,8 +70,8 @@ export function ProductDetail({
     router.push("/cart");
   };
 
-  const toggleReviewsAccordion = () => {
-    setOpenAccordion((prev) => (prev === "Reviews" ? null : "Reviews"));
+  const openReviewsDrawer = () => {
+    setReviewsOpen(true);
   };
 
   return (
@@ -119,8 +121,8 @@ export function ProductDetail({
           </h1>
           <button
             type="button"
-            onClick={toggleReviewsAccordion}
-            className="self-start text-[13px] text-fg-muted underline underline-offset-4"
+            onClick={openReviewsDrawer}
+            className="self-start text-[13px] text-fg-muted underline underline-offset-4 hover:text-fg transition-colors cursor-pointer"
           >
             {product.rating.toFixed(1)} (
             {t("reviewsCount", { count: product.reviewCount.toLocaleString() })}
@@ -247,21 +249,22 @@ export function ProductDetail({
               );
             })}
 
-            {matchedReview && (
-              <AccordionItem
-                title={t("reviewsHeading", {
-                  count: product.reviewCount.toLocaleString(),
-                })}
-                isOpen={openAccordion === "Reviews"}
-                onToggle={toggleReviewsAccordion}
+            <div className="border-b border-line">
+              <button
+                type="button"
+                onClick={openReviewsDrawer}
+                className="w-full py-[18px] flex items-center justify-between gap-4 text-[14px] font-medium text-fg text-start cursor-pointer hover:opacity-75 transition-opacity"
               >
-                <p className="text-fg mb-1.5">{matchedReview.quote}</p>
-                <p className="text-[12px] text-fg-muted">
-                  {matchedReview.handle} · {matchedReview.role} ·{" "}
-                  {product.rating.toFixed(1)} / 5.0
-                </p>
-              </AccordionItem>
-            )}
+                <span>
+                  {t("reviewsHeading", {
+                    count: product.reviewCount.toLocaleString(),
+                  })}
+                </span>
+                <span className="text-[13px] text-fg-muted">
+                  {product.rating.toFixed(1)} ★
+                </span>
+              </button>
+            </div>
           </AccordionList>
         </div>
       </div>
@@ -289,6 +292,13 @@ export function ProductDetail({
         activeIndex={lightboxIdx}
         onChangeIndex={setLightboxIdx}
         onClose={() => setLightboxIdx(null)}
+      />
+
+      <ProductReviewsDrawer
+        isOpen={reviewsOpen}
+        onClose={() => setReviewsOpen(false)}
+        product={product}
+        matchedReview={matchedReview}
       />
     </div>
   );

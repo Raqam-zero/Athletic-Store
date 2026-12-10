@@ -316,7 +316,21 @@
     "shopAllBracket": "[ TOUT VOIR ]",
     "viewBracket": "[ VOIR ]",
     "badgeBestSeller": "BEST-SELLER",
-    "badgeNew": "NOUVEAU"
+    "badgeNew": "NOUVEAU",
+    "reviewsTitle": "Avis",
+    "closeReviews": "Fermer les avis",
+    "ratingsCount": "{count} avis",
+    "reviewsSearchPlaceholder": "Rechercher",
+    "reviewsSortBy": "Trier par",
+    "reviewsSortNewest": "Trier : Récents",
+    "reviewsSortHighest": "Trier : Meilleures notes",
+    "reviewsSortLowest": "Trier : Notes les plus basses",
+    "reviewsSortHelpful": "Trier : Plus utiles",
+    "reviewsRating": "Note",
+    "reviewsSize": "Taille",
+    "reviewsHelpful": "Utile",
+    "reviewsEmpty": "Aucun avis ne correspond à ces filtres.",
+    "reviewsReset": "Réinitialiser"
   },
   "About": {
     "breadcrumb": "À propos",

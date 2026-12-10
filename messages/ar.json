@@ -316,7 +316,21 @@
     "shopAllBracket": "[ تسوق الكل ]",
     "viewBracket": "[ عرض ]",
     "badgeBestSeller": "الأكثر مبيعاً",
-    "badgeNew": "جديد"
+    "badgeNew": "جديد",
+    "reviewsTitle": "التقييمات",
+    "closeReviews": "إغلاق التقييمات",
+    "ratingsCount": "{count} تقييم",
+    "reviewsSearchPlaceholder": "ابحث في التقييمات",
+    "reviewsSortBy": "ترتيب حسب",
+    "reviewsSortNewest": "الأحدث",
+    "reviewsSortHighest": "الأعلى تقييماً",
+    "reviewsSortLowest": "الأقل تقييماً",
+    "reviewsSortHelpful": "الأكثر فائدة",
+    "reviewsRating": "التقييم",
+    "reviewsSize": "المقاس",
+    "reviewsHelpful": "مفيد",
+    "reviewsEmpty": "لا توجد تقييمات مطابقة للبحث.",
+    "reviewsReset": "إعادة ضبط الفلاتر"
   },
   "About": {
     "breadcrumb": "عن ATHLETIC",

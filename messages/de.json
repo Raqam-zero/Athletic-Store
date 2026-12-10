@@ -316,7 +316,21 @@
     "shopAllBracket": "[ ALLES SHOPPEN ]",
     "viewBracket": "[ ANSEHEN ]",
     "badgeBestSeller": "BESTSELLER",
-    "badgeNew": "NEU"
+    "badgeNew": "NEU",
+    "reviewsTitle": "Bewertungen",
+    "closeReviews": "Bewertungen schließen",
+    "ratingsCount": "{count} Bewertungen",
+    "reviewsSearchPlaceholder": "Suchen",
+    "reviewsSortBy": "Sortieren",
+    "reviewsSortNewest": "Sortieren: Neueste",
+    "reviewsSortHighest": "Sortieren: Beste",
+    "reviewsSortLowest": "Sortieren: Niedrigste",
+    "reviewsSortHelpful": "Sortieren: Hilfreichste",
+    "reviewsRating": "Bewertung",
+    "reviewsSize": "Größe",
+    "reviewsHelpful": "Hilfreich",
+    "reviewsEmpty": "Keine Bewertungen für diese Filter.",
+    "reviewsReset": "Filter zurücksetzen"
   },
   "About": {
     "breadcrumb": "Über uns",
