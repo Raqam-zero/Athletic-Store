@@ -10,12 +10,12 @@ import { ProductCard } from "@/components/ui/ProductCard";
 import { ReturnArrow } from "@/components/ui/Icons";
 
 const NEW_ARRIVAL_SLUGS = [
+  "adidas-trefoil-fleece-tracksuit",
+  "white-mesh-running-sneakers",
+  "matte-white-shaker-bottle",
+  "camo-sport-clogs",
+  "cougar-active-skates-black-mint",
   "air-max-plus-3-navy",
-  "al-ahly-home-jersey",
-  "olive-green-puffer-jacket",
-  "spiderman-school-bag-set",
-  "womens-parachute-cargo-pants",
-  "sky-black-fleece-tracksuit",
 ];
 
 function subscribeCompact(callback: () => void) {
@@ -81,7 +81,7 @@ function JustLandedDesktopStage({
             height={1200}
             loading="lazy"
             sizes="1392px"
-            className="absolute inset-0 w-full h-full object-cover object-top chalk-rtl-flip"
+            className="absolute inset-0 w-full h-full object-cover object-center"
           />
           <div className="chalk-just-landed-scrim absolute inset-0 z-[1]" />
           <div className="absolute top-[18px] end-[18px] z-[3]">
@@ -161,7 +161,7 @@ export function JustLandedSection({ products }: JustLandedSectionProps) {
               height={1125}
               loading="lazy"
               sizes="94vw"
-              className="absolute inset-0 w-full h-full object-cover object-top chalk-rtl-flip"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             />
             <div className="chalk-just-landed-scrim absolute inset-0 z-[1]" />
             <div className="absolute top-[18px] end-[18px] z-[3]">

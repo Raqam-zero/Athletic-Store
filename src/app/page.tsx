@@ -48,12 +48,12 @@ const DROP_SLUGS = [
 ];
 
 const NEW_ARRIVAL_SLUGS = [
+  "adidas-trefoil-fleece-tracksuit",
+  "white-mesh-running-sneakers",
+  "matte-white-shaker-bottle",
+  "camo-sport-clogs",
+  "cougar-active-skates-black-mint",
   "air-max-plus-3-navy",
-  "al-ahly-home-jersey",
-  "olive-green-puffer-jacket",
-  "spiderman-school-bag-set",
-  "womens-parachute-cargo-pants",
-  "sky-black-fleece-tracksuit",
 ];
 
 export default async function HomePage() {
