@@ -18,6 +18,7 @@ interface ProductReviewEntry {
   date: string;
   timestamp: number;
   helpfulCount: number;
+  verified?: boolean;
 }
 
 type SortOption = "newest" | "highest" | "lowest" | "helpful";
@@ -82,6 +83,28 @@ function ThumbsUpIcon({ filled = false }: { filled?: boolean }) {
   );
 }
 
+function CheckBadgeIcon() {
+  return (
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className="text-fg-secondary shrink-0"
+    >
+      <circle cx="8" cy="8" r="7" fill="currentColor" fillOpacity="0.14" />
+      <path
+        d="M5 8.2L7 10.2L11.2 6"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function ChevronDownSmall() {
   return (
     <svg
@@ -140,7 +163,7 @@ function buildProductReviews(
       {
         author: "أحمد طارق",
         rating: 5,
-        body: `خامة ممتازة وتفصيل نظيف جداً، المقاس مضبوط تماماً والتوصيل كان سريع من Athletic Store EG.`,
+        body: "خامة ممتازة وتفصيل نظيف جداً، المقاس مضبوط تماماً والتوصيل كان سريع من Athletic Store EG.",
         date: "28 نوفمبر 2026",
         timestamp: 20261128,
         helpfulCount: 14,
@@ -148,7 +171,7 @@ function buildProductReviews(
       {
         author: "كريم منصور",
         rating: 5,
-        body: `نفس الصور بالظبط بل وأفضل على الطبيعة. مريح جداً في التمرين والخروج اليومي.`,
+        body: "نفس الصور بالظبط بل وأفضل على الطبيعة. مريح جداً في التمرين والخروج اليومي.",
         date: "19 نوفمبر 2026",
         timestamp: 20261119,
         helpfulCount: 9,
@@ -156,7 +179,7 @@ function buildProductReviews(
       {
         author: "سارة محمود",
         rating: 5,
-        body: `جودة التقفيل والتغليف ممتازة جداً، تاني مرة أطلب من المتجر ودايماً عند حسن الظن.`,
+        body: "جودة التقفيل والتغليف ممتازة جداً، تاني مرة أطلب من المتجر ودايماً عند حسن الظن.",
         date: "11 نوفمبر 2026",
         timestamp: 20261111,
         helpfulCount: 6,
@@ -164,7 +187,7 @@ function buildProductReviews(
       {
         author: "يوسف علاء",
         rating: 4,
-        body: `جودة عالية جداً وسعر مناسب مقارنة بالخامة. أنصح بمراجعة المقاس قبل الطلب.`,
+        body: "جودة عالية جداً وسعر مناسب مقارنة بالخامة. أنصح بمراجعة المقاس قبل الطلب.",
         date: "3 نوفمبر 2026",
         timestamp: 20261103,
         helpfulCount: 4,
@@ -286,6 +309,7 @@ function buildProductReviews(
     date: item.date,
     timestamp: item.timestamp,
     helpfulCount: item.helpfulCount,
+    verified: true,
   }));
 
   if (matchedReview) {
@@ -308,6 +332,7 @@ function buildProductReviews(
               : "December 1, 2026",
       timestamp: 20261201,
       helpfulCount: 18,
+      verified: true,
     });
   }
 
@@ -327,6 +352,12 @@ export function ProductReviewsDrawer({
   const [ratingFilter, setRatingFilter] = useState<number | null>(null);
   const [sizeFilter, setSizeFilter] = useState<string>("all");
   const [helpfulIds, setHelpfulIds] = useState<Record<string, boolean>>({});
+  const [userReviews, setUserReviews] = useState<ProductReviewEntry[]>([]);
+  const [writeOpen, setWriteOpen] = useState(false);
+  const [draftRating, setDraftRating] = useState(5);
+  const [draftAuthor, setDraftAuthor] = useState("");
+  const [draftBody, setDraftBody] = useState("");
+  const [draftSize, setDraftSize] = useState("");
   const searchRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -344,16 +375,29 @@ export function ProductReviewsDrawer({
     };
   }, [isOpen, onClose]);
 
-  const allReviews = useMemo(
+  const baseReviews = useMemo(
     () => buildProductReviews(product, locale, matchedReview),
     [product, locale, matchedReview]
   );
 
+  const allReviews = useMemo(
+    () => [...userReviews, ...baseReviews],
+    [userReviews, baseReviews]
+  );
+
+  const productSizes = useMemo(() => {
+    const sizeGroup =
+      product.options.find((o) =>
+        /size|مقاس|taille|größe/i.test(o.label)
+      ) ?? product.options[product.options.length - 1];
+    return sizeGroup && sizeGroup.values.length > 0 ? sizeGroup.values : ["M"];
+  }, [product.options]);
+
   const availableSizes = useMemo(() => {
-    const set = new Set<string>();
+    const set = new Set<string>(productSizes);
     for (const r of allReviews) set.add(r.size);
     return Array.from(set);
-  }, [allReviews]);
+  }, [allReviews, productSizes]);
 
   const ratingBreakdown = useMemo(() => {
     const total = allReviews.length || 1;
@@ -366,6 +410,8 @@ export function ProductReviewsDrawer({
       };
     });
   }, [allReviews]);
+
+  const totalCount = product.reviewCount + userReviews.length;
 
   const filteredReviews = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -399,6 +445,44 @@ export function ProductReviewsDrawer({
     setHelpfulIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const handleSubmitReview = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedBody = draftBody.trim();
+    if (!trimmedBody) return;
+    const authorName =
+      draftAuthor.trim() ||
+      (locale === "ar" ? "عميل موثّق" : "Verified Customer");
+    const today =
+      locale === "ar"
+        ? "اليوم"
+        : locale === "fr"
+          ? "Aujourd’hui"
+          : locale === "de"
+            ? "Heute"
+            : "Just now";
+    const entry: ProductReviewEntry = {
+      id: `user-${Date.now()}`,
+      author: authorName,
+      initial: authorName.charAt(0).toUpperCase(),
+      avatarBg: AVATAR_COLORS[userReviews.length % AVATAR_COLORS.length],
+      rating: draftRating,
+      size: draftSize || productSizes[0] || "M",
+      body: trimmedBody,
+      date: today,
+      timestamp: Date.now(),
+      helpfulCount: 0,
+      verified: true,
+    };
+    setUserReviews((prev) => [entry, ...prev]);
+    setDraftAuthor("");
+    setDraftBody("");
+    setDraftRating(5);
+    setWriteOpen(false);
+  };
+
+  const hasActiveFilters =
+    query.trim() !== "" || ratingFilter !== null || sizeFilter !== "all";
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -423,64 +507,174 @@ export function ProductReviewsDrawer({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="p-5 px-6 border-b border-line flex items-center justify-between max-[639px]:py-4 max-[639px]:px-[18px]">
-              <h2 className="text-[28px] font-semibold tracking-[-0.03em] text-fg leading-none">
-                {t("reviewsTitle")}
-              </h2>
-              <button
-                type="button"
-                className="w-8 h-8 rounded-full inline-flex items-center justify-center text-fg transition-colors duration-200 hover:bg-panel-pill"
-                onClick={onClose}
-                aria-label={t("closeReviews")}
-              >
-                <CloseIcon size={16} />
-              </button>
+            <div className="p-5 px-6 border-b border-line flex items-center justify-between gap-4 max-[639px]:py-4 max-[639px]:px-[18px]">
+              <div className="min-w-0">
+                <h2 className="text-[26px] font-semibold tracking-[-0.03em] text-fg leading-none">
+                  {t("reviewsTitle")}
+                </h2>
+                <p className="text-[12px] text-fg-muted mt-1 truncate">
+                  {product.name}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setWriteOpen((o) => !o)}
+                  className="h-8 px-3.5 rounded-full bg-btn-dark text-btn-dark-fg text-[12px] font-semibold transition-colors hover:bg-btn-dark-hover cursor-pointer"
+                >
+                  {writeOpen ? t("reviewsCancel") : t("reviewsWrite")}
+                </button>
+                <button
+                  type="button"
+                  className="w-8 h-8 rounded-full inline-flex items-center justify-center text-fg transition-colors duration-200 hover:bg-panel-pill cursor-pointer"
+                  onClick={onClose}
+                  aria-label={t("closeReviews")}
+                >
+                  <CloseIcon size={16} />
+                </button>
+              </div>
             </div>
 
             {/* Scrollable Body */}
             <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-5 max-[639px]:px-[18px]">
+              {/* Optional Write-a-Review Form */}
+              <AnimatePresence initial={false}>
+                {writeOpen && (
+                  <motion.form
+                    onSubmit={handleSubmitReview}
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="rounded-[16px] border border-line bg-panel-card p-4 flex flex-col gap-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-[13px] font-semibold text-fg">
+                          {t("reviewsWrite")}
+                        </span>
+                        <div className="inline-flex items-center gap-1">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <button
+                              key={star}
+                              type="button"
+                              onClick={() => setDraftRating(star)}
+                              aria-label={`${star} stars`}
+                              className="p-0.5 cursor-pointer transition-transform hover:scale-110"
+                            >
+                              <svg
+                                width={18}
+                                height={18}
+                                viewBox="0 0 20 20"
+                                fill={star <= draftRating ? "currentColor" : "none"}
+                                stroke="currentColor"
+                                strokeWidth={star <= draftRating ? "0" : "1.5"}
+                                className={
+                                  star <= draftRating
+                                    ? "text-fg"
+                                    : "text-fg-muted/40"
+                                }
+                              >
+                                <path d="M10 1.8l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.42l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.8z" />
+                              </svg>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2.5 max-[480px]:grid-cols-1">
+                        <input
+                          type="text"
+                          value={draftAuthor}
+                          onChange={(e) => setDraftAuthor(e.target.value)}
+                          placeholder={t("reviewsNamePlaceholder")}
+                          className="h-10 px-3.5 rounded-[10px] border border-line bg-panel text-[13px] text-fg outline-none focus:border-fg"
+                        />
+                        <select
+                          value={draftSize || productSizes[0] || "M"}
+                          onChange={(e) => setDraftSize(e.target.value)}
+                          aria-label={t("reviewsSize")}
+                          className="h-10 px-3 rounded-[10px] border border-line bg-panel text-[13px] text-fg outline-none focus:border-fg"
+                        >
+                          {productSizes.map((s) => (
+                            <option key={s} value={s}>
+                              {t("reviewsSize")}: {s}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <textarea
+                        rows={3}
+                        required
+                        value={draftBody}
+                        onChange={(e) => setDraftBody(e.target.value)}
+                        placeholder={t("reviewsBodyPlaceholder")}
+                        className="p-3 rounded-[10px] border border-line bg-panel text-[13px] text-fg outline-none focus:border-fg resize-none"
+                      />
+
+                      <button
+                        type="submit"
+                        className="h-10 w-full rounded-[10px] bg-btn-dark text-btn-dark-fg text-[13px] font-semibold transition-colors hover:bg-btn-dark-hover cursor-pointer"
+                      >
+                        {t("reviewsSubmit")}
+                      </button>
+                    </div>
+                  </motion.form>
+                )}
+              </AnimatePresence>
+
               {/* Rating summary + distribution bars */}
-              <div className="grid grid-cols-[auto_1fr] items-center gap-6">
+              <div className="rounded-[18px] border border-line bg-panel-card p-4 grid grid-cols-[auto_1fr] items-center gap-6">
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[36px] font-semibold tracking-[-0.04em] leading-none text-fg tabular-nums">
+                  <span className="text-[40px] font-semibold tracking-[-0.04em] leading-none text-fg tabular-nums">
                     {product.rating.toFixed(1)}
                   </span>
-                  <StarRow rating={product.rating} size={18} />
-                  <span className="text-[13px] text-fg-muted">
+                  <StarRow rating={product.rating} size={17} />
+                  <span className="text-[12px] text-fg-muted">
                     {t("ratingsCount", {
-                      count: product.reviewCount.toLocaleString(),
+                      count: totalCount.toLocaleString(),
                     })}
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  {ratingBreakdown.map((row) => (
-                    <button
-                      key={row.star}
-                      type="button"
-                      onClick={() =>
-                        setRatingFilter((prev) =>
-                          prev === row.star ? null : row.star
-                        )
-                      }
-                      className="flex items-center gap-3 text-start group"
-                    >
-                      <span className="w-3 text-[12px] font-semibold text-fg-secondary tabular-nums">
-                        {row.star}
-                      </span>
-                      <div className="flex-1 h-[7px] rounded-full bg-panel-pill overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-fg transition-all duration-300"
-                          style={{ width: `${row.percent}%` }}
-                        />
-                      </div>
-                    </button>
-                  ))}
+                  {ratingBreakdown.map((row) => {
+                    const active = ratingFilter === row.star;
+                    return (
+                      <button
+                        key={row.star}
+                        type="button"
+                        onClick={() =>
+                          setRatingFilter((prev) =>
+                            prev === row.star ? null : row.star
+                          )
+                        }
+                        className={`flex items-center gap-3 text-start cursor-pointer transition-opacity ${
+                          ratingFilter !== null && !active
+                            ? "opacity-45 hover:opacity-80"
+                            : "opacity-100"
+                        }`}
+                      >
+                        <span className="w-3 text-[12px] font-semibold text-fg-secondary tabular-nums">
+                          {row.star}
+                        </span>
+                        <div className="flex-1 h-[7px] rounded-full bg-panel-pill overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-fg transition-all duration-300"
+                            style={{ width: `${row.percent}%` }}
+                          />
+                        </div>
+                        <span className="w-7 text-end text-[11px] text-fg-muted tabular-nums">
+                          {row.percent}%
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
               {/* Search input */}
-              <div className="relative flex items-center h-[46px] px-4 rounded-full border border-line bg-panel-card focus-within:border-fg transition-colors">
+              <div className="relative flex items-center h-[44px] px-4 rounded-full border border-line bg-panel-card focus-within:border-fg transition-colors">
                 <span className="text-fg-muted me-2.5 inline-flex items-center">
                   <SearchIcon size={17} />
                 </span>
@@ -496,7 +690,7 @@ export function ProductReviewsDrawer({
                   <button
                     type="button"
                     onClick={() => setQuery("")}
-                    className="w-6 h-6 rounded-full inline-flex items-center justify-center text-fg-muted hover:text-fg"
+                    className="w-6 h-6 rounded-full inline-flex items-center justify-center text-fg-muted hover:text-fg cursor-pointer"
                     aria-label={t("closeReviews")}
                   >
                     <CloseIcon size={12} />
@@ -532,7 +726,11 @@ export function ProductReviewsDrawer({
                         e.target.value === "all" ? null : Number(e.target.value)
                       )
                     }
-                    className="appearance-none h-9 ps-4 pe-8 rounded-full border border-line bg-panel-card text-[13px] font-medium text-fg cursor-pointer hover:border-fg transition-colors"
+                    className={`appearance-none h-9 ps-4 pe-8 rounded-full border text-[13px] font-medium cursor-pointer transition-colors ${
+                      ratingFilter !== null
+                        ? "border-fg bg-btn-dark text-btn-dark-fg"
+                        : "border-line bg-panel-card text-fg hover:border-fg"
+                    }`}
                   >
                     <option value="all">{t("reviewsRating")}</option>
                     <option value="5">5 ★</option>
@@ -541,7 +739,13 @@ export function ProductReviewsDrawer({
                     <option value="2">2 ★</option>
                     <option value="1">1 ★</option>
                   </select>
-                  <span className="pointer-events-none absolute end-3 text-fg-secondary">
+                  <span
+                    className={`pointer-events-none absolute end-3 ${
+                      ratingFilter !== null
+                        ? "text-btn-dark-fg"
+                        : "text-fg-secondary"
+                    }`}
+                  >
                     <ChevronDownSmall />
                   </span>
                 </div>
@@ -551,7 +755,11 @@ export function ProductReviewsDrawer({
                     aria-label={t("reviewsSize")}
                     value={sizeFilter}
                     onChange={(e) => setSizeFilter(e.target.value)}
-                    className="appearance-none h-9 ps-4 pe-8 rounded-full border border-line bg-panel-card text-[13px] font-medium text-fg cursor-pointer hover:border-fg transition-colors"
+                    className={`appearance-none h-9 ps-4 pe-8 rounded-full border text-[13px] font-medium cursor-pointer transition-colors ${
+                      sizeFilter !== "all"
+                        ? "border-fg bg-btn-dark text-btn-dark-fg"
+                        : "border-line bg-panel-card text-fg hover:border-fg"
+                    }`}
                   >
                     <option value="all">{t("reviewsSize")}</option>
                     {availableSizes.map((s) => (
@@ -560,10 +768,30 @@ export function ProductReviewsDrawer({
                       </option>
                     ))}
                   </select>
-                  <span className="pointer-events-none absolute end-3 text-fg-secondary">
+                  <span
+                    className={`pointer-events-none absolute end-3 ${
+                      sizeFilter !== "all"
+                        ? "text-btn-dark-fg"
+                        : "text-fg-secondary"
+                    }`}
+                  >
                     <ChevronDownSmall />
                   </span>
                 </div>
+
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery("");
+                      setRatingFilter(null);
+                      setSizeFilter("all");
+                    }}
+                    className="h-9 px-3 rounded-full text-[12px] font-medium text-fg-muted hover:text-fg underline underline-offset-4 cursor-pointer"
+                  >
+                    {t("reviewsReset")}
+                  </button>
+                )}
               </div>
 
               {/* Reviews list */}
@@ -579,7 +807,7 @@ export function ProductReviewsDrawer({
                       setRatingFilter(null);
                       setSizeFilter("all");
                     }}
-                    className="h-9 px-4 rounded-full bg-btn-dark text-btn-dark-fg text-[12px] font-semibold"
+                    className="h-9 px-4 rounded-full bg-btn-dark text-btn-dark-fg text-[12px] font-semibold cursor-pointer"
                   >
                     {t("reviewsReset")}
                   </button>
@@ -592,16 +820,18 @@ export function ProductReviewsDrawer({
                     return (
                       <article
                         key={rev.id}
-                        className="rounded-[16px] border border-line bg-panel-card p-4 flex flex-col gap-2.5"
+                        className="rounded-[16px] border border-line bg-panel-card p-4 flex flex-col gap-2.5 transition-colors hover:border-fg/30"
                       >
-                        <StarRow rating={rev.rating} size={15} />
-                        <span className="text-[12px] font-medium text-fg-muted uppercase">
-                          {rev.size}
-                        </span>
+                        <div className="flex items-center justify-between gap-2">
+                          <StarRow rating={rev.rating} size={15} />
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-panel-pill text-fg-secondary uppercase">
+                            {rev.size}
+                          </span>
+                        </div>
                         <p className="text-[14px] leading-[1.55] text-fg">
                           {rev.body}
                         </p>
-                        <div className="flex items-center justify-between gap-3 pt-1.5">
+                        <div className="flex items-center justify-between gap-3 pt-1.5 border-t border-line/60">
                           <div className="flex items-center gap-2.5 min-w-0">
                             <span
                               className="w-7 h-7 rounded-full inline-flex items-center justify-center text-[12px] font-semibold text-white shrink-0"
@@ -610,26 +840,29 @@ export function ProductReviewsDrawer({
                             >
                               {rev.initial}
                             </span>
-                            <span className="text-[12px] text-fg-muted truncate">
-                              <strong className="font-medium text-fg-secondary">
+                            <div className="flex items-center gap-1.5 min-w-0 text-[12px] text-fg-muted truncate">
+                              <strong className="font-medium text-fg-secondary truncate">
                                 {rev.author}
-                              </strong>{" "}
-                              · {rev.date}
-                            </span>
+                              </strong>
+                              {rev.verified && <CheckBadgeIcon />}
+                              <span>·</span>
+                              <span className="shrink-0">{rev.date}</span>
+                            </div>
                           </div>
                           <button
                             type="button"
                             onClick={() => toggleHelpful(rev.id)}
                             aria-pressed={isHelpful}
-                            className={`inline-flex items-center gap-1.5 text-[12px] font-medium px-2.5 py-1 rounded-full transition-colors shrink-0 ${
+                            className={`inline-flex items-center gap-1.5 text-[12px] font-medium px-2.5 py-1 rounded-full transition-colors shrink-0 cursor-pointer ${
                               isHelpful
-                                ? "bg-panel-pill text-fg"
+                                ? "bg-btn-dark text-btn-dark-fg"
                                 : "text-fg-secondary hover:bg-panel-pill hover:text-fg"
                             }`}
                           >
                             <ThumbsUpIcon filled={isHelpful} />
                             <span>
-                              {t("reviewsHelpful")} ({count})
+                              {t("reviewsHelpful")}
+                              {count > 0 ? ` (${count})` : ""}
                             </span>
                           </button>
                         </div>

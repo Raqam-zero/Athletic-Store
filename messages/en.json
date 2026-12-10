@@ -330,7 +330,12 @@
     "reviewsSize": "Size",
     "reviewsHelpful": "Helpful",
     "reviewsEmpty": "No reviews match those filters.",
-    "reviewsReset": "Reset filters"
+    "reviewsReset": "Reset filters",
+    "reviewsWrite": "Write a review",
+    "reviewsCancel": "Cancel",
+    "reviewsNamePlaceholder": "Your name",
+    "reviewsBodyPlaceholder": "Share your experience with this product...",
+    "reviewsSubmit": "Post review"
   },
   "About": {
     "breadcrumb": "About",

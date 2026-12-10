@@ -330,7 +330,12 @@
     "reviewsSize": "Taille",
     "reviewsHelpful": "Utile",
     "reviewsEmpty": "Aucun avis ne correspond à ces filtres.",
-    "reviewsReset": "Réinitialiser"
+    "reviewsReset": "Réinitialiser",
+    "reviewsWrite": "Écrire un avis",
+    "reviewsCancel": "Annuler",
+    "reviewsNamePlaceholder": "Votre nom",
+    "reviewsBodyPlaceholder": "Partagez votre expérience avec ce produit...",
+    "reviewsSubmit": "Publier l’avis"
   },
   "About": {
     "breadcrumb": "À propos",

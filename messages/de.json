@@ -330,7 +330,12 @@
     "reviewsSize": "Größe",
     "reviewsHelpful": "Hilfreich",
     "reviewsEmpty": "Keine Bewertungen für diese Filter.",
-    "reviewsReset": "Filter zurücksetzen"
+    "reviewsReset": "Filter zurücksetzen",
+    "reviewsWrite": "Bewertung schreiben",
+    "reviewsCancel": "Abbrechen",
+    "reviewsNamePlaceholder": "Dein Name",
+    "reviewsBodyPlaceholder": "Teile deine Erfahrung mit diesem Produkt...",
+    "reviewsSubmit": "Bewertung absenden"
   },
   "About": {
     "breadcrumb": "Über uns",

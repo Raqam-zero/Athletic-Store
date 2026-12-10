@@ -330,7 +330,12 @@
     "reviewsSize": "المقاس",
     "reviewsHelpful": "مفيد",
     "reviewsEmpty": "لا توجد تقييمات مطابقة للبحث.",
-    "reviewsReset": "إعادة ضبط الفلاتر"
+    "reviewsReset": "إعادة ضبط الفلاتر",
+    "reviewsWrite": "أضف تقييمك",
+    "reviewsCancel": "إلغاء",
+    "reviewsNamePlaceholder": "اسمك",
+    "reviewsBodyPlaceholder": "شاركنا رأيك في المنتج والخامة والمقاس...",
+    "reviewsSubmit": "نشر التقييم"
   },
   "About": {
     "breadcrumb": "عن ATHLETIC",
