@@ -457,122 +457,122 @@ export const STANDARD_CARD_TRANSLATIONS: Record<
 > = {
   "01": {
     en: {
-      caption: "days of training before anything launches",
-      open_title: "90-day wear test",
+      caption: "days of wear-testing before new drops arrive",
+      open_title: "Built for real movement",
       open_description:
-        "Nothing launches until our own team has put it through ninety days of real sessions.",
-      open_tag: "Athlete feedback",
+        "Every tracksuit, jacket and sneaker line is vetted for comfort, breathability and everyday durability.",
+      open_tag: "Quality vetted",
     },
     ar: {
-      caption: "يوماً من التدريب الفعلي قبل إطلاق أي منتج",
-      open_title: "اختبار أداء 90 يوماً",
+      caption: "يوماً من فحص الجودة والراحة قبل كل إصدار جديد",
+      open_title: "مصممة للحركة اليومية",
       open_description:
-        "لا نطلق أي منتج إلا بعد أن يخضعه فريقنا لتسعين يوماً من جلسات التدريب الحقيقية.",
-      open_tag: "تجربة الرياضيين",
+        "نختار كل ترنج وجاكيت وكوتشي بعناية لضمان الراحة والتهوية والمتانة في التمرين والخروج اليومي.",
+      open_tag: "جودة مفحوصة",
     },
     fr: {
-      caption: "jours d'entraînement avant chaque lancement",
-      open_title: "Test d'usure 90 jours",
+      caption: "jours de test qualité avant chaque nouvelle collection",
+      open_title: "Conçu pour le mouvement",
       open_description:
-        "Rien ne sort avant que notre équipe ne l'ait mis à l'épreuve pendant quatre-vingt-dix jours.",
-      open_tag: "Retours athlètes",
+        "Chaque survêtement, veste et basket est vérifié pour son confort, sa respirabilité et sa durabilité.",
+      open_tag: "Qualité vérifiée",
     },
     de: {
-      caption: "Tage Training vor jedem Produktstart",
-      open_title: "90-Tage-Praxistest",
+      caption: "Tage Qualitätstest vor jedem neuen Drop",
+      open_title: "Gemacht für Bewegung",
       open_description:
-        "Nichts geht in den Verkauf, bevor unser Team es neunzig Tage im echten Training getestet hat.",
-      open_tag: "Athleten-Feedback",
+        "Jeder Trainingsanzug, jede Jacke und jeder Sneaker wird auf Komfort, Atmungsaktivität und Haltbarkeit geprüft.",
+      open_tag: "Geprüfte Qualität",
     },
   },
   "02": {
     en: {
-      caption: "independent labs test every batch of fuel",
-      open_title: "Full labels",
+      caption: "curated sportswear and outdoor gear ranges",
+      open_title: "One store for every sport",
       open_description:
-        "Every ingredient and every gram is on the label. Lab results for each batch are online.",
-      open_tag: "Lab results online",
+        "From windbreaker tracksuits and winter fleece to Air Max sneakers, Cougar skates and mountain bikes.",
+      open_tag: "43+ products",
     },
     ar: {
-      caption: "مختبرات مستقلة تفحص كل دفعة من المكملات",
-      open_title: "ملصقات كاملة وشفافة",
+      caption: "تصنيفات رياضية مختارة في متجر واحد",
+      open_title: "متجر واحد لكل رياضة",
       open_description:
-        "كل مكوّن وكل جرام مكتوب بوضوح على العبوة، ونتائج الفحص المخبري متاحة لكل دفعة.",
-      open_tag: "نتائج المختبر متاحة",
+        "من الترنجات الشتوية والجاكيتات إلى كوتشيات Air Max واسكيت Cougar والدراجات الجبلية.",
+      open_tag: "+43 منتجاً",
     },
     fr: {
-      caption: "laboratoires indépendants testent chaque lot",
-      open_title: "Étiquettes complètes",
+      caption: "gammes de sportswear et d’équipements sélectionnées",
+      open_title: "Une boutique pour chaque sport",
       open_description:
-        "Chaque ingrédient et chaque gramme figure sur l'étiquette. Les analyses sont publiées en ligne.",
-      open_tag: "Analyses en ligne",
+        "Des survêtements et ensembles molleton aux baskets Air Max, rollers Cougar et VTT.",
+      open_tag: "43+ produits",
     },
     de: {
-      caption: "unabhängige Labore prüfen jede Charge",
-      open_title: "Volle Transparenz",
+      caption: "kuratierte Sportswear- und Outdoor-Linien",
+      open_title: "Ein Store für jeden Sport",
       open_description:
-        "Jede Zutat und jedes Gramm steht auf dem Etikett. Laborberichte sind pro Charge online abrufbar.",
-      open_tag: "Laborberichte online",
+        "Von Trainingsanzügen und Winter-Fleece bis zu Air Max Sneakern, Cougar Skates und Mountainbikes.",
+      open_tag: "43+ Produkte",
     },
   },
   "03": {
     en: {
-      caption: "gsm cotton in every tee and hoodie",
-      open_title: "280 gsm cotton",
+      caption: "gsm heavyweight cotton in our winter fleece",
+      open_title: "Heavyweight fabrics",
       open_description:
-        "Heavyweight cotton and four-way stretch, double-stitched where kit usually gives up.",
-      open_tag: "Double-stitched",
+        "Thick brushed cotton fleece and water-resistant woven shells with reinforced seams built for years.",
+      open_tag: "Reinforced seams",
     },
     ar: {
-      caption: "جرام/م² قطن ثقيل في كل تيشيرت وهودي",
-      open_title: "قطن 280 جرام",
+      caption: "جرام/م² قطن ميلتون ثقيل في الترنجات الشتوية",
+      open_title: "خامات ثقيلة ومتينة",
       open_description:
-        "قطن ثقيل ومرونة رباعية الاتجاهات مع خياطة مزدوجة في نقاط الضغط.",
-      open_tag: "خياطة مزدوجة",
+        "قطن ميلتون مبطّن وخامات مقاومة للهواء والماء مع خياطة معزّزة تدوم لسنوات.",
+      open_tag: "خياطة معزّزة",
     },
     fr: {
-      caption: "g/m² de coton sur chaque t-shirt et sweat",
-      open_title: "Coton 280 g/m²",
+      caption: "g/m² de molleton épais sur nos ensembles d’hiver",
+      open_title: "Tissus haute densité",
       open_description:
-        "Coton épais et stretch quadri-directionnel, double couture aux zones d'usure.",
-      open_tag: "Double couture",
+        "Molleton brossé épais et matières déperlantes avec coutures renforcées conçues pour durer.",
+      open_tag: "Coutures renforcées",
     },
     de: {
-      caption: "g/m² Baumwolle in jedem Shirt und Hoodie",
-      open_title: "280 g/m² Baumwolle",
+      caption: "g/m² schweres Fleece in unseren Winter-Sets",
+      open_title: "Schwere Stoffe",
       open_description:
-        "Schwere Baumwolle mit 4-Wege-Stretch, doppelt vernäht an allen Belastungspunkten.",
-      open_tag: "Doppelt vernäht",
+        "Dickes gebürstetes Baumwollfleece und wetterfeste Gewebe mit verstärkten Nähten für viele Saisons.",
+      open_tag: "Verstärkte Nähte",
     },
   },
   "04": {
     en: {
-      caption: "year warranty on every piece of iron",
-      open_title: "Single-cast iron",
+      caption: "governorates covered with fast delivery across Egypt",
+      open_title: "In-store & nationwide",
       open_description:
-        "Single-cast iron with a powder coat that takes chalk, sweat and drops for years.",
-      open_tag: "10-year warranty",
+        "Visit our two branches in Kafr El-Sheikh or order online with Vodafone Cash, InstaPay or card.",
+      open_tag: "Egypt-wide shipping",
     },
     ar: {
-      caption: "سنوات ضمان على كل قطعة حديد",
-      open_title: "حديد مصبوب قطعة واحدة",
+      caption: "محافظة يغطيها التوصيل السريع في جميع أنحاء مصر",
+      open_title: "في الفروع وأونلاين",
       open_description:
-        "حديد مصبوب قطعة واحدة بطلاء مقاوم يتحمّل الطباشير والعرق والسقوط لسنوات.",
-      open_tag: "ضمان 10 سنوات",
+        "زُر فرعينا في كفر الشيخ أو اطلب أونلاين مع دفع مرن عبر فودافون كاش أو إنستا باي أو الكارت البنكي.",
+      open_tag: "توصيل لكل المحافظات",
     },
     fr: {
-      caption: "ans de garantie sur toute notre fonte",
-      open_title: "Fonte monobloc",
+      caption: "gouvernorats desservis partout en Égypte",
+      open_title: "En boutique et en ligne",
       open_description:
-        "Fonte coulée d'un seul bloc avec revêtement poudre conçu pour encaisser magnésie et chocs.",
-      open_tag: "Garantie 10 ans",
+        "Visitez nos deux boutiques à Kafr El-Sheikh ou commandez en ligne via Vodafone Cash, InstaPay ou carte.",
+      open_tag: "Livraison nationale",
     },
     de: {
-      caption: "Jahre Garantie auf jedes Eisenteil",
-      open_title: "Einteiliges Gusseisen",
+      caption: "Gouvernements mit schneller Lieferung in ganz Ägypten",
+      open_title: "Vor Ort & landesweit",
       open_description:
-        "Aus einem Stück gegossen mit Pulverbeschichtung für jahrelange Nutzung mit Kreide und Schweiß.",
-      open_tag: "10 Jahre Garantie",
+        "Besuche unsere zwei Filialen in Kafr El-Sheikh oder bestelle online mit Vodafone Cash, InstaPay oder Karte.",
+      open_tag: "Ägyptenweiter Versand",
     },
   },
 };
@@ -3801,130 +3801,130 @@ export const REVIEW_TRANSLATIONS: Record<
     en: {
       role: "Verified buyer",
       quote:
-        "“The vanilla whey tastes like actual vanilla. No chalky aftertaste, it mixes in a few shakes, and the label is short enough to read in the queue.”",
-      product_name: "Whey Isolate",
+        "“The charcoal hooded tracksuit fits clean, blocks the wind on early runs, and still looks sharp after months of washing.”",
+      product_name: "Charcoal 3-Stripe Hooded Tracksuit",
     },
     ar: {
       role: "مشتري موثّق",
       quote:
-        "«واي الفانيليا طعمه فانيليا حقيقية فعلاً. بدون طعم طباشيري، يذوب في ثوانٍ والملصق واضح ومختصر.»",
-      product_name: "واي أيزوليت",
+        "«الترنج الفحمي بكابتشو مقاسه مضبوط جداً، بيصد الهواء في التمارين الصباحية وما زال بنفس شكله بعد شهور من الغسيل.»",
+      product_name: "ترنج فحمي بكابتشو 3 خطوط",
     },
     fr: {
       role: "Acheteur vérifié",
       quote:
-        "« La whey vanille a vraiment le goût de vanille. Aucun arrière-goût crayeux, elle se mélange en quelques secondes. »",
-      product_name: "Isolat de Whey",
+        "« Le survêtement anthracite coupe-vent taille parfaitement, protège du vent et garde sa tenue lavage après lavage. »",
+      product_name: "Survêtement Capuche Anthracite 3 Bandes",
     },
     de: {
       role: "Verifizierter Käufer",
       quote:
-        "„Das Vanille-Whey schmeckt nach echter Vanille. Kein mehliger Nachgeschmack, löst sich sofort auf und das Etikett ist glasklar.“",
-      product_name: "Whey Isolat",
+        "„Der anthrazitfarbene Windbreaker-Trainingsanzug sitzt perfekt, hält den Wind ab und sieht auch nach Monaten wie neu aus.“",
+      product_name: "Anthrazit 3-Streifen Trainingsanzug",
     },
   },
   "review-2": {
     en: {
       role: "Verified buyer",
       quote:
-        "“The tee survived a hundred washes. It still holds its shape and the color hasn't faded. It's the one I pack for every session.”",
-      product_name: "Training Tee",
+        "“The Air Max Plus III cushioning feels unreal all day. Crimson colorway pops in person and the delivery to Cairo took two days.”",
+      product_name: "Air Max Plus III — Crimson & Black",
     },
     ar: {
       role: "مشتري موثّق",
       quote:
-        "«التيشيرت تحمّل مئة غسلة وما زال محتفظاً بشكله ولونه لم يبهت. القطعة التي آخذها في كل تمرين.»",
-      product_name: "تيشيرت التدريب",
+        "«توسيد كوتشي Air Max Plus III مريح جداً طول اليوم. اللون الأحمر القرمزي تحفة على الطبيعة والتوصيل للقاهرة وصل في يومين.»",
+      product_name: "كوتشي Air Max Plus III — أحمر وأسود",
     },
     fr: {
       role: "Acheteur vérifié",
       quote:
-        "« Le t-shirt a survécu à cent lavages. Il garde sa coupe et sa couleur n'a pas bougé. Je le prends à chaque séance. »",
-      product_name: "T-shirt d'Entraînement",
+        "« L’amorti des Air Max Plus III est incroyable toute la journée. Le coloris rouge carmin rend encore mieux en vrai. »",
+      product_name: "Air Max Plus III — Carmin & Noir",
     },
     de: {
       role: "Verifizierter Käufer",
       quote:
-        "„Das Shirt hat hundert Wäschen überstanden. Es behält seine Form und die Farbe verblasst nicht.“",
-      product_name: "Training-Shirt",
+        "„Die Dämpfung der Air Max Plus III ist den ganzen Tag über fantastisch. Das Karmesinrot sieht in echt noch besser aus.“",
+      product_name: "Air Max Plus III — Karmesinrot & Schwarz",
     },
   },
   "review-3": {
     en: {
       role: "Verified buyer",
       quote:
-        "“Electrolytes without the sugar crash. One scoop on a long ride and I finish stronger than I start. Lemon is my favorite.”",
-      product_name: "Electrolyte Mix",
+        "“Cougar inline skates roll super smooth on asphalt. The hard boot locks your ankle in and the CNC aluminum frame feels rock solid.”",
+      product_name: "Cougar Active Inline Skates — Black & Mint",
     },
     ar: {
       role: "مشتري موثّق",
       quote:
-        "«إلكترولايت بدون هبوط السكر. كيس واحد في التمرين الطويل وأنهي الجلسة أقوى مما بدأت. الليمون هو المفضل لدي.»",
-      product_name: "مزيج الإلكترولايت",
+        "«اسكيت Cougar بيجري بسلاسة رائعة على الأسفلت. الهيكل الصلب ثابت جداً على الكاحل وشاسيه الألمنيوم CNC قوي ومتين.»",
+      product_name: "اسكيت Cougar Active — أسود ومينت",
     },
     fr: {
       role: "Acheteur vérifié",
       quote:
-        "« Des électrolytes sans coup de fatigue dû au sucre. Une dose sur une sortie longue et je finis plus fort. »",
-      product_name: "Mix Électrolytes",
+        "« Les rollers Cougar glissent super bien sur l’asphalte. La coque rigide maintient parfaitement la cheville et la platine CNC est ultra solide. »",
+      product_name: "Rollers Cougar Active — Noir & Menthe",
     },
     de: {
       role: "Verifizierter Käufer",
       quote:
-        "„Elektrolyte ohne Zucker-Crash. Eine Portion bei einer langen Ausfahrt und ich beende sie stärker als ich starte.“",
-      product_name: "Elektrolyt-Mix",
+        "„Die Cougar Inlineskates rollen butterweich auf Asphalt. Die Hartschale stützt perfekt und die CNC-Aluschiene ist extrem stabil.“",
+      product_name: "Cougar Active Inlineskates — Schwarz & Mint",
     },
   },
   "review-4": {
     en: {
       role: "Verified buyer",
       quote:
-        "“The hoodie I live in after training. Heavy, soft inside, and the ice blue goes with everything. I've worn it to every early session since it arrived.”",
-      product_name: "Heavyweight Hoodie",
+        "“The heavyweight fleece set is what I live in all winter. Thick 380gsm cotton inside, great fit, and zero pilling after washes.”",
+      product_name: "Adidas Trefoil Fleece Tracksuit — Charcoal",
     },
     ar: {
       role: "مشتري موثّق",
       quote:
-        "«الهودي الذي أرتديه دائماً بعد التمرين. ثقيل وناعم من الداخل، واللون الأزرق الثلجي يناسب كل شيء.»",
-      product_name: "هودي قطن ثقيل",
+        "«الترنج الميلتون الشتوي الثقيل 380 جرام هو لبسي الأساسي طول الشتاء. ناعم ودافي جداً من الداخل ومن غير أي وبرة بعد الغسيل.»",
+      product_name: "ترنج أديداس تريفويل ميلتون — فحمي",
     },
     fr: {
       role: "Acheteur vérifié",
       quote:
-        "« Le sweat dans lequel je vis après l'entraînement. Épais, doux dedans, et le bleu glacier va avec tout. »",
-      product_name: "Sweat à Capuche Épais",
+        "« Cet ensemble en molleton épais 380 g/m² est parfait tout l’hiver. Doux à l’intérieur, coupe impeccable et aucun boulochage. »",
+      product_name: "Ensemble Molleton Adidas Trefoil — Anthracite",
     },
     de: {
       role: "Verifizierter Käufer",
       quote:
-        "„Der Hoodie, in dem ich nach dem Training lebe. Schwer, innen weich und das Eisblau passt zu allem.“",
-      product_name: "Heavyweight Hoodie",
+        "„Das schwere 380-gsm-Fleece-Set trage ich den ganzen Winter. Innen flauschig warm, top Schnitt und kein Pilling nach dem Waschen.“",
+      product_name: "Adidas Trefoil Fleece-Anzug — Anthrazit",
     },
   },
   "review-5": {
     en: {
       role: "Verified buyer",
       quote:
-        "“My home gym starts here. The rubber hex doesn't roll and the grip doesn't slip, even with sweaty hands. Ten kilos was the right first pair.”",
-      product_name: "Hex Dumbbell Pair",
+        "“Picked up the 26\" mountain bike from the Kafr El-Sheikh branch — smooth 21-speed shifting, strong disc brakes, and awesome black & lime finish.”",
+      product_name: '26" 21-Speed Mountain Bike — Matte Black & Lime',
     },
     ar: {
       role: "مشتري موثّق",
       quote:
-        "«جيمي المنزلي بدأ من هنا. التصميم السداسي لا يتدحرج والمقبض لا ينزلق حتى مع تعرق اليدين.»",
-      product_name: "زوج دمبلز سداسي",
+        "«اشتريت الدراجة الجبلية مقاس 26 من فرع كفر الشيخ — نقل السرعات الـ 21 سلس جداً وفرامل الديسك قوية وتصميم الأسود والليموني ممتاز.»",
+      product_name: "دراجة جبلية مقاس 26 بوصة 21 سرعة — أسود وليموني",
     },
     fr: {
       role: "Acheteur vérifié",
       quote:
-        "« Ma salle à la maison commence ici. Les haltères hexagonaux ne roulent pas et le grip ne glisse jamais. »",
-      product_name: "Paire d'Haltères Hexagonaux",
+        "« Acheté le VTT 26\" en boutique à Kafr El-Sheikh — 21 vitesses fluides, freins à disque puissants et superbe finition noir mat et citron vert. »",
+      product_name: 'VTT 26" 21 Vitesses — Noir Mat & Citron Vert',
     },
     de: {
       role: "Verifizierter Käufer",
       quote:
-        "„Mein Home-Gym beginnt hier. Die Hex-Hanteln rollen nicht weg und der Griff rutscht selbst bei nassen Händen nicht.“",
-      product_name: "Hex-Hantel-Paar",
+        "„Das 26\"-Mountainbike in der Filiale in Kafr El-Sheikh geholt — saubere 21-Gang-Schaltung, starke Scheibenbremsen und starker Look.“",
+      product_name: '26" 21-Gang Mountainbike — Mattschwarz & Limette',
     },
   },
 };
