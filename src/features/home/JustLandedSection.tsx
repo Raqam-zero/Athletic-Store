@@ -75,9 +75,9 @@ function JustLandedDesktopStage({
           style={{ width: bannerWidth }}
         >
           <Image
-            src="/images/editorial/just-landed.webp"
+            src="/images/editorial/just-landed-padel.webp"
             alt="Athlete on a blue padel court wearing new arrivals athletic outerwear"
-            width={1600}
+            width={1200}
             height={1200}
             loading="lazy"
             sizes="1392px"
@@ -155,10 +155,10 @@ export function JustLandedSection({ products }: JustLandedSectionProps) {
         <div className="flex flex-col gap-5">
           <div className="relative w-full h-[460px] rounded-card overflow-hidden">
             <Image
-              src="/images/editorial/just-landed.webp"
-              alt="Model holding a gym bag packed with ATHLETIC gear"
-              width={2000}
-              height={1125}
+              src="/images/editorial/just-landed-padel.webp"
+              alt="Athlete on a blue padel court wearing new arrivals athletic outerwear"
+              width={1200}
+              height={1200}
               loading="lazy"
               sizes="94vw"
               className="absolute inset-0 w-full h-full object-cover object-center"
